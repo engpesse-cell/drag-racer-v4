@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Motor na bancada — ao vivo</title>
+<style>
+  html,body{margin:0;background:#05070a;overflow:hidden;font-family:'Barlow Condensed',system-ui,sans-serif;color:#e8eef5}
+  #c{display:block}
+  .hud{position:fixed;pointer-events:none}
+  #topo{left:28px;top:22px;letter-spacing:.16em;font-size:13px;color:#93a1b0}
+  #topo b{display:block;font-size:26px;letter-spacing:.10em;color:#eef4fa;font-weight:600}
+  #rpmBox{left:50%;bottom:34px;transform:translateX(-50%);text-align:center}
+  #rpm{font-size:92px;line-height:.9;font-weight:700;color:#f0f4f8;letter-spacing:-.02em}
+  #rpm small{font-size:18px;letter-spacing:.22em;color:#8b98a6;margin-left:10px}
+  #sub{bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;color:#6d7a88}
+  #lado{right:26px;top:120px;width:250px}
+  .linha{display:flex;justify-content:space-between;font-size:15px;padding:7px 0;border-bottom:1px solid #1b222b;color:#b9c6d3}
+  .linha span:last-child{color:#6f9ec4}
+  #estado{right:26px;bottom:30px;text-align:right;font-size:13px;letter-spacing:.12em;color:#8fa0b0}
+</style></head>
+<body><canvas id="c"></canvas>
+<div class="hud" id="topo"><b>ENGINE SOUND SIMULATOR</b>2.2 20V TURBO · 2.227 L · 5 CILINDROS</div>
+<div class="hud" id="lado">
+  <div class="linha"><span>ARQUITETURA</span><span>I5 · 5cil · 2.227 L</span></div>
+  <div class="linha"><span>FURO × CURSO</span><span>81 × 86,4 mm</span></div>
+  <div class="linha"><span>PASSO</span><span>91 mm</span></div>
+  <div class="linha"><span>BIELA</span><span>140 mm</span></div>
+  <div class="linha"><span>CORTE</span><span>7.500 rpm</span></div>
+  <div class="linha"><span>JANELA</span><span>inspeção · 2 lados</span></div>
+</div>
+<div class="hud" id="rpmBox"><div id="rpm">0<small>RPM</small></div></div>
+<div class="hud" id="sub">PEDAL: ESPAÇO/↑ · RAIO-X: X · SOLTE O PEDAL PARA CAIR</div>
+<div class="hud" id="estado">—</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/pecas/motores.js"></script>
+<script src="/motor-internos.js?v=11"></script>
+<script src="/motor-internos-v8.js"></script>
+<script>
+var W = innerWidth, H = innerHeight;
+var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.86;
+if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+
+// ---------- ambiente (reflexo no cromo e no cobre)
+function ambiente() {
+  var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  var g = c.getContext('2d');
+  var grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, '#c9d4e0'); grd.addColorStop(0.45, '#7e8a96');
+  grd.addColorStop(0.56, '#39424c'); grd.addColorStop(1, '#0c1014');
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+  function bx(x, y, w, h, a) { var r = g.createRadialGradient(x, y, 2, x, y, Math.max(w, h));
+    r.addColorStop(0, 'rgba(255,255,255,' + a + ')'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(x - w, y - h, w * 2, h * 2); }
+  bx(250, 90, 240, 120, 1.0); bx(790, 120, 200, 90, 0.9); bx(512, 30, 340, 60, 0.75);
+  return new THREE.CanvasTexture(c);
+}
+var pmrem = new THREE.PMREMGenerator(renderer); pmrem.compileEquirectangularShader();
+var envTex = ambiente(); envTex.mapping = THREE.EquirectangularReflectionMapping;
+var env = pmrem.fromEquirectangular(envTex).texture;
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070a);
+scene.environment = env;
+scene.fog = new THREE.Fog(0x05070a, 2.2, 5.5);
+
+// ---------- pódio + anel + cone de luz (a assinatura da primeira tela)
+var podium = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.12, 0.05, 64),
+  new THREE.MeshStandardMaterial({color: 0x070a0d, roughness: 0.62, metalness: 0.42}));
+podium.position.y = -0.36; podium.receiveShadow = true; scene.add(podium);
+var anel = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.006, 8, 96),
+  new THREE.MeshBasicMaterial({color: 0xf2e6b8}));
+anel.rotation.x = -Math.PI / 2; anel.position.y = -0.334; scene.add(anel);
+var cone = new THREE.Mesh(new THREE.ConeGeometry(1.25, 2.6, 48, 1, true),
+  new THREE.MeshBasicMaterial({color: 0xdfe8f2, transparent: true, opacity: 0.030,
+    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending}));
+cone.position.set(-0.12, 0.98, 0.05); cone.rotation.z = Math.PI; scene.add(cone);
+
+scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x0a0d11, 0.18));
+var spot = new THREE.SpotLight(0xffffff, 2.4, 7, Math.PI / 8, 0.6, 1.5);
+spot.position.set(-0.5, 2.3, 0.7); spot.castShadow = true;
+spot.shadow.mapSize.set(1024, 1024); scene.add(spot);
+var rim = new THREE.DirectionalLight(0xffe4b8, 1.1); rim.position.set(1.2, 0.7, -1.3); scene.add(rim);
+var fill = new THREE.DirectionalLight(0xbdd2e6, 0.45); fill.position.set(1.4, 0.5, 0.9); scene.add(fill);
+
+var camera = new THREE.PerspectiveCamera(34, W / H, 0.01, 40);
+var motor = null, internos = null, giro = 0, rpm = 900, pedal = 0, pedalAlvo = 0;
+
+// ---------- MOTOR: vem do carro que o dono está usando, não mais de "tem v8 no
+// endereço?" (21/11). A tabela de fichas mora em motor-internos.js: 3 pilares —
+// nº de cilindros, formato (I/V/B/Wankel) e movimento dos pistões.
+var MCARRO = new URLSearchParams(location.search).get('m') || (function () {
+  try { var sv = JSON.parse(localStorage.getItem('arrancada.save.v3') || 'null'); return sv && sv.carro; } catch (e) { return null; }
+})() || 'corvette';
+var MF = (window.internosFicha && window.internosFicha(MCARRO)) || window.internosFicha('corvette');
+var EHF = MF.layout === 'V' || MF.cyls > 6;                 // carcaça do estúdio mais parecida
+var EH_V8 = EHF;
+var ARQ = EH_V8 ? '/models/motor_v8_estudio.glb' : '/models/motor_estudio_i5.glb';
+(function () {
+  var lt = { I: 'EM LINHA', V: 'V' + (MF.angV || 90) + '°', B: 'BOXER ' + MF.cyls, R: 'WANKEL ' + MF.cyls + ' ROTORES' };
+  var litros = ((MF.bore / 1000) * (MF.bore / 1000) * Math.PI / 4) * (MF.stroke / 1000) * MF.cyls * 1000;
+  document.getElementById('topo').innerHTML = '<b>ENGINE SOUND SIMULATOR</b>' +
+    MF.nome.toUpperCase() + ' · ' + lt[MF.layout] + ' · ' + MF.cyls + ' CILINDROS';
+  document.getElementById('lado').innerHTML =
+    ['<div class="linha"><span>ARQUITETURA</span><span>' + lt[MF.layout] + ' · ' + MF.cyls + 'cil</span></div>',
+     '<div class="linha"><span>FURO × CURSO</span><span>' + MF.bore + ' × ' + MF.stroke + ' mm</span></div>',
+     '<div class="linha"><span>JANELA</span><span>inspeção · ' + (MF.layout === 'B' ? 2 : (MF.layout === 'V' ? 2 : 1)) + ' banco(s)</span></div>'
+    ].join('');
+})();
+new THREE.GLTFLoader().load(ARQ + '?v=' + Date.now(), function (g) {
+  motor = g.scene;
+  motor.traverse(function (o) {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    if (o.material) {
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) {
+        if (m.envMapIntensity !== undefined) m.envMapIntensity = 0.62;
+        if (m.roughness !== undefined && m.metalness > 0.9) m.roughness = Math.max(m.roughness, 0.14);
+      });
+    }
+    // os internos do GLB são estáticos: escondo e uso os animados
+    var n = (o.parent && o.parent.name) || o.name || '';
+    if (/^(pistao|biela|anel|moente|contrapeso|virabrequim)[._]/.test(n)) o.visible = false;
+  });
+  scene.add(motor);
+
+  // internos animados (mesma cinemática do motor real), deslocados para o eixo do virabrequim do modelo
+  internos = window.construirInternos({ motor: MCARRO });   // 3 pilares por motor (21/11)
+  internos.position.set(0, -0.030, 0);
+  scene.add(internos);
+
+  // CARCAÇA SÓ QUANDO ELA É O MOTOR CERTO (21/11): o estúdio tem 2 blocos, um V8 e
+  // um I5. Com boxer ou 6 em linha dentro do bloco do I5 os pistões ficavam
+  // ESCONDIDOS — e "formato" é um dos 3 pilares que o dono mandou respeitar.
+  var shellOk = (MF.layout === 'V' && MF.cyls === 8) || (MF.layout === 'I' && MF.cyls === 5);
+  if (!shellOk) motor.visible = false;
+
+  var bb = new THREE.Box3().setFromObject(shellOk ? motor : internos);
+  var centro = bb.getCenter(new THREE.Vector3());
+  var tam = bb.getSize(new THREE.Vector3());
+  window.__medidas = { tam: tam.toArray().map(function (v) { return +v.toFixed(3); }),
+                       centro: centro.toArray().map(function (v) { return +v.toFixed(3); }) };
+  // câmera: 3/4 baixa, de frente para a JANELA, cobre aparecendo atrás
+  // SEM carcaça o motor é pequeno e largo: desce para pousar no piso e usa lente
+  // mais curta (70 mm de longe deixava o boxer do tamanho de uma caixa de fósforo)
+  if (!shellOk) {
+    var mn = bb.min.y;
+    internos.position.y -= (mn - 0.012);
+    bb = new THREE.Box3().setFromObject(internos);
+    centro = bb.getCenter(new THREE.Vector3());
+    tam = bb.getSize(new THREE.Vector3());
+  }
+  var alvo = centro.clone(); alvo.y -= 0.01;
+  var COVER = Math.max(tam.x, tam.y, tam.z) * (shellOk ? 1.42 : 1.10);
+  var DIST = COVER * (shellOk ? 70 : 46) / 24;           // lente 70 mm na carcaça, 46 mm solto
+  window.__dist = +DIST.toFixed(3);
+  window.__alvo = alvo.clone();
+  camera.position.copy(alvo).add(new THREE.Vector3(-0.52, 0.28, -0.81).normalize().multiplyScalar(DIST));
+  camera.lookAt(alvo);
+  window.__pronto = true;
+}, undefined, function (e) { window.__erro = String(e); });
+
+// ---------- MODO RAIO-X do motor: carcaça vira vidro, internos ficam sólidos
+var cascoMats = [], xrayOn = false;
+function coletaMateriais() {
+  cascoMats = [];
+  if (!motor) return;
+  motor.traverse(function (o) {
+    if (!o.isMesh || !o.material) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) {
+      if (cascoMats.indexOf(m) < 0) cascoMats.push(m);
+    });
+  });
+}
+window.__xray = function (on) {
+  xrayOn = !!on;
+  if (!cascoMats.length) coletaMateriais();
+  cascoMats.forEach(function (m) {
+    m.transparent = true;
+    m.opacity = xrayOn ? 0.26 : 1.0;
+    m.depthWrite = !xrayOn;
+    if (m.emissive) { m.emissive.setHex(xrayOn ? 0x1d2a33 : 0x000000); m.emissiveIntensity = xrayOn ? 0.5 : 0; }
+    m.needsUpdate = true;
+  });
+  if (internos) internos.traverse(function (o) {
+    if (o.isMesh && o.material) {
+      o.material.transparent = false; o.material.opacity = 1; o.material.depthWrite = true;
+      if (o.material.emissive) { o.material.emissive.setHex(xrayOn ? 0x22303a : 0x000000); o.material.emissiveIntensity = xrayOn ? 0.35 : 0; }
+    }
+  });
+  var es = document.getElementById('estado');
+  if (es) es.dataset.xray = xrayOn ? '1' : '0';
+  return xrayOn;
+};
+
+// ---------- laço: pedal → rpm → virabrequim
+var tUlt = performance.now();
+function loop(now) {
+  var dt = Math.min(0.05, (now - tUlt) / 1000); tUlt = now;
+  pedal += (pedalAlvo - pedal) * Math.min(1, dt / 0.22);
+  var alvo = 850 + pedal * 6700;
+  var acel = alvo > rpm ? 2600 : 3400;
+  rpm += Math.max(-acel * dt, Math.min(acel * dt, alvo - rpm));
+  giro += rpm / 60 * Math.PI * 2 * dt;
+  if (internos) internos.userData.posiciona(giro);
+  var el = document.getElementById('rpm');
+  if (el) el.innerHTML = Math.round(rpm) + '<small>RPM</small>';
+  var es = document.getElementById('estado');
+  if (es) es.textContent = (pedal > 0.05 ? 'ACELERANDO' : 'MARCHA LENTA') + ' · ' + Math.round(rpm / 60 * 5 / 2) + ' Hz';
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+addEventListener('keydown', function (e) {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); pedalAlvo = 1; }
+  if (e.code === 'KeyX') { e.preventDefault(); window.__xray(!xrayOn); }
+});
+addEventListener('keyup', function (e) {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); pedalAlvo = 0; }
+});
+window.__rpm = function (v) { rpm = v; pedalAlvo = (v - 850) / 6700; pedal = pedalAlvo; return v; };
+window.__pedal = function (v) { pedalAlvo = v; return v; };
+window.__vista = function (nome) {
+  var alvo = (window.__alvo || new THREE.Vector3(0, 0.1, 0)).clone();
+  var D = window.__dist || 2.4;
+  var dir = {
+    janela:  new THREE.Vector3(-0.52, 0.28, -0.81),
+    frente34:new THREE.Vector3(-0.80, 0.42, -0.60),
+    esc34:   new THREE.Vector3(0.45, 0.34, 0.83),
+    alto:    new THREE.Vector3(-0.30, 0.95, 0.50)
+  }[nome] || new THREE.Vector3(-0.52, 0.28, -0.81);
+  camera.position.copy(alvo).add(dir.normalize().multiplyScalar(D));
+  camera.lookAt(alvo);
+  return nome;
+};
+</script></body></html>

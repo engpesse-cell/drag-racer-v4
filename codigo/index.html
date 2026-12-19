@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engine Sound Simulator</title>
+<meta name="description" content="Simulador de arrancada com som de motor real. Escolha o modo, o carro e jogue.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23090B0F'/><path d='M6 20h20M9 20V12m14 8V14' stroke='%23F2EFE9' stroke-width='2'/></svg>">
+<style>
+/* =====================================================================================
+   TELA INICIAL — ordem do dono (22/11): "faz uma tela inicial EXTREMAMENTE SIMPLES".
+   Regra: nada de 3D, nada de imagem, nada de fonte externa. Só tipografia, duas cores e
+   um vermelho de marca. O motor do jogo só é baixado quando o jogador aperta JOGAR.
+   ===================================================================================== */
+:root{
+  --tinta:#090B0F; --tinta2:#11151B; --linha:#222933;
+  --off:#F2EFE9; --off2:#9AA0A8; --vermelho:#C8342B;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--tinta); color:var(--off);
+  font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+/* ---------------------------------------------------------------- estrutura */
+header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 30px 0; flex:0 0 auto;
+}
+.marca{display:flex; align-items:baseline; gap:10px; letter-spacing:-.02em}
+.marca b{font-weight:800; font-size:15px; letter-spacing:.16em; text-transform:uppercase}
+.marca span{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--off2)}
+main{flex:1 1 auto; display:grid; place-items:center; padding:0 30px; min-height:0}
+.passo{
+  width:100%; max-width:760px; display:none; animation:entra .22s ease-out both;
+}
+.passo.on{display:block}
+@keyframes entra{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+footer{flex:0 0 auto; padding:0 30px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px}
+.pontos{display:flex; gap:7px; align-items:center}
+.pontos i{width:20px; height:2px; background:var(--linha); display:block; transition:background .2s}
+.pontos i.on{background:var(--off)}
+.pontos i.pass{background:var(--vermelho)}
+.rodape-dir{display:flex; gap:16px; align-items:center}
+.voltar{
+  background:none; border:0; color:var(--off2); font:inherit; font-size:12px;
+  letter-spacing:.1em; text-transform:uppercase; cursor:pointer; padding:8px 0;
+}
+.voltar:hover{color:var(--off)}
+.voltar[hidden]{display:none}
+
+/* ---------------------------------------------------------------- tipografia */
+.olho{
+  font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--off2);
+  margin-bottom:14px;
+}
+h1{font-size:clamp(34px,6.4vw,64px); line-height:.98; letter-spacing:-.035em; font-weight:800}
+h1 em{font-style:normal; color:var(--vermelho)}
+h2{font-size:clamp(22px,3.2vw,32px); letter-spacing:-.025em; font-weight:700; margin-bottom:6px}
+.sub{color:var(--off2); font-size:14px; margin-bottom:26px; max-width:52ch}
+
+/* ---------------------------------------------------------------- botão grande */
+.jogar{
+  display:inline-flex; align-items:center; gap:14px;
+  background:var(--off); color:var(--tinta); border:0; cursor:pointer;
+  font:800 14px/1 inherit; letter-spacing:.16em; text-transform:uppercase;
+  padding:20px 30px; border-radius:var(--r); transition:transform .12s ease, background .12s;
+}
+.jogar:hover{background:#fff; transform:translateY(-1px)}
+.jogar:active{transform:none}
+.jogar::after{content:"→"; font-size:16px; letter-spacing:0}
+.jogar.fantasma{background:transparent; color:var(--off); box-shadow:inset 0 0 0 1px var(--linha)}
+.jogar.fantasma:hover{box-shadow:inset 0 0 0 1px var(--off2); background:transparent}
+
+/* ---------------------------------------------------------------- opções (modo / oponente) */
+.opcoes{display:grid; gap:10px}
+.opcao{
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:18px;
+  background:var(--tinta2); border:1px solid var(--linha); border-radius:var(--r);
+  padding:20px 22px; cursor:pointer; text-align:left; color:inherit; font:inherit;
+  transition:border-color .12s, background .12s, transform .12s;
+}
+.opcao:hover{border-color:var(--off2); transform:translateY(-1px)}
+.opcao[aria-pressed="true"]{border-color:var(--off); background:#161B22}
+.opcao b{display:block; font-size:16px; font-weight:700; letter-spacing:-.01em}
+.opcao small{display:block; color:var(--off2); font-size:12.5px; margin-top:3px}
+.opcao .marca-op{width:10px; height:10px; border-radius:50%; border:1px solid var(--off2)}
+.opcao[aria-pressed="true"] .marca-op{background:var(--vermelho); border-color:var(--vermelho)}
+.opcao[disabled]{opacity:.45; cursor:not-allowed}
+
+/* ---------------------------------------------------------------- carros */
+.carros{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:8px;
+  max-height:min(46vh,340px); overflow:auto; padding-right:4px; scrollbar-width:thin}
+.carro{
+  background:var(--tinta2); border:1px solid var(--linha); border-radius:var(--r);
+  padding:13px 15px; cursor:pointer; color:inherit; font:inherit; text-align:left;
+  transition:border-color .12s, background .12s;
+}
+.carro:hover{border-color:var(--off2)}
+.carro[aria-pressed="true"]{border-color:var(--off); background:#161B22}
+.carro b{display:block; font-size:14px; font-weight:700}
+.carro small{display:block; color:var(--off2); font-size:11.5px; margin-top:4px; letter-spacing:.02em}
+.carro .cv{color:var(--off); font-variant-numeric:tabular-nums}
+
+/* ---------------------------------------------------------------- resumo e fila */
+.resumo{
+  border:1px solid var(--linha); border-left:2px solid var(--vermelho); border-radius:var(--r);
+  padding:16px 18px; margin:0 0 22px; display:grid; gap:5px;
+}
+.resumo div{display:flex; justify-content:space-between; gap:16px; font-size:13px}
+.resumo span:first-child{color:var(--off2); letter-spacing:.08em; text-transform:uppercase; font-size:11px}
+.resumo span:last-child{font-weight:600}
+.fila{display:flex; align-items:center; gap:14px; color:var(--off2); font-size:14px; margin-top:18px}
+.pulso{width:8px;height:8px;border-radius:50%;background:var(--vermelho);animation:pulso 1.4s infinite}
+@keyframes pulso{0%,100%{opacity:.25}50%{opacity:1}}
+.erro{color:var(--vermelho); font-size:13px; margin-top:12px}
+input[type=text]{
+  background:var(--tinta2); border:1px solid var(--linha); color:var(--off);
+  padding:14px 16px; border-radius:var(--r); font:700 14px/1 inherit; letter-spacing:.12em;
+  text-transform:uppercase; width:100%; max-width:280px; outline:none;
+}
+input[type=text]:focus{border-color:var(--off)}
+@media (max-width:560px){
+  header{padding:16px 18px 0} main{padding:0 18px} footer{padding:0 18px 18px}
+  .sub{margin-bottom:20px} .jogar{width:100%; justify-content:center}
+  .carros{max-height:44vh}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca"><b>Engine</b><span>Sound Simulator</span></div>
+  <div class="marca"><span id="versao">v1</span></div>
+</header>
+
+<main>
+  <!-- 0 ---------------------------------------------------------------- TELA INICIAL -->
+  <section class="passo on" data-passo="0">
+    <div class="olho">Arrancada · som de motor real</div>
+    <h1>Acelere.<br>Ouça o motor.<br><em>Arranque.</em></h1>
+    <p class="sub">Simulador de arrancada com som gerado pelo motor, não por arquivo. Escolha o modo,
+      o carro e desça o pé.</p>
+    <button class="jogar" id="bt-entrar">Jogar</button>
+  </section>
+
+  <!-- 1 ---------------------------------------------------------------- MODO -->
+  <section class="passo" data-passo="1">
+    <div class="olho">Passo 2 de 4</div>
+    <h2>Modo de jogo</h2>
+    <p class="sub">Arrancada é contra o relógio e o adversário. Pista livre é a rodovia com trânsito.</p>
+    <div class="opcoes" id="op-modo"></div>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------- VEÍCULO -->
+  <section class="passo" data-passo="2">
+    <div class="olho">Passo 3 de 4</div>
+    <h2>Veículo</h2>
+    <p class="sub" id="sub-carro">Ficha real de cada carro: potência no pico e peso. A moto abre a Rota 66 livre.</p>
+    <div class="carros" id="lista-carros"></div>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------- OPONENTE -->
+  <section class="passo" data-passo="3">
+    <div class="olho">Passo 4 de 4</div>
+    <h2>Como vai jogar</h2>
+    <p class="sub">Sozinho é só você e o cronômetro. Contra a IA é duelo. Multiplayer é racha com
+      outra pessoa de verdade, pelo servidor.</p>
+    <div class="opcoes" id="op-oponente"></div>
+    <div class="resumo" id="resumo"></div>
+    <button class="jogar" id="bt-jogar">Jogar agora</button>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------- SALA ONLINE -->
+  <section class="passo" data-passo="4">
+    <div class="olho">Racha online</div>
+    <h2>Seu apelido na pista</h2>
+    <p class="sub">Você entra na fila do servidor e a tela do jogo mostra o adversário. Quando
+      outra pessoa entrar, os dois largam no mesmo instante — a contagem é do servidor.</p>
+    <input type="text" id="nick" maxlength="14" placeholder="SEU APELIDO" autocomplete="off" spellcheck="false">
+    <div class="erro" id="erro" hidden></div>
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap">
+      <button class="jogar" id="bt-fila">Entrar na fila</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="pontos" id="pontos"><i></i><i></i><i></i><i></i></div>
+  <div class="rodape-dir">
+    <button class="voltar" id="bt-voltar" hidden>← voltar</button>
+  </div>
+</footer>
+
+<script>
+// =====================================================================================
+// FLUXO DO JOGADOR NOVO (ordem do dono, 22/11):
+//   tela inicial > escolher o modo de jogo > escolher o veículo >
+//   escolher sozinho / contra IA / multiplayer > jogar
+//
+// Esta página é só a decisão. O motor 3D vive em /jogo.html e só é baixado no JOGAR —
+// é por isso que a tela abre na hora, mesmo em MacBook velho.
+// =====================================================================================
+(function () {
+  'use strict';
+  var passo = 0, escolha = { modo: null, carro: null, oponente: null };
+  var carros = [];
+  var $ = function (s) { return document.querySelector(s); };
+
+  var MODOS = [
+    { id: 'arrancada', nome: 'Arrancada', sub: '402 m (1/4 de milha), do zero, semáforo.',
+      dist: 402 },
+    { id: 'livre', nome: 'Pista livre', sub: 'Rodovia Rota 66 com trânsito. Sem cronômetro.',
+      dist: 0 }
+  ];
+  var OPONENTES = [
+    { id: 'solo', nome: 'Sozinho', sub: 'Contra o cronômetro. Ninguém no outro lado.' },
+    { id: 'ia', nome: 'Contra a IA', sub: 'Um adversário real de física, mesma pista.' },
+    { id: 'online', nome: 'Multiplayer', sub: 'Racha com outra pessoa pelo servidor.' }
+  ];
+
+  function pinta() {
+    var ps = document.querySelectorAll('.passo');
+    for (var i = 0; i < ps.length; i++) ps[i].classList.toggle('on', +ps[i].dataset.passo === passo);
+    var pontos = document.querySelectorAll('#pontos i');
+    for (var j = 0; j < pontos.length; j++) {
+      pontos[j].className = j < passo ? 'pass' : (j === passo ? 'on' : '');
+    }
+    $('#pontos').style.visibility = passo >= 4 ? 'hidden' : 'visible';
+    $('#bt-voltar').hidden = passo === 0 || passo === 4;
+    if (passo === 3) resumo();
+    if (passo === 4) $('#nick').focus();
+  }
+  function vai(n) { passo = Math.max(0, Math.min(4, n)); pinta(); }
+
+  // ---- passo 1: modo
+  function montaModos() {
+    var box = $('#op-modo');
+    box.innerHTML = '';
+    MODOS.forEach(function (m) {
+      var b = document.createElement('button');
+      b.className = 'opcao';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span><b>' + m.nome + '</b><small>' + m.sub + '</small></span><i class="marca-op"></i>';
+      b.onclick = function () {
+        escolha.modo = m.id;
+        var irmaos = box.children;
+        for (var i = 0; i < irmaos.length; i++) irmaos[i].setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-pressed', 'true');
+        setTimeout(function () { vai(2); }, 120);
+      };
+      box.appendChild(b);
+    });
+  }
+
+  // ---- passo 2: veículo (catálogo leve, 2,9 KB)
+  function montaCarros() {
+    var box = $('#lista-carros');
+    box.innerHTML = '<div class="carro"><b>carregando…</b></div>';
+    fetch('carros-leve.json', { cache: 'force-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        carros = (j.carros || []).filter(function (c) { return c.tem3d !== false; });
+        box.innerHTML = '';
+        // ---- MOTO PRIMEIRO (22/11, ordem do dono): a Hayabusa é veículo, não menu escondido.
+        // Ela abre o modo moto (moto-v4/moto-fisica) em /jogo.html?moto=1 — quem decide isso
+        // é o inicio-boot.js. Sem esta opção o fluxo da raiz do domínio não tinha moto.
+        var bm = document.createElement('button');
+        bm.className = 'carro';
+        bm.setAttribute('aria-pressed', 'false');
+        bm.dataset.id = 'hayabusa';
+        bm.innerHTML = '<b>Moto — Hayabusa 1340</b><small><span class="cv">175 cv</span> · ' +
+          '264 kg · 2021 · Rota 66</small>';
+        bm.onclick = function () {
+          escolha.moto = true;
+          var irmaos = box.children;
+          for (var i = 0; i < irmaos.length; i++) irmaos[i].setAttribute('aria-pressed', 'false');
+          bm.setAttribute('aria-pressed', 'true');
+          setTimeout(function () { location.href = '/jogo.html?moto=1&auto=1'; }, 120);
+        };
+        box.appendChild(bm);
+        carros.forEach(function (c) {
+          var b = document.createElement('button');
+          b.className = 'carro';
+          b.setAttribute('aria-pressed', 'false');
+          b.dataset.id = c.id;
+          b.innerHTML = '<b>' + c.nome + '</b><small><span class="cv">' + (c.cv || '—') +
+            ' cv</span> · ' + (c.kg || '—') + ' kg · ' + (c.ano || '—') + '</small>';
+          b.onclick = function () {
+            escolha.carro = c;
+            var irmaos = box.children;
+            for (var i = 0; i < irmaos.length; i++) irmaos[i].setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-pressed', 'true');
+            setTimeout(function () { vai(3); }, 120);
+          };
+          box.appendChild(b);
+        });
+      })
+      .catch(function () { box.innerHTML = '<div class="carro"><b>catálogo indisponível</b></div>'; });
+  }
+
+  // ---- passo 3: oponente + resumo
+  function montaOponentes() {
+    var box = $('#op-oponente');
+    box.innerHTML = '';
+    OPONENTES.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'opcao';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span><b>' + o.nome + '</b><small>' + o.sub + '</small></span><i class="marca-op"></i>';
+      b.onclick = function () {
+        escolha.oponente = o.id;
+        var irmaos = box.children;
+        for (var i = 0; i < irmaos.length; i++) irmaos[i].setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-pressed', 'true');
+        resumo();
+      };
+      box.appendChild(b);
+    });
+  }
+  function resumo() {
+    var r = $('#resumo'), m = escolha.modo || '—', c = escolha.carro, o = escolha.oponente || '—';
+    var nomeModo = m === 'livre' ? 'Pista livre (Rota 66)' : (m === 'arrancada' ? 'Arrancada 402 m' : '—');
+    var nomeOp = o === 'solo' ? 'Sozinho' : (o === 'ia' ? 'Contra a IA' : (o === 'online' ? 'Multiplayer' : '—'));
+    r.innerHTML =
+      '<div><span>Modo</span><span>' + nomeModo + '</span></div>' +
+      '<div><span>Carro</span><span>' + (c ? c.nome + ' · ' + (c.cv || '—') + ' cv' : '—') + '</span></div>' +
+      '<div><span>Adversário</span><span>' + nomeOp + '</span></div>';
+  }
+
+  // ---- jogar: aqui sim o motor pesado é carregado (outra página)
+  function urlDoJogo() {
+    var q = [];
+    if (escolha.carro) q.push('carro=' + encodeURIComponent(escolha.carro.id));
+    if (escolha.modo === 'livre') { q.push('pista=rota66'); q.push('modo=livre'); }
+    else if (escolha.oponente === 'solo') q.push('modo=solo');
+    else if (escolha.oponente === 'online') q.push('modo=online');
+    else q.push('modo=ia');
+    q.push('auto=1');            // entra direto na pista, sem menu antigo
+    return '/jogo.html?' + q.join('&');
+  }
+
+  // ---- passo 4: racha online
+  // A FILA NÃO acontece aqui: o pareamento tem que ser feito na MESMA conexão que vai
+  // jogar. Se a gente pareasse nesta página e navegasse para a do jogo, o servidor teria
+  // um id antigo na sala e as posições do rival nunca chegariam. Então daqui só se guarda
+  // o apelido e o jogo (/jogo.html?modo=online) faz hello → pair → largada.
+  function vaiPraFila() {
+    var nick = ($('#nick').value || '').trim().toUpperCase().slice(0, 14);
+    if (!nick) { erro('escolha um apelido'); return; }
+    try { localStorage.setItem('piloto.nick', nick); } catch (e) {}
+    location.href = urlDoJogo();
+  }
+  function erro(t) { var e = $('#erro'); e.hidden = false; e.textContent = t; }
+
+  // ---- amarração
+  $('#bt-entrar').onclick = function () { vai(1); };
+  $('#bt-voltar').onclick = function () { vai(passo - 1); };
+  $('#bt-jogar').onclick = function () {
+    if (!escolha.carro) { vai(2); return; }
+    if (escolha.oponente === 'online') { vai(4); return; }
+    location.href = urlDoJogo();
+  };
+  $('#bt-fila').onclick = vaiPraFila;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && passo > 0 && passo < 4) vai(passo - 1);
+  });
+
+  try { var n = localStorage.getItem('piloto.nick'); if (n) $('#nick').value = n; } catch (e) {}
+  montaModos(); montaCarros(); montaOponentes(); pinta();
+  window.__inicio = {
+    passo: function () { return passo; }, escolha: function () { return escolha; },
+    vai: vai, url: urlDoJogo
+  };
+})();
+</script>
+</body>
+</html>

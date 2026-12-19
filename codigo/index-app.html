@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07080a">
+<meta name="build" content="202611151111">
+<title>The Master Shifter — dinamômetro virtual</title>
+<meta name="description" content="The Master Shifter — dinamômetro no navegador: motor de combustão simulado pela física do Engine Simulator (MIT), som sintetizado em tempo real, raio-x do motor e escape ajustável.">
+<link rel="preload" href="fonts/BarlowCondensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cond';src:url('fonts/BarlowCondensed-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Cond';src:url('fonts/BarlowCondensed-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Mono';src:url('fonts/JetBrainsMono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Mono';src:url('fonts/JetBrainsMono-700.woff2') format('woff2');font-weight:700;font-display:swap}
+/* racing: display condensada italica para numeros e titulos */
+@font-face{font-family:'Race';src:url('fonts/SairaCond-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Race';src:url('fonts/SairaCond-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Racing';src:url('fonts/RacingSans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --ink:#07080a; --ink2:#0c0e11; --paper:#e9e5db; --dim:#8b9299; --dimmer:#5c646b;
+  --amber:#e9a63e; --red:#cc3a2c; --cyan:#57e0c4; --rule:rgba(233,229,219,.13);
+  --panel:rgba(9,11,13,.92);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);
+  font-family:'Mono',ui-monospace,monospace;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{touch-action:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
+.u{opacity:.55;font-size:.62em;letter-spacing:.06em}
+/* ---- tipografia racing ---- */
+#ident b,#rpmVal,#torqueVal,#powerVal,#speedVal,#brakeVal,#gearVal{
+  font-family:'Race',ui-sans-serif,sans-serif;font-style:italic;font-weight:700;
+  letter-spacing:-.005em;font-variation-settings:"wght" 700}
+#rpmVal u,#torqueVal u,#powerVal u,#speedVal u{font-style:normal;font-family:'Mono';
+  letter-spacing:.16em;opacity:.62;font-size:.46em;vertical-align:baseline}
+#ident b{letter-spacing:.01em;text-transform:uppercase}
+#estadoTxt,#buildTag{font-family:'Race';font-style:italic;letter-spacing:.14em;text-transform:uppercase}
+#buildTag{position:fixed;left:6px;bottom:2px;z-index:50;font-size:8px;color:rgba(233,166,62,.45);
+  letter-spacing:.18em;pointer-events:none}
+.gRaised{font-family:'Race';font-style:italic;letter-spacing:.1em;text-transform:uppercase}
+/* botoes e titulos em condensada italica: cara de jogo de corrida */
+button,#back{font-family:'Race',ui-sans-serif,sans-serif !important;font-style:italic;
+  letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+#ident b{font-size:23px}
+#rpmVal{font-size:52px !important}
+
+/* ---------------------------------------------------------------- topo */
+#visitBar{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:12;display:none;
+  align-items:center;gap:12px;width:min(620px,92vw);padding:9px 12px;
+  background:linear-gradient(180deg,rgba(14,10,6,.95),rgba(8,7,5,.97));
+  border:1px solid rgba(233,166,62,.4);border-radius:3px;
+  font-family:Mono,monospace;font-size:10px;letter-spacing:.05em;
+  box-shadow:0 16px 40px rgba(0,0,0,.7)}
+#top{position:fixed;top:0;left:0;right:0;z-index:46;display:flex;align-items:center;gap:14px;
+  padding:14px 18px calc(14px + env(safe-area-inset-top)) 18px;
+  background:linear-gradient(180deg,rgba(4,5,6,.92),rgba(4,5,6,0));pointer-events:none}
+#top>*{pointer-events:auto}
+#back{border:1px solid var(--rule);background:rgba(9,11,13,.7);color:var(--dim);
+  font:600 12px/1 'Cond';letter-spacing:.16em;text-transform:uppercase;padding:9px 13px;border-radius:2px;cursor:pointer}
+#back:hover{color:var(--paper);border-color:rgba(233,166,62,.5)}
+#envSw{display:flex;gap:0;margin-left:6px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+#envSw button{border:0;background:rgba(9,11,13,.72);color:var(--dimmer);cursor:pointer;
+  font:700 10px/1 'Cond';letter-spacing:.18em;text-transform:uppercase;padding:9px 13px;transition:.15s}
+#envSw button+button{border-left:1px solid var(--rule)}
+#envSw button:hover{color:var(--paper)}
+#envSw button.on{background:var(--amber);color:#08090b}
+#ident{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+#ident b{font:700 21px/1 'Cond';letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ident span{font-size:9.5px;letter-spacing:.2em;color:var(--dimmer);text-transform:uppercase;margin-top:3px}
+#estado{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dimmer);white-space:nowrap}
+#estado i{width:7px;height:7px;border-radius:50%;background:#2b3136;box-shadow:0 0 0 0 rgba(233,166,62,0)}
+#estado.vivo i{background:var(--amber);box-shadow:0 0 10px 1px rgba(233,166,62,.75);animation:pulso 1.6s infinite}
+#estado.vivo{color:var(--amber)}
+@keyframes pulso{50%{opacity:.35}}
+
+/* ---------------------------------------------------------------- shift lights */
+#shift{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:6;display:flex;gap:5px;
+  padding:10px 14px;background:rgba(6,7,9,.55);border:1px solid var(--rule);border-top:0;
+  border-radius:3px;pointer-events:none;opacity:0;transition:opacity .3s}
+#shift.on{opacity:1}
+#shift span{width:17px;height:7px;border-radius:1px;background:#1a1f24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+
+/* ---------------------------------------------------------------- HUD */
+/* ================= HUD: faixas fixas, nada se sobrepoe =================
+   Regra do desenho: cada coisa tem uma zona. Esquerda = dinamometro (taco +
+   carga do freio). Meio = leituras. Direita = curva. Rail de paineis acima do
+   pedal. Painel aberto escurece o HUD em vez de flutuar por cima.            */
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none;
+  display:grid;grid-template-columns:206px minmax(280px,1fr) 128px 292px;
+  gap:10px;align-items:end;
+  padding:0 calc(84px + env(safe-area-inset-right)) 14px 14px;
+  transition:opacity .18s}
+body.panels-on #hud{opacity:.12;pointer-events:none}
+
+#tachBox{position:relative;width:206px;padding:8px 8px 6px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(9,11,14,.82),rgba(6,7,9,.92));
+  border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+#tachoSvg{width:172px;height:172px;display:block;margin:0 auto}
+#rpmVal{position:absolute;left:0;right:0;top:104px;text-align:center;font:700 28px/1 'Cond';
+  letter-spacing:.02em;text-shadow:0 2px 14px #000;color:#f4f1e8}
+#rpmVal u{display:block;font:400 8px/1 'Mono';letter-spacing:.32em;color:var(--dimmer);
+  text-decoration:none;margin-top:4px}
+#brakeBox{position:static;width:auto;background:none;border:0;padding:6px 2px 0;
+  border-top:1px solid rgba(255,255,255,.06);margin-top:4px}
+#brakeBox .row{margin-bottom:1px}
+#brakeBox label{font-size:8px;letter-spacing:.18em}
+#brakeBox output{font-size:10px}
+#brakeBox input[type=range]{margin:0}
+
+#nums{display:grid;grid-template-columns:repeat(5,1fr);gap:0 10px;align-items:end;
+  padding:9px 12px 10px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(9,11,14,.72),rgba(6,7,9,.88));
+  border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(8px)}
+#nums>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+#nums span{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#8d949b}
+#nums b{font:700 24px/1 'Cond';letter-spacing:.01em;color:#f2efe6}
+#nums b u{font:400 8px/1 'Mono';color:var(--dimmer);text-decoration:none;margin-left:3px;
+  letter-spacing:.14em}
+#nums b.hot{color:var(--amber)}
+#gearBox{pointer-events:auto;position:relative;padding-right:16px}
+#gearBox #gearVal{font-size:27px;line-height:.9;cursor:pointer}
+#gearBox #gearLbl{cursor:pointer}
+#gearBox.auto #gearLbl{color:var(--amber)}
+#gearBox .gearArrows{position:absolute;right:0;top:10px;display:flex;flex-direction:column;gap:2px}
+#gearBox .gearArrows button{width:14px;height:12px;border:1px solid var(--rule);
+  background:rgba(9,11,13,.8);color:var(--dim);font-size:6px;line-height:1;padding:0;
+  border-radius:2px;cursor:pointer}
+#gearBox .gearArrows button:hover{color:var(--amber);border-color:var(--amber)}
+#fuelCell{min-width:0}
+#fuelCell #fuelVal{font-size:24px}
+#fuelBar{height:3px;background:#161b20;margin-top:5px;border-radius:2px;overflow:hidden}
+#fuelBar i{display:block;height:100%;width:100%;background:var(--amber);transition:width .3s}
+#fuelCell.low #fuelVal{color:var(--red)}
+#fuelCell.low #fuelBar i{background:var(--red)}
+
+#chartBox{pointer-events:none;padding:7px 9px 5px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(9,11,14,.8),rgba(6,7,9,.92));
+  border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+#dyno{width:100%;height:96px;display:block}
+#pico{font-size:8.5px;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--dimmer);min-height:12px;margin-top:3px}
+#pico b{color:var(--amber);font-weight:700}
+#pico em{color:var(--dim);font-style:normal}
+
+/* ---------------------------------------------------------------- pedal */
+#pedalZone{position:fixed;right:12px;bottom:12px;z-index:7;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:5px;touch-action:none}
+#pedal{pointer-events:auto;position:relative;width:48px;height:142px;border:1px solid var(--rule);border-radius:4px;
+  background:linear-gradient(180deg,rgba(12,14,17,.92),rgba(7,8,10,.96));cursor:grab;overflow:hidden;
+  box-shadow:inset 0 0 22px rgba(0,0,0,.85);transition:border-color .15s,box-shadow .15s}
+#pedal.grab{cursor:grabbing}
+#pedal.travado{border-color:var(--amber);box-shadow:inset 0 0 22px rgba(0,0,0,.85),0 0 0 2px rgba(233,166,62,.25)}
+#pedalFill{position:absolute;left:0;right:0;bottom:0;height:0;
+  background:linear-gradient(180deg,rgba(233,166,62,.85),rgba(204,58,44,.7))}
+#pedal .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:600 9px/1 'Cond';letter-spacing:.28em;text-transform:uppercase;color:rgba(233,229,219,.5);
+  writing-mode:vertical-rl;pointer-events:none}
+#pedalLock{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:700 7px/1 'Mono';
+  letter-spacing:.18em;color:#08090b;background:var(--amber);padding:3px 4px;border-radius:2px;
+  opacity:0;transition:opacity .15s;pointer-events:none}
+#pedalZone small{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);
+  text-align:center;max-width:62px;line-height:1.5}
+#ritBox{width:52px;padding:5px 4px 4px;border:1px solid var(--rule);border-radius:3px;
+  background:rgba(9,11,13,.85);pointer-events:none}
+#ritBox .lab{font:600 7px/1 'Cond';letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);text-align:center}
+#ritBox .bar{height:5px;background:#161b20;border-radius:2px;overflow:hidden;margin:4px 0 3px}
+#ritBox .bar i{display:block;height:100%;width:0;background:#7bd66b;transition:width .06s linear}
+#ritBox.ok .bar i{background:var(--amber)}
+#ritBox.slow .bar i{background:var(--red)}
+#ritBox .num{display:flex;justify-content:space-between;font:700 7.5px/1 'Mono';color:#8b939c}
+#ritBox.ok .num b{color:#7bd66b}
+#ritBox .num span{color:var(--dimmer)}
+#nitroBox{width:52px;border:1px solid rgba(96,180,255,.35);background:rgba(9,17,26,.85);color:#8fc4f5;
+  font:700 8px/1 'Cond';letter-spacing:.12em;text-transform:uppercase;padding:6px 2px;
+  border-radius:2px;cursor:pointer}
+#nitroBox b{color:#e9e5db}
+#nitroBox.has{border-color:#5fa8ff;color:#cfe6ff;box-shadow:0 0 0 1px rgba(95,168,255,.25)}
+#lockSkill{position:relative;width:52px;border:1px solid rgba(233,166,62,.3);background:rgba(17,13,8,.88);
+  color:#d8b273;font:700 7.5px/1.25 'Cond';letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 2px 7px;border-radius:2px;cursor:pointer;overflow:hidden}
+#lockSkill b{display:block;font-size:8.5px;color:#f2e6cf}
+#lockSkill i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#e9a63e;transition:width .1s linear}
+#lockSkill.on{border-color:#e9a63e;box-shadow:0 0 0 1px rgba(233,166,62,.3);color:#08090b;background:#e9a63e}
+#lockSkill.on b{color:#08090b}
+#lockSkill.cd i{background:#7a6234}
+#lockSkill.sem{opacity:.75;border-style:dashed}
+#lock{border:1px solid var(--rule);background:rgba(9,11,13,.85);color:var(--dimmer);
+  font:600 8px/1 'Cond';letter-spacing:.14em;text-transform:uppercase;padding:6px 4px;
+  border-radius:2px;cursor:pointer;width:48px}
+#lock.on{color:#08090b;background:var(--amber);border-color:var(--amber)}
+#lock.on{color:var(--ink);background:var(--amber);border-color:var(--amber)}
+
+/* ---------------------------------------------------------------- dock */
+#dock{position:fixed;right:12px;top:34%;transform:translateY(-50%);z-index:9;display:flex;flex-direction:column;gap:5px}
+#dock button{border:1px solid var(--rule);background:rgba(9,11,13,.78);color:var(--dim);
+  font:600 10px/1 'Cond';letter-spacing:.14em;text-transform:uppercase;padding:9px 8px;border-radius:2px;
+  cursor:pointer;width:66px;text-align:center;transition:.15s}
+#dock button:hover{color:var(--paper);border-color:rgba(233,229,219,.3)}
+#dock button.on{background:var(--amber);color:#0a0b0d;border-color:var(--amber)}
+#dock button.tech.on{background:var(--cyan);color:#04120f;border-color:var(--cyan)}
+
+/* ---------------------------------------------------------------- painéis */
+.panel{position:fixed;right:70px;top:50%;transform:translate(10px,-50%);
+  width:min(352px,calc(100vw - 96px));max-height:min(72vh,560px);overflow-y:auto;
+  z-index:60;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s;
+  background:linear-gradient(180deg,rgba(11,13,16,.97),rgba(7,8,10,.99));
+  border:1px solid rgba(233,166,62,.26);border-radius:4px;padding:16px 16px 18px;
+  box-shadow:0 26px 70px rgba(0,0,0,.8);pointer-events:auto}
+.panel.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.panel.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.panel h3{margin:0 0 3px;font:700 15px/1 'Cond';letter-spacing:.16em;text-transform:uppercase}
+.panel .lead{margin:0 0 14px;font-size:9.5px;line-height:1.7;color:var(--dimmer);letter-spacing:.04em}
+.panel .lead b{color:var(--dim)}
+.panel .grp{margin:0 0 15px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:1px solid var(--rule);background:rgba(255,255,255,.03);color:var(--dim);
+  font:600 10px/1 'Cond';letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:2px;cursor:pointer}
+.chips button:hover{color:var(--paper)}
+.chips button.on{background:rgba(233,166,62,.16);border-color:var(--amber);color:var(--amber)}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px}
+.row label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer)}
+.row output{font:700 12px/1 'Mono';color:var(--amber);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0 0 9px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#22282e;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5px;
+  border-radius:50%;background:var(--amber);border:0;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-track{height:3px;background:#22282e;border-radius:2px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--amber);border:0}
+.cyls{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cyls button{aspect-ratio:1;border:1px solid var(--rule);background:rgba(255,255,255,.03);color:var(--dim);
+  font:700 11px/1 'Mono';border-radius:2px;cursor:pointer;padding:0}
+.cyls button.cut{background:rgba(204,58,44,.22);border-color:var(--red);color:#f0a59c;text-decoration:line-through}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+.sw span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sw button{width:44px;height:22px;border-radius:11px;border:1px solid var(--rule);background:#151a1e;position:relative;cursor:pointer;flex:none}
+.sw button::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#4a5259;transition:.16s}
+.sw button.on{background:rgba(233,166,62,.24);border-color:var(--amber)}
+.sw button.on::after{left:24px;background:var(--amber)}
+.note{font-size:9px;line-height:1.7;color:var(--dimmer);border-left:1px solid rgba(233,166,62,.4);padding-left:9px;margin:3px 0 0}
+.tanque{height:10px;border:1px solid var(--rule);border-radius:2px;background:#0b0e11;overflow:hidden;margin-top:6px}
+.tanque i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),var(--amber) 30%,var(--amber));transition:width .4s}
+.diag{font-size:9px;line-height:1.8;color:var(--dimmer);letter-spacing:.06em}
+.diag b{color:var(--cyan);font-weight:700}
+
+/* ---------------------------------------------------------------- garagem */
+#garage{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-start;
+  gap:16px;padding:56px 4vw 30px;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(100deg,rgba(4,5,6,.97) 42%,rgba(4,5,6,.72) 100%);
+  transition:opacity .34s,visibility .34s}
+#garage.hidden{opacity:0;visibility:hidden}
+#garage h1{margin:0;font:700 clamp(38px,7vw,74px)/.92 'Cond';letter-spacing:-.01em;text-transform:uppercase}
+#garage h1 em{color:var(--amber);font-style:normal}
+#garage .tag{margin:10px 0 0;max-width:44ch;font-size:11px;line-height:1.85;color:var(--dim);letter-spacing:.03em}
+#garage .tag b{color:var(--paper)}
+#cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:8px;max-width:1080px}
+.car{display:grid;grid-template-columns:1fr auto;align-items:start;gap:2px 8px;padding:13px 13px 12px;
+  border:1px solid var(--rule);background:rgba(12,14,17,.62);border-radius:2px;cursor:pointer;
+  text-align:left;color:var(--paper);position:relative;overflow:hidden;transition:.16s}
+.car::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--amber);
+  transform:scaleY(0);transform-origin:bottom;transition:.16s}
+.car:hover,.car:focus-visible{background:rgba(24,27,31,.85);border-color:rgba(233,166,62,.45);outline:0}
+.car:hover::before,.car:focus-visible::before{transform:scaleY(1)}
+.car .tipo{grid-column:1;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dimmer)}
+.car .badge{grid-column:2;grid-row:1/3;font:700 26px/1 'Cond';color:rgba(233,166,62,.42);letter-spacing:-.02em}
+.car .badge s{text-decoration:none;font-size:.62em;vertical-align:.16em}
+.car .nome{grid-column:1;font:700 17px/1.1 'Cond';letter-spacing:.02em;text-transform:uppercase;margin-top:2px}
+.car .meta{grid-column:1/3;display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.car .preco{font:700 10px 'Cond';letter-spacing:.1em;padding:3px 6px;border-radius:2px;
+  background:rgba(233,166,62,.16);color:#e9a63e;border:1px solid rgba(233,166,62,.35)}
+.car .preco.free{background:rgba(123,214,107,.14);color:#7bd66b;border-color:rgba(123,214,107,.4)}
+.car .preco.ok{background:rgba(87,224,196,.14);color:#57e0c4;border-color:rgba(87,224,196,.4)}
+.car .preco.nao{background:rgba(255,106,85,.12);color:#ff6a55;border-color:rgba(255,106,85,.3)}
+.car .lvlReq{font:700 9px 'Mono';color:#ff6a55;letter-spacing:.1em}
+.car .semModelo{font:600 8px 'Mono';color:#7c858f;letter-spacing:.06em;text-transform:uppercase}
+.car.travado{opacity:.62}
+.car .specs{grid-column:1/3;display:flex;justify-content:space-between;margin-top:9px;
+  font-size:9px;letter-spacing:.08em;color:var(--dimmer);text-transform:uppercase}
+.car .specs b{color:var(--dim);font-weight:700}
+#credit{font-size:9px;line-height:1.9;color:var(--dimmer);letter-spacing:.04em;max-width:70ch}
+#credit a{color:var(--dim)}
+#footMsg{font-size:9px;color:var(--dimmer);letter-spacing:.1em}
+
+/* ---------------------------------------------------------------- boot */
+#boot{position:fixed;inset:0;z-index:20;background:var(--ink);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;transition:opacity .5s,visibility .5s}
+#boot.gone{opacity:0;visibility:hidden}
+#boot .mk{font:700 30px/1 'Cond';letter-spacing:.3em;text-transform:uppercase;color:var(--paper)}
+#boot .bar{width:170px;height:2px;background:#1b2025;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+#boot .pc{font-size:9px;letter-spacing:.3em;color:var(--dimmer)}
+
+/* ---------------------------------------------------------------- mobile */
+@media (max-width:760px),(max-height:520px){
+  #ident b{font-size:16px}
+  #ident span{display:none}
+  /* celular: tacho + leituras numa linha so, curva escondida (nao cabe) */
+  #hud{grid-template-columns:126px 1fr;gap:8px;padding:0 64px calc(38px + env(safe-area-inset-bottom)) 8px}
+  #tachBox{width:126px;padding:5px}
+  #tachoSvg{width:116px;height:116px}
+  #rpmVal{font-size:21px;margin-top:-38px}
+  #brakeBox{display:none}
+  #nums{grid-template-columns:repeat(3,1fr);gap:3px 8px;padding:6px 8px 7px}
+  #nums span{font-size:7px;letter-spacing:.14em}
+  #nums b{font-size:17px}
+  #nums b u{font-size:6.5px}
+  #fuelCell{display:none}
+  #chartBox{display:none}
+  #pedalZone{right:8px;bottom:calc(52px + env(safe-area-inset-bottom));gap:4px}
+  #pedal{width:40px;height:132px}
+  #lock{width:40px;font-size:7px}
+  #pedalZone small{display:none}
+  #dock{right:6px;left:6px;gap:3px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom));
+    transform:none;flex-direction:row;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+  #dock::-webkit-scrollbar{display:none}
+  #dock button{width:auto;flex:1 0 auto;padding:7px 4px;font-size:7.5px;letter-spacing:.04em}
+  .panel{right:6px;left:6px;width:auto;top:auto;bottom:calc(56px + env(safe-area-inset-bottom));
+    transform:translateY(14px);max-height:68vh}
+  .panel.on{transform:translateY(0)}
+  #garage{padding:52px 16px 16px;gap:16px;overflow-y:auto;justify-content:flex-start}
+  #garage h1{font-size:clamp(30px,10vw,44px)}
+  #cars{grid-template-columns:1fr 1fr;gap:6px}
+  .car{padding:10px}
+  .car .badge{font-size:20px}
+  .car .nome{font-size:14px}
+  .car .specs{font-size:8px;flex-direction:column;gap:2px}
+  #credit{font-size:8px}
+  #shift{top:76px;padding:7px 10px}
+  #shift span{width:11px;height:5px}
+}
+
+/* ===================== CENÁRIOS DA GARAGEM POR NÍVEL =====================
+   Referência: garagem do NFSU2 — carro no centro, cenário atrás contando a
+   história do lugar. Quanto mais caro o carro, melhor o lugar onde ele mora:
+   puxadinho de concreto -> garagem de rua -> showroom. Só CSS (gradientes,
+   padrões e luz), sem imagem: carrega na hora e não pesa.               */
+#garage{background:none}
+#staging{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  transition:opacity .4s;opacity:0;visibility:hidden}
+/* o cenario so existe na garagem; na bancada quem manda e o 3D */
+body.in-garage #staging{opacity:1;visibility:visible}
+#staging .layer{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+body[data-tier="1"] #staging .t1,
+body[data-tier="2"] #staging .t2,
+body[data-tier="3"] #staging .t3{opacity:1}
+
+/* ---- TIER 1: puxadinho de concreto, luz fria, porta de aço ---- */
+.t1{background:
+  radial-gradient(120% 80% at 50% -10%, rgba(120,145,170,.20), transparent 60%),
+  linear-gradient(180deg, #14171b 0%, #0b0d10 55%, #07080a 100%)}
+.t1::before{content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 46px, rgba(255,255,255,.02) 46px 47px);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.85), transparent 78%)}
+.t1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:
+    radial-gradient(60% 100% at 22% 100%, rgba(90,80,60,.22), transparent 70%),
+    radial-gradient(40% 80% at 78% 100%, rgba(20,25,30,.5), transparent 70%),
+    linear-gradient(180deg, transparent, rgba(0,0,0,.75))}
+/* lâmpada fluorescente única */
+.t1 .lamp{position:absolute;left:14%;top:6%;width:34%;height:3px;border-radius:2px;
+  background:#cfe3ff;box-shadow:0 0 26px 10px rgba(180,215,255,.22),0 0 70px 30px rgba(120,160,210,.1)}
+.t1 .lamp::after{content:"";position:absolute;left:6%;right:6%;top:3px;height:46vh;
+  background:linear-gradient(180deg, rgba(190,215,255,.09), transparent 78%);
+  clip-path:polygon(0 0,100% 0,132% 100%,-32% 100%);filter:blur(4px)}
+
+/* ---- TIER 2: garagem de rua, piso epóxi, painel de ferramentas ---- */
+.t2{background:
+  radial-gradient(90% 70% at 50% 0%, rgba(233,166,62,.16), transparent 62%),
+  linear-gradient(180deg, #16130f 0%, #0c0b09 60%, #08080a 100%)}
+.t2::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 54px);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.75), transparent 90%)}
+.t2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
+  background:
+    linear-gradient(180deg, rgba(233,166,62,.05), transparent 40%),
+    radial-gradient(70% 90% at 50% 100%, rgba(255,190,110,.13), transparent 72%)}
+.t2 .spot{position:absolute;top:-6%;width:26%;height:60%;
+  background:conic-gradient(from 180deg at 50% 0, transparent 42%, rgba(255,205,140,.10) 50%, transparent 58%);
+  filter:blur(6px)}
+.t2 .spot.a{left:16%} .t2 .spot.b{left:57%}
+/* pneus empilhados + painel de ferramentas */
+.t2 .tyres{position:absolute;right:3%;bottom:16%;width:150px;height:170px;
+  background:repeating-linear-gradient(0deg, #14161a 0 26px, #0a0b0d 26px 30px);
+  border-radius:12px 12px 4px 4px;box-shadow:inset 0 0 30px rgba(0,0,0,.9);
+  transform:rotate(-2deg);opacity:.85}
+
+/* ---- TIER 3: showroom, piso espelhado, três spots, cidade atrás ---- */
+.t3{background:
+  linear-gradient(180deg, #0a0c11 0%, #07080c 52%, #050608 100%)}
+.t3::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;
+  background:
+    radial-gradient(38% 70% at 50% 0%, rgba(255,236,205,.16), transparent 70%),
+    linear-gradient(180deg, rgba(120,150,200,.10), transparent 60%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), transparent 92%)}
+.t3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.05) 0%, transparent 22%),
+    radial-gradient(80% 100% at 50% 0%, rgba(255,220,170,.10), transparent 70%),
+    linear-gradient(180deg, transparent, rgba(0,0,0,.85))}
+.t3 .city{position:absolute;left:0;right:0;top:0;height:44%;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 62%, rgba(255,214,150,.85), transparent),
+    radial-gradient(1.4px 1.4px at 23% 48%, rgba(190,220,255,.7), transparent),
+    radial-gradient(1.8px 1.8px at 37% 70%, rgba(255,200,120,.8), transparent),
+    radial-gradient(1.5px 1.5px at 52% 40%, rgba(210,235,255,.75), transparent),
+    radial-gradient(1.7px 1.7px at 68% 66%, rgba(255,225,170,.85), transparent),
+    radial-gradient(1.4px 1.4px at 79% 52%, rgba(180,210,255,.7), transparent),
+    radial-gradient(1.8px 1.8px at 91% 74%, rgba(255,205,140,.8), transparent);
+  opacity:.55;filter:blur(.4px)}
+.t3 .ring{position:absolute;left:50%;bottom:8%;width:min(760px,74vw);height:150px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,225,180,.10), transparent 70%);
+  border:1px solid rgba(255,225,180,.10);box-shadow:0 0 60px rgba(255,210,150,.08) inset}
+.t3 .spot{position:absolute;top:-4%;width:22%;height:64%;
+  background:conic-gradient(from 180deg at 50% 0, transparent 44%, rgba(255,240,215,.13) 50%, transparent 56%);
+  filter:blur(5px)}
+.t3 .spot.a{left:8%} .t3 .spot.b{left:39%} .t3 .spot.c{left:70%}
+
+/* partículas de poeira subindo no spot (vida no cenário) */
+#staging .dust{position:absolute;inset:0;opacity:.35;
+  background-image:
+    radial-gradient(1px 1px at 20% 80%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 42% 62%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1px 1px at 67% 88%, rgba(255,255,255,.45), transparent),
+    radial-gradient(1px 1px at 88% 70%, rgba(255,255,255,.3), transparent);
+  animation:dustUp 14s linear infinite}
+@keyframes dustUp{from{transform:translateY(16px)}to{transform:translateY(-40px)}}
+
+/* ---- cabeçalhos de seção da garagem ---- */
+#cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px;width:100%;max-width:1180px}
+.carSection{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+.carSection b{font:700 13px 'Race',sans-serif;font-style:italic;letter-spacing:.14em;
+  text-transform:uppercase;color:#e9a63e}
+.carSection i{flex:1;height:1px;background:linear-gradient(90deg,rgba(233,166,62,.45),transparent)}
+.carSection span{font:600 9px 'Mono';letter-spacing:.16em;color:#7c858f;text-transform:uppercase}
+
+
+/* na garagem a bancada nao existe: sem tacho, sem pedal, sem rail */
+body.in-garage #hud,body.in-garage #pedalZone,body.in-garage #dock,
+body.in-garage #shift,body.in-garage #visitBar{display:none!important}
+/* hero compacto: o catalogo precisa de espaco */
+body.in-garage #garage h1{font-size:clamp(26px,3.4vw,40px);line-height:.94}
+body.in-garage #garage .lead{max-width:520px;font-size:11.5px;line-height:1.55}
+
+/* ---- cenários mais presentes: piso, parede, poça de luz ---- */
+#staging .floor{position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.55) 40%, rgba(0,0,0,.9));
+  box-shadow:inset 0 30px 60px rgba(0,0,0,.7)}
+#staging .wallband{position:absolute;left:6%;right:6%;top:14%;height:26%;border-radius:4px;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), transparent),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 40px);
+  opacity:.5;filter:blur(.3px)}
+#staging .pool{position:absolute;left:50%;bottom:8%;width:min(760px,70vw);height:170px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,215,160,.14), transparent 72%);
+  filter:blur(10px)}
+body[data-tier="1"] #staging .pool{background:radial-gradient(50% 50% at 50% 50%, rgba(190,215,255,.10), transparent 70%);opacity:.7}
+body[data-tier="3"] #staging .pool{background:radial-gradient(50% 50% at 50% 50%, rgba(255,230,190,.22), transparent 74%)}
+
+/* ---- CARTÕES: cara de revista de tuning ---- */
+.car{position:relative;overflow:hidden;border-radius:3px;
+  background:linear-gradient(150deg, rgba(26,28,33,.92), rgba(10,11,14,.96));
+  border:1px solid rgba(255,255,255,.07);
+  transition:transform .16s ease, border-color .16s, box-shadow .16s}
+.car::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,#e9a63e,rgba(233,166,62,0))}
+.car::after{content:"";position:absolute;inset:-40% -60% auto auto;width:150%;height:150%;
+  background:linear-gradient(120deg,transparent 42%,rgba(255,255,255,.05) 50%,transparent 58%);
+  transform:translateX(-30%);transition:transform .5s ease;pointer-events:none}
+.car:hover{transform:translateY(-2px);border-color:rgba(233,166,62,.55);
+  box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px rgba(233,166,62,.18)}
+.car:hover::after{transform:translateX(30%)}
+.car[data-tier="3"]::before{background:linear-gradient(90deg,#f5e0b5,rgba(245,224,181,0))}
+.car[data-tier="1"]::before{background:linear-gradient(90deg,#5b6b7c,rgba(91,107,124,0))}
+.car .nome{font-size:15.5px;letter-spacing:.01em}
+.car .badge{opacity:.9}
+.car .preco{font-size:11px}
+
+/* ---- poster do carro no cartao (silhueta tingida pela pintura) ---- */
+.car .poster{grid-column:1/3;position:relative;height:66px;margin:-13px -13px 6px;
+  border-radius:3px 3px 0 0;overflow:hidden;
+  background:radial-gradient(120% 150% at 50% -30%, rgba(255,255,255,.10), transparent 55%),
+    linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55))}
+.car .poster i{position:absolute;left:8%;right:8%;bottom:10px;height:26px;
+  background:linear-gradient(100deg, var(--paint, #3a4249), rgba(255,255,255,.35) 46%, var(--paint, #3a4249) 62%);
+  clip-path:polygon(0% 84%, 2% 66%, 8% 54%, 18% 48%, 26% 46%, 30% 30%, 40% 24%, 58% 24%, 68% 34%,
+    72% 46%, 82% 48%, 92% 54%, 98% 66%, 100% 84%, 100% 90%, 88% 90%, 86% 82%, 74% 82%, 72% 90%,
+    30% 90%, 28% 82%, 14% 82%, 12% 90%, 0% 90%);
+  filter:saturate(.9);
+  box-shadow:0 10px 18px rgba(0,0,0,.35)}
+.car .poster b{position:absolute;right:9px;top:7px;font:700 9px 'Mono';letter-spacing:.16em;
+  color:rgba(255,255,255,.42)}
+.car .poster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+/* hero compacto quando o catalogo esta aberto */
+body.in-garage #garage h1{font-size:clamp(22px,2.4vw,30px)}
+body.in-garage #garage .tag{display:none}
+body.in-garage #garage h1 em{font-size:.5em;opacity:.75}
+body.in-garage #garage{gap:10px;padding-top:48px}
+
+/* ---------------- cambio + ignicao ---------------- */
+#gateBox{padding:7px 8px 6px;border-radius:4px;
+  background:linear-gradient(180deg,rgba(9,11,14,.82),rgba(6,7,9,.92));
+  border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;align-items:center;gap:4px}
+#gateBox .lab{font:600 7.5px 'Mono';letter-spacing:.18em;color:var(--dimmer);text-transform:uppercase}
+#gateSvg{width:112px;height:104px;display:block}
+#gateSvg .rail{stroke:#2b333a;stroke-width:2.4;fill:none;stroke-linecap:round}
+#gateSvg .slot{fill:#0d1116;stroke:#39434b;stroke-width:1.4}
+#gateSvg .slot.on{fill:#e9a63e;stroke:#ffcd7a}
+#gateSvg .slot.n{fill:#151b21;stroke:#4b565f}
+#gateSvg .num{font:700 8px 'Mono';fill:#8b939c;text-anchor:middle}
+#gateSvg .num.on{fill:#08090b}
+#gateSvg .frame{fill:none;stroke:#4a3a22;stroke-width:3}
+
+#ignBtn{pointer-events:auto;width:100%;margin-bottom:4px;border:1px solid rgba(233,166,62,.45);
+  background:linear-gradient(180deg,rgba(233,166,62,.16),rgba(233,166,62,.04));
+  color:#e9a63e;font:700 9px 'Cond';letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 4px;border-radius:3px;cursor:pointer;transition:.15s}
+#ignBtn:hover{background:rgba(233,166,62,.26);color:#fff3dd}
+#ignBtn.girando{background:#e9a63e;color:#08090b;animation:pisca .4s steps(2) infinite}
+#ignBtn.ligado{border-color:rgba(123,214,107,.5);color:#7bd66b;background:rgba(123,214,107,.10)}
+@keyframes pisca{50%{opacity:.55}}
+
+/* embreagem: barra ao lado do pedal */
+#cltBox{width:52px;padding:5px 4px;border:1px solid var(--rule);border-radius:3px;
+  background:rgba(9,11,13,.85);pointer-events:none;position:relative}
+#cltBox .lab{font:600 7px 'Cond';letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dimmer);text-align:center;margin-bottom:3px}
+#cltBar{position:relative;height:64px;border-radius:2px;overflow:hidden;
+  background:linear-gradient(180deg,#1a1f25,#0d1014);border:1px solid rgba(255,255,255,.06)}
+#cltFill{position:absolute;left:0;right:0;bottom:0;height:0;
+  background:linear-gradient(180deg,rgba(87,224,196,.85),rgba(87,224,196,.35));transition:height .05s linear}
+#cltPonto{position:absolute;left:-2px;right:-2px;height:2px;background:#e9a63e;
+  box-shadow:0 0 6px rgba(233,166,62,.8);transition:bottom .2s}
+#cltBox.pegando #cltFill{background:linear-gradient(180deg,rgba(233,166,62,.9),rgba(233,166,62,.4))}
+#cltBox .num{display:flex;justify-content:space-between;font:700 7px 'Mono';color:#8b939c;margin-top:3px}
+#cltBox.ok .num b{color:#7bd66b}
+
+#tutBox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:78;display:none;width:min(560px,94vw);padding:13px 15px 11px;
+  background:linear-gradient(180deg,rgba(14,16,20,.98),rgba(8,9,12,.99));
+  border:1px solid rgba(233,166,62,.45);border-radius:4px;
+  box-shadow:0 24px 60px rgba(0,0,0,.8);font-family:Mono,monospace;color:#cfd6dd}
+#tutBox .tt{font:700 13px 'Race',sans-serif;font-style:italic;letter-spacing:.13em;
+  text-transform:uppercase;color:#e9a63e;margin-bottom:5px}
+#tutBox .td{font-size:11px;line-height:1.55;color:#b9c2cb}
+#tutBox .tf{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+#tutBox .dots{display:flex;gap:5px}
+#tutBox .dots i{width:16px;height:3px;border-radius:2px;background:#2a3138}
+#tutBox .dots i.on{background:#e9a63e}
+#tutBox .dots i.feito{background:#57e0c4}
+#tutBox button{background:none;border:1px solid rgba(255,255,255,.2);color:#8b939c;
+  border-radius:2px;padding:4px 10px;font:600 9px 'Mono';letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer}
+
+/* HUD em telas medias: a curva sai primeiro, depois o cambio encolhe */
+@media (max-width:1340px){
+  #hud{grid-template-columns:196px minmax(250px,1fr) 132px}
+  #chartBox{display:none}
+}
+@media (max-width:1060px){
+  #hud{grid-template-columns:180px minmax(220px,1fr) 124px;padding-right:78px}
+  #nums b{font-size:20px}
+}
+#cltBox .num{flex-direction:column;align-items:center;gap:1px;font-size:6.5px}
+
+#perfPill{position:fixed;left:6px;bottom:14px;z-index:50;pointer-events:auto;cursor:pointer;
+  font:700 8.5px 'Mono';letter-spacing:.12em;color:rgba(87,224,196,.75);
+  padding:3px 7px;border:1px solid rgba(87,224,196,.28);border-radius:2px;
+  background:rgba(6,10,10,.72);text-transform:uppercase}
+#perfPill.ruim{color:#ff6a55;border-color:rgba(255,106,85,.45)}
+body.in-garage #perfPill{bottom:auto;top:8px}
+
+#syncTxt{font:700 7.5px 'Mono';letter-spacing:.04em;color:#7c858f;text-align:center;margin-top:2px;
+  white-space:nowrap}
+#syncTxt.bom{color:#7bd66b}
+#syncTxt.medio{color:#e9a63e}
+#syncTxt.ruim{color:#ff6a55}
+
+#tutBtn{border:1px solid rgba(87,224,196,.45);background:rgba(8,20,18,.8);color:#57e0c4;
+  font:700 10px 'Cond';letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;
+  border-radius:3px;cursor:pointer;transition:.15s}
+#tutBtn:hover{background:rgba(87,224,196,.18);color:#c9fff2}
+#tutIntro{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(60% 60% at 50% 45%,rgba(6,10,12,.72),rgba(3,4,6,.94));
+  backdrop-filter:blur(3px)}
+#tutIntro .card{width:min(560px,92vw);padding:26px 28px 22px;border-radius:5px;
+  background:linear-gradient(180deg,rgba(14,17,21,.98),rgba(8,9,12,.99));
+  border:1px solid rgba(87,224,196,.35);box-shadow:0 30px 80px rgba(0,0,0,.85);
+  font-family:Mono,monospace;color:#cfd6dd}
+#tutIntro .k{font:700 9px 'Mono';letter-spacing:.34em;color:#57e0c4;text-transform:uppercase}
+#tutIntro h2{font:700 30px 'Race',sans-serif;font-style:italic;letter-spacing:.04em;
+  color:#f4f1e8;margin:8px 0 10px;text-transform:uppercase}
+#tutIntro p{font-size:12px;line-height:1.65;color:#aeb7c0;margin:0 0 12px}
+#tutIntro ul{margin:0 0 16px;padding-left:16px;font-size:11.5px;line-height:1.8;color:#9aa4ae}
+#tutIntro ul b{color:#e9a63e}
+#tutIntro button{width:100%;padding:12px;background:#57e0c4;color:#04211c;border:0;border-radius:3px;
+  font:700 13px 'Race',sans-serif;font-style:italic;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+#tutIntro button:hover{background:#8ff5e2}
+
+#logBtn{border:1px solid rgba(233,166,62,.35);background:rgba(18,14,8,.8);color:#c9a86a;
+  font:700 10px 'Cond';letter-spacing:.16em;text-transform:uppercase;padding:9px 11px;
+  border-radius:3px;cursor:pointer;transition:.15s}
+#logBtn:hover{background:rgba(233,166,62,.18);color:#ffe0a8}
+#logBtn.on{background:#e9a63e;color:#08090b;animation:pisca 1s infinite}
+</style>
+<link rel="stylesheet" href="esdash.css?v=202611151111">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="buildTag">build —</div>
+<div id="perfPill" title="clique para trocar a qualidade (tecla P)">— fps</div>
+<div id="vignette"></div>
+
+<header id="top">
+  <button id="back" type="button">&larr; garagem</button>
+  <div id="ident"><b id="carName">&mdash;</b><span id="carSpec"></span></div>
+  <button id="logBtn" type="button" title="grava a sessão (fps, rpm, marcha, erros) e baixa um arquivo">log</button>
+  <button id="tutBtn" type="button" title="modo tutorial (Ferrari liberada, na rua)">tutorial</button>
+  <div id="envSw" role="group" aria-label="ambiente">
+    <button type="button" data-env="dyno">bancada</button>
+    <button type="button" data-env="rua">rua</button>
+    <button type="button" data-env="noite">noite</button>
+    <button type="button" data-env="painel" id="envPanel" title="painel do dinamômetro (tela do Engine Simulator)">painel ES</button>
+  </div>
+  <div id="estado"><i></i><span id="estadoTxt">parado</span></div>
+</header>
+
+<div id="shift" aria-hidden="true"></div>
+<div id="visitBar"></div>
+<div id="tutBox"></div>
+<div id="tutIntro"></div>
+
+<div id="staging" aria-hidden="true">
+  <div class="layer t1"><div class="lamp"></div></div>
+  <div class="layer t2"><div class="spot a"></div><div class="spot b"></div><div class="tyres"></div></div>
+  <div class="layer t3"><div class="city"></div><div class="ring"></div>
+    <div class="spot a"></div><div class="spot b"></div><div class="spot c"></div></div>
+  <div class="wallband"></div>
+  <div class="floor"></div>
+  <div class="pool"></div>
+  <div class="dust"></div>
+</div>
+<div id="hud">
+  <div id="tachBox">
+    <svg id="tachoSvg" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <div id="rpmVal">0<u>rpm</u></div>
+    <button id="ignBtn" type="button">dar partida</button>
+    <div id="brakeBox">
+      <div class="row"><label>carga do freio</label><output id="brakeVal">28 N&middot;m</output></div>
+      <input type="range" id="r-brake" min="0" max="300" step="1" value="28">
+    </div>
+  </div>
+  <div id="nums">
+    <div><span>torque</span><b id="torqueVal">0<u>kgfm</u></b></div>
+    <div><span>potência</span><b id="powerVal">0<u>cv</u></b></div>
+    <div><span>rolete</span><b id="speedVal">0<u>km/h</u></b></div>
+    <div id="gearBox" title="clique no número para ligar/desligar o câmbio automático">
+      <span id="gearLbl">marcha</span>
+      <b id="gearVal">1</b>
+      <div class="gearArrows">
+        <button type="button" id="gearUp" aria-label="subir marcha">&#9650;</button>
+        <button type="button" id="gearDn" aria-label="descer marcha">&#9660;</button>
+      </div>
+    </div>
+    <div id="fuelCell">
+      <span>tanque</span>
+      <b id="fuelVal">45<u>L</u></b>
+      <div id="fuelBar"><i id="fuelFill"></i></div>
+    </div>
+  </div>
+  <div id="gateBox">
+    <div class="lab">cambio</div>
+    <svg id="gateSvg" viewBox="0 0 112 104" aria-hidden="true"></svg>
+    <div id="syncTxt">—</div>
+  </div>
+  <div id="chartBox">
+    <canvas id="dyno" width="600" height="208"></canvas>
+    <div id="pico"></div>
+  </div>
+</div>
+
+<div id="pedalZone">
+  <div id="cltBox">
+    <div class="lab">embr</div>
+    <div id="cltBar"><i id="cltFill"></i><b id="cltPonto"></b></div>
+    <div class="num"><b id="cltCps">0.0/s</b><span id="cltNeed">3.0/s</span></div>
+  </div>
+  <div id="ritBox">
+    <div class="lab">ritmo</div>
+    <div class="bar"><i id="ritFill"></i></div>
+    <div class="num"><b id="ritCps">0.0/s</b><span id="ritNeed">3.0/s</span></div>
+  </div>
+  <div id="pedal" role="slider" aria-label="acelerador" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div id="pedalFill"></div><span class="lbl" id="pedalLbl">acelerador</span>
+    <span id="pedalLock">TRAVADO</span>
+  </div>
+  <button id="lock" type="button">fixar</button>
+  <button id="nitroBox" type="button" title="comprar 1 acionamento por R$ 1.200">nitro <b id="nitroVal">0</b></button>
+  <button id="lockSkill" type="button" title="ALT na corrida: trava o pe (habilidade comprada)"
+    >travar <b id="lockSkillLvl">loja</b><i id="lockSkillFill"></i></button>
+  <small>cmd / shift<br>trava o p&eacute;</small>
+</div>
+
+<nav id="dock">
+  <button type="button" data-panel="prepara">prepara</button>
+  <button type="button" data-panel="escape">escape</button>
+  <button type="button" data-panel="falhas">falhas</button>
+  <button type="button" data-panel="tanque">tanque</button>
+  <button type="button" id="xray" class="tech">raio-x</button>
+  <button type="button" data-panel="cam">c&acirc;mera</button>
+  <button type="button" data-panel="audio">&aacute;udio</button>
+</nav>
+
+<section class="panel" id="p-prepara" aria-hidden="true">
+  <h3>Prepara&ccedil;&atilde;o</h3>
+  <p class="lead">Os tr&ecirc;s ajustes que um preparador mexe de verdade. Cada um muda a f&iacute;sica: fa&ccedil;a uma <b>puxada</b> antes e depois e compare as curvas no gr&aacute;fico.</p>
+  <div class="grp">
+    <div class="row"><label>ponto de igni&ccedil;&atilde;o</label><output id="o-timing">0&deg;</output></div>
+    <input type="range" id="r-timing" min="-12" max="18" step="0.5" value="0">
+    <div class="row"><label>mistura (afr)</label><output id="o-afr">12.5</output></div>
+    <input type="range" id="r-afr" min="10.5" max="16.5" step="0.1" value="12.5">
+    <div class="row"><label>comando de v&aacute;lvulas</label><output id="o-cam">0&deg;</output></div>
+    <input type="range" id="r-cam" min="-8" max="8" step="0.5" value="0">
+  </div>
+  <p class="note" id="knockNote">Avan&ccedil;ar o ponto d&aacute; torque at&eacute; o limite da queima; passar disso detona. Mistura pobre ajuda a pot&ecirc;ncia e esquenta &mdash; e detona antes.</p>
+</section>
+
+<section class="panel" id="p-escape" aria-hidden="true">
+  <h3>Escape</h3>
+  <p class="lead">Comprimento, diâmetro e restrição mudam as ondas de pressão dentro do tubo. O som muda porque a <b>física muda</b> — não é filtro de áudio.</p>
+  <div class="grp" id="p-escape-presets"></div>
+  <div class="grp">
+    <div class="row"><label>comprimento do sistema</label><output id="o-len">—</output></div>
+    <input type="range" id="r-len" min="3" max="60" step="0.5">
+    <div class="row"><label>tubo primário</label><output id="o-prim">—</output></div>
+    <input type="range" id="r-prim" min="40" max="800" step="10">
+    <div class="row"><label>diâmetro do coletor</label><output id="o-dia">—</output></div>
+    <input type="range" id="r-dia" min="30" max="160" step="1">
+    <div class="row"><label>restrição (contrapressão)</label><output id="o-flow">—</output></div>
+    <input type="range" id="r-flow" min="10" max="250" step="2" value="100">
+    <div class="row"><label>decaimento das ondas</label><output id="o-decay">—</output></div>
+    <input type="range" id="r-decay" min="0" max="1" step="0.02">
+  </div>
+  <div class="grp" id="p-escape-sides"></div>
+  <p class="note">"Tubo direto" troca a resposta ao impulso e encurta o primário: mais alta frequência e estalo na saída. "Silencioso pesado" faz o contrário.</p>
+</section>
+
+<section class="panel" id="p-falhas" aria-hidden="true">
+  <h3>Falhas</h3>
+  <p class="lead">Cada bot&atilde;o mexe no motor de verdade: cilindro cortado n&atilde;o queima, falha de igni&ccedil;&atilde;o perde o fogo e o corte de giro estrangula a rota&ccedil;&atilde;o.</p>
+  <div class="grp">
+    <div class="row"><label>cilindros</label><output id="o-cyls">todos</output></div>
+    <div class="cyls" id="cylGrid"></div>
+  </div>
+  <div class="grp">
+    <div class="row"><label>falha de ignição</label><output id="o-mis">0%</output></div>
+    <input type="range" id="r-mis" min="0" max="0.6" step="0.02" value="0">
+  </div>
+  <div class="grp">
+    <div class="row"><label>corte de giro</label><output id="o-rev">—</output></div>
+    <input type="range" id="r-rev" min="800" max="18000" step="100" value="7000">
+  </div>
+  <div class="sw"><span>igni&ccedil;&atilde;o</span><button type="button" id="sw-ign" class="on"></button></div>
+  <div class="sw"><span>motor de arranque</span><button type="button" id="sw-start"></button></div>
+  <p class="note">Desligar a ignição mata o motor em um segundo. O arranque com a ignição ligada dá a partida com o som de partida real.</p>
+</section>
+
+<section class="panel" id="p-tanque" aria-hidden="true">
+  <h3>Tanque</h3>
+  <p class="lead">O consumo vem da simula&ccedil;&atilde;o: &eacute; o combust&iacute;vel que o motor injeta de verdade em cada ciclo. Tanque vazio = motor morre.</p>
+  <div class="grp">
+    <div class="row"><label>n&iacute;vel</label><output id="o-tank">45.0 L</output></div>
+    <div class="tanque"><i id="tankFill"></i></div>
+    <div class="row" style="margin-top:8px"><label>consumo</label><output id="o-rate">0.0 L/h</output></div>
+    <div class="row"><label>autonomia</label><output id="o-range">—</output></div>
+  </div>
+  <div class="grp chips" id="fuelChips"></div>
+  <p class="note">Rodando em marcha lenta o consumo &eacute; baixo; em carga plena sobe muito. Fa&ccedil;a uma puxada e olhe o n&uacute;mero.</p>
+</section>
+
+<section class="panel" id="p-cam" aria-hidden="true">
+  <h3>C&acirc;mera</h3>
+  <p class="lead">A dire&ccedil;&atilde;o autom&aacute;tica troca de plano a cada sete segundos. Arraste na cena para girar &agrave; m&atilde;o.</p>
+  <div class="grp chips" id="camChips"></div>
+  <h4 style="margin:14px 0 6px;font:700 11px 'Cond';letter-spacing:.16em;text-transform:uppercase;color:#e9a63e">Ajuste do POV</h4>
+  <p class="note">Move o banco e o painel até ficar no lugar. Fica salvo por carro.</p>
+  <div class="grp">
+    <div class="row"><label>intensidade da vibração</label><output id="o-vib">55%</output></div>
+    <input type="range" id="r-vib" min="0" max="2" step="0.05" value="0.55">
+    <div class="row"><label>frente / trás</label><output id="o-povx">0</output></div>
+    <input type="range" id="r-povx" min="-1.2" max="1.2" step="0.02" value="0">
+    <div class="row"><label>altura do banco</label><output id="o-povy">0</output></div>
+    <input type="range" id="r-povy" min="-0.6" max="0.6" step="0.02" value="0">
+    <div class="row"><label>lado</label><output id="o-povz">0</output></div>
+    <input type="range" id="r-povz" min="-0.6" max="0.6" step="0.02" value="0">
+    <div class="row"><label>escala do interior</label><output id="o-povs">1.00</output></div>
+    <input type="range" id="r-povs" min="0.6" max="1.6" step="0.01" value="1">
+    <div class="row"><label>inclinação (nariz)</label><output id="o-povr">0</output></div>
+    <input type="range" id="r-povr" min="-0.5" max="0.5" step="0.01" value="0">
+  </div>
+  <button id="povReset" type="button" style="margin-top:8px;width:100%;padding:8px;background:rgba(255,255,255,.06);color:#cfd6dd;border:1px solid rgba(255,255,255,.18);border-radius:2px;font:600 10px 'Mono';letter-spacing:.1em;text-transform:uppercase;cursor:pointer">PADRÃO (ALTURA DO ENCOSTO)</button>
+  <button id="povSave" type="button" style="margin-top:8px;width:100%;padding:9px;background:#e9a63e;color:#08090b;border:0;border-radius:2px;font:700 11px Race,sans-serif;font-style:italic;letter-spacing:.12em;cursor:pointer">SALVAR POV DESTE CARRO</button>
+  <div class="sw"><span>tremor de motor</span><button type="button" id="sw-shake" class="on"></button></div>
+  <div class="sw"><span>cinza na troca</span><button type="button" id="sw-cut" class="on"></button></div>
+</section>
+
+<section class="panel" id="p-audio" aria-hidden="true">
+  <h3>&Aacute;udio</h3>
+  <p class="lead">O motor entrega quase toda a energia abaixo de 800&nbsp;Hz, e metade entre 100 e 200&nbsp;Hz &mdash; faixa que falante de celular e de notebook n&atilde;o movem. Em vez de cortar o grave (o som ficaria fino), o modo de falante pequeno gera os <b>harm&ocirc;nicos</b> do fundamental na faixa que ele reproduz: o ouvido reconstr&oacute;i o grave.</p>
+  <div class="grp chips" id="audioModes"></div>
+  <p class="note">Use <b>fone</b> com fone de ouvido ou caixa boa: &eacute; o som do motor sem tratamento.</p>
+  <div class="grp" style="margin-top:12px">
+    <div class="row"><label>volume</label><output id="o-vol">70%</output></div>
+    <input type="range" id="r-vol" min="0" max="1" step="0.02" value="0.7">
+  </div>
+  <div class="diag" id="diag"></div>
+</section>
+
+<div id="garage" data-tier="2">
+  <div>
+    <h1>The Master Shifter<br><em>dinamômetro virtual</em></h1>
+    <p class="tag">Sete motores de verdade, simulados pela física do <b>Engine Simulator</b>: virabrequim, bielas, pistões, comando e gases de escape calculados passo a passo. O som é consequência da geometria &mdash; nada aqui é gravação.</p>
+  </div>
+  <div id="cars"></div>
+  <div>
+    <p id="credit">F&iacute;sica e s&iacute;ntese: <a href="https://github.com/ange-yaghi/engine-sim" target="_blank" rel="noopener">Engine Simulator</a> de AngeTheGreat, licen&ccedil;a MIT. Garagem, cena 3D, dinam&ocirc;metro e interface: nossos.<br>
+Carrocerias: <a href="https://kenney.nl/assets/car-kit" target="_blank" rel="noopener">Car Kit</a> e <a href="https://kenney.nl/assets/toy-car-kit" target="_blank" rel="noopener">Toy Car Kit</a> de Kenney (CC0).<br>
+Modelos reais do Sketchfab, com cr&eacute;dito aos autores: Ferrari 458 Italia (<a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6" target="_blank" rel="noopener">vicent091036</a>), Toyota Supra MK4 (Black Snow), BMW E36 Coupe (Ricy), Chevrolet Corvette C5 (Randomness), Audi Quattro B2 (OUTPISTON, CC BY-NC-SA), Subaru Impreza 22B (vecarz, CC BY-NC-SA).<br>
+<span id="footMsg">carregando o motor&hellip;</span></p>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="mk">bancada</div>
+  <div class="bar"><i id="bootBar"></i></div>
+  <div class="pc" id="bootPct">0%</div>
+</div>
+
+<script src="three.min.js?v=202611151111"></script>
+<script src="models/GLTFLoader.js?v=202611151111"></script>
+<script src="models/DRACOLoader.js?v=202611151111"></script>
+<script src="engine_sim.js?v=202611151111"></script>
+<script src="interior.js"></script>
+<script src="corpo.js?v=202611151111"></script>
+<script src="esdash.js?v=202611151111"></script>
+<script src="app.js?v=202611151111"></script>
+</body>
+</html>

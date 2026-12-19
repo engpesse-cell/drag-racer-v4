@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lobby — Route 66</title>
+<style>
+  html,body { margin:0; height:100%; background:#0b0d10; color:#e7ecf2; overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  #cena { position:fixed; inset:0; }
+  #painel { position:fixed; left:24px; top:24px; width:280px; background:rgba(12,15,19,.78);
+    border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:18px; backdrop-filter:blur(8px); }
+  h1 { font-size:13px; letter-spacing:.16em; text-transform:uppercase; margin:0 0 4px; }
+  .sub { font-size:11px; color:#8fa0b2; margin-bottom:16px; }
+  .linha { margin-bottom:14px; }
+  .rot { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#8fa0b2; margin-bottom:7px; }
+  .cores { display:flex; gap:8px; }
+  .cor { width:26px; height:26px; border-radius:50%; cursor:pointer; border:2px solid transparent; }
+  .cor[data-on="1"] { border-color:#fff; }
+  #entrar { display:block; text-align:center; margin-top:6px; padding:13px; border-radius:11px;
+    background:#c8a25a; color:#1a1408; font-weight:600; font-size:13px; text-decoration:none; }
+  #loja { display:block; text-align:center; margin-top:8px; padding:11px; border-radius:11px;
+    border:1px solid rgba(255,255,255,.14); color:#cfd8e2; font-size:12px; text-decoration:none; }
+  #mic { width:100%; margin-top:12px; padding:11px; border-radius:11px; border:1px solid rgba(255,255,255,.14);
+    background:transparent; color:#cfd8e2; font-size:12px; cursor:pointer; }
+  #nivel { height:4px; border-radius:2px; background:#1d232b; margin-top:8px; overflow:hidden; }
+  #nivel i { display:block; height:100%; width:0; background:#5fa8d3; transition:width .08s; }
+</style>
+</head>
+<body>
+<div id="cena"></div>
+<div id="painel">
+  <h1>Route 66</h1>
+  <div class="sub">lobby · dois carros, uma estrada</div>
+  <div class="linha">
+    <div class="rot">Sua cor</div>
+    <div class="cores" id="cores1"></div>
+  </div>
+  <div class="linha">
+    <div class="rot">Cor do amigo</div>
+    <div class="cores" id="cores2"></div>
+  </div>
+  <button id="mic">Microfone</button>
+  <div id="nivel"><i></i></div>
+  <a id="entrar" href="/rota66/">Entrar na pista</a>
+  <a id="loja" href="/loja/">Loja de rodas</a>
+</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/roda.js?v=202611150255"></script>
+<script src="/ambientes.js?v=202611152150"></script>
+<script>
+var PALETA = ['#c8322c', '#1e4fa0', '#2f6b3d', '#c8a25a', '#e8e8ea', '#111214', '#7a4a2a'];
+var cor1 = PALETA[0], cor2 = PALETA[1];
+var q = new URLSearchParams(location.search);
+if (q.get('cor')) cor1 = '#' + q.get('cor').replace('#', '');
+
+var amb = AMB.lobby(document.getElementById('cena'), { cor1: cor1, cor2: cor2 });
+
+function montar(alvo, escolhida, aoTrocar) {
+  var box = document.getElementById(alvo);
+  PALETA.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'cor'; d.style.background = c;
+    d.dataset.on = (c === escolhida) ? '1' : '0';
+    d.onclick = function () {
+      [].forEach.call(box.children, function (x) { x.dataset.on = '0'; });
+      d.dataset.on = '1'; aoTrocar(c);
+    };
+    box.appendChild(d);
+  });
+}
+montar('cores1', cor1, function (c) { amb.pintar(1, c); localStorage.setItem('cor1', c); });
+montar('cores2', cor2, function (c) { amb.pintar(2, c); localStorage.setItem('cor2', c); });
+document.getElementById('entrar').onclick = function (e) {
+  e.preventDefault();
+  location.href = '/rota66/?cor=' + encodeURIComponent(cor1.replace('#', ''));
+};
+
+var micOn = false, audioCtx = null, stream = null;
+document.getElementById('mic').onclick = async function () {
+  var btn = this, barra = document.querySelector('#nivel i');
+  if (micOn) {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    if (audioCtx) audioCtx.close();
+    micOn = false; btn.textContent = 'Microfone'; barra.style.width = '0'; return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    var src = audioCtx.createMediaStreamSource(stream);
+    var an = audioCtx.createAnalyser(); an.fftSize = 512; src.connect(an);
+    var buf = new Uint8Array(an.frequencyBinCount);
+    micOn = true; btn.textContent = 'Microfone ligado';
+    (function laco() {
+      if (!micOn) return;
+      an.getByteFrequencyData(buf);
+      var soma = 0; for (var i = 0; i < buf.length; i++) soma += buf[i];
+      barra.style.width = Math.min(100, (soma / buf.length) * 2.2) + '%';
+      requestAnimationFrame(laco);
+    })();
+  } catch (e) { btn.textContent = 'Microfone bloqueado'; }
+};
+</script>
+</body>
+</html>

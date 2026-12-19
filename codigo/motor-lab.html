@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Laboratório do motor</title>
+<style>html,body{margin:0;background:#0c0e11;overflow:hidden}#c{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script src="/three.min.js"></script>
+<script src="/motor_i5.js"></script>
+<script>
+var W = window.innerWidth, H = window.innerHeight;
+var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+
+// ---------------- estúdio: equirect procedural (softboxes) → PMREM: é isso que faz metal parecer metal
+function ambienteEquirect() {
+  var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  var g = c.getContext('2d');
+  var grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0.00, '#cfd8e2');   // topo (teto do estúdio)
+  grd.addColorStop(0.45, '#8d97a3');
+  grd.addColorStop(0.55, '#5a636d');
+  grd.addColorStop(1.00, '#1b2026');   // piso
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+  // softboxes
+  function box(x, y, w, h, a) {
+    var rg = g.createRadialGradient(x, y, 2, x, y, Math.max(w, h));
+    rg.addColorStop(0, 'rgba(255,255,255,' + a + ')');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(x - w, y - h, w * 2, h * 2);
+  }
+  box(260, 110, 220, 110, 1.0);
+  box(760, 130, 200, 90, 0.85);
+  box(512, 40, 320, 70, 0.7);
+  box(80, 300, 120, 80, 0.25);
+  var t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  return t;
+}
+var pmrem = new THREE.PMREMGenerator(renderer); pmrem.compileEquirectangularShader();
+var env = pmrem.fromEquirectangular(ambienteEquirect()).texture;
+scene_env(env);
+
+function scene_env(e) { window.__env = e; }
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0e11);
+scene.environment = env;
+
+var camera = new THREE.PerspectiveCamera(36, W / H, 0.01, 30);
+
+scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x14161a, 0.35));
+var key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-0.9, 1.6, 1.0);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -0.8; key.shadow.camera.right = 0.8;
+key.shadow.camera.top = 0.8; key.shadow.camera.bottom = -0.8;
+scene.add(key);
+var fill = new THREE.DirectionalLight(0xc8d6e5, 0.55); fill.position.set(1.4, 0.7, 0.6); scene.add(fill);
+var rim = new THREE.DirectionalLight(0xffe9c8, 0.75); rim.position.set(0.3, 1.0, -1.6); scene.add(rim);
+
+var chao = new THREE.Mesh(new THREE.PlaneGeometry(6, 6),
+  new THREE.MeshStandardMaterial({color: 0x14171b, roughness: 0.92, metalness: 0.02, envMapIntensity: 0.6}));
+chao.rotation.x = -Math.PI / 2; chao.position.y = -0.30; chao.receiveShadow = true; scene.add(chao);
+
+var motor = window.MotorModelo.buildAudiI5();
+motor.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+scene.add(motor);
+
+// cubo de 100 mm para conferir escala (fica desligado por padrão)
+var cubo = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1),
+  new THREE.MeshStandardMaterial({color: 0x22c55e, metalness: 0.1, roughness: 0.6, transparent: true, opacity: 0.75}));
+cubo.position.set(0.42, -0.25, 0); cubo.visible = false; scene.add(cubo);
+
+var bb = new THREE.Box3().setFromObject(motor);
+var tam = bb.getSize(new THREE.Vector3());
+window.__medidas = { min: bb.min.toArray().map(function(v){return +v.toFixed(3)}),
+                     max: bb.max.toArray().map(function(v){return +v.toFixed(3)}),
+                     tam: tam.toArray().map(function(v){return +v.toFixed(3)}),
+                     pecas: motor.userData.pecas };
+
+var VIEWS = {
+  topo:     {pos: [0, 1.35, 0.0001], alvo: [0, 0.05, 0]},
+  frente34: {pos: [-0.78, 0.52, 0.66], alvo: [0, 0.04, 0]},
+  tras34:   {pos: [0.72, 0.48, -0.70], alvo: [0, 0.04, 0]},
+  esc34:    {pos: [-0.70, 0.42, 0.72], alvo: [0, 0.02, 0]},
+  adm34:    {pos: [0.66, 0.46, -0.74], alvo: [0, 0.02, 0]},
+  lado_adm: {pos: [0.02, 0.22, -1.15], alvo: [0, 0.02, 0]},
+  lado_esc: {pos: [0.03, 0.24, 1.15], alvo: [0, 0.02, 0]},
+  frente:   {pos: [-1.15, 0.16, 0.02], alvo: [0, 0.02, 0]}
+};
+window.__vista = function (nome) {
+  var v = VIEWS[nome] || VIEWS.frente34;
+  camera.position.set(v.pos[0], v.pos[1], v.pos[2]);
+  camera.lookAt(new THREE.Vector3(v.alvo[0], v.alvo[1], v.alvo[2]));
+  renderer.render(scene, camera);
+  return nome;
+};
+window.__cubo = function (on) { cubo.visible = !!on; renderer.render(scene, camera); return !!on; };
+window.__nomes = Object.keys(VIEWS);
+window.__vista('frente34');
+</script></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja — rodas (família matriz)</title>
+<style>
+  :root { --tinta:#0b0d10; --papel:#e9eef4; --linha:rgba(255,255,255,.10); --ouro:#c8a25a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--tinta); color:var(--papel);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { display:flex; align-items:baseline; justify-content:space-between; padding:22px 28px 10px; border-bottom:1px solid var(--linha); }
+  h1 { font-size:17px; margin:0; letter-spacing:.14em; text-transform:uppercase; }
+  h1 small { display:block; font-size:10.5px; letter-spacing:.18em; color:#8fa0b2; margin-top:6px; }
+  #saldo { font-size:13px; color:#a9bccd; } #saldo b { color:var(--ouro); font-size:15px; }
+  main { display:grid; grid-template-columns:1fr 380px; gap:22px; padding:22px 28px 40px; }
+  #grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .card { background:#11151a; border:1px solid var(--linha); border-radius:14px; overflow:hidden; cursor:pointer; transition:.15s; }
+  .card:hover { border-color:#3f7fae; transform:translateY(-2px); }
+  .card[data-sel="1"] { border-color:var(--ouro); }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:#161a20; }
+  .card .txt { padding:10px 12px 13px; }
+  .card .nome { font-size:12.5px; margin-bottom:5px; }
+  .card .med { font-size:11px; color:#8fa0b2; }
+  .card .preco { margin-top:8px; font-size:13px; color:var(--ouro); }
+  aside { background:#11151a; border:1px solid var(--linha); border-radius:14px; padding:18px; height:fit-content; position:sticky; top:18px; }
+  #fNome { font-size:15px; margin:0 0 4px; } #fMed { font-size:11.5px; color:#8fa0b2; margin-bottom:14px; }
+  dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:7px 12px; font-size:12.5px; }
+  dt { color:#8fa0b2; } dd { margin:0; text-align:right; }
+  .efeito { margin:14px 0 4px; padding:10px 12px; border-radius:10px; background:#0e1318; border:1px solid var(--linha); font-size:11.5px; color:#a9bccd; line-height:1.5; }
+  #fonte { font-size:10.5px; color:#6f7f8f; margin-top:10px; line-height:1.45; }
+  #comprar { width:100%; margin-top:14px; padding:13px; border-radius:11px; border:0; cursor:pointer; background:var(--ouro); color:#1a1408; font-weight:600; font-size:13px; }
+  #voltar { display:inline-block; margin-top:12px; font-size:11.5px; color:#8fa0b2; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oficina · rodas<small>família matriz — um conjunto, todas as medidas</small></h1>
+  <div id="saldo">saldo <b id="saldoNum">R$ 12.000</b></div>
+</header>
+<main>
+  <div id="grade"></div>
+  <aside>
+    <h2 id="fNome">—</h2><div id="fMed">—</div>
+    <dl>
+      <dt>Aro</dt><dd id="fAro">—</dd>
+      <dt>Pneu</dt><dd id="fPneu">—</dd>
+      <dt>Diâmetro</dt><dd id="fDiam">—</dd>
+      <dt>Acabamento</dt><dd id="fAcab">—</dd>
+      <dt>Peso</dt><dd id="fPeso">—</dd>
+      <dt>Preço</dt><dd id="fPreco">—</dd>
+    </dl>
+    <div class="efeito" id="fEfeito">—</div>
+    <div id="fonte">—</div>
+    <button id="comprar">Comprar e equipar</button>
+    <a id="voltar" href="/lobby/">← voltar ao lobby</a>
+  </aside>
+</main>
+<script>
+// Toda a família vem da MESMA matriz (Forget Light Alloy dissecada):
+// mesmo pneu, muda o aro e o acabamento. Medidas do C5 Z06: 265/40R17 e 295/35R18.
+var ITENS = [
+  { id:'matriz17', nome:'Matriz 17" prata', aro:17, pneu:'265/40R17 · 295/35R18', diam:644, acab:'prata', peso:10.8, preco:3900, grip:1.00, pf:1.00 },
+  { id:'matriz18', nome:'Matriz 18" cromada', aro:18, pneu:'265/40R18 · 295/35R18', diam:664, acab:'cromado', peso:10.2, preco:5200, grip:1.03, pf:0.96 },
+  { id:'matriz19', nome:'Matriz 19" grafite', aro:19, pneu:'265/35R19 · 295/30R19', diam:668, acab:'grafite', peso:11.4, preco:6400, grip:1.05, pf:1.02 },
+  { id:'matriz20', nome:'Matriz 20" preta', aro:20, pneu:'255/35R20 · 285/30R20', diam:686, acab:'preto', peso:12.1, preco:8100, grip:1.06, pf:1.06 }
+];
+ITENS.forEach(function (i) { i.modelo = 'matriz:' + i.aro + ':' + i.acab; i.img = '/loja/img/' + i.id + '.png'; });
+var saldo = 12000, sel = ITENS[1], compradas = {};
+try { compradas = JSON.parse(localStorage.getItem('rodas_compradas') || '{}'); } catch (e) {}
+Object.keys(compradas).forEach(function (k) { var it = ITENS.filter(function (i) { return i.id === k; })[0]; if (it) saldo -= it.preco; });
+document.getElementById('saldoNum').textContent = 'R$ ' + Math.max(0, saldo).toLocaleString('pt-BR');
+var grade = document.getElementById('grade');
+ITENS.forEach(function (it) {
+  var d = document.createElement('div'); d.className = 'card'; d.dataset.id = it.id;
+  d.innerHTML = '<img src="' + it.img + '" alt="' + it.nome + '">' +
+    '<div class="txt"><div class="nome">' + it.nome + '</div>' +
+    '<div class="med">' + it.aro + '" · ' + it.pneu + '</div>' +
+    '<div class="preco">R$ ' + it.preco.toLocaleString('pt-BR') + '</div></div>';
+  d.onclick = function () { sel = it; pintar(); };
+  grade.appendChild(d);
+});
+function pintar() {
+  [].forEach.call(grade.children, function (c) { c.dataset.sel = c.dataset.id === sel.id ? '1' : '0'; });
+  document.getElementById('fNome').textContent = sel.nome;
+  document.getElementById('fMed').textContent = 'Conjunto roda + pneu gerado da matriz';
+  document.getElementById('fAro').textContent = sel.aro + ' polegadas';
+  document.getElementById('fPneu').textContent = sel.pneu;
+  document.getElementById('fDiam').textContent = sel.diam + ' mm';
+  document.getElementById('fAcab').textContent = sel.acab;
+  document.getElementById('fPeso').textContent = sel.peso.toFixed(1).replace('.', ',') + ' kg';
+  document.getElementById('fPreco').textContent = 'R$ ' + sel.preco.toLocaleString('pt-BR') + ' (jogo de 4)';
+  document.getElementById('fEfeito').innerHTML = 'No carro: aderência <b>×' + sel.grip.toFixed(2).replace('.', ',') + '</b> · peso <b>×' + sel.pf.toFixed(2).replace('.', ',') + '</b>';
+  document.getElementById('fonte').textContent = 'Medidas da ficha do C5 Z06 (c5corvettes.com). Geometria: matriz Forget Light Alloy dissecada, escalada pelo aro pedido.';
+  document.getElementById('comprar').textContent = compradas[sel.id] ? 'Já é sua — equipar' : 'Comprar e equipar';
+}
+pintar();
+document.getElementById('comprar').onclick = function () {
+  if (!compradas[sel.id]) { saldo -= sel.preco; compradas[sel.id] = true; }
+  document.getElementById('saldoNum').textContent = 'R$ ' + Math.max(0, saldo).toLocaleString('pt-BR');
+  localStorage.setItem('rodas_compradas', JSON.stringify(compradas));
+  localStorage.setItem('roda_equipada', JSON.stringify({ id: sel.id, modelo: sel.modelo, nome: sel.nome }));
+  location.href = '/rota66/?roda=' + encodeURIComponent(sel.id);
+};
+</script>
+</body>
+</html>

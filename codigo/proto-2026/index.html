@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090B0F">
+  <title>ARRANCADA — Pista de arrancada</title>
+  <link rel="icon" href="arte/brand/marca.svg">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="jogo">
+    <header id="cabecalho"></header>
+    <main id="tela" tabindex="-1"></main>
+    <aside id="inspecao" hidden aria-label="Inspeção"></aside>
+    <footer id="rodape"><div class="rodape-leituras"><span id="progresso-hub" hidden></span><span id="status" role="status"></span></div><div class="ferramentas">
+      <button id="alternar-inspecao" tabindex="-1" aria-keyshortcuts="I" aria-expanded="false" aria-controls="inspecao">Inspeção <kbd>I</kbd></button>
+      <button id="abrir-controles" tabindex="-1" aria-keyshortcuts="?">Controles <kbd>?</kbd></button>
+      <button id="tela-cheia" tabindex="-1" aria-keyshortcuts="F" aria-pressed="false">Tela cheia <kbd>F</kbd></button>
+    </div></footer>
+    <dialog id="painel-controles" aria-labelledby="controles-titulo">
+      <header><h2 id="controles-titulo">Controles</h2><form method="dialog"><button>Fechar <kbd>Esc</kbd></button></form></header>
+      <dl class="mapa-teclas"></dl>
+    </dialog>
+  </div>
+  <script src="contrato.js"></script>
+  <script src="social.js"></script>
+  <script src="ui.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

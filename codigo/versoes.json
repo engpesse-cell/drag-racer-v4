@@ -1,0 +1,24 @@
+{
+ "gerado": "2026-11-21T13:18:49",
+ "arquivos": {
+  "index.html": "ad21dec1",
+  "jogo.js": "4d673c78",
+  "hub.js": "48aea67a",
+  "hud.js": "6b4de0c6",
+  "fisica.js": "1f91b1f3",
+  "pista.js": "78d177ef",
+  "som.js": "ca2c10fe",
+  "sfx.js": "43e19d13",
+  "carros.json": "2ffd7300",
+  "curvas.json": "2fd9d6c2",
+  "engines.json": "aa0c94a9",
+  "log.js": "a151ffe6",
+  "log-worker.js": "1f2f2565",
+  "carrega-jogo.js": "da6f4276",
+  "garagem-preview.js": "7a6a9419",
+  "preview-garagem.js": "a1f542d0",
+  "particulas.js": "1b46239b",
+  "cameras.js": "9f4ec2c3",
+  "diag.js": "fd037727"
+ }
+}

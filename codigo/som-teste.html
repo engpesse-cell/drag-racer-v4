@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>bancada do som</title>
+<style>body{background:#111;color:#eee;font:14px monospace;padding:20px}pre{font-size:13px}</style></head>
+<body>
+<h3>bancada crua do som — engine_sim (.mr) → AudioWorklet</h3>
+<button id="liga" style="font-size:18px;padding:10px 20px">LIGAR SOM</button>
+<pre id="out">...</pre>
+<script src="som.js?v=10"></script>
+<script>
+var t0 = performance.now();
+var out = document.getElementById('out');
+var log = [];
+function p(k, v) { log.push(Math.round(performance.now() - t0) + 'ms ' + k + ' = ' + v); out.textContent = log.join('\n'); }
+p('Som', typeof window.Som);
+document.getElementById('liga').onclick = function () {
+  p('clique', 'ligaAudio+carrega');
+  var pr = window.Som.carrega('engines/atg-video-1/04_hayabusa.mr', 'hayabusa_i4', 11000);
+  window.Som.ligaAudio();
+  pr.then(function (r) {
+    p('boot', JSON.stringify(r).slice(0, 300));
+    if (r && r.ok) {
+      // emula gas: o som tem de subir com rpm
+      setInterval(function () { try { window.Som.tick(9000, 1, 11000); } catch (e) {} }, 40);
+      setTimeout(function () { p('rms_gas', (window.Som.rms && window.Som.rms()) + ' | ' + JSON.stringify(window.Som.estado()).slice(0, 200)); }, 3000);
+    }
+  });
+  setTimeout(function () { p('estado10s', JSON.stringify(window.Som.estado()).slice(0, 400)); }, 10000);
+  setTimeout(function () { p('estado25s', JSON.stringify(window.Som.estado()).slice(0, 400)); }, 25000);
+};
+</script>
+</body></html>

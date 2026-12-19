@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>COMPARA — carro em código x foto real</title>
+<style>
+  html,body{margin:0;background:#0d0f12;color:#e8e4da;font:13px/1.4 system-ui,sans-serif}
+  #topo{padding:10px 14px;letter-spacing:.12em;font-size:12px;color:#9aa3ab;text-transform:uppercase}
+  #grade{display:flex;gap:8px;padding:0 8px 8px}
+  .painel{flex:1;position:relative;background:#15181c;border:1px solid #2a2f36;border-radius:4px;overflow:hidden}
+  .painel h2{margin:0;padding:7px 10px;font-size:11px;letter-spacing:.14em;color:#c9d1d9;text-transform:uppercase;border-bottom:1px solid #22272e}
+  .painel .tela{position:relative;height:420px}
+  .painel canvas{display:block;width:100%;height:100%}
+  .painel img{display:block;width:100%;height:420px;object-fit:contain;background:#0d0f12}
+  #med{position:absolute;left:10px;bottom:8px;font-size:11px;color:#7ee0a5;background:#0b0e11cc;padding:4px 6px;border-radius:3px}
+</style>
+</head>
+<body>
+<div id="topo">COMPARAÇÃO LADO A LADO · regra do dono 17/11: só dizer pronto vendo a foto real ao lado</div>
+<div id="grade">
+  <div class="painel"><h2>1 · foto real</h2><img id="foto" alt="foto real"></div>
+  <div class="painel"><h2>2 · malha em código — 3/4</h2><div class="tela"><canvas id="c1"></canvas></div></div>
+  <div class="painel"><h2>3 · malha em código — perfil</h2><div class="tela"><canvas id="c2"></canvas><div id="med"></div></div></div>
+</div>
+<script src="/three.min.js"></script>
+<script>
+/* COMPARA-CARRO — põe a foto real e o corpo em CÓDIGO lado a lado, e ainda um
+   perfil puro. Só serve para uma coisa: julgar a forma com a referência na frente
+   (regra do dono: "sempre comparar com a foto real lado a lado").
+   Uso: /compara-carro.html?carro=lfa&foto=<url>                                     */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var q = function (k) { return decodeURIComponent((location.search.match(new RegExp(k + '=([^&]+)')) || [])[1] || ''); };
+  var carro = q('carro') || 'lfa';
+  var foto = q('foto');
+
+  if (foto) document.getElementById('foto').src = foto;   // aceita /_arrancada/... ou relativo
+
+  function cena() {
+    var s = new T.Scene();
+    s.background = new T.Color(0x15181c);
+
+    var hemi = new T.HemisphereLight(0xdfe6ee, 0x2a2e34, 0.85);
+    s.add(hemi);
+    var sol = new T.DirectionalLight(0xffffff, 1.5);
+    sol.position.set(4, 7, -5);
+    s.add(sol);
+    var recorte = new T.DirectionalLight(0xbcd2ff, 0.55);
+    recorte.position.set(-5, 3, 4);
+    s.add(recorte);
+
+    // piso neutro (o carro tem de ler apoiado, não flutuando)
+    var piso = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshStandardMaterial({ color: 0x1b1f24, roughness: 0.95 }));
+    piso.rotation.x = -Math.PI / 2;
+    s.add(piso);
+    return s;
+  }
+
+  function monta(canvas, dir, fov) {
+    var sc = cena();
+    var r = new T.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    var cam = new T.PerspectiveCamera(fov || 30, canvas.clientWidth / canvas.clientHeight, 0.1, 400);
+    return { renderer: r, scene: sc, camera: cam, dir: dir };
+  }
+
+  // ENQUADRAMENTO MEDIDO: cabe o carro inteiro no painel, com 8% de folga.
+  // (na 1a versão a câmera ficou a 9,2 m com lente 22 mm e cortou as rodas)
+  function enquadra(par, grupo) {
+    var b = new T.Box3().setFromObject(grupo);
+    var sz = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3());
+    var raio = Math.max(sz.x, sz.y * 1.6, sz.z) * 0.62;
+    var fov = par.camera.fov * Math.PI / 180;
+    var dist = raio / Math.tan(fov / 2) * 1.08;
+    var d = par.dir;
+    par.camera.position.set(c.x + d[0] * dist, c.y + d[1] * dist, c.z + d[2] * dist);
+    par.camera.lookAt(c);
+    par.camera.updateProjectionMatrix();
+  }
+
+  var src = '/carrocerias-' + carro + '.js';
+  var script = document.createElement('script');
+  script.src = src;
+  script.onload = function () {
+    var A = carro === 'lfa' ? window.CarroceriasLFA : window.CarroceriasEJ25;
+    if (!A || !A[carro]) { document.getElementById('med').textContent = 'sem builder: ' + carro; return; }
+
+    // direções normalizadas: 3/4 dianteiro-esquerdo e perfil puro
+    var p1 = monta(document.getElementById('c1'), [0.62, 0.30, -0.72], 30);
+    var p2 = monta(document.getElementById('c2'), [0, 0.14, -0.99], 24);
+
+    var carros = [];
+    [p1, p2].forEach(function (par) {
+      var g = A[carro]('b3121a');
+      par.scene.add(g);
+      enquadra(par, g);
+      carros.push(g);
+      par.renderer.render(par.scene, par.camera);
+    });
+
+    // números medidos na malha + a ficha, para a decisão não ser "achei bonito"
+    var med = A.medir ? A.medir(carros[0]) : null;
+    if (med && med.ficha) {
+      var f = med.ficha;
+      document.getElementById('med').innerHTML =
+        'perfil: comp ' + med.comprimento + ' m (ficha ' + f.comp + ') · alt ' + med.altura +
+        ' (ficha ' + f.alt + ') · larg ' + med.largura + ' (ficha ' + f.larg + ')<br>' +
+        'entre-eixos ' + med.entreEixos + ' (ficha ' + f.entreEixos + ') · pneu Ø ' +
+        med.diamPneuD + ' · aro ' + med.aro_pct + '%';
+    }
+    window.__compara = { carro: carro, med: med, pronto: true };
+  };
+  document.head.appendChild(script);
+})();
+</script>
+</body>
+</html>

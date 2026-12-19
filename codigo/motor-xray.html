@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X do motor</title>
+<style>
+  html,body{margin:0;background:#080a0d;overflow:hidden;color:#e8eef5;
+    font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+  #c{display:block;width:100vw;height:100vh}
+  .hud{position:fixed;left:0;right:0;bottom:0;display:flex;gap:18px;align-items:center;
+    padding:10px 14px;background:linear-gradient(180deg,rgba(8,10,13,0),rgba(8,10,13,.86) 45%);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a97a6}
+  .hud b{color:#f2f6fa;font-weight:600;letter-spacing:.06em}
+  .hud .amber{color:#e8b44a}
+  .hud button{margin-left:auto;background:#131920;color:#e8eef5;border:1px solid #27313c;
+    padding:8px 12px;border-radius:6px;font:inherit;font-size:11px;letter-spacing:.12em;cursor:pointer}
+  .hud button[aria-pressed="true"]{background:#e8b44a;color:#10151b;border-color:#e8b44a}
+  @media (max-width:640px){ .hud{gap:10px;font-size:9.5px;padding:8px 10px} .hud .hide-s{display:none} }
+</style></head>
+<body><canvas id="c"></canvas>
+<div class="hud">
+  <span>Arquitetura <b id="arq">—</b></span>
+  <span class="hide-s" id="med">—</span>
+  <span>Rotação <b id="rpm" class="amber">0</b> rpm</span>
+  <button id="bt" aria-pressed="true">Raio-x</button>
+</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/pecas/motores.js"></script>
+<script src="/motor-internos.js?v=11"></script>
+<script>
+var W = innerWidth, H = innerHeight;
+var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.62;
+if (THREE.sRGBEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
+
+// ---- ambiente: metal só parece metal com reflexo
+function ambiente() {
+  var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  var g = c.getContext('2d');
+  var grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, '#c9d6e4'); grd.addColorStop(0.46, '#7d8b99');
+  grd.addColorStop(0.54, '#39424c'); grd.addColorStop(1, '#0d1116');
+  g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+  function box(x, y, w, h, a) {
+    var rg = g.createRadialGradient(x, y, 2, x, y, Math.max(w, h));
+    rg.addColorStop(0, 'rgba(255,255,255,' + a + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(x - w, y - h, w * 2, h * 2);
+  }
+  box(250, 105, 220, 115, 1.0); box(780, 140, 200, 90, 0.75); box(512, 46, 320, 62, 0.6);
+  var t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; return t;
+}
+var pmrem = new THREE.PMREMGenerator(renderer); pmrem.compileEquirectangularShader();
+var env = pmrem.fromEquirectangular(ambiente()).texture;
+
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070a);
+scene.environment = env;
+scene.add(new THREE.HemisphereLight(0xc6d6e6, 0x070a0d, 0.10));
+var key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-0.9, 1.6, 1.15);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+key.shadow.camera.left = -0.7; key.shadow.camera.right = 0.7;
+key.shadow.camera.top = 0.7; key.shadow.camera.bottom = -0.7; key.shadow.bias = -0.0009;
+scene.add(key);
+var fill = new THREE.DirectionalLight(0xbfd4e8, 0.5); fill.position.set(1.6, 0.8, 0.6); scene.add(fill);
+var rim = new THREE.DirectionalLight(0x9dc4ff, 0.70); rim.position.set(0.2, 1.0, -1.7); scene.add(rim);
+var rim2 = new THREE.DirectionalLight(0xffcf9a, 0.45); rim2.position.set(-1.5, 0.35, -0.8); scene.add(rim2);
+var spot = new THREE.SpotLight(0xffffff, 0.9, 4, 0.55, 0.65, 1.2);
+spot.position.set(-0.45, 1.35, 0.95); spot.target.position.set(0, 0.05, 0);
+scene.add(spot); scene.add(spot.target);
+
+// piso: blob de sombra desenhado em canvas (sem depender de luz/env — antes pegava o céu e virava cinza claro)
+(function () {
+  var c = document.createElement('canvas'); c.width = c.height = 512;
+  var g = c.getContext('2d');
+  var rg = g.createRadialGradient(256, 256, 20, 256, 256, 250);
+  rg.addColorStop(0, 'rgba(0,0,0,0.80)'); rg.addColorStop(0.55, 'rgba(0,0,0,0.34)');
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 512, 512);
+  var tx = new THREE.CanvasTexture(c);
+  var m = new THREE.MeshBasicMaterial({map: tx, transparent: true, depthWrite: false, opacity: 0.9});
+  var piso = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.5), m);
+  piso.rotation.x = -Math.PI / 2; piso.position.set(0, -0.191, 0.02); piso.renderOrder = -3;
+  scene.add(piso);
+})();
+
+var camera = new THREE.PerspectiveCamera(34, W / H, 0.01, 40);
+var motor = null, internos = null, bloco = null, alvo = null, raio = 0.5;
+var xrayOn = true, rpm = 4300, theta = 0, ultimo = performance.now();
+
+// luz DENTRO da carcaça (só no raio-x): dá volume ao mecanismo sem lavar o vidro
+var luzInt = new THREE.PointLight(0x9fd2ff, 0, 1.0, 2);
+scene.add(luzInt);
+var luzQuente = new THREE.PointLight(0xffa860, 0, 1.1, 2); luzQuente.position.set(0.35, -0.12, 0.42);
+scene.add(luzQuente);
+var luzFria = new THREE.DirectionalLight(0x5a9cff, 0.9); luzFria.position.set(-0.7, -0.35, -1.1);
+scene.add(luzFria);
+
+// ---------------------------------------------------------------- motor INSTALADO
+var MCARRO = new URLSearchParams(location.search).get('m') || (function () {
+  try { var sv = JSON.parse(localStorage.getItem('arrancada.save.v3') || 'null'); return sv && sv.carro; } catch (e) { return null; }
+})() || 'audi_i5';
+var MF = (window.internosFicha && window.internosFicha(MCARRO)) || window.internosFicha('audi_i5');
+// o GLB do estúdio é o I5 da bancada: só serve para ELE. Para qualquer outro motor
+// o sólido é o bloco paramétrico — antes abria V8 e aparecia o I5 do estúdio.
+var usaGLB = (MF.layout === 'I' && MF.cyls === 5);
+
+// enquadra pela CAIXA projetada (esfera deixava o motor pequeno no celular)
+var CAIXA = null;
+function distanciaPara(dir) {
+  if (!CAIXA) return raio / Math.sin(camera.fov * Math.PI / 360) * 1.05;
+  var f = dir.clone().negate();
+  var right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
+  var up = new THREE.Vector3().crossVectors(right, f).normalize();
+  var tf = Math.tan(camera.fov * Math.PI / 360);
+  var th = tf * camera.aspect;
+  var mx = 0, my = 0, mz = 0, c = new THREE.Vector3();
+  for (var i = 0; i < 8; i++) {
+    c.set(i & 1 ? CAIXA.max.x : CAIXA.min.x, i & 2 ? CAIXA.max.y : CAIXA.min.y,
+          i & 4 ? CAIXA.max.z : CAIXA.min.z).sub(alvo);
+    mx = Math.max(mx, Math.abs(c.dot(right)));
+    my = Math.max(my, Math.abs(c.dot(up)));
+    mz = Math.max(mz, Math.abs(c.dot(dir)));
+  }
+  return Math.max(mx / th, my / tf) + mz;
+}
+function enquadra(dir) {
+  if (!alvo) return;
+  if (!dir) {                                   // retrato: vista mais de frente, senão o motor de 60 cm fica minúsculo
+    dir = new THREE.Vector3(camera.aspect < 0.95 ? 0.42 : 0.50,
+                            camera.aspect < 0.95 ? 0.50 : 0.52,
+                            camera.aspect < 0.95 ? 0.88 : 0.80).normalize();
+  }
+  var d = distanciaPara(dir) * 1.04;
+  camera.position.copy(alvo).add(dir.clone().normalize().multiplyScalar(d));
+  camera.lookAt(alvo); camera.updateProjectionMatrix();
+  return d;
+}
+
+// ---------------------------------------------------------------- RAIO-X
+// O raio-x é o PRÓPRIO bloco paramétrico trocando de roupa (vidro ↔ metal).
+// Antes era um segundo motor clonado com fresnel — e o clone era sempre o I5 do
+// estúdio, então num V8 a "carcaça fantasma" não era do motor na tela.
+function aplicarXray(on) {
+  xrayOn = !!on;
+  if (internos && internos.userData.setBloco) {
+    internos.userData.setBloco(usaGLB && !xrayOn ? 'off' : (xrayOn ? 'vidro' : 'metal'));
+  }
+  if (motor) motor.visible = !xrayOn;                       // só o I5 do estúdio tem GLB
+  luzInt.intensity = xrayOn ? 0.85 : 0;
+  document.getElementById('bt').setAttribute('aria-pressed', xrayOn ? 'true' : 'false');
+  window.__xrayOn = xrayOn;
+  return xrayOn;
+}
+
+function monta(motorGLB) {
+  var LT = { I: 'EM LINHA', V: 'V' + (MF.angV || 90) + '°', B: 'BOXER ' + MF.cyls,
+             R: 'WANKEL ' + MF.cyls + ' ROTORES', S: 'RADIAL ' + MF.cyls };
+  var eArq = document.getElementById('arq'), eMed = document.getElementById('med');
+  if (eArq) eArq.textContent = (LT[MF.layout] || MF.layout) + ' · ' + MF.cyls + 'cil';
+  if (eMed) eMed.innerHTML = 'Furo <b>' + MF.bore + ' mm</b> · Curso <b>' + MF.stroke + '</b>' +
+    (MF.layout === 'R' ? ' · Raio <b>' + MF.raio + '</b>' : '') +
+    ' · <span id="tris">—</span>';
+
+  if (motorGLB && usaGLB) {
+    motor = motorGLB;
+    // o .blend do estudio já tem internos ESTÁTICOS (objetos 'internos' e 'biela*'):
+    // eles brigam com os internos animados -> escondo os estáticos
+    motor.traverse(function (o) {
+      if (/^(internos|biela)/i.test(o.name)) o.visible = false;
+      if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+    });
+    scene.add(motor);
+  }
+
+  // op.bloco: o I5 sólido usa o GLB, então o bloco paramétrico dele começa desligado
+  document.title = 'Motor ' + (MF.nome || MCARRO) + ' em raio-X';
+  internos = window.construirInternos({ motor: MCARRO, bloco: usaGLB ? 'off' : 'metal' });
+  scene.add(internos);
+  bloco = internos.userData.bloco || null;
+
+  var bb = new THREE.Box3().setFromObject((usaGLB && motor) ? motor : internos);
+  CAIXA = bb.clone();
+  alvo = bb.getCenter(new THREE.Vector3());
+  raio = bb.getBoundingSphere(new THREE.Sphere()).radius;
+  var md = internos.userData.medidas || {};
+  var cy = (md.crankY || 0) / 1000 - alvo.y;              // virabrequim, relativo à caixa
+  luzInt.position.set(0, alvo.y + cy, 0);
+  window.__medidas = { tam: bb.getSize(new THREE.Vector3()).toArray().map(function (v) { return +v.toFixed(3); }),
+                       centro: alvo.toArray().map(function (v) { return +v.toFixed(3); }),
+                       raio: +raio.toFixed(3), usaGLB: usaGLB,
+                       malhas: md.malhas, triangulos: md.triangulos,
+                       crankY_mm: md.crankY };
+  var eTris = document.getElementById('tris');
+  if (eTris) eTris.textContent = (md.malhas || 0) + ' malhas · ' + (md.triangulos || 0).toLocaleString('pt-BR') + ' tris';
+
+  window.__gira = function (graus, r) { theta = graus * Math.PI / 180; if (r !== undefined) rpm = r;
+    internos.userData.setAngulo(theta, rpm); renderer.render(scene, camera); return graus; };
+  window.__setRpm = function (r) { rpm = r; return r; };
+  window.__xray = aplicarXray;
+  window.aplicarXray = aplicarXray;
+  window.__bloco = function (modo) {
+    if (!bloco) return 'sem bloco';
+    var m = internos.userData.setBloco(modo);
+    if (motor) motor.visible = (modo === 'metal' && usaGLB);
+    return m;
+  };
+  window.__vista = function (nome) {
+    var perto = camera.aspect < 0.95;
+    // A vista tem de vir da LATERAL do virabrequim, não de dentro dele: com -0.82 em
+    // X a câmera olhava pelo eixo, via a tampa do bloco e o V sumia (print de 21/11).
+    var V = { frente34: perto ? [0.42, 0.50, 0.88] : [0.50, 0.52, 0.80],
+              adm34: [0.62, 0.44, 0.74], esc34: [-0.52, 0.46, -0.72],
+              topo: [0.02, 1.0, 0.03], lado: [0.02, 0.16, 1.0] };
+    var d = new THREE.Vector3().fromArray(V[nome] || V.frente34).normalize();
+    var dist = distanciaPara(d) * 1.04;
+    camera.position.copy(alvo).add(d.multiplyScalar(dist)); camera.lookAt(alvo);
+    renderer.render(scene, camera); window.__ultimaVista = nome; return nome;
+  };
+  window.__estado = function () {
+    var p = internos.userData.pistoes.map(function (o) { return +(o.position.y * 1000).toFixed(2); });
+    var v = internos.userData.valvulas ? internos.userData.valvulas.slice(0, 5).map(function (o) { return +((236 - o.malha.position.y * 1000)).toFixed(2); }) : [];
+    return { theta: +(theta * 180 / Math.PI).toFixed(1), rpm: rpm, pistoes_mm: p, valvulas_mm: v,
+             xray: xrayOn, bloco: bloco ? bloco.userData.modo : 'off', luzInterna: luzInt.intensity,
+             visivel: { glb: !!(motor && motor.visible) },
+             medidas: internos.userData.medidas };
+  };
+  document.getElementById('bt').onclick = function () { aplicarXray(!xrayOn); };
+
+  enquadra();
+  aplicarXray(true);
+  window.__cena = scene; window.__camera = camera; window.__renderer = renderer; window.__pronto = true;
+}
+
+if (usaGLB) {
+  new THREE.GLTFLoader().load('/models/motor_estudio_i5.glb?v=7',
+    function (g) { monta(g.scene); },
+    undefined,
+    function (e) { console.error('GLB', e); window.__erroGLB = String(e); monta(null); });
+} else {
+  monta(null);                                   // motor montado em código: não espera GLB
+}
+
+addEventListener('resize', function () {
+  W = innerWidth; H = innerHeight; camera.aspect = W / H;
+  renderer.setSize(W, H);
+  if (window.__ultimaVista && window.__vista) window.__vista(window.__ultimaVista);
+  renderer.render(scene, camera);
+});
+
+(function laco(agora) {
+  var dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
+  if (internos && !window.__pausa) {
+    theta += (rpm / 60) * 2 * Math.PI * dt * (rpm > 0 ? 1 : 0);
+    if (theta > 4 * Math.PI * 1e6) theta -= 4 * Math.PI * 1e6;
+    internos.userData.setAngulo(theta, rpm);
+    var el = document.getElementById('rpm'); if (el) el.textContent = Math.round(rpm);
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(laco);
+})(performance.now());
+</script></body></html>

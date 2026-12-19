@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<script src="log.js"></script>
+<title>DRAG RACER V4 — THE NEXT GENERATION OF DRAG RACING</title>
+<style>
+/* FONTE DE CORRIDA (dono, 23/11: "essa fonte... entrega vibecoding e feito por IA").
+   O que estava no ar: a família 'Barlow Condensed' era ALIAS de Rajdhani-600.ttf — nenhum
+   arquivo Barlow era servido, e Rajdhani é condensada de painel técnico, não de corrida.
+   Os woff2 Barlow estavam no servidor o tempo todo. Agora: Barlow Condensed de verdade
+   (400/600/700) para texto e rótulo, e Saira Condensed (600/700) para chapa/numero/título,
+   que é a condensada de motorsport. Mono fica só em tempo/velocidade (dado), nunca em rótulo. */
+@font-face{font-family:'Barlow Condensed';src:url('/fonts/BarlowCondensed-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/fonts/BarlowCondensed-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('/fonts/BarlowCondensed-700.woff2') format('woff2');font-weight:700;font-display:swap}
+/* Saira Condensed declarada e fora: o woff2 servido (6,9 KB) nao decodifica no Safari —
+   document.fonts.check devolvia false e o texto caia no Arial. Uma familia so' decide melhor. */
+@font-face{font-family:'Rajdhani';src:url('/fonts/Rajdhani-700.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-var.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/fonts/RobotoMono-var.ttf') format('truetype');font-weight:100 700;font-display:swap}
+@font-face{font-family:'Roboto Mono';src:url('/fonts/RobotoMono-var.ttf') format('truetype');font-weight:100 700;font-display:swap}
+
+:root{
+  /* PALETA DE MARCA (direção de arte do dono, 16/11 — 08-DIRECAO-DE-ARTE-E-PIPELINE):
+     tinta #090B0F · tinta2 #171B22 · vermelho #C91F2C · prata #BFC4CB.
+     O off-white #E8E4DA fica no texto (contraste medido) e âmbar/verde seguem funcionais
+     (semáforo). Proibido neon/futurismo: nenhuma cor nova entra fora destes tokens. */
+  --tinta:#090B0F; --tinta2:#171B22; --tinta3:#151a20; --papel:#F1F2F4; --apagado:#BFC4CB;
+  --vermelho:#C91F2C; --prata:#BFC4CB; --aco:#242A33; --vermelho-fundo:#80121C;
+  --vermelho-acao:#C91F2C;
+  /* vermelho de AÇÃO: #C91F2C com texto #F1F2F4 mede 4,9:1 (AA). O vermelho é DESTAQUE,
+     não preenchimento — só o botão primário usa como fundo. */
+  --ambar:#D9A441; --verde:#45A875; --linha:#242A33;
+  /* LUZ — duas regras e só: 1) flutua (card sobre canvas), 2) texto sobre canvas.
+     Brilho (glow) NÃO é decoração: existe só nos estados da árvore (âmbar/verde/vermelho). */
+  --sombra-flutua:0 30px 80px rgba(0,0,0,.55);
+  --sombra-texto:0 2px 18px rgba(0,0,0,.7);
+  --luz-blur:14px;
+
+  /* MEDIDAS ESTRUTURAIS — em rem de propósito: o painel cresce junto com o texto
+     do usuário (16px = 1rem). Antes eram 32 números soltos espalhados nas regras. */
+  --larg-palco:73.75rem;      /* 1180 — coluna do conteúdo (garagem/exposição) */
+  --hud-painel:14rem;         /* 224 — altura do painel de baixo */
+  --hud-painel-cel:11.875rem; /* 190 — o mesmo painel no celular */
+  --relogio:11.25rem;         /* 180 — mostrador redondo do HUD */
+  --relogio-peq:8.875rem;     /* 142 — mostrador pequeno (troca/relógio) */
+  --relogio-cel:7rem;         /* 112 — mostrador no celular */
+  --leitura-larga:21.25rem;   /* 340 — coluna das leituras (shift lights/nitro) */
+  --leitura-cel:6.5rem;       /* 104 — a mesma coluna no celular */
+  --leds-largo:9.875rem;      /* 158 — régua de shift lights */
+  --rot-min:6.875rem;         /* 110 — rótulo do plano de câmbio */
+  --menu-largo:35rem;         /* 560 — bloco de entrada do menu */
+  --menu-texto:26.25rem;      /* 420 — medida de leitura do subtítulo */
+  --res-largo:38.75rem;       /* 620 — card de resultado */
+  --pausa-largo:27.5rem;      /* 440 — card de pausa */
+  --seg-largo:7.375rem;       /* 118 — segmento (SOM ALTO/MÉDIO/BAIXO) */
+  --dica-baixo:14.5rem;       /* 232 — dica acima do painel */
+  --ficha-min:20rem;          /* 320 — ficha do carro na garagem */
+  --ficha-max:32.5rem;        /* 520 — largura máxima do texto da garagem */
+  --card-carro:16.125rem;     /* 258 — card da grade da garagem */
+  --card-expo:11.875rem;      /* 190 — card da grade da exposição */
+  --expo-info-min:14.375rem;  /* 230 — ficha/exposição: mínimo */
+  --expo-info-max:18.75rem;   /* 300 — ficha: máximo */
+  --expo-anuncio:20.625rem;   /* 330 — coluna do anúncio */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--tinta);overflow:hidden;
+  font-family:'Barlow Condensed',Arial,sans-serif;color:var(--papel);
+  -webkit-tap-highlight-color:transparent;user-select:none}
+canvas#pista3d{position:fixed;inset:0;width:100%;height:100%;display:block;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+/* ORDEM DO DONO 17/11: segurar o dedo para acelerar não pode virar seleção de texto/lupa do iOS */
+html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#hud,#hud *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ===================== HUD ===================== */
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s}
+#hud.on{opacity:1}
+
+/* faixa de cima */
+.hud-topo{position:absolute;left:0;right:0;top:0;display:flex;align-items:flex-start;
+  justify-content:space-between;padding:16px 24px;gap:16px;
+  background:linear-gradient(180deg,rgba(11,14,18,.72),rgba(11,14,18,0))}
+.hud-tempo{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700;line-height:1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hud-un{font-size:14px;color:var(--apagado);margin-left:4px;font-family:'Barlow Condensed'}
+.hud-meio{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.hud-dist{font-size:19px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hud-reacao{font-size:12px;color:var(--apagado);letter-spacing:.08em;min-height:16px}
+.hud-esq{display:flex;align-items:baseline;flex:0 0 auto}
+.hud-dir{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.hud-plano{font-size:12px;letter-spacing:.16em;color:var(--apagado);text-transform:uppercase;
+  text-align:right;min-width:var(--rot-min);min-height:13px}
+
+/* pausa: botao visivel na tela — celular nao tem ESC */
+.hud-pausa{pointer-events:auto;width:40px;height:40px;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  background:rgba(8,10,13,.62);border:1px solid var(--linha);border-radius:8px;
+  transition:border-color .15s,background .15s}
+.hud-pausa i{display:block;width:3px;height:14px;background:var(--papel);border-radius:3px}
+.hud-pausa:hover{border-color:rgba(232,228,218,.42);background:rgba(232,228,218,.10)}
+
+/* arvore em eco */
+.arvore{position:absolute;left:50%;top:78px;transform:translateX(-50%) scale(.72);
+  display:flex;gap:24px;opacity:0;transition:opacity .2s,transform .25s}
+.arvore.ativa{opacity:1;transform:translateX(-50%) scale(1)}
+.arv-col{display:flex;flex-direction:column;gap:8px;padding:12px 8px;
+  background:rgba(8,10,13,.72);border:1px solid rgba(232,228,218,.08);border-radius:8px}
+.arv-luz{width:20px;height:20px;border-radius:50%;background:var(--tinta2);
+  border:1px solid rgba(232,228,218,.10)}
+/* brilho = estado, nao decoracao: uma regra, a cor vem do estado */
+.arv-luz.on{box-shadow:0 0 var(--luz-blur) var(--luz-cor,transparent)}
+.arv-luz.ambar.on{background:var(--ambar);--luz-cor:rgba(233,166,62,.85)}
+.arv-luz.verde.on{background:var(--verde);--luz-cor:rgba(63,164,106,.9)}
+.arv-luz.vermelho.on{background:var(--vermelho);--luz-cor:rgba(192,57,43,.9)}
+
+/* painel de baixo */
+.hud-base{position:absolute;left:0;right:0;bottom:0;height:min(30vh,var(--hud-painel));
+  display:flex;align-items:center;justify-content:space-between;
+  gap:clamp(8px,1.6vw,26px);padding:0 clamp(12px,2vw,28px);
+  background:linear-gradient(0deg,rgba(8,10,13,.96) 62%,rgba(8,10,13,.86));
+  border-top:1px solid var(--linha)}
+.hud-rel{position:relative;height:100%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hud-rel canvas{height:min(24vh,var(--relogio));width:auto;display:block}
+.hud-rel.pequeno canvas{height:min(19vh,var(--relogio-peq))}
+.hud-rot{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+  font-size:12px;letter-spacing:.2em;color:rgba(150,159,168,.95);white-space:nowrap}
+/* leitura digital de velocidade — so no celular (o mostrador nao cabe legivel) */
+.hud-velnum{display:none;flex-direction:column;align-items:center;justify-content:center;
+  flex:0 0 auto;gap:0;line-height:1}
+.hud-velnum b{font-family:'JetBrains Mono',monospace;font-size:clamp(22px,6.4vw,32px);
+  font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:center}
+.hud-velnum span{font-size:12px;letter-spacing:.16em;color:var(--apagado);text-transform:uppercase}
+.hud-cambio{position:relative;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.hud-cambio canvas{height:min(19vh,var(--relogio-peq));width:auto;display:block}
+.hud-marcha{font-family:'JetBrains Mono',monospace;font-size:clamp(30px,4.4vw,58px);font-weight:700;
+  min-width:1.1ch;text-align:center;line-height:.9;color:var(--papel)}
+.hud-marcha.corte{color:var(--vermelho)}
+/* LEITURAS — um instrumento, tres niveis (nao tres barras soltas):
+   1 shift lights (leitura de relance) · agua como status ambiente na mesma linha
+   2 nitro (barra alta: e' o recurso que o piloto administra)
+   3 acelerador (barra fina: espelho do comando) */
+.hud-leituras{flex:0 1 var(--leitura-larga);display:flex;flex-direction:column;gap:8px;min-width:0;
+  padding:8px 12px 8px 12px;border-left:1px solid rgba(232,228,218,.14)}
+.leit-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hud-leds{display:flex;gap:4px;align-items:center;flex:1;max-width:var(--leds-largo)}
+.hud-leds b{flex:1;height:6px;border-radius:3px;background:rgba(232,228,218,.10)}
+.leit-agua{display:flex;align-items:center;gap:4px;color:rgba(232,228,218,.62);
+  transition:color .2s;white-space:nowrap}
+.leit-agua .pt{width:5px;height:5px;border-radius:50%;background:currentColor}
+.leit-agua .tx{font-size:12px;letter-spacing:.14em}
+.leit-agua b{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.leit-agua.quente{color:var(--ambar)}
+.leit-agua.critico{color:var(--vermelho)}
+
+.leit-linha{display:flex;flex-direction:column;gap:4px}
+.leit-rot{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.leit-rot span{font-size:12px;letter-spacing:.16em;color:var(--apagado);text-transform:uppercase}
+.leit-rot b{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  color:rgba(232,228,218,.78);font-variant-numeric:tabular-nums}
+.hud-barra{position:relative;overflow:hidden;border-radius:3px;background:rgba(232,228,218,.08)}
+.leit-linha.nitro .hud-barra{height:18px}
+.leit-linha.acc .hud-barra{height:7px}
+.hud-barra i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--apagado);
+  transition:width .07s linear,background .18s}
+.leit-linha.nitro.ativo .leit-rot b{color:var(--vermelho)}
+.leit-linha.nitro.vazio .leit-rot b{color:var(--apagado)}
+
+/* mensagem central */
+.hud-msg{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) scale(.94);
+  font-size:clamp(22px,3.4vw,44px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  opacity:0;transition:opacity .18s,transform .18s;text-shadow:var(--sombra-texto)}
+.hud-msg.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hud-msg.aviso{color:var(--ambar)} .hud-msg.ruim{color:var(--vermelho)}
+.hud-msg.info{font-size:clamp(14px,1.8vw,22px);color:var(--apagado);letter-spacing:.14em}
+
+/* ===================== TELAS (menu · resultado · pausa) ===================== */
+/* As telas usam veu escuro, NAO backdrop-filter: desfoque em tela cheia sobre o canvas
+   WebGL custa caro (e no celular derruba o quadro). O veu ja resolve a leitura. */
+.tela{position:fixed;inset:0;display:none;z-index:30;
+  background:radial-gradient(120% 90% at 20% 8%,rgba(11,14,18,.94),rgba(6,8,11,.985))}
+.tela.on{display:flex;animation:veu-entra .18s ease-out}
+/* ===================== MOTION (uma entrada por PAPEL) =====================
+   Antes: todo bloco entrava com o mesmo fade. Agora cada peca entra de onde ela
+   VEM: o veu escurece, o menu desliza da borda onde esta ancorado (esquerda), o
+   resultado sobe (card que fecha a corrida), a pausa desce (card que interrompe),
+   a grade da garagem sobe, o HUD entra pelas bordas (topo de cima, painel de
+   baixo). Tudo <= .28s: leitura nao espera animacao. */
+@keyframes veu-entra{from{opacity:0}to{opacity:1}}
+#menu.on .menu-in{animation:menu-entra .26s cubic-bezier(.22,.61,.36,1)}
+@keyframes menu-entra{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+#res.on .res-card{animation:res-entra .26s cubic-bezier(.22,.61,.36,1)}
+@keyframes res-entra{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#pausa.on .pausa-card{animation:pausa-entra .22s ease-out}
+@keyframes pausa-entra{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#garagem.on .gar-grade{animation:gar-entra .22s ease-out}
+@keyframes gar-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#hud.on .hud-topo{animation:hud-topo-entra .26s ease-out}
+@keyframes hud-topo-entra{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#hud.on .hud-base{animation:hud-base-entra .28s ease-out}
+@keyframes hud-base-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* quem pediu menos movimento recebe o estado final, sem coreografia */
+@media (prefers-reduced-motion:reduce){
+  .tela.on,#menu.on .menu-in,#res.on .res-card,#pausa.on .pausa-card,
+  #garagem.on .gar-grade,#hud.on .hud-topo,#hud.on .hud-base{animation:none}
+}
+
+.bt{font-family:inherit;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  font-size:12px;min-height:46px;padding:12px 24px;cursor:pointer;border-radius:3px;
+  border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .08s}
+.bt:active{transform:translateY(1px)}
+.bt:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+/* FOCO DE TECLADO em TODO alvo (medido 16/11: só o .bt tinha anel — cards da
+   garagem, DISTÂNCIA, pausa, segmentos de config e botões do resultado não tinham
+   nenhuma indicação ao tabular). Anel âmbar de 2 px com 2 px de folga. */
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--ambar);outline-offset:2px}
+
+/* ESTADO DISCRETO — falha de som e falta de conexão. Linha curta no canto, nunca
+   banner central (decisão do Designer de Som: nada tapa o carro). Fica FORA do
+   #hud para aparecer também na garagem, onde o #hud está apagado. */
+#arrancada-status{position:fixed;left:24px;top:104px;z-index:36;display:none;
+  align-items:center;gap:8px;max-width:min(60vw,420px);padding:6px 10px;border-radius:3px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;
+  color:rgba(232,228,218,.82);background:rgba(8,10,13,.82);
+  border:1px solid rgba(232,228,218,.16);pointer-events:none}
+#arrancada-status.on{display:flex}
+#arrancada-status::before{content:'';flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+  background:var(--ambar)}
+#arrancada-status.alerta::before{background:var(--vermelho)}
+@media (max-width:47.5em){#arrancada-status{left:12px;top:62px;max-width:calc(100vw - 24px)}}
+.bt-p{background:var(--vermelho-acao);color:var(--papel)}
+.bt-p:hover{filter:brightness(.86)}
+.bt-g{background:transparent;color:var(--papel);border-color:var(--linha)}
+.bt-g:hover{background:rgba(232,228,218,.09);border-color:rgba(232,228,218,.34)}
+
+/* ---- menu inicial */
+/* o menu e' a porta de entrada: nada da garagem pode vazar por tras dele */
+body.menu-on #garagem{display:none}
+#menu{z-index:34;align-items:flex-end;
+  background:linear-gradient(90deg,rgba(6,8,11,.97) 0%,rgba(6,8,11,.90) 40%,
+             rgba(6,8,11,.58) 76%,rgba(6,8,11,.46) 100%)}
+/* o 3D atras e' textura, nao cena: veu vertical para a cena nao competir com o titulo */
+#menu::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,11,.80) 0%,rgba(6,8,11,.34) 38%,
+             rgba(6,8,11,.10) 60%,rgba(6,8,11,.62) 100%)}
+#menu .menu-in{position:relative;z-index:1}
+.menu-in{width:min(var(--menu-largo),86vw);padding:0 clamp(20px,6vw,84px) clamp(30px,10vh,var(--leitura-cel))}
+.menu-olho{font-size:12px;letter-spacing:.30em;color:var(--apagado);text-transform:uppercase;
+  margin-bottom:16px}
+.menu-t{margin:0;font-size:clamp(3.25rem,9vw,var(--leitura-cel));font-weight:700;letter-spacing:.03em;line-height:.86}
+.menu-regua{width:64px;height:2px;background:var(--vermelho);margin:16px 0 16px}
+.menu-s{margin:0;max-width:var(--menu-texto);font-size:14px;line-height:1.42;color:rgba(232,228,218,.62)}
+.menu-bt{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 16px}
+.menu-bt .bt{min-width:var(--relogio)}
+.menu-pe{font-size:12px;letter-spacing:.13em;color:rgba(150,159,168,.95);text-transform:uppercase}
+
+/* TELA DE CARREGAMENTO (17/11): véu cheio enquanto as carrocerias montam.
+   Antes o jogo abria com a pista vazia e nenhum aviso — parecia travado. */
+#carregando{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:14px;background:radial-gradient(120% 90% at 50% 40%,#10141a 0%,#090B0F 70%);
+  transition:opacity .24s ease;pointer-events:all}
+#carregando .cg-t{font-size:13px;letter-spacing:.42em;color:#BFC4CB;font-weight:600}
+#carregando .cg-s{font-size:12px;letter-spacing:.16em;color:rgba(191,196,203,.6);text-transform:uppercase}
+#carregando .cg-b{width:min(320px,64vw);height:2px;background:rgba(191,196,203,.18);overflow:hidden}
+#carregando .cg-b i{display:block;height:100%;width:38%;background:#C91F2C;
+  animation:cg-corre 1.05s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes cg-corre{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+/* ENTRADA ESCALONADA do resultado (GPT 17/11): VITÓRIA → tempo → rival/dados → botões,
+   cada um com fade+subida de 12–20 px, sem card. */
+@keyframes res-sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.res-ver{animation:res-sobe 280ms ease-out 200ms both}
+.res-duelo{animation:res-sobe 280ms ease-out 600ms both}
+.res-linhas{animation:res-sobe 260ms ease-out 1000ms both}
+.res-bt{animation:res-sobe 240ms ease-out 1200ms both}
+/* ---- resultado — SEM CAIXA (direção do GPT 17/11): texto solto sobre a cena, à esquerda.
+   O card cinza com borda e sombra de flutuação era o que fazia parecer formulário. */
+#res{align-items:flex-end;justify-content:flex-start;z-index:31;
+  background:linear-gradient(90deg,rgba(6,8,11,.92) 0%,rgba(6,8,11,.72) 38%,rgba(6,8,11,0) 68%),
+             linear-gradient(0deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,0) 45%)}
+.res-card{width:min(560px,88vw);max-height:92vh;overflow-y:auto;padding:0;
+  margin:0 0 7vh clamp(20px,6vw,88px);
+  background:transparent;border:0;border-radius:0;box-shadow:none}
+.res-card>*{text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.res-olho{font-size:12px;letter-spacing:.26em;color:var(--apagado);text-transform:uppercase}
+.res-olho b{font-family:'JetBrains Mono',monospace;color:rgba(232,228,218,.8)}
+.res-ver{font-size:clamp(38px,7vw,72px);font-weight:700;letter-spacing:.03em;line-height:.92;
+  margin:8px 0 24px}
+.res-ver.venceu{color:var(--papel)}
+.res-ver.perdeu{color:var(--vermelho)}
+.res-ver.empate{color:var(--ambar)}
+.res-ver.espera{color:var(--apagado);font-size:clamp(24px,4.2vw,38px);letter-spacing:.16em}
+.res-duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;
+  padding:16px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.res-lado{display:flex;flex-direction:column;gap:4px}
+.res-lado i{font-style:normal;font-size:12px;letter-spacing:.22em;color:var(--apagado)}
+.res-lado b{font-family:'JetBrains Mono',monospace;font-size:clamp(26px,5vw,42px);font-weight:700;
+  line-height:1.05;font-variant-numeric:tabular-nums}
+.res-lado u{text-decoration:none;font-size:12px;letter-spacing:.2em;color:rgba(150,159,168,.95)}
+.res-lado.rival{align-items:flex-end;text-align:right}
+.res-lado.rival b{color:rgba(232,228,218,.52);font-size:clamp(20px,3.6vw,30px)}
+.res-vs{font-size:12px;letter-spacing:.2em;color:rgba(150,159,168,.95);padding-bottom:16px}
+.res-linhas{display:flex;flex-direction:column;gap:8px;padding:16px 0 4px}
+.res-linhas div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.res-linhas span{font-size:12px;letter-spacing:.16em;color:var(--apagado);text-transform:uppercase}
+.res-linhas b{font-family:'JetBrains Mono',monospace;font-size:14px;font-variant-numeric:tabular-nums}
+.res-bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.res-bt .bt{flex:1 1 var(--relogio)}
+.res-pe{margin-top:12px;font-size:12px;letter-spacing:.12em;
+  color:rgba(150,159,168,.95);text-align:center}
+
+/* ---- pausa / configuracoes */
+#pausa{z-index:45;align-items:center;justify-content:center}
+.pausa-card{width:min(var(--pausa-largo),92vw);max-height:92vh;overflow-y:auto;padding:24px;
+  background:rgba(9,11,15,.96);border:1px solid var(--linha);border-radius:8px;
+  box-shadow:var(--sombra-flutua)}
+.pausa-olho{font-size:12px;letter-spacing:.28em;color:var(--apagado);text-transform:uppercase}
+.pausa-t{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:.06em;line-height:.95;
+  margin:8px 0 24px}
+#pausa-ac{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.cfg{border-top:1px solid var(--linha);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.cfg-l{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cfg-l>span{font-size:12px;letter-spacing:.2em;color:var(--apagado);text-transform:uppercase}
+.seg{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;cursor:pointer;
+  min-width:var(--seg-largo);min-height:34px;padding:8px 12px;border-radius:3px;
+  background:transparent;color:var(--apagado);border:1px solid var(--linha)}
+.seg.on{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.segg{display:flex;gap:4px}
+.segg button{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;cursor:pointer;
+  min-height:34px;padding:8px 12px;border-radius:3px;background:transparent;color:var(--apagado);
+  border:1px solid var(--linha);transition:background .15s,color .15s,border-color .15s}
+.segg button.on{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+.pausa-pe{margin-top:16px;font-size:12px;letter-spacing:.12em;
+  color:rgba(150,159,168,.95);text-align:center}
+
+/* botao MENU na garagem — a garagem era a unica tela sem saida propria */
+#bt-menu{display:none;position:fixed;right:16px;bottom:16px;z-index:21;
+  font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.18em;cursor:pointer;
+  min-height:38px;padding:0 16px;border-radius:3px;background:rgba(8,10,13,.82);
+  color:rgba(232,228,218,.72);border:1px solid var(--linha)}
+#bt-menu:hover{background:rgba(232,228,218,.12);color:var(--papel)}
+body.garagem-on #bt-menu{display:block}
+body.menu-on #bt-menu{display:none}
+body.jogo-pausado .hud-pausa{border-color:var(--ambar)}
+
+.hud-dica{position:absolute;left:50%;bottom:min(31vh,var(--dica-baixo));transform:translateX(-50%);
+  font-size:12px;letter-spacing:.14em;color:rgba(150,159,168,.95);white-space:nowrap;
+  text-transform:uppercase}
+
+/* ===================== GARAGEM ===================== */
+/* O CARRO NA GARAGEM (ordem do dono 16/11): o fundo deixa de ser opaco (0,92) para o
+   palco 3D aparecer atrás, e entra o painel de preview 16:9 do carro selecionado. */
+#garagem{position:fixed;inset:0;background:rgba(9,11,15,.92);overflow-y:auto;display:none;
+  padding:clamp(18px,4vw,54px) clamp(14px,4vw,54px) 96px;z-index:20}
+#garagem.on{display:block}
+.gar-topo{max-width:var(--larg-palco);margin:0 auto 24px;display:flex;flex-wrap:wrap;
+  align-items:flex-end;gap:8px 24px;border-bottom:1px solid var(--linha);padding-bottom:16px}
+.gar-topo h1{margin:0;font-size:clamp(34px,6vw,64px);letter-spacing:.02em;line-height:.92;font-weight:700}
+.gar-sub{margin:0;flex:1 1 var(--ficha-min);font-size:14px;color:var(--apagado);letter-spacing:.03em;max-width:var(--ficha-max)}
+
+/* ---- PAINEL DO CARRO NA GARAGEM (preview 16:9) ---------------------------- */
+#gar-preview{position:fixed;right:24px;top:92px;width:min(520px,38vw);z-index:22;
+  background:var(--tinta2);border:1px solid var(--linha);border-radius:8px;overflow:hidden;
+  box-shadow:var(--sombra-flutua)}
+#gar-preview .gp-foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#gar-preview .gp-pe{padding:12px 14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#gar-preview .gp-nome{font-size:18px;letter-spacing:.02em;color:var(--papel)}
+#gar-preview .gp-ficha{font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--apagado)}
+#gar-preview .gp-palco{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer;min-height:44px;padding:10px 14px;border-radius:3px;
+  background:var(--vermelho-acao);color:var(--papel);border:0;margin-top:2px}
+#gar-preview .gp-palco:hover{filter:brightness(.9)}
+#gar-preview .gp-palco:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+body.gar-preview #garagem .gar-grade{margin-right:min(560px,40vw)}
+@media (max-width:64em){
+  #gar-preview{position:static;width:auto;max-width:var(--larg-palco);margin:0 auto 16px}
+  body.gar-preview #garagem .gar-grade{margin-right:0}
+}
+/* arte nova (lote1): garagem de dia por baixo do painel translucido */
+#garagem{background-image:linear-gradient(180deg,rgba(9,11,15,.86),rgba(9,11,15,.95)),url('/arte/lote/lote1/env-001-garagem-dia.webp');background-size:cover;background-position:center;background-attachment:fixed}
+.gar-filtro{display:flex;gap:12px;align-items:center}
+.gar-chip{font-size:12px;letter-spacing:.14em;color:var(--apagado);border:1px solid var(--linha);
+  padding:4px 12px;border-radius:99px}
+.gar-dist{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.12em;cursor:pointer;
+  background:rgba(232,228,218,.07);color:var(--papel);border:1px solid var(--linha);
+  padding:8px 12px;border-radius:3px}
+.gar-dist:hover{background:rgba(232,228,218,.14)}
+.gar-grade{max-width:var(--larg-palco);margin:0 auto;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(var(--card-carro),1fr))}
+.gar-card{font-family:inherit;color:inherit;text-align:left;cursor:pointer;
+  background:var(--tinta2);border:1px solid var(--linha);border-radius:8px;padding:12px 16px;
+  transition:border-color .15s,background .15s,transform .12s}
+.gar-card:hover{border-color:rgba(232,228,218,.38);background:var(--tinta3);transform:translateY(-2px)}
+.gc-hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.gc-badge{font-size:12px;letter-spacing:.1em;padding:4px;border-radius:3px;
+  background:rgba(232,228,218,.1);color:var(--apagado)}
+.gc-nome{font-size:16px;font-weight:600;letter-spacing:.02em;line-height:1.1}
+.gc-num{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:8px}
+.gc-num b{display:block;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700}
+.gc-num span{display:block;font-size:12px;letter-spacing:.1em;color:var(--apagado);text-transform:uppercase}
+.gc-ft{font-size:12px;letter-spacing:.08em;color:var(--apagado);
+  border-top:1px solid var(--linha);padding-top:8px}
+
+/* ---- ESCOPO "UM CARRO SÓ" (ordem do dono, 16/11) — os 7 de vitrine --------
+   O jogo marca cada card de vitrine com aria-disabled="true" e escreve no rodapé
+   "INDISPONÍVEL". Era pintado com opacidade 0,40 no CARTÃO INTEIRO.
+   MEDIDO (16/11, teste_garagem_1carro): opacidade 0,40 → ficha e selo ilegíveis
+   (G7 FAIL, mínimo pedido 0,55). Aqui o cartão fica inteiro e o estado é dito por
+   BORDA TRACEJADA + SELO "SEM CARRO", sem preço e sem promessa de desbloqueio. */
+#garagem .gar-card[aria-disabled="true"]{position:relative;opacity:1 !important;
+  cursor:default;border-style:dashed;border-color:rgba(232,228,218,.16);
+  background:transparent}
+#garagem .gar-card[aria-disabled="true"]:hover{transform:none;background:transparent;
+  border-color:rgba(232,228,218,.16)}
+#garagem .gar-card[aria-disabled="true"] .gc-nome{color:rgba(232,228,218,.74)}
+#garagem .gar-card[aria-disabled="true"] .gc-num b{color:rgba(232,228,218,.6)}
+#garagem .gar-card[aria-disabled="true"] .gc-ft{color:rgba(232,228,218,.6) !important}
+#garagem .gar-card[aria-disabled="true"] .gc-hd{padding-right:70px}
+#garagem .gar-card[aria-disabled="true"] .gc-hd>span:last-child{display:none}
+#garagem .gar-card[aria-disabled="true"]::after{content:'SEM CARRO';position:absolute;
+  top:13px;right:13px;font-size:12px;letter-spacing:.14em;line-height:1;padding:4px 6px;
+  border-radius:2px;border:1px solid rgba(232,228,218,.24);
+  color:rgba(232,228,218,.7);background:rgba(232,228,218,.05)}
+
+#garagem .gar-card[aria-disabled="true"] .gc-ft:last-of-type{display:none}
+
+/* ===================== boot ===================== */
+#carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#0b0e12;z-index:60;transition:opacity .4s}
+#carregando.some{opacity:0;pointer-events:none}
+.boot-in{text-align:center}
+.boot-t{font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:.04em}
+.boot-s{margin-top:8px;font-size:12px;letter-spacing:.2em;color:var(--apagado);text-transform:uppercase}
+.boot-err{margin-top:16px;font-size:12px;color:var(--vermelho);max-width:70vw}
+
+/* ===================== EXPOSIÇÃO (Car Show + slot patrocinado) ===================== */
+#expo{position:fixed;inset:0;z-index:25;display:none;pointer-events:none;
+  padding:clamp(14px,3vw,40px);flex-direction:column;justify-content:space-between}
+#expo.on{display:flex}
+/* véu: o carro tem que aparecer no meio do quadro e o texto tem que ler em cima do palco */
+#expo::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,8,11,.80) 0%,rgba(6,8,11,.10) 24%,
+             rgba(6,8,11,0) 46%,rgba(6,8,11,.55) 66%,rgba(6,8,11,.93) 88%)}
+#expo>*{position:relative;z-index:1}
+#expo.aviso .ex-topo{animation:expisca .18s 4}
+@keyframes expisca{50%{opacity:.35}}
+.ex-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:auto}
+.ex-topo h2{margin:0;font-size:clamp(26px,4.4vw,52px);font-weight:700;letter-spacing:.03em;line-height:.9}
+.ex-saldo{text-align:right}
+.ex-saldo span{display:block;font-size:12px;letter-spacing:.2em;color:var(--apagado)}
+.ex-saldo b{font-family:'JetBrains Mono',monospace;font-size:19px}
+.ex-grade{pointer-events:auto;display:grid;gap:8px;margin-top:auto;
+  grid-template-columns:repeat(auto-fit,minmax(var(--card-expo),1fr));max-width:var(--larg-palco);width:100%;align-self:center;margin-bottom:8px}
+.ex-card{font-family:inherit;color:inherit;text-align:left;cursor:pointer;
+  background:rgba(10,13,17,.88);border:1px solid var(--linha);border-radius:8px;
+  padding:12px;backdrop-filter:blur(4px);transition:border-color .15s,transform .12s}
+.ex-card:hover:not(:disabled){border-color:rgba(232,228,218,.42);transform:translateY(-2px)}
+.ex-card.destaque{border-color:rgba(192,57,43,.55)}
+.ex-card.travado{opacity:.42;cursor:not-allowed}
+.ec-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.ec-nome{font-size:14px;font-weight:600;letter-spacing:.02em}
+.ec-custo{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ambar)}
+.ec-nota{font-size:12px;color:var(--apagado);line-height:1.25;margin-bottom:8px;min-height:26px}
+.ec-num{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:1px solid var(--linha);padding-top:8px}
+.ec-num b{display:block;font-family:'JetBrains Mono',monospace;font-size:14px}
+.ec-num span{display:block;font-size:12px;letter-spacing:.1em;color:var(--apagado);text-transform:uppercase}
+.ex-dentro{display:none;grid-template-columns:minmax(var(--expo-info-min),var(--expo-info-max)) minmax(var(--expo-info-min),var(--expo-anuncio));
+  gap:16px;justify-content:space-between;align-items:flex-end;pointer-events:auto}
+.ex-dentro.on{display:grid}
+.ex-info,.ex-ad{background:rgba(9,11,15,.90);border:1px solid var(--linha);border-radius:8px;
+  padding:12px 16px;backdrop-filter:blur(6px)}
+.ex-secao{font-size:19px;font-weight:700;letter-spacing:.03em;margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--linha)}
+.ex-linhas{display:flex;flex-direction:column;gap:4px}
+.ex-linhas div{display:flex;justify-content:space-between;align-items:baseline}
+.ex-linhas span{font-size:12px;letter-spacing:.16em;color:var(--apagado)}
+.ex-linhas b{font-family:'JetBrains Mono',monospace;font-size:16px}
+.ex-barra{height:4px;background:rgba(232,228,218,.10);border-radius:3px;margin:12px 0;overflow:hidden}
+.ex-barra i{display:block;height:100%;width:0;background:var(--vermelho);transition:width .2s linear}
+.ex-sair{width:100%;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;
+  padding:8px;cursor:pointer;background:rgba(232,228,218,.10);color:var(--papel);
+  border:1px solid var(--linha);border-radius:3px}
+.ex-sair:hover{background:rgba(232,228,218,.18)}
+.ex-ad-tag{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;
+  color:var(--apagado);margin-bottom:8px}
+.ex-ad-tag span{color:var(--ambar);font-family:'JetBrains Mono',monospace}
+.ex-ad-caixa{aspect-ratio:16/9;background:var(--tinta);border:1px solid var(--linha);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.ad-play{width:100%;padding:12px;text-align:center}
+.ad-tit{font-size:12px;letter-spacing:.18em;color:var(--apagado);margin-bottom:12px}
+.ad-barra{height:3px;background:rgba(232,228,218,.12);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.ad-barra i{display:block;height:100%;background:var(--papel)}
+.ad-t{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--apagado)}
+.ad-fim{font-size:12px;letter-spacing:.18em;color:var(--verde)}
+.ad-video{width:100%;height:100%;object-fit:cover}
+.ex-ad-btn{width:100%;margin-top:8px;font-family:inherit;font-size:12px;font-weight:600;
+  letter-spacing:.12em;padding:8px;cursor:pointer;background:var(--vermelho);color:var(--papel);
+  border:0;border-radius:3px}
+.ex-ad-btn:disabled{background:rgba(232,228,218,.10);color:var(--apagado);cursor:default}
+.ex-dica{font-size:12px;letter-spacing:.12em;color:rgba(150,159,168,.95);text-transform:uppercase}
+
+@media (max-width:47.5em){
+  .ex-dentro.on{grid-template-columns:1fr}
+  .ex-ad{display:none}
+  .ex-grade{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:47.5em){
+  .hud-base{height:min(26vh,var(--hud-painel-cel));gap:4px;padding:0 8px}
+  .hud-rel canvas{height:min(15vh,var(--relogio-cel))}
+  /* no celular a velocidade vira numero: mostrador pequeno nao se le */
+  .hud-rel.pequeno{display:none}
+  .hud-velnum{display:flex}
+  /* o desenho do H ocupa largura demais; a marcha continua no numero grande */
+  .hud-cambio canvas{display:none}
+  .hud-marcha{font-size:clamp(26px,8vw,40px)}
+  .hud-plano{display:none}
+  .hud-leituras{flex:0 1 var(--leitura-cel);max-width:var(--leitura-cel);gap:4px;padding:8px 4px 8px 8px}
+  .leit-rot span{font-size:12px;letter-spacing:.08em}
+  .leit-rot b{font-size:12px}
+  .leit-linha.nitro .hud-barra{height:12px}
+  .leit-linha.acc .hud-barra{height:5px}
+  .leit-agua .tx{display:none}
+  .hud-leds b{height:4px}
+  .hud-tempo{font-size:26px}
+  .hud-dica{display:none}
+  .arvore{top:58px;transform:translateX(-50%) scale(.6)}
+  .arvore.ativa{transform:translateX(-50%) scale(.78)}
+}
+
+/* telas no celular: uma coluna, botao de largura inteira, alvo de dedo */
+@media (max-width:35em){
+  #menu{align-items:center;
+    background:linear-gradient(180deg,rgba(6,8,11,.93),rgba(6,8,11,.90))}
+  .menu-in{width:100%;padding:0 24px clamp(26px,7vh,54px)}
+  .menu-bt{flex-direction:column;margin:24px 0 16px}
+  .menu-bt .bt{width:100%}
+  .menu-pe{letter-spacing:.08em;line-height:1.5}
+  .res-card{padding:16px}
+  .res-bt{flex-direction:column}
+  .res-bt .bt{flex:1 1 auto;width:100%}
+  .pausa-card{padding:16px}
+  .cfg-l{flex-direction:column;align-items:stretch;gap:8px}
+  .seg{width:100%}
+  .segg{display:grid;grid-template-columns:repeat(3,1fr)}
+  .segg button{width:100%}
+  #bt-menu{right:12px;bottom:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="pista3d"></canvas>
+
+<div id="hud"></div>
+
+<div id="garagem"></div>
+
+<div id="carregando">
+  <div class="boot-in">
+    <div class="boot-t">DRAG RACER V4</div>
+    <div class="boot-s">medindo as curvas dos motores…</div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<script src="carrega-jogo.js?v=31"></script>
+<script src="inicio-boot.js?v=6"></script>
+<script src="hub.js?v=8"></script>
+<script src="garagem-dom.js?v=3"></script>
+
+<script src="garagem-preview.js?v=2"></script>
+
+<!-- MODO MOTO (Hayabusa) — moto.js monta moto/transito/HUD; moto-v4.js e o runner do v4 -->
+<script src="hdr-env.js?v=1"></script>
+<script src="moto.js?v=73"></script>
+<!-- moto-fisica.js NUNCA era carregado (22/11): window.MOTO_FIS ficava undefined e o modo
+     moto rodava no modelo velho de moto-v4/moto.js — sem embreagem de capacidade, sem
+     suspensão sF/sT, sem pitch de física e sem 'quedou'. Era por isso que o HUD travava em
+     "MARCHA 1 · 1150 RPM" e a moto deitava sem inércia. Esta é a linha que liga o módulo. -->
+<script src="moto-fisica.js?v=23"></script>
+<script src="velocidade.js?v=5"></script>
+<script src="moto-v4.js?v=87"></script>
+<script src="moto-briga.js?v=7"></script>
+<script src="moto-online.js?v=6"></script>
+<script src="melhorias.js?v=4"></script>
+</body>
+</html>

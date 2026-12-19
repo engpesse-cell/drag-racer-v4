@@ -1,0 +1,28 @@
+{
+ "_leia": "Miniatura de cada card da garagem. Gerado por medição do disco (21/11): mini/<id>.png (foto do modelo 3D do jogo) > img/mini/carro_<id>.png (render do carro) > img/mini/motor_<id>.webp (foto do motor). Sem entrada = card sem imagem, e sem 404.",
+ "total": 22,
+ "mapa": {
+  "corsa16": "vitrine-2026/corsa16/thumb.webp",
+  "civic": "vitrine-2026/civic/thumb.webp",
+  "ej25": "mini/ej25.png",
+  "vr6": "vitrine-2026/vr6/thumb.webp",
+  "kohler": "img/mini/motor_kohler.webp",
+  "opala": "vitrine-2026/opala/thumb.webp",
+  "trx": "img/mini/motor_trx.webp",
+  "shovel": "img/mini/motor_shovel.webp",
+  "busa": "img/mini/carro_busa.png",
+  "bmw": "mini/bmw.png",
+  "audi": "mini/audi.png",
+  "c10": "img/mini/motor_c10.webp",
+  "ls": "mini/ls.png",
+  "2jz": "mini/2jz.png",
+  "ej22b": "mini/ej22b.png",
+  "radial5": "img/mini/motor_radial5.webp",
+  "radial9": "img/mini/motor_radial9.webp",
+  "ferrari": "vitrine-2026/ferrari/thumb.webp",
+  "lfa": "vitrine-2026/lfa/thumb.webp",
+  "merlin": "img/mini/motor_merlin.webp",
+  "f1": "img/mini/motor_f1.webp",
+  "corvette": "vitrine-2026/z06/thumb.webp"
+ }
+}

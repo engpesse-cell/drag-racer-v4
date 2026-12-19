@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+canvas{display:block}
+</style></head>
+<body>
+<script src="/three.min.js"></script>
+<script src="/GLTFLoader.js"></script>
+<script>
+
+const W = 1536, H = 768;
+const cena = new THREE.Scene();
+cena.background = null;
+
+const cam = new THREE.PerspectiveCamera(32, W/H, 0.1, 200);
+
+// luz de estúdio: softbox de cima, preenchimento lateral, recorte traseiro
+const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(4, 7, 5);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+key.shadow.bias = -0.0005; key.shadow.radius = 4;
+const fill = new THREE.DirectionalLight(0xa9c4ff, 1.1); fill.position.set(-6, 3, 4);
+const rim  = new THREE.DirectionalLight(0xffd9a8, 1.4); rim.position.set(-3, 4, -6);
+cena.add(key, fill, rim, new THREE.AmbientLight(0xffffff, 0.18));
+const pisoSombra = new THREE.Mesh(new THREE.PlaneGeometry(30,30),
+  new THREE.ShadowMaterial({ opacity: 0.35 }));
+pisoSombra.rotation.x = -Math.PI/2; pisoSombra.receiveShadow = true; cena.add(pisoSombra);
+// sem piso: o carro entra recortado e o palco do jogo dá o fundo
+
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0x14181e, roughness: 0.5, metalness: 0.1 }));
+
+
+let renderer;
+const envScene = new THREE.Scene();
+const soft = (w,h,x,y,z,intens,cor) => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({ color: cor, side: THREE.DoubleSide }));
+  m.material.color.multiplyScalar(intens); m.position.set(x,y,z); m.lookAt(0,0,0); envScene.add(m);
+};
+soft(6,3,0,6,0,3.2,0xffffff);      // teto
+soft(4,2,-6,2,2,2.2,0xbfd4ff);     // lateral frio
+soft(4,2,6,2,-2,1.6,0xffd2a8);     // lateral quente
+soft(8,1,0,0.2,-8,1.2,0x8899aa);   // horizonte
+renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+const pmrem = new THREE.PMREMGenerator(renderer); pmrem.compileEquirectangularShader();
+const envRT = pmrem.fromScene(envScene, 0.04);
+cena.environment = envRT.texture;
+
+new THREE.GLTFLoader().load('/corsa-hd-simples.glb', g => {
+  const carro = g.scene;
+  // orienta: eixo mais longo do bbox bruto vira X (comprimento)
+  let bb = new THREE.Box3().setFromObject(carro);
+  let tam = bb.getSize(new THREE.Vector3());
+  if (tam.y >= tam.x && tam.y >= tam.z) carro.rotation.x = -Math.PI/2;      // modelo em Z-up
+  else if (tam.z > tam.x) carro.rotation.y = Math.PI/2;                      // comprimento em Z
+  carro.updateMatrixWorld(true);
+  bb = new THREE.Box3().setFromObject(carro); tam = bb.getSize(new THREE.Vector3());
+  const escala = 3.73 / Math.max(tam.x, tam.z);
+  carro.scale.setScalar(escala);
+  carro.updateMatrixWorld(true);
+  bb = new THREE.Box3().setFromObject(carro); tam = bb.getSize(new THREE.Vector3());
+  const centro = bb.getCenter(new THREE.Vector3());
+  carro.position.x -= centro.x; carro.position.z -= centro.z;
+  carro.position.y -= bb.min.y;
+  carro.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    mats.forEach(mt => {
+      if (!mt) return;
+      const nome = (mt.name || '').toLowerCase();
+      mt.envMapIntensity = 1.35;
+      if (nome.includes('carpaint') || !nome) { mt.metalness = 0.55; mt.roughness = 0.28; }
+      else if (nome.includes('chrome')) { mt.metalness = 1.0; mt.roughness = 0.12; }
+      else if (nome.includes('glass')) { mt.roughness = 0.06; mt.metalness = 0.0; mt.transparent = true; mt.opacity = 0.55; }
+      else if (nome.includes('tire')) { mt.roughness = 0.92; mt.metalness = 0.0; }
+      else if (nome.includes('rim')) { mt.metalness = 0.95; mt.roughness = 0.22; }
+      if (nome.includes('redglass') || nome.includes('orangeglass') || nome.includes('farol')) {
+        mt.emissive = new THREE.Color(0xff5522); mt.emissiveIntensity = 1.6;
+      }
+    });
+  });
+  cena.add(carro);
+  bb = new THREE.Box3().setFromObject(carro); tam = bb.getSize(new THREE.Vector3());
+  const comp = Math.max(tam.x, tam.z);
+
+  // 3/4 dianteiro, câmera baixa na altura da roda (padrão da vitrine)
+  cam.position.set(-comp * 1.00, comp * 0.40, comp * 1.10);
+  cam.lookAt(0, comp * 0.20, 0);
+  renderer.render(cena, cam);
+  window.__pronto = { comp: +comp.toFixed(3), altura: +tam.y.toFixed(3), largura: +Math.min(tam.x, tam.z).toFixed(3) };
+}, undefined, e => { window.__erro = String(e); });
+</script>
+</body></html>
