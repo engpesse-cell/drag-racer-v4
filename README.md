@@ -30,6 +30,8 @@ quer chegar, o que já existe medido e o que está pedindo a você.
 | `servidor/` | servidor Node+ws do multiplayer (porta 8787, rota `/rt`, 430 linhas) |
 | `docs/` | 78 folhas de conhecimento do projeto (física, fluxo V3, arte, UX, pesquisa, estado) + `bench/`, `portao/`, `ux/`, `dispatch/`, `mesa/` |
 | `models/LEIA.md` | índice dos 290 MB de modelos 3D, que **não** estão neste repositório |
+| `acervo/` | espelho de tudo que é texto fora do jogo (testes, labs, logs de telemetria, scripts, QA) e `acervo/FORA-DO-REPO.txt` com os 3.220 binários que ficaram fora |
+| `ACERVO.md` | o que está aqui, o que ficou fora, quanto pesa e por quê |
 
 ## Rodar localmente
 
