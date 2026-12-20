@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>prev</title>
+<style>html,body{margin:0;height:100%;background:#0a0c0f;overflow:hidden}#t{position:fixed;left:8px;top:8px;color:#9fb3c8;font:12px monospace;z-index:9}</style>
+</head><body><div id="t">carregando…</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script>
+var T=THREE;
+var R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(1);R.setSize(innerWidth,innerHeight);
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+document.body.appendChild(R.domElement);
+var S=new T.Scene();S.background=new T.Color(0x0d1116);
+S.fog=new T.Fog(0x0d1116,18,60);
+var C=new T.PerspectiveCamera(16,innerWidth/innerHeight,0.05,200);
+S.add(new T.HemisphereLight(0xcfe0f2,0x0a0e13,0.55));
+var d=new T.DirectionalLight(0xffffff,2.2);d.position.set(6,9,7);d.castShadow=true;
+d.shadow.mapSize.set(1024,1024);d.shadow.camera.left=-14;d.shadow.camera.right=14;
+d.shadow.camera.top=8;d.shadow.camera.bottom=-8;S.add(d);
+var r=new T.DirectionalLight(0xffc48a,1.1);r.position.set(-7,3,-6);S.add(r);
+var g=new T.Mesh(new T.PlaneGeometry(80,40),new T.MeshStandardMaterial({color:0x1a1f26,roughness:0.85}));
+g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
+var nomes=['drag-racer','race','race-future','sedan-sports','hatchback-sports','suv-luxury'];
+var carregados=[];
+var L=new T.GLTFLoader();
+nomes.forEach(function(n,i){
+  L.load('/models/'+n+'.glb',function(gl){
+    var o=gl.scene;
+    var bb=new T.Box3().setFromObject(o);var sz=bb.getSize(new T.Vector3());
+    var c=bb.getCenter(new T.Vector3());
+    o.position.x-=c.x;o.position.z-=c.z;o.position.y-=bb.min.y;
+    // normaliza comprimento para 4.4 m
+    var k=4.4/Math.max(sz.x,sz.z);
+    o.scale.setScalar(k);
+    o.traverse(function(m){if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});
+    var holder=new T.Group();holder.add(o);
+    holder.userData={nome:n,dim:[+(sz.x*k).toFixed(2),+(sz.y*k).toFixed(2),+(sz.z*k).toFixed(2)]};
+    S.add(holder);carregados.push(holder);
+    if(carregados.length===nomes.length)layout();
+  },undefined,function(e){document.getElementById('t').textContent='erro '+n;});
+});
+function layout(){
+  carregados.forEach(function(h,i){h.position.set(0,0,(carregados.length-1-i)*2.6);});
+  document.getElementById('t').textContent=carregados.map(function(h){return h.userData.nome+' '+h.userData.dim.join('×');}).join(' | ');
+  // camera lateral: eixo X = comprimento, entao camera em +Z olhando -Z
+  var meio=(carregados.length-1)*2.6/2;
+  C.position.set(24,3.0,meio);C.lookAt(0,0.75,meio);C.updateProjectionMatrix();
+}
+addEventListener('resize',function(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();});
+(function loop(){requestAnimationFrame(loop);R.render(S,C);})();
+window.__prev={pronto:carregados.length,dim:carregados.map(function(h){return h.userData;})};
+</script></body></html>

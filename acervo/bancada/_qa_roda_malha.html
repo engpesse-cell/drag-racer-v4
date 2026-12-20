@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>QA — roda de malha real no carro</title>
+<style>
+  html,body{margin:0;background:#0f1216;overflow:hidden}
+  canvas{display:block}
+  #hud{position:fixed;left:12px;top:10px;color:#b8c6d4;font:12px/1.45 ui-monospace,Menlo,monospace;
+       white-space:pre;background:rgba(12,16,20,.72);padding:10px 12px;border-left:2px solid #4b6a86}
+</style></head><body>
+<div id="hud">carregando…</div>
+<!-- CARREGADORES NA MESMA ORDEM DO JOGO (carrega-jogo.js): three -> GLTFLoader -> rodas -> pista -->
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/rodas.js?v=2"></script>
+<script src="/pista.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var hud = document.getElementById('hud');
+  var renderer = new T.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(innerWidth, innerHeight);
+  document.body.appendChild(renderer.domElement);
+  var scene = new T.Scene();
+  scene.background = new T.Color(0x0f1216);
+  // piso em y=0: é a única forma de provar que o pneu assenta
+  var piso = new T.Mesh(new T.PlaneGeometry(40, 40),
+                        new T.MeshStandardMaterial({ color: 0x1b2027, roughness: 0.95 }));
+  piso.rotation.x = -Math.PI / 2; piso.position.y = 0; scene.add(piso);
+  scene.add(new T.HemisphereLight(0xbfd4e6, 0x20262c, 1.5));
+  var sol = new T.DirectionalLight(0xffffff, 2.2); sol.position.set(4, 7, 5); scene.add(sol);
+  var cam = new T.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 200);
+  cam.position.set(5.6, 2.4, 5.2); cam.lookAt(0, 0.55, 0);
+
+  window.__ready = false;
+  window.__info = { etapa: 'inicio' };
+  var carro = null, t0 = Date.now();
+
+  fetch('/carros.json').then(function (r) { return r.json(); }).then(function (d) {
+    var c = null;
+    var QID = new URLSearchParams(location.search).get('carro') || 'ferrari458';
+    for (var i = 0; i < d.carros.length; i++) if (d.carros[i].id === QID) c = d.carros[i];
+    if (!c) { hud.textContent = QID + ' não está no carros.json'; return; }
+    var cn = c.carroceria;
+    window.__info.ficha = { arquivo: cn.arquivo, giro: cn.giro, assentado: cn.assentado,
+                            modo: cn.rodas && cn.rodas.modo };
+    window.__info.etapa = 'baixando corpo + rodas';
+    carro = window.Pista.montaCarro(scene, '/models/' + cn.arquivo, {
+      comprimento: cn.comprimento,
+      giroExtra: ((cn.giro || 0) * Math.PI) / 180,
+      rodas: cn.rodas || null,
+      montarRodas: true,                    // aqui SEMPRE monta: é o que estamos medindo
+      assentado: !!cn.assentado,
+      corpoY: cn.corpoY || 0,
+      ao: null
+    });
+  }).catch(function (e) { hud.textContent = 'fetch falhou: ' + e; });
+
+  function mede() {
+    if (!carro || !carro.pronto) return null;
+    var malhas = 0;
+    carro.grupo.traverse(function (n) { if (n.isMesh && n.visible) malhas++; });
+    var rodas = [];
+    carro.grupo.traverse(function (n) { if (/^roda_/.test(n.name || '')) rodas.push(n); });
+    var det = rodas.map(function (r) {
+      var n2 = 0; r.traverse(function (x) { if (x.isMesh) n2++; });
+      var bb = new T.Box3().setFromObject(r);
+      return { nome: r.name, malhasDentro: n2,
+               raio: +r.userData.roda.raio.toFixed(4),
+               medida: r.userData.roda.nome,
+               caixa: { minY: +bb.min.y.toFixed(4), maxY: +bb.max.y.toFixed(4),
+                        larg: +(bb.max.x - bb.min.x).toFixed(3) } };
+    });
+    var bbC = new T.Box3().setFromObject(carro.grupo);
+    // ---- ALTURA E SUSPENSAO: corpo (sem as rodas) x contato do pneu
+    var bbCorpo = null, bbRoda = null;
+    carro.grupo.traverse(function (n) {
+      if (!n.isMesh || !n.visible) return;
+      var p = n, naRoda = false;
+      while (p) { if (/^roda_/.test(p.name || '')) { naRoda = true; break; } p = p.parent; }
+      if (naRoda) return;
+      var b = new T.Box3().setFromObject(n);
+      if (!bbCorpo) bbCorpo = b.clone(); else bbCorpo.union(b);
+    });
+    rodas.forEach(function (r) {
+      var b = new T.Box3().setFromObject(r);
+      if (!bbRoda) bbRoda = b.clone(); else bbRoda.union(b);
+    });
+    var alt = null;
+    if (bbCorpo && bbRoda) {
+      alt = {
+        corpoMinY: +bbCorpo.min.y.toFixed(4),
+        corpoMaxY: +bbCorpo.max.y.toFixed(4),
+        pneuMinY: +bbRoda.min.y.toFixed(4),
+        folgaDoChao: +(bbCorpo.min.y - bbRoda.min.y).toFixed(4),
+        alturaTotal: +(bbCorpo.max.y - bbRoda.min.y).toFixed(4)
+      };
+    }
+    return {
+      tris: malhas,
+      altura: alt,
+      escondidasDeFabrica: (window.__rodasModulares || {}).escondidasDeFabrica,
+      montadas: rodas.length,
+      rodas: det,
+      conjunto: { minY: +bbC.min.y.toFixed(4), maxY: +bbC.max.y.toFixed(4),
+                  comp: +(bbC.max.z - bbC.min.z).toFixed(3),
+                  larg: +(bbC.max.x - bbC.min.x).toFixed(3) }
+    };
+  }
+
+  function laco() {
+    requestAnimationFrame(laco);
+    if (carro && carro.pronto) {
+      var i = mede();
+      // espera as malhas da roda entrarem (GLB é assíncrono)
+      var todas = i && i.rodas.every(function (r) { return r.malhasDentro >= 2; });
+      if (todas) {
+        window.__info = Object.assign(window.__info || {}, i, { etapa: 'pronto',
+          segundos: +((Date.now() - t0) / 1000).toFixed(1) });
+        window.__ready = true;
+        hud.textContent = JSON.stringify(window.__info, null, 1);
+      } else if (i) {
+        hud.textContent = 'corpo pronto, esperando malha das rodas…\n' +
+                          JSON.stringify(i.rodas.map(function (r) { return r.malhasDentro; }));
+      }
+    }
+    renderer.render(scene, cam);
+  }
+  laco();
+  window.addEventListener('resize', function () {
+    cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+})();
+</script>
+</body></html>

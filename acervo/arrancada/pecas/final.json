@@ -1,0 +1,333 @@
+{
+ "url": "https://bancada.listerfy.com.br/antigo.html?carro=audi&pista=rota66&modo=livre&auto=1&dirigir=1",
+ "prints": [
+  {
+   "i": 0,
+   "png": "/root/arrancada/pecas/final_00.png",
+   "estado": {
+    "t": 23444,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 1,
+   "png": "/root/arrancada/pecas/final_01.png",
+   "estado": {
+    "t": 32545,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 2,
+   "png": "/root/arrancada/pecas/final_02.png",
+   "estado": {
+    "t": 41987,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 3,
+   "png": "/root/arrancada/pecas/final_03.png",
+   "estado": {
+    "t": 50967,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 4,
+   "png": "/root/arrancada/pecas/final_04.png",
+   "estado": {
+    "t": 61150,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  }
+ ],
+ "estado_no_arranque": {
+  "t": 13785,
+  "estado": "corrida",
+  "km": null,
+  "vel": null,
+  "marcha": null,
+  "canvasAttr": [
+   720,
+   405
+  ],
+  "canvasCss": [
+   720,
+   405
+  ],
+  "renderer": {
+   "size": [
+    720,
+    405
+   ],
+   "dpr": 1,
+   "buffer": [
+    720,
+    405
+   ]
+  }
+ },
+ "etapas": [
+  [
+   636,
+   "imports carros/index ok"
+  ],
+  [
+   640,
+   "antes carregaSave"
+  ],
+  [
+   641,
+   "depois carregaSave"
+  ],
+  [
+   641,
+   "antes fichas"
+  ],
+  [
+   642,
+   "depois fichas"
+  ],
+  [
+   642,
+   "antes HUD.monta"
+  ],
+  [
+   645,
+   "depois HUD.monta"
+  ],
+  [
+   645,
+   "antes pintaGaragem"
+  ],
+  [
+   674,
+   "depois pintaGaragem"
+  ],
+  [
+   674,
+   "antes api()"
+  ],
+  [
+   674,
+   "depois api()"
+  ],
+  [
+   674,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   674,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   676,
+   "montaCena inicio"
+  ],
+  [
+   747,
+   "Pista.monta inicio"
+  ],
+  [
+   871,
+   "Pista.monta fim"
+  ],
+  [
+   872,
+   "montaCena fim"
+  ],
+  [
+   874,
+   "particulas inicio"
+  ],
+  [
+   1021,
+   "loop inicio"
+  ],
+  [
+   1026,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   11250,
+   "glb jogador chegou"
+  ],
+  [
+   11251,
+   "glb jogador pintado"
+  ]
+ ],
+ "rede": {
+  "url": "/models/audi-opt.glb",
+  "entrada": {
+   "inicio": 4368,
+   "fim": 4388,
+   "dur": 20,
+   "transfer": 1245800
+  },
+  "modelos": [
+   {
+    "n": "GLTFLoader.js?v=22",
+    "inicio": 403,
+    "fim": 500,
+    "dur": 97,
+    "transfer": 27859
+   },
+   {
+    "n": "DRACOLoader.js",
+    "inicio": 1027,
+    "fim": 1036,
+    "dur": 9,
+    "transfer": 4849
+   },
+   {
+    "n": "audi-opt.glb",
+    "inicio": 4368,
+    "fim": 4388,
+    "dur": 20,
+    "transfer": 1245800
+   },
+   {
+    "n": "draco_wasm_wrapper.js",
+    "inicio": 6070,
+    "fim": 6076,
+    "dur": 6,
+    "transfer": 12526
+   },
+   {
+    "n": "draco_decoder.wasm",
+    "inicio": 6070,
+    "fim": 6079,
+    "dur": 9,
+    "transfer": 195283
+   }
+  ]
+ },
+ "erros": []
+}

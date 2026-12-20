@@ -1,0 +1,37 @@
+======================================================================
+audi: audi-opt.glb | 10 malhas | 48787 tris | bbox [1.873, 1.356, 4.399]
+  ilhas: 2570 | com forma de disco de roda: 30
+  eixo fino (lateral) = X | grupos de hub: 10
+   hub [0.772, 0.3, 1.34] raio=0.299 meia=0.117 ilhas=6 tris=648
+   hub [0.772, 0.3, -1.247] raio=0.299 meia=0.117 ilhas=6 tris=648
+   hub [-0.772, 0.3, -1.247] raio=0.299 meia=0.117 ilhas=6 tris=648
+   hub [-0.772, 0.3, 1.34] raio=0.299 meia=0.117 ilhas=6 tris=648
+  removido: 618 ilha(s) / 12041 tris | fica 36746 tris
+  gravado: /root/arrancada/models/audi-sem-rodas.glb 3642668 bytes
+
+======================================================================
+2jz: 2jz-opt.glb | 73 malhas | 225690 tris | bbox [2.013, 1.283, 4.547]
+  ilhas: 15629 | com forma de disco de roda: 49
+  eixo fino (lateral) = X | grupos de hub: 13
+   hub [-0.785, 0.376, -1.242] raio=0.373 meia=0.176 ilhas=10 tris=18893
+   hub [0.785, 0.376, -1.242] raio=0.373 meia=0.176 ilhas=10 tris=18893
+   hub [-0.785, 0.376, 1.303] raio=0.373 meia=0.176 ilhas=10 tris=18893
+   hub [0.785, 0.376, 1.303] raio=0.373 meia=0.176 ilhas=10 tris=18893
+   hub [-0.814, 0.378, 1.786] raio=0.231 meia=0.172 ilhas=1 tris=415
+   hub [0.814, 0.378, 1.786] raio=0.231 meia=0.172 ilhas=1 tris=415
+  removido: 3151 ilha(s) / 95386 tris | fica 130304 tris
+  gravado: /root/arrancada/models/2jz-sem-rodas.glb 16787348 bytes
+
+======================================================================
+ej22b: ej22b-opt.glb | 22 malhas | 80038 tris | bbox [0.019, 0.014, 0.044]
+  ilhas: 2844 | com forma de disco de roda: 51
+  eixo fino (lateral) = X | grupos de hub: 9
+   hub [-0.003, 0.004, 0.001] raio=0.003 meia=0.003 ilhas=1 tris=284
+   hub [0.003, 0.004, 0.001] raio=0.003 meia=0.003 ilhas=1 tris=284
+   hub [-0.008, 0.003, -0.012] raio=0.003 meia=0.002 ilhas=12 tris=1230
+   hub [-0.008, 0.003, 0.013] raio=0.003 meia=0.001 ilhas=11 tris=1188
+   hub [0.008, 0.003, 0.013] raio=0.003 meia=0.001 ilhas=11 tris=1188
+   hub [0.008, 0.003, -0.012] raio=0.003 meia=0.002 ilhas=12 tris=1229
+  removido: 709 ilha(s) / 16149 tris | fica 63889 tris
+  gravado: /root/arrancada/models/ej22b-sem-rodas.glb 4619816 bytes
+

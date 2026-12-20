@@ -1,0 +1,74 @@
+FOCAVEIS NATURAIS: [{"tag": "BUTTON", "t": "LOG", "ti": null, "cls": ""}, {"tag": "BUTTON", "t": "← VOLTAR", "ti": null, "cls": "hb-voltar"}, {"tag": "BUTTON", "t": "ENTRARir para o menu", "ti": null, "cls": "hb-bt"}]
+ITENS .hb-bt: [{"t": "ENTRARir para o menu", "tag": "BUTTON", "ti": null, "role": null, "tab": 0}]
+TAB 12x: [
+{
+"tag": "BUTTON",
+"txt": "LOG",
+"outline": "solid rgb(217, 164, 65) 2px",
+"y": 260,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "← VOLTAR",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 16,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "ENTRARir para o menu",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 248,
+"vis": true
+},
+null,
+{
+"tag": "BUTTON",
+"txt": "LOG",
+"outline": "solid rgb(217, 164, 65) 2px",
+"y": 260,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "← VOLTAR",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 16,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "ENTRARir para o menu",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 248,
+"vis": true
+},
+null,
+{
+"tag": "BUTTON",
+"txt": "LOG",
+"outline": "solid rgb(217, 164, 65) 2px",
+"y": 260,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "← VOLTAR",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 16,
+"vis": true
+},
+{
+"tag": "BUTTON",
+"txt": "ENTRARir para o menu",
+"outline": "solid rgb(233, 166, 62) 2px",
+"y": 248,
+"vis": true
+},
+null
+]
+SETAS+ENTER no login: login -> login
+ESC no login -> login
+SETAS+ENTER no menu -> menu
+ESC no submenu -> menu

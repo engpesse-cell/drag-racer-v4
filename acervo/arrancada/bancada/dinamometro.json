@@ -1,0 +1,208 @@
+[
+ {
+  "id": "ferrari_458",
+  "armado": 8910,
+  "cil": 8,
+  "alvos": [
+   {
+    "alvo": 1500,
+    "rms": 0.039,
+    "pico": 0.1035,
+    "envCV": 0.199,
+    "quedasPorSeg": 0,
+    "fDom": 108,
+    "rpmEstimado": 1620,
+    "gtzLimite": 5e-05,
+    "gtzAlvo": 0.00089,
+    "fLimite": 594,
+    "fAlvo": 100,
+    "maxBorda": 0.0311
+   },
+   {
+    "alvo": 3000,
+    "rms": 0.2228,
+    "pico": 0.5191,
+    "envCV": 0.162,
+    "quedasPorSeg": 0,
+    "fDom": 224,
+    "rpmEstimado": 3360,
+    "gtzLimite": 0.00027,
+    "gtzAlvo": 0.00208,
+    "fLimite": 594,
+    "fAlvo": 200,
+    "maxBorda": 0.3021
+   },
+   {
+    "alvo": 5000,
+    "rms": 0.2548,
+    "pico": 0.5285,
+    "envCV": 0.109,
+    "quedasPorSeg": 0,
+    "fDom": 182,
+    "rpmEstimado": 2730,
+    "gtzLimite": 0.00042,
+    "gtzAlvo": 0.00056,
+    "fLimite": 594,
+    "fAlvo": 333,
+    "maxBorda": 0.2167
+   },
+   {
+    "alvo": 8200,
+    "rms": 0.2586,
+    "pico": 0.513,
+    "envCV": 0.049,
+    "quedasPorSeg": 0,
+    "fDom": 152,
+    "rpmEstimado": 2280,
+    "gtzLimite": 0.02602,
+    "gtzAlvo": 0.00108,
+    "fLimite": 594,
+    "fAlvo": 547,
+    "maxBorda": 0.3859
+   },
+   {
+    "alvo": 8800,
+    "rms": 0.2774,
+    "pico": 0.5081,
+    "envCV": 0.057,
+    "quedasPorSeg": 0,
+    "fDom": 164,
+    "rpmEstimado": 2460,
+    "gtzLimite": 0.00089,
+    "gtzAlvo": 0.00139,
+    "fLimite": 594,
+    "fAlvo": 587,
+    "maxBorda": 0.2998
+   },
+   {
+    "alvo": 9400,
+    "rms": 0.2683,
+    "pico": 0.542,
+    "envCV": 0.048,
+    "quedasPorSeg": 0,
+    "fDom": 170,
+    "rpmEstimado": 2550,
+    "gtzLimite": 0.0003,
+    "gtzAlvo": 0.00031,
+    "fLimite": 594,
+    "fAlvo": 627,
+    "maxBorda": 0.2163
+   }
+  ],
+  "camadas": {
+   "mix": {
+    "rmsDBFS": -14.9,
+    "pico": 0.584
+   },
+   "motor": {
+    "rmsDBFS": -14.9,
+    "pico": 0.573
+   }
+  },
+  "nome": "Ferrari 458 (F136 V8)",
+  "ficha": 9000
+ },
+ {
+  "id": "corvette_ls",
+  "armado": 6910,
+  "cil": 8,
+  "alvos": [
+   {
+    "alvo": 1500,
+    "rms": 0.2189,
+    "pico": 0.51,
+    "envCV": 0.158,
+    "quedasPorSeg": 0,
+    "fDom": 108,
+    "rpmEstimado": 1620,
+    "gtzLimite": 0.00411,
+    "gtzAlvo": 0.00201,
+    "fLimite": 461,
+    "fAlvo": 100,
+    "maxBorda": 0.17
+   },
+   {
+    "alvo": 3000,
+    "rms": 0.2166,
+    "pico": 0.5741,
+    "envCV": 0.095,
+    "quedasPorSeg": 0,
+    "fDom": 308,
+    "rpmEstimado": 4620,
+    "gtzLimite": 0.00375,
+    "gtzAlvo": 0.00124,
+    "fLimite": 461,
+    "fAlvo": 200,
+    "maxBorda": 0.2895
+   },
+   {
+    "alvo": 5000,
+    "rms": 0.2068,
+    "pico": 0.6024,
+    "envCV": 0.106,
+    "quedasPorSeg": 0,
+    "fDom": 454,
+    "rpmEstimado": 6810,
+    "gtzLimite": 0.00434,
+    "gtzAlvo": 0.0009,
+    "fLimite": 461,
+    "fAlvo": 333,
+    "maxBorda": 0.4142
+   },
+   {
+    "alvo": 6200,
+    "rms": 0.2624,
+    "pico": 0.5092,
+    "envCV": 0.032,
+    "quedasPorSeg": 0,
+    "fDom": 450,
+    "rpmEstimado": 6750,
+    "gtzLimite": 0.0212,
+    "gtzAlvo": 0.00348,
+    "fLimite": 461,
+    "fAlvo": 413,
+    "maxBorda": 0.4163
+   },
+   {
+    "alvo": 6800,
+    "rms": 0.2252,
+    "pico": 0.5946,
+    "envCV": 0.064,
+    "quedasPorSeg": 0,
+    "fDom": 190,
+    "rpmEstimado": 2850,
+    "gtzLimite": 0.013,
+    "gtzAlvo": 0.00113,
+    "fLimite": 461,
+    "fAlvo": 453,
+    "maxBorda": 0.5255
+   },
+   {
+    "alvo": 7400,
+    "rms": 0.2304,
+    "pico": 0.551,
+    "envCV": 0.051,
+    "quedasPorSeg": 0,
+    "fDom": 202,
+    "rpmEstimado": 3030,
+    "gtzLimite": 0.00136,
+    "gtzAlvo": 0.00263,
+    "fLimite": 461,
+    "fAlvo": 493,
+    "maxBorda": 0.3508
+   }
+  ],
+  "camadas": {
+   "mix": {
+    "rmsDBFS": -16,
+    "pico": 0.423
+   },
+   "motor": {
+    "rmsDBFS": -16.1,
+    "pico": 0.403
+   }
+  },
+  "nome": "Corvette Z06 (LS V8)",
+  "ficha": 7000
+ }
+]

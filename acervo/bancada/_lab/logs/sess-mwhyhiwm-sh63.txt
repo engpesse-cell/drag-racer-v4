@@ -1,0 +1,120 @@
+14:54:54.454 motor: Corvette LS7 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:54:54.509 t · 808 rpm · movido 0 · escorreg 808 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:54.694 t · 815 rpm · movido 0 · escorreg 815 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:54.911 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:55.127 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:55.328 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:55.544 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:55.760 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:55.977 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:56.193 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:56.410 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:56.627 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:56.843 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:57.060 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:57.277 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:57.494 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:54:57.534 motor: Ferrari F136 · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:54:57.536 borboleta → 1ª · 60 ms
+14:54:57.610 borboleta +1ª engatada · 60 ms
+14:54:57.711 t · 1086 rpm · movido 1086 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 2 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:57.927 t · 1764 rpm · movido 1764 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 7 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:58.144 t · 2558 rpm · movido 2558 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 11 km/h · slip 83% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:58.360 t · 3377 rpm · movido 3377 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 16 km/h · slip 73% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:58.577 t · 4211 rpm · movido 4211 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 21 km/h · slip 68% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:58.793 t · 5038 rpm · movido 5038 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 25 km/h · slip 65% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.010 t · 5848 rpm · movido 5848 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 30 km/h · slip 62% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.227 t · 6608 rpm · movido 6608 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 34 km/h · slip 59% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.443 t · 7258 rpm · movido 7258 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 39 km/h · slip 53% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.660 t · 7781 rpm · movido 7781 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 44 km/h · slip 45% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.817 borboleta → 2ª · 60 ms
+14:54:59.877 t · 7793 rpm · movido 5828 · escorreg 1965 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 48 km/h · slip 0% · carga 0Nm · marcha 1 · Ferrari F136
+14:54:59.895 borboleta +2ª engatada · 60 ms
+14:55:00.096 t · 7892 rpm · movido 7892 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 52 km/h · slip 68% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:00.238 borboleta → 3ª · 60 ms
+14:55:00.311 borboleta +3ª engatada · 60 ms
+14:55:00.312 t · 7561 rpm · movido 5659 · escorreg 1902 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 56 km/h · slip 53% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:00.378 borboleta → 4ª · 60 ms
+14:55:00.413 puxada enfileirada — executa ao fim da troca atual (60 ms)
+14:55:00.443 borboleta +4ª engatada · 60 ms
+14:55:00.447 borboleta → 5ª · 60 ms
+14:55:00.525 borboleta +5ª engatada · 60 ms
+14:55:00.542 t · 6496 rpm · movido 2828 · escorreg 3668 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 58 km/h · slip 14% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:00.763 t · 5229 rpm · movido 5229 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 61 km/h · slip 100% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:01.010 t · 4511 rpm · movido 4511 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 66 km/h · slip 60% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:01.339 t · 3498 rpm · movido 3498 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 69 km/h · slip 18% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:01.625 t · 2941 rpm · movido 2941 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 69 km/h · slip -1% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:01.648 motor: Ferrari F136 · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:55:01.649 borboleta → 1ª · 60 ms
+14:55:01.737 borboleta +1ª engatada · 60 ms
+14:55:01.830 t · 1091 rpm · movido 1091 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 2 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:02.052 t · 1713 rpm · movido 1713 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 7 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:02.248 t · 2194 rpm · movido 2194 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 9 km/h · slip 91% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:02.468 t · 3004 rpm · movido 3004 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 14 km/h · slip 77% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:02.678 t · 3831 rpm · movido 3831 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 18 km/h · slip 70% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:02.897 t · 4665 rpm · movido 4665 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 23 km/h · slip 66% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:03.113 t · 5483 rpm · movido 5483 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 27 km/h · slip 63% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:03.326 t · 6277 rpm · movido 6277 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 32 km/h · slip 61% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:03.543 t · 6980 rpm · movido 6980 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 37 km/h · slip 56% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:03.762 t · 7568 rpm · movido 7568 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 42 km/h · slip 49% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:04.091 t · 8000 rpm · movido 8000 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 47 km/h · slip 40% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:04.253 t · 8162 rpm · movido 8162 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 50 km/h · slip 35% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:04.449 t · 8331 rpm · movido 8331 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 55 km/h · slip 25% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:04.764 t · 8398 rpm · movido 8398 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 59 km/h · slip 17% · carga 0Nm · marcha 1 · Ferrari F136
+14:55:04.776 borboleta → 2ª · 60 ms
+14:55:04.891 borboleta +2ª engatada · 60 ms
+14:55:04.969 t · 8203 rpm · movido 8203 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 62 km/h · slip 46% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:05.182 t · 8135 rpm · movido 8135 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 68 km/h · slip 33% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:05.390 t · 7975 rpm · movido 7975 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 73 km/h · slip 21% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:05.623 t · 7067 rpm · movido 7067 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 78 km/h · slip 1% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:05.826 t · 7305 rpm · movido 7305 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 81 km/h · slip 1% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:06.045 t · 7681 rpm · movido 7681 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 85 km/h · slip 1% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:06.262 t · 8033 rpm · movido 8033 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 89 km/h · slip 1% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:06.477 t · 8362 rpm · movido 8362 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 93 km/h · slip 1% · carga 0Nm · marcha 2 · Ferrari F136
+14:55:06.533 borboleta → 3ª · 60 ms
+14:55:06.612 borboleta +3ª engatada · 60 ms
+14:55:06.699 t · 7716 rpm · movido 7716 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 96 km/h · slip 21% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:06.910 t · 6671 rpm · movido 6671 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 101 km/h · slip 7% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:07.127 t · 6909 rpm · movido 6909 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 104 km/h · slip 7% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:07.352 t · 7142 rpm · movido 7142 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 108 km/h · slip 7% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:07.546 t · 7336 rpm · movido 7336 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 111 km/h · slip 7% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:07.760 t · 7560 rpm · movido 7560 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 114 km/h · slip 6% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:07.976 t · 7776 rpm · movido 7776 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 117 km/h · slip 6% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:08.193 t · 7983 rpm · movido 7983 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 120 km/h · slip 6% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:08.410 t · 8182 rpm · movido 8182 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 123 km/h · slip 6% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:08.627 t · 8372 rpm · movido 8372 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 126 km/h · slip 6% · carga 0Nm · marcha 3 · Ferrari F136
+14:55:08.690 borboleta → 4ª · 60 ms
+14:55:08.760 borboleta +4ª engatada · 60 ms
+14:55:08.846 t · 6712 rpm · movido 6712 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 129 km/h · slip 6% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:09.061 t · 6861 rpm · movido 6861 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 132 km/h · slip 6% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:09.276 t · 7007 rpm · movido 7007 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 135 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:09.496 t · 7151 rpm · movido 7151 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 137 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:09.710 t · 7293 rpm · movido 7293 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 140 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:09.910 t · 7422 rpm · movido 7422 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 142 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:10.131 t · 7560 rpm · movido 7560 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 145 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:10.346 t · 7694 rpm · movido 7694 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 148 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:10.566 t · 7823 rpm · movido 7823 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 150 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:10.776 t · 7949 rpm · movido 7949 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 153 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:10.993 t · 8071 rpm · movido 8071 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 155 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:11.210 t · 8190 rpm · movido 8190 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 157 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:11.427 t · 8305 rpm · movido 8305 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 159 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:11.643 t · 8416 rpm · movido 8416 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 162 km/h · slip 5% · carga 0Nm · marcha 4 · Ferrari F136
+14:55:11.650 borboleta → 5ª · 60 ms
+14:55:11.726 borboleta +5ª engatada · 60 ms
+14:55:11.846 t · 6991 rpm · movido 6991 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 164 km/h · slip 5% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:12.065 t · 7084 rpm · movido 7084 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 166 km/h · slip 5% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:12.279 t · 7175 rpm · movido 7175 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 168 km/h · slip 5% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:12.493 t · 7265 rpm · movido 7265 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 170 km/h · slip 5% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:12.709 t · 7354 rpm · movido 7354 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 172 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:12.926 t · 7442 rpm · movido 7442 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 174 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:13.144 t · 7528 rpm · movido 7528 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 176 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:13.360 t · 7613 rpm · movido 7613 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 178 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:13.561 t · 7690 rpm · movido 7690 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 180 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:13.777 t · 7771 rpm · movido 7771 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 182 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:13.995 t · 7850 rpm · movido 7850 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 184 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:14.209 t · 7927 rpm · movido 7927 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 185 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:14.429 t · 8002 rpm · movido 8002 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 187 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:14.643 t · 8076 rpm · movido 8076 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 189 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:14.843 t · 8143 rpm · movido 8143 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 191 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:15.059 t · 8213 rpm · movido 8213 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 192 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136
+14:55:15.279 t · 8282 rpm · movido 8282 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 194 km/h · slip 4% · carga 0Nm · marcha 5 · Ferrari F136

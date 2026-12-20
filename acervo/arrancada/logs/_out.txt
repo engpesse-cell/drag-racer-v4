@@ -1,0 +1,195 @@
+====================================================================================================
+SESSAO smwkzzk6mtsai2  iPhone  tela=390x844 janela=390x844
+  1a batida 15:00:14 BRT (18:00:14 UTC) ms_ab=2056 | ultima 15:02:20 BRT (18:02:20 UTC) ms_ab=126021 | span=124s | batidas=64 enviados=64
+  BURACOS>4s: 0
+  SCRIPTS: +489ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +489ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2056 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=98010  +4612ms [erro] erro @ ?:0
+    ms=98010  +4671ms [erro] erro @ ?:0
+    ms=98010  +4672ms [erro] erro @ ?:0
+    ms=100011  +4612ms [erro] erro @ ?:0
+    ms=100011  +4671ms [erro] erro @ ?:0
+    ms=100011  +4672ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwkzzrysywaaz  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:00:27 BRT (18:00:27 UTC) ms_ab=4006 | ultima 15:01:50 BRT (18:01:50 UTC) ms_ab=85242 | span=81s | batidas=42 enviados=43
+  BURACOS>4s: 0
+  SCRIPTS: +2841ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2841ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=4006 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=85242  +6621ms [erro] erro @ ?:0
+    ms=85242  +6912ms [erro] erro @ ?:0
+    ms=85242  +6912ms [erro] erro @ ?:0
+    ms=85242  +7163ms [erro] erro @ ?:0
+    ms=85242  +7163ms [erro] erro @ ?:0
+    ms=85242  +7164ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwl01wdr3k34u  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:02:03 BRT (18:02:03 UTC) ms_ab=None | ultima 15:02:03 BRT (18:02:03 UTC) ms_ab=None | span=0s | batidas=1 enviados=None
+  BURACOS>4s: 0
+  SCRIPTS: NENHUM (nao carregou)
+  GLOBAIS: NENHUM
+  BUILD reportado: NENHUM (morreu antes do [build])
+  ULTIMOS EVENTOS:
+====================================================================================================
+SESSAO smwl01yusaj03o  Mac  tela=1440x900 janela=1440x810
+  1a batida 15:02:09 BRT (18:02:09 UTC) ms_ab=2006 | ultima 15:02:39 BRT (18:02:39 UTC) ms_ab=32037 | span=30s | batidas=17 enviados=17
+  BURACOS>4s: 0
+  SCRIPTS: +2212ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2212ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2006 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=32037  +4388ms [tela] abre(menu)
+    ms=32037  +4389ms [tela] abre(menu)
+    ms=32037  +7961ms [tela] abre(loja)
+    ms=32037  +7963ms [tela] abre(loja)
+    ms=32037  +20084ms [tela] fecha()
+    ms=32037  +20085ms [tela] fecha()
+====================================================================================================
+SESSAO smwl02oeehiafe  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:02:42 BRT (18:02:42 UTC) ms_ab=4002 | ultima 15:05:04 BRT (18:05:04 UTC) ms_ab=144412 | span=140s | batidas=28 enviados=29
+  BURACOS>4s: 10  +12s@ms=28260; +12s@ms=40259; +10s@ms=52259; +8s@ms=62364; +12s@ms=70471; +12s@ms=82471; +6s@ms=94471; +12s@ms=109904
+  SCRIPTS: +2868ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2868ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=4002 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=144412  +5791ms [erro] erro @ ?:0
+    ms=144412  +6023ms [erro] erro @ ?:0
+    ms=144412  +6023ms [erro] erro @ ?:0
+    ms=144412  +6288ms [erro] erro @ ?:0
+    ms=144412  +6664ms [erro] erro @ ?:0
+    ms=144412  +6675ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwl05sac1ht0z  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:05:08 BRT (18:05:08 UTC) ms_ab=4009 | ultima 15:09:33 BRT (18:09:33 UTC) ms_ab=267798 | span=264s | batidas=88 enviados=89
+  BURACOS>4s: 11  +12s@ms=16245; +12s@ms=28245; +12s@ms=39711; +10s@ms=51711; +4s@ms=67401; +12s@ms=71487; +10s@ms=83008; +6s@ms=92590
+  SCRIPTS: +2839ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2839ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=4009 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=267798  +6397ms [erro] erro @ ?:0
+    ms=267798  +6712ms [erro] erro @ ?:0
+    ms=267798  +6723ms [erro] erro @ ?:0
+    ms=267798  +6937ms [erro] erro @ ?:0
+    ms=267798  +7235ms [erro] erro @ ?:0
+    ms=267798  +7235ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwl0bkk9hh8sv  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:09:37 BRT (18:09:37 UTC) ms_ab=2005 | ultima 15:11:14 BRT (18:11:14 UTC) ms_ab=99697 | span=98s | batidas=50 enviados=50
+  BURACOS>4s: 0
+  SCRIPTS: +2092ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2092ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2005 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=99697  +96788ms [erro] erro @ ?:0
+    ms=99697  +97002ms [erro] erro @ ?:0
+    ms=99697  +97002ms [erro] erro @ ?:0
+    ms=99697  +97293ms [erro] erro @ ?:0
+    ms=99697  +97822ms [erro] erro @ ?:0
+    ms=99697  +97823ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwl0dq8j9m6vo  Mac  tela=1440x900 janela=1440x900
+  1a batida 15:11:18 BRT (18:11:18 UTC) ms_ab=4006 | ultima 15:27:07 BRT (18:27:07 UTC) ms_ab=951560 | span=948s | batidas=174 enviados=175
+  BURACOS>4s: 52  +4s@ms=12022; +12s@ms=82115; +4s@ms=98851; +6s@ms=103002; +5s@ms=121951; +8s@ms=128952; +9s@ms=137211; +12s@ms=146701
+  SCRIPTS: +2400ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +2400ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=4006 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=951560  +9041ms [erro] erro @ ?:0
+    ms=951560  +9041ms [erro] erro @ ?:0
+    ms=951560  +20236ms [tela] abre(menu)
+    ms=951560  +22968ms [tela] abre(pre)
+    ms=951560  +22970ms [tela] abre(pre)
+    ms=951560  +49034ms [tela] fecha()
+====================================================================================================
+SESSAO smwl0fpmj3hh2p  iPhone  tela=390x844 janela=390x844
+  1a batida 15:12:47 BRT (18:12:47 UTC) ms_ab=2004 | ultima 15:14:13 BRT (18:14:13 UTC) ms_ab=86004 | span=84s | batidas=44 enviados=44
+  BURACOS>4s: 0
+  SCRIPTS: +85ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +86ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2004 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=62005  +1495ms [erro] erro @ ?:0
+    ms=62005  +1495ms [erro] erro @ ?:0
+    ms=62005  +1495ms [erro] erro @ ?:0
+    ms=62005  +1511ms [erro] erro @ ?:0
+    ms=62005  +1517ms [erro] erro @ ?:0
+    ms=62005  +1517ms [erro] erro @ ?:0
+====================================================================================================
+SESSAO smwl2yo8wqua5f  Mac  tela=1440x900 janela=1440x900
+  1a batida 16:23:32 BRT (19:23:32 UTC) ms_ab=None | ultima 16:23:32 BRT (19:23:32 UTC) ms_ab=None | span=0s | batidas=1 enviados=None
+  BURACOS>4s: 0
+  SCRIPTS: NENHUM (nao carregou)
+  GLOBAIS: NENHUM
+  BUILD reportado: NENHUM (morreu antes do [build])
+  ULTIMOS EVENTOS:
+====================================================================================================
+SESSAO smwl331qkpxtm0  Mac  tela=1440x900 janela=1440x900
+  1a batida 16:26:55 BRT (19:26:55 UTC) ms_ab=2000 | ultima 16:32:37 BRT (19:32:37 UTC) ms_ab=341559 | span=340s | batidas=167 enviados=167
+  BURACOS>4s: 1  +10s@ms=316847
+  SCRIPTS: +8ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +8ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2000 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=337552  +72366ms [tela] fecha()
+    ms=337552  +72377ms [tela] fecha()
+    ms=339555  +72366ms [tela] fecha()
+    ms=339555  +72377ms [tela] fecha()
+    ms=341559  +72366ms [tela] fecha()
+    ms=341559  +72377ms [tela] fecha()
+====================================================================================================
+SESSAO smwl3aden1c3ik  Mac  tela=1440x900 janela=1440x900
+  1a batida 16:32:38 BRT (19:32:38 UTC) ms_ab=2002 | ultima 16:32:49 BRT (19:32:49 UTC) ms_ab=12020 | span=10s | batidas=7 enviados=7
+  BURACOS>4s: 0
+  SCRIPTS: +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2002 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=2002  +58ms [tela] abre(login)
+    ms=4007  +58ms [tela] abre(login)
+    ms=6011  +58ms [tela] abre(login)
+    ms=8013  +58ms [tela] abre(login)
+    ms=10015  +58ms [tela] abre(login)
+    ms=12020  +58ms [tela] abre(login)
+====================================================================================================
+SESSAO smwl3afvyyd4dl  Mac  tela=1440x900 janela=1440x900
+  1a batida 16:32:40 BRT (19:32:40 UTC) ms_ab=None | ultima 16:32:40 BRT (19:32:40 UTC) ms_ab=None | span=0s | batidas=1 enviados=None
+  BURACOS>4s: 0
+  SCRIPTS: NENHUM (nao carregou)
+  GLOBAIS: NENHUM
+  BUILD reportado: NENHUM (morreu antes do [build])
+  ULTIMOS EVENTOS:
+====================================================================================================
+SESSAO smwl3b1awgb391  Mac  tela=390x844 janela=390x844
+  1a batida 16:33:08 BRT (19:33:08 UTC) ms_ab=2005 | ultima 16:33:40 BRT (19:33:40 UTC) ms_ab=30027 | span=28s | batidas=16 enviados=16
+  BURACOS>4s: 2  +7s@ms=2005; +5s@ms=10007
+  SCRIPTS: +76ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +76ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2005 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=30027  +105ms [tela] abre(login)
+    ms=30027  +2053ms [tela] abre(menu)
+    ms=30027  +2054ms [tela] abre(menu)
+    ms=30027  +2679ms [tela] abre(pre)
+    ms=30027  +2691ms [tela] abre(pre)
+    ms=30027  +4663ms [tela] fecha()
+====================================================================================================
+SESSAO smwl49k6cg6vht  Mac  tela=1440x900 janela=1440x900
+  1a batida 16:59:59 BRT (19:59:59 UTC) ms_ab=2003 | ultima 17:00:01 BRT (20:00:01 UTC) ms_ab=2003 | span=0s | batidas=2 enviados=2
+  BURACOS>4s: 0
+  SCRIPTS: +94ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: +94ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  BUILD reportado: gerado=2026-11-17T03:00:18 ms=2003 | REAL versoes.json gerado=2026-11-17T21:23:47 | arquivos diferentes: 10 ['cameras.js', 'carrega-jogo.js', 'carros.json', 'hub.js', 'hud.js', 'index.html', 'jogo.js', 'pista.js']
+  ULTIMOS EVENTOS:
+    ms=2003  +99ms [tela] abre(login)
+====================================================================================================
+SESSAO smwl49w4tph9d0  Mac  tela=1440x900 janela=1440x900
+  1a batida 17:00:14 BRT (20:00:14 UTC) ms_ab=None | ultima 17:00:14 BRT (20:00:14 UTC) ms_ab=None | span=0s | batidas=1 enviados=None
+  BURACOS>4s: 0
+  SCRIPTS: NENHUM (nao carregou)
+  GLOBAIS: NENHUM
+  BUILD reportado: NENHUM (morreu antes do [build])
+  ULTIMOS EVENTOS:

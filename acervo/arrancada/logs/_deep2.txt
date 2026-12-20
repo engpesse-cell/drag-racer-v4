@@ -1,0 +1,205 @@
+
+########################################################################
+# smwl331qkpxtm0  beats=167  tipo=['abertura-principal', 'batida']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T19:26:55.629Z
+# ms: primeiro=0 ultimo=341559 dur=341.6s  ultimo_servidor=2026-11-17T19:32:37.698757+00:00
+# BURACOS>4s: 1
+   salto 10.4s  entre t=316.8s e t=327.3s
+# [build]: +195ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"...
+# TIMELINE:
+  +2000ms +8ms [init] log iniciado
+  +2000ms +8ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  +2000ms +8ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  +2000ms +9ms [tempo] DCL=0ms load=0ms total=0ms
+  +2000ms +11ms [init] HUB instrumentado
+  +2000ms +13ms [tela] abre(login)
+  +2000ms +92ms [erro] Script error. @ ?:0
+  +2000ms +195ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa3
+  +2000ms +1680ms [pointerdown] (678,665) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG
+  +2000ms +1683ms [click] (678,664) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER
+  +2000ms +1683ms [tela] abre(menu)
+  +2000ms +1684ms [tela] abre(menu)
+  +4005ms +2839ms [pointerdown] (196,246) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos
+  +4005ms +2865ms [click] (195,246) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 mo
+  +4005ms +2866ms [tela] fecha()
+  +4005ms +2888ms [tela] fecha()
+  +4005ms +3107ms [erro] erro @ ?:0
+  +4005ms +3108ms [erro] erro @ ?:0
+  +4005ms +3111ms [erro] erro @ ?:0
+  +4005ms +3272ms [erro] erro @ ?:0
+  +4005ms +3318ms [erro] erro @ ?:0
+  +4005ms +3595ms [erro] erro @ ?:0
+  +6005ms +4699ms [erro] erro @ ?:0
+  +8008ms +7524ms [pointerdown] (300,430) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-car
+  +8008ms +7525ms [click] (299,429) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "8CI
+  +12016ms +10247ms [pointerdown] (303,500) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm"
+  +12016ms +10395ms [click] (303,499) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div
+  +12016ms +10520ms [pointerdown] (303,500) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNO
+  +12016ms +10561ms [click] (303,499) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG "
+  +12016ms +10699ms [pointerdown] (303,500) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNO
+  +12016ms +10771ms [click] (303,499) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG "
+  +14021ms +12532ms [pointerdown] (220,719) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DY
+  +14021ms +12546ms [click] (219,718) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG
+  +16025ms +14777ms [pointerdown] (215,417) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNO
+  +16025ms +15085ms [click] (214,417) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG "
+  +16025ms +15847ms [pointerdown] (159,749) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DY
+  +16025ms +15852ms [click] (159,748) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG
+  +16025ms +15972ms [pointerdown] (159,749) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm"
+  +16025ms +16025ms [click] (159,748) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div
+  +18029ms +16207ms [pointerdown] (159,749) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +18029ms +16237ms [click] (159,748) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +26043ms +25624ms [pointerdown] (297,776) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "C
+  +26043ms +25727ms [click] (297,776) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA
+  +30051ms +29206ms [pointerdown] (233,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "C
+  +30051ms +29309ms [click] (233,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA
+  +62104ms +60997ms [pointerdown] (88,36) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div "← VOLTAR" > h2 "EXPOSIÇÃO" | acao=button.hb-voltar "← VOLTAR"
+  +62104ms +61001ms [click] (88,35) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div "← VOLTAR" > h2 "EXPOSIÇÃO" | acao=button.hb-voltar "← VOLTAR"
+  +62104ms +61003ms [tela] abre(menu)
+  +64108ms +63076ms [pointerdown] (513,244) alvo=span "curva, trocas e corte do car" | topo=span "curva, trocas e corte do car" > button.hb-bt "Dinamômetrocurva, trocas e c" > div.hb-grade "Garage
+  +64108ms +63089ms [click] (512,243) alvo=span "curva, trocas e corte do car" | topo=span "curva, trocas e corte do car" > button.hb-bt "Dinamômetrocurva, trocas e c" > div.hb-grade "Garagemos 21
+  +64108ms +63089ms [tela] abre(dino)
+  +64108ms +63105ms [tela] abre(dino)
+  +68114ms +68128ms [pointerdown] (1346,91) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO
+  +68114ms +68138ms [click] (1345,91) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO PAPEL
+  +68114ms +68138ms [tela] abre(menu)
+  +70119ms +69534ms [pointerdown] (808,272) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" > div.
+  +70119ms +69537ms [click] (807,272) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tel
+  +70119ms +69537ms [tela] abre(loja)
+  +70119ms +69539ms [tela] abre(loja)
+  +74123ms +72343ms [pointerdown] (700,336) alvo=span "585 hp · 540 Nm · 1485 kg" | topo=span "585 hp · 540 Nm · 1485 kg" > button.hb-bt "Ferrari 458 Italia585 hp · 5" > div.hb-grade "Subaru Impre
+  +74123ms +72366ms [click] (699,335) alvo=span "585 hp · 540 Nm · 1485 kg" | topo=span "585 hp · 540 Nm · 1485 kg" > button.hb-bt "Ferrari 458 Italia585 hp · 5" > div.hb-grade "Subaru Impreza WRX
+  +74123ms +72366ms [tela] fecha()
+  +74123ms +72377ms [tela] fecha()
+  +88142ms +86715ms [pointerdown] (801,635) alvo=button.ex-card.destaque "Luxury Section200 Crcarro de" | topo=button.ex-card.destaque "Luxury Section200 Crcarro de" > div#exGrade.ex-grade "Outski
+  +88142ms +86722ms [click] (800,634) alvo=button.ex-card.destaque "Luxury Section200 Crcarro de" | topo=button.ex-card.destaque "Luxury Section200 Crcarro de" > div#exGrade.ex-grade "Outskirtsgrá
+  +92147ms +90782ms [pointerdown] (1291,553) alvo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" | topo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" > div#exAd.ex-ad "PATROCINADO+5
+  +92147ms +90784ms [click] (1291,553) alvo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" | topo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" > div#exAd.ex-ad "PATROCINADO+50% ASS
+  +120190ms +118380ms [pointerdown] (265,573) alvo=button#exSair.ex-sair "SAIR E RECEBER" | topo=button#exSair.ex-sair "SAIR E RECEBER" > div.ex-info "Luxury Section TEMPO1:03 VIS" > div#exDentro.e
+  +120190ms +118388ms [click] (264,573) alvo=button#exSair.ex-sair "SAIR E RECEBER" | topo=button#exSair.ex-sair "SAIR E RECEBER" > div.ex-info "Luxury Section TEMPO1:03 VIS" > div#exDentro.ex-dent
+  +120190ms +120178ms [pointerdown] (686,526) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +120190ms +120181ms [click] (686,526) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +122194ms +121988ms [pointerdown] (711,439) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +122194ms +121995ms [click] (711,439) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123001ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123140ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123247ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123398ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123529ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123622ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123736ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123819ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +123933ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +124033ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +124126ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +124198ms +124208ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +134217ms +132349ms [pointerdown] (755,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +134217ms +132481ms [click] (754,452) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +134217ms +132801ms [pointerdown] (646,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +134217ms +132897ms [click] (645,452) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +134367ms [pointerdown] (594,412) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +134486ms [click] (594,412) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +134866ms [pointerdown] (536,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +134950ms [click] (536,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +135201ms [pointerdown] (619,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +136218ms +135300ms [click] (618,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +146239ms +145634ms [pointerdown] (873,415) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +146239ms +145704ms [click] (872,414) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +146271ms [pointerdown] (830,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +146397ms [click] (829,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +147969ms [pointerdown] (654,621) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +148002ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +148142ms [pointerdown] (654,621) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +148244ms +148171ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +150246ms +148513ms [pointerdown] (654,621) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +150246ms +148543ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  +192305ms +190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "
+  +192305ms +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGAD
+  +194308ms +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "
+  +194308ms +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGAD
+  +304499ms +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+########################################################################
+# smwl3aden1c3ik  beats=7  tipo=['abertura-principal', 'batida']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T19:32:37.343Z
+# ms: primeiro=0 ultimo=12020 dur=12.0s  ultimo_servidor=2026-11-17T19:32:49.902693+00:00
+# BURACOS>4s: 0
+# [build]: +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"...
+# TIMELINE:
+  +2002ms +14ms [init] log iniciado
+  +2002ms +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  +2002ms +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  +2002ms +53ms [tempo] DCL=0ms load=0ms total=0ms
+  +2002ms +54ms [init] HUB instrumentado
+  +2002ms +58ms [tela] abre(login)
+  +2002ms +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa3
+
+########################################################################
+# smwl3b1awgb391  beats=16  tipo=['abertura-principal', 'batida']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=390x844 janela=390x844 dpr=1 toque=true/0 quando=2026-11-17T19:33:08.318Z
+# ms: primeiro=0 ultimo=30027 dur=30.0s  ultimo_servidor=2026-11-17T19:33:40.284597+00:00
+# BURACOS>4s: 0
+# [build]: +1905ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{...
+# TIMELINE:
+  +2005ms +69ms [init] log iniciado
+  +2005ms +76ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  +2005ms +76ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  +2005ms +85ms [tempo] DCL=0ms load=0ms total=0ms
+  +2005ms +95ms [init] HUB instrumentado
+  +2005ms +105ms [tela] abre(login)
+  +2005ms +1905ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa
+  +2005ms +2052ms [click] (0,0) alvo=button.hb-bt "ENTRARir para o menu" | topo=div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" > div#hub.on "DRAG RACER V4ACESSO← VOLTARD" > canvas#pista3d | acao=b
+  +2005ms +2053ms [tela] abre(menu)
+  +2005ms +2054ms [tela] abre(menu)
+  +2005ms +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d 
+  +2005ms +2679ms [tela] abre(pre)
+  +2005ms +2691ms [tela] abre(pre)
+  +2005ms +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d 
+  +4005ms +4663ms [tela] fecha()
+  +22018ms +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+########################################################################
+# smwl49k6cg6vht  beats=2  tipo=['abertura-principal', 'batida']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T19:59:59.077Z
+# ms: primeiro=0 ultimo=2003 dur=2.0s  ultimo_servidor=2026-11-17T20:00:01.822405+00:00
+# BURACOS>4s: 0
+# [build]: +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"...
+# TIMELINE:
+  +2003ms +93ms [init] log iniciado
+  +2003ms +94ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  +2003ms +94ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  +2003ms +95ms [tempo] DCL=0ms load=0ms total=0ms
+  +2003ms +95ms [tempo] first-contentful-paint=1482ms
+  +2003ms +96ms [init] HUB instrumentado
+  +2003ms +99ms [tela] abre(login)
+  +2003ms +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa3
+
+########################################################################
+# smwl2yo8wqua5f  beats=1  tipo=['abertura-principal']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T19:23:31.521Z
+# ms: primeiro=0 ultimo=0 dur=0.0s  ultimo_servidor=2026-11-17T19:23:32.544037+00:00
+# BURACOS>4s: 0
+# [build]: ausente
+# TIMELINE:
+
+########################################################################
+# smwl3afvyyd4dl  beats=1  tipo=['abertura-principal']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T19:32:40.559Z
+# ms: primeiro=0 ultimo=0 dur=0.0s  ultimo_servidor=2026-11-17T19:32:40.834366+00:00
+# BURACOS>4s: 0
+# [build]: ausente
+# TIMELINE:
+
+########################################################################
+# smwl49w4tph9d0  beats=1  tipo=['abertura-principal']
+# UA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Versio
+# tela=1440x900 janela=1440x900 dpr=2 toque=false/0 quando=2026-11-17T20:00:14.574Z
+# ms: primeiro=0 ultimo=0 dur=0.0s  ultimo_servidor=2026-11-17T20:00:14.845474+00:00
+# BURACOS>4s: 0
+# [build]: ausente
+# TIMELINE:

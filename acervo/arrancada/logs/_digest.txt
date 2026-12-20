@@ -1,0 +1,293 @@
+AGORA(UTC)=17:29:44 | corte=14:29:44 | agora BR=14:29:44
+SESSOES_DONO=24
+
+--- #01 smwkr5xzd1uwek Mac  14:30:17 -> 16:08:22  dur=5885s  batidas=333  maxgap=280.7s  ngaps>4s=129
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=2221996->8106724
+   scripts=+2869ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2869ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   buracos(maiores)=[(2990695, 3270830, 280.7), (2804994, 2988595, 184.0), (3321806, 3501702, 180.8), (2596244, 2738952, 143.2), (6191015, 6309115, 118.3), (7797536, 7915146, 118.2)]
+   ultimos eventos:
+     +8253ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+
+--- #02 sem-id Mac  15:16:24 -> 17:29:28  dur=7984s  batidas=30  maxgap=3515.0s  ngaps>4s=21
+   url= tela=
+   ul_motivo=abertura  ms=0->1
+   buracos(maiores)=[(2003, 1, 3515.0), (1, 0, 1520.6), (2004, 0, 853.3), (0, 0, 660.1), (0, 1, 138.3), (0, 1, 119.2)]
+   ultimos eventos:
+     +298ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","
+     +302ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","
+     +318ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","
+     +464ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","
+     +464ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","
+
+--- #03 smwku4v7igqfle Mac  15:16:24 -> 15:27:22  dur=658s  batidas=87  maxgap=42.8s  ngaps>4s=37
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->658025
+   scripts=+66ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+66ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   buracos(maiores)=[(553327, 595971, 42.8), (493624, 535073, 41.5), (372027, 413275, 41.4), (311376, 352530, 41.2), (433086, 474174, 41.0), (615822, 637684, 22.0)]
+   ultimos eventos:
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+
+--- #04 smwkuj08uj8lhl Mac  15:27:30 -> 15:27:44  dur=14s  batidas=9  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->20026
+   scripts=+5730ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+5730ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19769ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19819ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19903ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19985ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+
+--- #05 smwkujhm4esyui Mac  15:27:49 -> 15:28:00  dur=11s  batidas=7  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->14026
+   scripts=+2890ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2890ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "8
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+
+--- #06 smwkujtdooydlf Mac  15:28:05 -> 15:29:50  dur=105s  batidas=54  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->108162
+   scripts=+3131ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+3131ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +105360ms [tela] abre(menu)
+     +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir para o menu"
+     +105360ms [tela] abre(menu)
+     +105361ms [tela] abre(menu)
+     +105361ms [tela] abre(menu)
+
+--- #07 smwkum6t7x6k5v Mac  15:29:55 -> 15:30:17  dur=21s  batidas=12  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->24329
+   scripts=+2750ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2750ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | a
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | a
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | a
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | a
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | a
+
+--- #08 smwkumq5v73zrx Mac  15:30:20 -> 15:30:39  dur=19s  batidas=11  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->22042
+   scripts=+2938ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2938ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +7780ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+
+--- #09 smwkun7tv5lw6l Mac  15:30:43 -> 15:44:55  dur=852s  batidas=110  maxgap=63.2s  ngaps>4s=35
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->854723
+   scripts=+2758ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2758ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   buracos(maiores)=[(694467, 757671, 63.2), (510476, 572374, 61.9), (757671, 819017, 61.3), (633236, 694467, 61.2), (572374, 633236, 60.9), (410277, 464336, 53.5)]
+   ultimos eventos:
+     +2761ms [tela] abre(login)
+     +2761ms [tela] abre(login)
+     +2761ms [tela] abre(login)
+     +2761ms [tela] abre(login)
+     +2761ms [tela] abre(login)
+
+--- #10 smwkv5jtjwvbvx Mac  15:44:59 -> 16:08:15  dur=1396s  batidas=118  maxgap=122.1s  ngaps>4s=38
+   url=https://bancada.listerfy.com.br/ tela=1440x900/1440x900
+   ul_motivo=batida  ms=None->1398903
+   scripts=+2750ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+2750ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   buracos(maiores)=[(1093348, 1214990, 122.1), (789895, 911247, 121.9), (911247, 1032404, 121.2), (609453, 671436, 62.0), (1276214, 1337922, 61.7), (548489, 609453, 61.0)]
+   ultimos eventos:
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILImp
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILImp
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILImp
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILImp
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILImp
+
+--- #11 smwkx8y0262x9s iPhone  16:43:33 -> 16:44:49  dur=76s  batidas=39  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->76006
+   scripts=+70ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+70ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +33022ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +33022ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +33022ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +73672ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +73672ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #12 smwky5jcl6omez iPhone  17:08:53 -> 17:10:31  dur=98s  batidas=50  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->98001
+   scripts=+41ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+41ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +34113ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #13 smwky839ds1iqs iPhone  17:10:52 -> 17:12:20  dur=88s  batidas=45  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->88005
+   scripts=+72ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+73ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +35685ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +35685ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #14 smwkyaaq41v4q2 iPhone  17:12:35 -> 17:13:55  dur=80s  batidas=41  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->80002
+   scripts=+49ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+49ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +35034ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +35034ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +35034ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +77349ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +77349ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #15 smwkycc72i7r7t iPhone  17:14:11 -> 17:15:43  dur=92s  batidas=47  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->92006
+   scripts=+17ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+17ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +29983ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +29983ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #16 smwkyfaww7tqsf iPhone  17:16:29 -> 17:17:31  dur=62s  batidas=32  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->62005
+   scripts=+54ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+55ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +21308ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.732s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #17 smwkyh25jo056r iPhone  17:17:51 -> 17:19:21  dur=90s  batidas=46  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->90007
+   scripts=+28ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+28ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +43024ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +43024ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #18 smwkyjfoo2n8zl iPhone  17:19:42 -> 17:21:12  dur=90s  batidas=46  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->90002
+   scripts=+38ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+38ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +40861ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +40861ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +40861ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +86309ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +86309ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #19 smwkylpv1462xx iPhone  17:21:28 -> 17:22:46  dur=78s  batidas=40  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->78003
+   scripts=+69ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+70ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +35429ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +35429ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +35429ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +75692ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +75692ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #20 smwkynt97hvuk6 iPhone  17:23:06 -> 17:24:30  dur=84s  batidas=43  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->84004
+   scripts=+53ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+53ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +34362ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34362ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34362ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34362ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +82568ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #21 smwkyq0xhbvsd1 iPhone  17:24:49 -> 17:26:13  dur=84s  batidas=43  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->84001
+   scripts=+19ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+19ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +34486ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34486ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34486ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +34486ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +82320ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #22 smwkys6u14upst iPhone  17:26:30 -> 17:27:34  dur=64s  batidas=33  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->64009
+   scripts=+81ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+81ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +25174ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +25174ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +25174ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +25174ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +62750ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #23 smwkyu83xshld1 iPhone  17:28:05 -> 17:29:09  dur=64s  batidas=33  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->64004
+   scripts=+54ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+54ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +26656ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +26656ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +26656ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +61367ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+     +61367ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.on "CHEGADA · 402 MVITÓRIAVOCÊ
+
+--- #24 smwkyw06dsdok5 iPhone  17:29:28 -> 17:29:44  dur=16s  batidas=9  maxgap=0.0s  ngaps>4s=0
+   url=https://bancada.listerfy.com.br/ tela=390x844/390x844
+   ul_motivo=batida  ms=None->16005
+   scripts=+48ms  log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais=+48ms  THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ultimos eventos:
+     +2125ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=SEM 
+     +2125ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=SEM ACAO
+     +11942ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.480s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +11942ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.480s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+     +11942ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.480s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO

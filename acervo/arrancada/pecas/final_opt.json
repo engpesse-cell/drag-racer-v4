@@ -1,0 +1,391 @@
+{
+ "url": "https://bancada.listerfy.com.br/antigo.html?carro=audi&pista=rota66&modo=livre&auto=1&dirigir=1",
+ "prints": [
+  {
+   "i": 0,
+   "png": "/root/arrancada/pecas/final_00.png",
+   "estado": {
+    "t": 33050,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 4856,
+   "pct": 28.9,
+   "perfil": {
+    "76": [
+     716,
+     719,
+     4
+    ],
+    "84": [
+     710,
+     719,
+     10
+    ],
+    "92": [
+     704,
+     719,
+     16
+    ],
+    "100": [
+     698,
+     719,
+     22
+    ],
+    "108": [
+     692,
+     719,
+     28
+    ],
+    "116": [
+     686,
+     719,
+     34
+    ],
+    "124": [
+     679,
+     719,
+     41
+    ],
+    "132": [
+     673,
+     719,
+     47
+    ],
+    "140": [
+     667,
+     719,
+     53
+    ],
+    "148": [
+     661,
+     719,
+     59
+    ],
+    "156": [
+     655,
+     719,
+     65
+    ],
+    "164": [
+     649,
+     719,
+     71
+    ],
+    "172": [
+     643,
+     719,
+     77
+    ],
+    "180": [
+     637,
+     719,
+     83
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "png": "/root/arrancada/pecas/final_01.png",
+   "estado": {
+    "t": 42916,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 30,
+   "pct": 0.18,
+   "perfil": {}
+  },
+  {
+   "i": 2,
+   "png": "/root/arrancada/pecas/final_02.png",
+   "estado": {
+    "t": 52280,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 3,
+   "png": "/root/arrancada/pecas/final_03.png",
+   "estado": {
+    "t": 61029,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 4,
+   "png": "/root/arrancada/pecas/final_04.png",
+   "estado": {
+    "t": 69779,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  }
+ ],
+ "estado_no_arranque": {
+  "t": 20844,
+  "estado": "corrida",
+  "km": null,
+  "vel": null,
+  "marcha": null,
+  "canvasAttr": [
+   720,
+   405
+  ],
+  "canvasCss": [
+   720,
+   405
+  ],
+  "renderer": {
+   "size": [
+    720,
+    405
+   ],
+   "dpr": 1,
+   "buffer": [
+    720,
+    405
+   ]
+  }
+ },
+ "etapas": [
+  [
+   720,
+   "imports carros/index ok"
+  ],
+  [
+   723,
+   "antes carregaSave"
+  ],
+  [
+   724,
+   "depois carregaSave"
+  ],
+  [
+   724,
+   "antes fichas"
+  ],
+  [
+   725,
+   "depois fichas"
+  ],
+  [
+   725,
+   "antes HUD.monta"
+  ],
+  [
+   728,
+   "depois HUD.monta"
+  ],
+  [
+   728,
+   "antes pintaGaragem"
+  ],
+  [
+   756,
+   "depois pintaGaragem"
+  ],
+  [
+   757,
+   "antes api()"
+  ],
+  [
+   757,
+   "depois api()"
+  ],
+  [
+   757,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   758,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   758,
+   "montaCena inicio"
+  ],
+  [
+   820,
+   "Pista.monta inicio"
+  ],
+  [
+   952,
+   "Pista.monta fim"
+  ],
+  [
+   952,
+   "montaCena fim"
+  ],
+  [
+   955,
+   "particulas inicio"
+  ],
+  [
+   1216,
+   "loop inicio"
+  ],
+  [
+   1222,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   16815,
+   "glb jogador chegou"
+  ],
+  [
+   16815,
+   "glb jogador pintado"
+  ]
+ ],
+ "rede": [
+  {
+   "url": "/models/audi-opt.glb",
+   "entrada": null,
+   "modelos": [
+    {
+     "n": "GLTFLoader.js?v=13",
+     "dur": 15,
+     "transfer": 27859
+    },
+    {
+     "n": "DRACOLoader.js",
+     "dur": 15,
+     "transfer": 4849
+    },
+    {
+     "n": "audi-opt.glb",
+     "dur": 44,
+     "transfer": 1245800
+    },
+    {
+     "n": "draco_wasm_wrapper.js",
+     "dur": 4,
+     "transfer": 12526
+    },
+    {
+     "n": "draco_decoder.wasm",
+     "dur": 20,
+     "transfer": 195283
+    }
+   ]
+  }
+ ],
+ "erros": []
+}

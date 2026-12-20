@@ -1,0 +1,4 @@
+2jz: eixo de giro Y | lateral(eixo) Z | longitudinal X | alvo 460.7 mm | r_talao 230.3 mm
+  {"arquivo": "2jz_aro_17_dianteiro.glb", "tris": 5348, "diametro_externo_mm": 460.7, "largura_mm": 229.4, "faces_fora_do_talao": 7240, "escala_de_normalizacao": 0.63848, "bytes": 133192}
+  {"arquivo": "2jz_aro_17_traseiro.glb", "tris": 5349, "diametro_externo_mm": 460.7, "largura_mm": 229.5, "faces_fora_do_talao": 7239, "escala_de_normalizacao": 0.63857, "bytes": 133208}
+  manifesto: /root/arrancada/models/aros/2jz_aros.json

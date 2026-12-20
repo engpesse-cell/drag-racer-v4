@@ -1,0 +1,11 @@
+import fs from 'node:fs'; import vm from 'node:vm';
+const src=fs.readFileSync('/var/www/bancada/fisica.js','utf8');
+const ctx={window:{},console}; vm.createContext(ctx); vm.runInContext(src,ctx);
+const F=ctx.window.Fisica;
+const FICHA=(await import('file:///var/www/bancada/carros/hayabusa.js')).default;
+const cfg=Object.assign({},FICHA,{redline:FICHA.corte,cilindros:4});
+const s=F.cria(cfg); s.reinicia();
+for(let i=0;i<400;i++) s.passo(0.002,{pedal:1,emb:'auto'});
+console.log('CHAVES', Object.keys(s.s).join(','));
+const o={}; for(const k of Object.keys(s.s)) if(typeof s.s[k]==='number') o[k]=+s.s[k].toFixed(2);
+console.log('VALORES', JSON.stringify(o));

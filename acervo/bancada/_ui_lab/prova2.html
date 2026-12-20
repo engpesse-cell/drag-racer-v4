@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PROVA 2 · EJ25 (API real)</title>
+<style>
+  html,body{margin:0;height:100%;background:#14161a;overflow:hidden;font:13px/1.5 system-ui,sans-serif;color:#c9cdd4}
+  #info{position:fixed;left:14px;top:12px;z-index:9;background:#0e1013cc;padding:10px 14px;border-radius:8px;border:1px solid #2a2f37}
+  #info b{color:#e8eaed}
+  #erro{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#ff6b6b;font-size:16px;z-index:9;text-align:center;display:none}
+</style>
+</head>
+<body>
+<div id="info">carregando…</div>
+<div id="erro"></div>
+<script src="/three.min.js"></script>
+<script src="/_arrancada/carrocerias-ej25.js"></script>
+<script>
+(function(){
+  var info = document.getElementById('info'), erroEl = document.getElementById('erro');
+  function falha(msg){ erroEl.style.display='block'; erroEl.textContent = msg; info.textContent = msg; }
+
+  if (typeof THREE === 'undefined') return falha('three.js não carregou');
+  if (typeof Carrocerias === 'undefined') return falha('carrocerias não carregou');
+
+  var W = innerWidth, H = innerHeight;
+  var renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.shadowMap.enabled = true;
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x14161a);
+
+  var camera = new THREE.PerspectiveCamera(38, W/H, 0.1, 200);
+  camera.position.set(6.4, 2.5, 6.0);
+  camera.lookAt(0, 0.7, 0);
+
+  scene.add(new THREE.HemisphereLight(0xbcd2ff, 0x2a2622, 0.85));
+  var key = new THREE.DirectionalLight(0xffffff, 2.1);
+  key.position.set(5, 9, 6); key.castShadow = true;
+  key.shadow.mapSize.set(1024,1024);
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0x9fc4ff, 1.1);
+  rim.position.set(-6, 4, -7); scene.add(rim);
+
+  var chao = new THREE.Mesh(
+    new THREE.CircleGeometry(9, 48),
+    new THREE.MeshStandardMaterial({color:0x1d2127, roughness:0.95})
+  );
+  chao.rotation.x = -Math.PI/2; chao.receiveShadow = true; scene.add(chao);
+  var grid = new THREE.GridHelper(18, 36, 0x2b3139, 0x22272e);
+  grid.position.y = 0.002; scene.add(grid);
+
+  var grupo = null;
+  try { grupo = Carrocerias.monta(scene, 'ej25', {comprimento:4.35}); }
+  catch(e){ return falha('exceção em monta(): ' + e.message); }
+  if (!grupo) return falha('monta() devolveu null para ej25');
+  // a API devolve envelope {grupo, pronto, rodas, caixa, comp}
+  var raiz = grupo.grupo || grupo;
+  if (!raiz || !raiz.isObject3D) return falha('envelope sem grupo 3D');
+  scene.add(raiz);
+  grupo = raiz;
+  grupo.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
+
+  var box = new THREE.Box3().setFromObject(grupo);
+  var tam = box.getSize(new THREE.Vector3());
+  var malhas = 0; grupo.traverse(function(o){ if(o.isMesh) malhas++; });
+  info.innerHTML = '<b>EJ25</b> · comprimento ' + tam.x.toFixed(2) + ' m · largura ' +
+    tam.z.toFixed(2) + ' m · altura ' + tam.y.toFixed(2) + ' m · <b>' + malhas + '</b> malhas';
+
+  addEventListener('resize', function(){
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  var t0 = performance.now();
+  (function loop(){
+    var t = (performance.now() - t0) / 1000;
+    var ang = t * 0.35;
+    camera.position.set(Math.cos(ang)*7.4, 2.6, Math.sin(ang)*7.4);
+    camera.lookAt(0, 0.65, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>

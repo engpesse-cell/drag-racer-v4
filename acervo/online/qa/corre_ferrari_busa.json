@@ -1,0 +1,59 @@
+[
+ {
+  "carro": "ferrari",
+  "erro": "verde nao veio",
+  "fase": "ambar",
+  "jsErros": []
+ },
+ {
+  "carro": "busa",
+  "verde": true,
+  "t100": null,
+  "kmh_final": 0.0,
+  "x_final": 0.7,
+  "marchas_usadas": [
+   1
+  ],
+  "rpm_max": 1502,
+  "estado_fim": {
+   "e": "corrida",
+   "x": 0.67,
+   "v": 0,
+   "t": 0.948,
+   "r": null
+  },
+  "jsErros": [],
+  "curva": [
+   [
+    0.7,
+    0,
+    1,
+    850
+   ],
+   [
+    0.7,
+    0,
+    1,
+    850
+   ],
+   [
+    0.95,
+    0,
+    1,
+    1502
+   ],
+   [
+    0.95,
+    0,
+    1,
+    1502
+   ],
+   [
+    0.95,
+    0,
+    1,
+    1502
+   ]
+  ]
+ }
+]

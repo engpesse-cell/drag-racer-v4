@@ -1,0 +1,517 @@
+{
+ "pronto": true,
+ "url": "https://bancada.listerfy.com.br/antigo.html?carro=audi&pista=rota66&modo=livre&auto=1&dirigir=1&v=1795287134",
+ "res": {
+  "cam": [
+   26,
+   2.6,
+   0.6
+  ],
+  "total": 185,
+  "canto": [
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshBasicMaterial",
+    "pos": [
+     25.5,
+     0,
+     -9
+    ],
+    "bboxZ": [
+     -11.9,
+     -6.1
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 1,
+    "areaTotal": 4,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#2b3138",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     127,
+     0.6,
+     3.4
+    ],
+    "bboxZ": [
+     3.3,
+     3.5
+    ],
+    "bboxY": [
+     0.6,
+     0.7
+    ],
+    "areaCanto": 0.0033,
+    "areaTotal": 0.003,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#2b3138",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     127,
+     1,
+     3.4
+    ],
+    "bboxZ": [
+     3.3,
+     3.5
+    ],
+    "bboxY": [
+     1,
+     1.1
+    ],
+    "areaCanto": 0.0027,
+    "areaTotal": 0.003,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "poca-luz",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshBasicMaterial",
+    "pos": [
+     202,
+     0,
+     -10.1
+    ],
+    "bboxZ": [
+     -15.6,
+     -4.6
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0.0001,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     402,
+     0,
+     -4.5
+    ],
+    "bboxZ": [
+     -11.3,
+     2.3
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     804,
+     0,
+     -4.5
+    ],
+    "bboxZ": [
+     -11.3,
+     2.3
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     201,
+     0,
+     3
+    ],
+    "bboxZ": [
+     2.8,
+     3.3
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     201,
+     0,
+     -12.1
+    ],
+    "bboxZ": [
+     -12.3,
+     -11.8
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     402,
+     0,
+     3
+    ],
+    "bboxZ": [
+     2.8,
+     3.3
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     402,
+     0,
+     -12.1
+    ],
+    "bboxZ": [
+     -12.3,
+     -11.8
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     305,
+     0,
+     3
+    ],
+    "bboxZ": [
+     2.8,
+     3.3
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#d9d4c6",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     305,
+     0,
+     -12.1
+    ],
+    "bboxZ": [
+     -12.3,
+     -11.8
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   }
+  ],
+  "maiorTotal": [
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshBasicMaterial",
+    "pos": [
+     25.5,
+     0,
+     -9
+    ],
+    "bboxZ": [
+     -11.9,
+     -6.1
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 1,
+    "areaTotal": 4,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "",
+    "tipo": "Mesh",
+    "cor": "#ffffff",
+    "basico": "MeshBasicMaterial",
+    "pos": [
+     34.6,
+     0,
+     0
+    ],
+    "bboxZ": [
+     -2.9,
+     2.9
+    ],
+    "bboxY": [
+     0,
+     0
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.533,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "chapa",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#021361",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "bboxZ": [
+     -0.9,
+     0.9
+    ],
+    "bboxY": [
+     0.1,
+     1.1
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.284,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#000000",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     0.1,
+     0.2,
+     0
+    ],
+    "bboxZ": [
+     -0.6,
+     0.6
+    ],
+    "bboxY": [
+     0.1,
+     0.3
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.116,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "cabine",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#021361",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "bboxZ": [
+     -0.7,
+     0.7
+    ],
+    "bboxY": [
+     0.8,
+     1.4
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.09,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#000000",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     -1.3,
+     0.4,
+     0
+    ],
+    "bboxZ": [
+     -0.5,
+     0.5
+    ],
+    "bboxY": [
+     0.2,
+     0.7
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.061,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#021361",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "bboxZ": [
+     -0.7,
+     0.7
+    ],
+    "bboxY": [
+     0.3,
+     0.7
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.059,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   },
+   {
+    "nome": "(sem nome)",
+    "pai": "ej25",
+    "tipo": "Mesh",
+    "cor": "#000000",
+    "basico": "MeshStandardMaterial",
+    "pos": [
+     -1.3,
+     0.7,
+     0
+    ],
+    "bboxZ": [
+     -0.8,
+     0.8
+    ],
+    "bboxY": [
+     0.6,
+     0.8
+    ],
+    "areaCanto": 0,
+    "areaTotal": 0.05,
+    "inst": false,
+    "count": 0,
+    "filhos": 0
+   }
+  ]
+ },
+ "erros": []
+}

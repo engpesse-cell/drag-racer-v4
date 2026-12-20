@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QA — aro extraído do GLB + pneu paramétrico</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0f;overflow:hidden;font-family:ui-sans-serif,system-ui,sans-serif}
+  #c{display:block;width:100vw;height:100vh}
+  #topo{position:absolute;top:12px;left:16px;color:#8b8f98;font-size:11px;font-family:ui-monospace,monospace;letter-spacing:.06em;line-height:1.6}
+  #topo b{color:#fff;letter-spacing:.10em}
+  #erro{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#e5534b;font-family:ui-monospace,monospace;font-size:12px;white-space:pre;display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="topo">carregando…</div>
+<div id="erro"></div>
+<script src="/three.min.js"></script>
+<script src="/GLTFLoader.js"></script>
+<script src="/hdr-env.js?v=1"></script>
+<script>
+/* ---------------------------------------------------------------------------
+   PROVA em duas metades, uma ao lado da outra:
+   ESQUERDA  aro  = geometria EXTRAÍDA do GLB do carro (models/aros/*.glb)
+   DIREITA   roda = o mesmo aro + PNEU PARAMÉTRICO, gerado por código a partir
+                   de 3 números da ficha: largura (mm), série (%) e aro (pol).
+   Nenhuma malha de pneu é gerada por IA nem baixada: é revolução de perfil.
+   ?glb=models/aros/audi_aro_15_dianteiro.glb&larg=205&serie=60&aro=15
+   --------------------------------------------------------------------------- */
+var q = new URLSearchParams(location.search);
+var GLB   = q.get('glb')   || 'models/aros/audi_aro_15_dianteiro.glb';
+var LARG  = parseFloat(q.get('larg')  || '205');   // largura de secção, mm
+var SERIE = parseFloat(q.get('serie') || '60');    // série (perfil), % da largura
+var ARO   = parseFloat(q.get('aro')   || '15');    // polegada do aro
+
+var R_ARO = ARO * 0.0254 / 2;                 // raio do talão, m
+var LARG_M = LARG / 1000;                     // largura, m
+var FLANCO = LARG_M * SERIE / 100;            // altura do flanco, m
+var R_EXT = R_ARO + FLANCO;                   // raio externo do pneu, m
+var RAIO_RODA = R_EXT;                        // roda toca o chão: centro a R_EXT do solo
+
+var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+
+var cena = new THREE.Scene();
+cena.background = new THREE.Color(0x0b0c0f);
+cena.add(new THREE.HemisphereLight(0xbfd4ff, 0x14151a, 0.55));
+var sol = new THREE.DirectionalLight(0xffffff, 1.7); sol.position.set(2.2, 3.0, 3.4); cena.add(sol);
+var sol2 = new THREE.DirectionalLight(0xffe2c4, 0.9); sol2.position.set(-3.2, 1.0, 1.6); cena.add(sol2);
+
+if (window.HDRENV) {
+  HDRENV.carrega('env/ceu.hdr', function (t) {
+    var pm = new THREE.PMREMGenerator(renderer); pm.compileEquirectangularShader();
+    cena.environment = pm.fromEquirectangular(t).texture; t.dispose(); pm.dispose();
+  }, function(){});
+}
+
+/* ===== PNEU PARAMÉTRICO (código, não malha baixada) =======================
+   Perfil no plano (largura × raio), depois revolução de 360°. O talão assenta
+   no raio do aro; o flanco sobe a altura da série; o ombro é arredondado por
+   dois pontos de controle. Tudo derivado de LARG/SERIE/ARO — mudar o aro muda
+   o pneu, sem arquivo novo.
+   ========================================================================= */
+function perfilPneu(larg, rAro, flanco) {
+  var hw = larg / 2;
+  var sh = Math.min(flanco * 0.30, hw * 0.16);   // raio do ombro
+  return [
+    new THREE.Vector2(rAro * 0.99,            -hw * 0.90),
+    new THREE.Vector2(rAro,                   -hw * 0.98),
+    new THREE.Vector2(rAro + flanco * 0.55,   -hw * 1.00),
+    new THREE.Vector2(rAro + flanco - sh,     -hw * 0.97),
+    new THREE.Vector2(rAro + flanco,          -hw * 0.78),
+    new THREE.Vector2(rAro + flanco,           hw * 0.78),
+    new THREE.Vector2(rAro + flanco - sh,      hw * 0.97),
+    new THREE.Vector2(rAro + flanco * 0.55,    hw * 1.00),
+    new THREE.Vector2(rAro,                    hw * 0.98),
+    new THREE.Vector2(rAro * 0.99,             hw * 0.90)
+  ];
+}
+var matPneu = new THREE.MeshStandardMaterial({color: 0x14151a, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide});
+function pneuParametrico(larg, rAro, flanco) {
+  var pts = perfilPneu(larg, rAro, flanco);
+  var g = new THREE.LatheGeometry(pts, 96);     // revolução em torno do eixo Y do Lathe
+  g.rotateX(Math.PI / 2);                       // eixo de giro passa a ser Z (convenção rodas.js)
+  return new THREE.Mesh(g, matPneu);
+}
+
+/* ===== carrega o aro extraído ============================================ */
+var grupoA = new THREE.Group(), grupoB = new THREE.Group();
+cena.add(grupoA); cena.add(grupoB);
+
+new THREE.GLTFLoader().load(GLB, function (gl) {
+  var aro = gl.scene;
+  var tris = 0, malhas = 0;
+  aro.traverse(function (o) {
+    if (o.isMesh) {
+      malhas++; tris += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3;
+      o.material = new THREE.MeshStandardMaterial({color: 0xc2c7cf, metalness: 0.95, roughness: 0.28, side: THREE.DoubleSide});
+    }
+  });
+  // o GLB já vem com eixo Z, cubo na origem, face +Z (convenção)
+  grupoA.add(aro);
+
+  var roda = new THREE.Group();
+  roda.add(aro.clone());
+
+  // pneu paramétrico, montado no mesmo cubo
+  var p = pneuParametrico(LARG_M, R_ARO, FLANCO);
+  roda.add(p);
+
+  // disco + pinça: referência de escala, também por código
+  var matDisco = new THREE.MeshStandardMaterial({color: 0x4a4d54, roughness: 0.55, metalness: 0.8});
+  var disco = new THREE.Mesh(new THREE.CylinderGeometry(R_ARO * 0.78, R_ARO * 0.78, 0.024, 64), matDisco);
+  disco.rotation.x = Math.PI / 2; disco.position.z = -0.045; roda.add(disco);
+
+  grupoB.add(roda);
+
+  var gap = RAIO_RODA * 2.35;
+  grupoA.position.set(-gap / 2, 0, 0);
+  grupoB.position.set( gap / 2, 0, 0);
+
+  document.getElementById('topo').innerHTML =
+    '<b>' + GLB.split('/').pop() + '</b><br>' +
+    'aro: ' + ARO + '" · raio ' + (R_ARO * 1000).toFixed(0) + ' mm · ' +
+    malhas + ' malha(s) · ' + Math.round(tris).toLocaleString('pt-BR') + ' tris (extraído do GLB)<br>' +
+    'pneu: ' + LARG + '/' + SERIE + 'R' + ARO + ' · raio externo ' + (R_EXT * 1000).toFixed(0) +
+    ' mm · largura ' + (LARG_M * 1000).toFixed(0) + ' mm · gerado por código (revolução de perfil)';
+  window.__qa = {glb: GLB, tris: Math.round(tris), malhas: malhas,
+                 rAro: +R_ARO.toFixed(4), rExt: +R_EXT.toFixed(4),
+                 largura: LARG, serie: SERIE, aro: ARO};
+  window.__pronto = true;
+}, undefined, function (e) {
+  var d = document.getElementById('erro');
+  d.style.display = 'block'; d.textContent = 'falha ao carregar ' + GLB + '\n' + e;
+  window.__erro = String(e);
+});
+
+var cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.02, 60);
+cam.position.set(0.26, 0.34, 2.30);
+cam.lookAt(0, 0, 0);
+
+addEventListener('resize', function () {
+  cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+var t0 = performance.now();
+(function laco() {
+  requestAnimationFrame(laco);
+  var s = (performance.now() - t0) / 1000;
+  grupoA.rotation.y = -0.55 + Math.sin(s * 0.35) * 0.28;   // aro solto, girando
+  grupoA.rotation.z = s * 0.30;
+  grupoB.rotation.y = -0.62 + Math.sin(s * 0.30 + 1.1) * 0.22;   // roda montada
+  renderer.render(cena, cam);
+})();
+</script>
+</body>
+</html>

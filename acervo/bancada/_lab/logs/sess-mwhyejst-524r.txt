@@ -1,0 +1,123 @@
+14:52:35.646 motor: Corvette C6 Z06 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:52:35.740 auto: em D, 1ª engatada · 0 km/h
+14:52:35.742 t · 800 rpm · movido 0 · escorreg 800 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:35.873 t · 800 rpm · movido 36 · escorreg 764 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:36.083 t · 800 rpm · movido 139 · escorreg 661 · embreagem 20% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:36.301 t · 800 rpm · movido 243 · escorreg 557 · embreagem 18% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:36.518 t · 807 rpm · movido 346 · escorreg 461 · embreagem 13% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:36.733 t · 825 rpm · movido 420 · escorreg 405 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:36.949 t · 812 rpm · movido 424 · escorreg 388 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:37.166 t · 812 rpm · movido 459 · escorreg 353 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:37.367 t · 809 rpm · movido 484 · escorreg 325 · embreagem 5% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:37.585 t · 816 rpm · movido 510 · escorreg 307 · embreagem 5% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:37.799 t · 816 rpm · movido 544 · escorreg 272 · embreagem 33% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:38.021 t · 816 rpm · movido 574 · escorreg 243 · embreagem 35% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:38.232 t · 816 rpm · movido 599 · escorreg 217 · embreagem 35% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:38.451 t · 816 rpm · movido 620 · escorreg 196 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:38.665 t · 816 rpm · movido 637 · escorreg 179 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:52:38.832 motor: Ferrari 458 Italia · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:52:38.834 borboleta → 1ª · 60 ms
+14:52:38.882 t · 752 rpm · movido 0 · escorreg 752 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Ferrari 458 Italia
+14:52:38.899 borboleta +1ª engatada · 60 ms
+14:52:39.100 t · 1514 rpm · movido 1514 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 5 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:39.316 t · 2565 rpm · movido 2565 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 11 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:39.533 t · 3708 rpm · movido 3708 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 17 km/h · slip 95% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:39.735 t · 4783 rpm · movido 4783 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 22 km/h · slip 93% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:39.949 t · 5907 rpm · movido 5907 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 27 km/h · slip 90% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:40.167 t · 6909 rpm · movido 6909 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 33 km/h · slip 84% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:40.383 t · 7707 rpm · movido 7707 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 38 km/h · slip 76% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:40.516 borboleta → 2ª · 60 ms
+14:52:40.583 borboleta +2ª engatada · 60 ms
+14:52:40.603 t · 7211 rpm · movido 7211 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 42 km/h · slip 100% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:40.816 t · 7241 rpm · movido 7241 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 48 km/h · slip 79% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:41.032 t · 7257 rpm · movido 7257 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 53 km/h · slip 61% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:41.249 t · 7076 rpm · movido 7076 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 59 km/h · slip 42% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:41.465 t · 6627 rpm · movido 6627 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 66 km/h · slip 19% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:41.683 t · 6259 rpm · movido 6259 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 71 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:41.899 t · 6690 rpm · movido 6690 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 76 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:42.116 t · 7106 rpm · movido 7106 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 80 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:42.317 t · 7478 rpm · movido 7478 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 85 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:42.533 t · 7852 rpm · movido 7852 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 89 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:42.676 borboleta → 3ª · 60 ms
+14:52:42.749 borboleta +3ª engatada · 60 ms
+14:52:42.750 t · 7188 rpm · movido 7188 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 92 km/h · slip 25% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:42.796 borboleta → 4ª · 60 ms
+14:52:42.820 puxada enfileirada — executa ao fim da troca atual (60 ms)
+14:52:42.865 borboleta +4ª engatada · 60 ms
+14:52:42.866 borboleta → 5ª · 60 ms
+14:52:42.932 borboleta +5ª engatada · 60 ms
+14:52:42.965 t · 4875 rpm · movido 4097 · escorreg 779 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 95 km/h · slip 8% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:43.184 t · 4021 rpm · movido 4021 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 98 km/h · slip 3% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:43.399 t · 4130 rpm · movido 4130 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 100 km/h · slip 3% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:43.616 t · 4238 rpm · movido 4238 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 103 km/h · slip 3% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:43.816 t · 4138 rpm · movido 4138 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 103 km/h · slip -2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:43.914 motor: Ferrari 458 Italia · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:52:43.919 borboleta → 1ª · 60 ms
+14:52:43.983 borboleta +1ª engatada · 60 ms
+14:52:44.033 t · 969 rpm · movido 969 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 2 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:44.252 t · 1801 rpm · movido 1801 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 7 km/h · slip 100% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:44.484 t · 2990 rpm · movido 2990 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 13 km/h · slip 98% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:44.701 t · 4151 rpm · movido 4151 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 19 km/h · slip 94% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:44.916 t · 5300 rpm · movido 5300 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 24 km/h · slip 91% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:45.134 t · 6389 rpm · movido 6389 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 30 km/h · slip 87% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:45.349 t · 7297 rpm · movido 7297 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 35 km/h · slip 81% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:45.569 t · 7977 rpm · movido 7977 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 41 km/h · slip 71% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:45.783 t · 8369 rpm · movido 8369 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 46 km/h · slip 58% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:52:45.840 borboleta → 2ª · 60 ms
+14:52:45.916 borboleta +2ª engatada · 60 ms
+14:52:45.999 t · 7513 rpm · movido 7513 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 50 km/h · slip 76% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:46.217 t · 7460 rpm · movido 7460 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 56 km/h · slip 58% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:46.433 t · 7186 rpm · movido 7186 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 62 km/h · slip 37% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:46.649 t · 5957 rpm · movido 5957 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 68 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:46.867 t · 6473 rpm · movido 6473 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 73 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:47.082 t · 6897 rpm · movido 6897 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 78 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:47.299 t · 7306 rpm · movido 7306 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 83 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:47.517 t · 7695 rpm · movido 7695 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 87 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:47.733 t · 8053 rpm · movido 8053 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 92 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:47.949 t · 8386 rpm · movido 8386 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 96 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:52:48.003 borboleta → 3ª · 60 ms
+14:52:48.066 borboleta +3ª engatada · 60 ms
+14:52:48.165 t · 6391 rpm · movido 6391 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 99 km/h · slip 4% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:48.382 t · 6644 rpm · movido 6644 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 103 km/h · slip 4% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:48.599 t · 6880 rpm · movido 6880 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 107 km/h · slip 4% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:48.815 t · 7111 rpm · movido 7111 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 110 km/h · slip 4% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:49.032 t · 7337 rpm · movido 7337 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 114 km/h · slip 4% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:49.249 t · 7557 rpm · movido 7557 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 117 km/h · slip 3% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:49.465 t · 7765 rpm · movido 7765 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 121 km/h · slip 3% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:49.665 t · 7949 rpm · movido 7949 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 124 km/h · slip 3% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:49.882 t · 8140 rpm · movido 8140 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 127 km/h · slip 3% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:50.099 t · 8324 rpm · movido 8324 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 130 km/h · slip 3% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:50.240 borboleta → 4ª · 60 ms
+14:52:50.299 t · 7907 rpm · movido 8183 · escorreg 276 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 131 km/h · slip 0% · carga 0Nm · marcha 3 · Ferrari 458 Italia
+14:52:50.317 borboleta +4ª engatada · 60 ms
+14:52:50.516 t · 6766 rpm · movido 6766 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 134 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:50.732 t · 6906 rpm · movido 6906 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 137 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:50.949 t · 7045 rpm · movido 7045 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 140 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:51.166 t · 7181 rpm · movido 7181 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 143 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:51.367 t · 7305 rpm · movido 7305 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 145 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:51.582 t · 7437 rpm · movido 7437 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 148 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:51.799 t · 7566 rpm · movido 7566 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 151 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:52.015 t · 7690 rpm · movido 7690 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 153 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:52.215 t · 7801 rpm · movido 7801 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 155 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:52.432 t · 7918 rpm · movido 7918 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 158 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:52.649 t · 8032 rpm · movido 8032 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 160 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:52.866 t · 8142 rpm · movido 8142 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 162 km/h · slip 3% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:53.116 t · 8249 rpm · movido 8249 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 165 km/h · slip 2% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:53.332 t · 8353 rpm · movido 8353 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 167 km/h · slip 2% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:53.522 borboleta → 5ª · 60 ms
+14:52:53.548 t · 8172 rpm · movido 8237 · escorreg 64 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 168 km/h · slip 0% · carga 0Nm · marcha 4 · Ferrari 458 Italia
+14:52:53.598 borboleta +5ª engatada · 60 ms
+14:52:53.765 t · 6996 rpm · movido 6996 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 170 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:53.982 t · 7081 rpm · movido 7081 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 172 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:54.199 t · 7165 rpm · movido 7165 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 174 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:54.415 t · 7248 rpm · movido 7248 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 176 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:54.631 t · 7330 rpm · movido 7330 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 179 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:54.849 t · 7411 rpm · movido 7411 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 181 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:55.053 t · 7485 rpm · movido 7485 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 182 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:55.267 t · 7562 rpm · movido 7562 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 184 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:55.482 t · 7638 rpm · movido 7638 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 186 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:55.682 t · 7707 rpm · movido 7707 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 188 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:55.900 t · 7779 rpm · movido 7779 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 190 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:56.098 t · 7844 rpm · movido 7844 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 191 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:56.315 t · 7914 rpm · movido 7914 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 193 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia
+14:52:56.532 t · 7981 rpm · movido 7981 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 195 km/h · slip 2% · carga 0Nm · marcha 5 · Ferrari 458 Italia

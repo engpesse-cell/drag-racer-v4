@@ -1,0 +1,31 @@
+14:08:39.204 motor: Corvette LS7 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:08:39.244 t · 806 rpm · movido 0 · escorreg 806 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:39.438 t · 814 rpm · movido 0 · escorreg 814 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:39.655 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:39.871 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:40.089 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:40.288 t · 816 rpm · movido 0 · escorreg 816 · embreagem 30% (ABERTA) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:40.530 t · 827 rpm · movido 0 · escorreg 827 · embreagem 30% (ABERTA) · pedal 0.21 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha N · Corvette LS7
+14:08:40.541 auto: engata 1ª · 0 km/h
+14:08:40.738 t · 1157 rpm · movido 38 · escorreg 1118 · embreagem 5% (ESCORREGANDO) · pedal 0.64 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:40.955 t · 2114 rpm · movido 73 · escorreg 2041 · embreagem 5% (ESCORREGANDO) · pedal 0.83 · velocidade 1 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:41.171 t · 3503 rpm · movido 107 · escorreg 3396 · embreagem 5% (ESCORREGANDO) · pedal 0.92 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:41.388 t · 4506 rpm · movido 339 · escorreg 4167 · embreagem 100% (ESCORREGANDO) · pedal 0.96 · velocidade 4 km/h · slip 17% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:41.604 t · 5103 rpm · movido 653 · escorreg 4450 · embreagem 100% (ESCORREGANDO) · pedal 0.98 · velocidade 8 km/h · slip 12% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:41.822 t · 5579 rpm · movido 1146 · escorreg 4433 · embreagem 28% (ESCORREGANDO) · pedal 0.99 · velocidade 12 km/h · slip 31% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:42.039 t · 5758 rpm · movido 5271 · escorreg 487 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 16 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:42.255 t · 6118 rpm · movido 6118 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 21 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:42.471 t · 6422 rpm · movido 6422 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 25 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:42.688 t · 6649 rpm · movido 6649 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 30 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:42.905 t · 6819 rpm · movido 6819 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 34 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette LS7
+14:08:43.055 auto: sobe para 2ª · 6901 rpm · 37 km/h
+14:08:43.122 t · 6502 rpm · movido 6502 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 38 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:43.338 t · 6254 rpm · movido 6254 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 43 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:43.554 t · 6067 rpm · movido 6067 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 47 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:43.755 t · 5933 rpm · movido 5933 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 51 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:43.975 t · 5813 rpm · movido 5813 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 56 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:44.188 t · 5714 rpm · movido 5714 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 60 km/h · slip 100% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:44.432 t · 5642 rpm · movido 5642 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 64 km/h · slip 87% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:44.638 t · 5572 rpm · movido 5572 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 68 km/h · slip 73% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:44.854 t · 5492 rpm · movido 5492 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 72 km/h · slip 60% · carga 0Nm · marcha 2 · Corvette LS7
+14:08:45.071 t · 5350 rpm · movido 5350 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 77 km/h · slip 46% · carga 0Nm · marcha 2 · Corvette LS7

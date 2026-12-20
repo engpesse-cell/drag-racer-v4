@@ -1,0 +1,37 @@
+
+######## /var/www/bancada/models/2jz-opt.glb
+nos 73 | tris 225690 | bbox (m) [2.013, 1.283, 4.547] | centro [-0.0, 0.651, 0.011]
+--- 9 no(s) com nome/material de roda ---
+  3_Wheel_Scene_-_Root.004_0                   tris= 50352 ext=[1.835, 0.722, 3.269] centro=[-0.0, 0.37, 0.029] mat=RRpbrGlossBlack,texture
+  esta80_wheel_chargespeed_����������������.00 tris= 23040 ext=[1.487, 0.531, 3.078] centro=[0.0, 0.364, 0.03] mat=.002,texture
+  wheel pl.001_tormoz1.001_0                   tris=  4400 ext=[1.465, 0.392, 2.935] centro=[0.0, 0.37, 0.037] mat=tormoz1.001,texture
+  esta80_wheel_chargespeed_esta80_chargespeed_ tris=  4160 ext=[1.84, 0.623, 3.152] centro=[0.0, 0.375, 0.031] mat=esta80_chargespeed_wheel,texture
+  wheel pl.001_����������������.023_0          tris=  2288 ext=[1.494, 0.368, 2.641] centro=[-0.0, 0.375, -0.122] mat=.023,texture
+  wheel pl.001_1disk.001_0                     tris=  1392 ext=[1.595, 0.228, 2.771] centro=[0.0, 0.372, 0.037] mat=1disk.001,texture
+  wheel pl.001_glossBlack.001_0                tris=  1200 ext=[1.502, 0.348, 2.648] centro=[0.0, 0.381, -0.13] mat=glossBlack.001,texture
+  wheel pl.001_tormoz2.001_0                   tris=   592 ext=[1.494, 0.367, 2.64] centro=[0.0, 0.375, -0.122] mat=tormoz2.001,texture
+  esta80_taillight_L_custom_esta80_brake_0     tris=   512 ext=[1.058, 0.09, 0.053] centro=[0.0, 0.83, -2.095] mat=esta80_brake,texture
+--- eixos distintos entre os nos de roda (candidatos a frente/tras) ---
+
+######## /var/www/bancada/models/ej22b-opt.glb
+nos 22 | tris 80038 | bbox (m) [0.019, 0.014, 0.044] | centro [0.0, 0.007, 0.0]
+--- 2 no(s) com nome/material de roda ---
+  Object_184                                   tris= 10208 ext=[0.017, 0.005, 0.03] centro=[-0.0, 0.003, 0.0] mat=wheel,texture
+  Object_181                                   tris=  2016 ext=[0.017, 0.006, 0.031] centro=[-0.0, 0.003, 0.0] mat=tire,texture
+--- eixos distintos entre os nos de roda (candidatos a frente/tras) ---
+
+######## /var/www/bancada/models/ls-opt.glb
+nos 12 | tris 44690 | bbox (m) [10.186, 5.887, 22.253] | centro [-22.037, 2.964, 55.978]
+--- nenhum nome casou; os 12 maiores nos ---
+  Object_13                                    tris= 12383 ext=[10.186, 5.296, 22.253] centro=[-22.037, 3.26, 55.978] mat=Mesh2Mtl,texture
+  Object_15                                    tris= 11597 ext=[9.088, 5.049, 10.535] centro=[-22.037, 3.31, 57.665] mat=Mesh8Mtl,texture
+  Object_11                                    tris= 10240 ext=[9.129, 2.518, 15.471] centro=[-22.05, 1.585, 56.157] mat=Mesh20Mtl,texture
+  Object_10                                    tris=  2399 ext=[8.384, 5.33, 21.778] centro=[-22.036, 3.137, 56.039] mat=Mesh1Mtl,texture
+  Object_7                                     tris=  2164 ext=[6.238, 3.717, 3.905] centro=[-22.036, 2.968, 58.339] mat=Mesh9Mtl,texture
+  Object_8                                     tris=  1649 ext=[9.196, 3.531, 21.766] centro=[-22.036, 2.645, 56.024] mat=Mesh13Mtl,texture
+  Object_6                                     tris=  1348 ext=[8.609, 3.604, 21.079] centro=[-22.036, 2.716, 56.146] mat=Mesh7Mtl,texture
+  Object_4                                     tris=  1024 ext=[2.848, 0.771, 2.176] centro=[-22.034, 1.381, 65.489] mat=Mesh18Mtl,texture
+  Object_9                                     tris=  1020 ext=[9.106, 3.13, 16.113] centro=[-22.051, 1.585, 56.156] mat=Mesh19Mtl,texture
+  Object_5                                     tris=   580 ext=[7.678, 2.019, 10.535] centro=[-22.036, 4.774, 57.665] mat=Mesh5Mtl,texture
+  Object_2                                     tris=   180 ext=[5.93, 1.611, 6.005] centro=[-22.036, 1.591, 56.011] mat=Mesh10Mtl,texture
+  Object_3                                     tris=   106 ext=[8.116, 0.496, 19.019] centro=[-22.036, 0.859, 55.785] mat=Mesh15Mtl,texture

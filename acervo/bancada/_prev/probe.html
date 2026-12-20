@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title>
+<style>body{background:#0b0e12;color:#c9d6e2;font:12px monospace;padding:10px;white-space:pre-wrap}</style></head><body>
+<div id="log">…</div>
+<script src="/engine_sim.js"></script>
+<script>
+var LOG=document.getElementById('log');
+function log(s){LOG.textContent+='\n'+s;}
+var mod=null,PTR=0,BLOCK=1024;
+function g0(fn){try{return mod.ccall(fn,'number',[],[]);}catch(e){return null;}}
+function g1(fn,x){try{return mod.ccall(fn,'number',['number'],[x]);}catch(e){return null;}}
+function v(fn,a){try{mod.ccall(fn,null,(a||[]).map(function(){return 'number';}),a||[]);}catch(e){}}
+function render(n){for(var i=0;i<n;i++){try{mod.ccall('es_render','number',['number','number'],[PTR,BLOCK]);}catch(e){}}}
+function stat(a){a=a.slice().sort(function(x,y){return x-y});return {min:+a[0].toFixed(1),p10:+a[Math.floor(a.length*.1)].toFixed(1),med:+a[Math.floor(a.length/2)].toFixed(1),p90:+a[Math.floor(a.length*.9)].toFixed(1),max:+a[a.length-1].toFixed(1),mean:+(a.reduce(function(s,x){return s+x;},0)/a.length).toFixed(1)};}
+(async function(){
+  try{
+    mod=await createEngineSim({locateFile:function(f){return '/'+f;},print:function(){},printErr:function(){}});
+    if(mod&&mod.then) mod=await mod;
+    mod.FS.chdir('/');
+    var mr='engines/atg-video-1/05_honda_vtec.mr';
+    var txt=await (await fetch('/'+mr)).text();
+    try{mod.FS.mkdirTree('/assets/engines/atg-video-1');}catch(e){}
+    mod.FS.writeFile('/assets/'+mr,txt);
+    mod.FS.writeFile('/assets/web_main.mr','import "engine_sim.mr"\nimport "themes/default.mr"\nimport "'+mr+'"\nuse_default_theme()\nset_engine(honda_vtec_i4())\n');
+    var ok=mod.ccall('es_load','number',['string','string'],['/assets/'+mr,'/assets/web_main.mr']);
+    log('load '+ok+' err '+mod.ccall('es_error','string',[],[]));
+    mod.ccall('es_set_sim_freq','number',['number'],[4500]);
+    v('es_ignition',[1]); v('es_set_soft_cut',[1]); v('es_set_misfire',[0]); v('es_set_rev_limit',[8310]);
+    v('es_set_throttle',[1]);
+    PTR=mod._malloc(BLOCK*4);
+    var alvos=[2400,3900,5100,6900,8100];
+    for(var k=0;k<alvos.length;k++){
+      v('es_set_dyno',[1,alvos[k]]);
+      render(300);
+      // amostra detalhada: 400 leituras, 1 bloco entre cada
+      var tq=[],rp=[],pw=[];
+      for(var s=0;s<400;s++){ render(1); tq.push(g0('es_torque_nm')||0); rp.push(g0('es_rpm')||0); pw.push(g0('es_power_kw')||0); }
+      log('alvo '+alvos[k]+'  rpm '+stat(rp).med+'  TQ '+JSON.stringify(stat(tq))+'  KW '+stat(pw).mean);
+      // tambem es_torque (normalizado)
+      var tq2=[]; for(var s2=0;s2<200;s2++){ render(1); tq2.push(g0('es_torque')||0); }
+      log('   es_torque '+JSON.stringify(stat(tq2)));
+    }
+    document.title='PRONTO';
+  }catch(e){log('ERRO '+e);}
+})();
+</script></body></html>

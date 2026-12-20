@@ -1,0 +1,283 @@
+{
+ "canvas": [
+  {
+   "tag": "CANVAS",
+   "id": "pista3d",
+   "cls": "",
+   "rect": [
+    0,
+    0,
+    720,
+    405
+   ],
+   "pos": "fixed",
+   "z": "auto",
+   "display": "block",
+   "vis": "visible",
+   "op": "1",
+   "pe": "auto",
+   "bg": "rgba(0, 0, 0, 0)",
+   "transform": "none",
+   "clip": "none",
+   "overflow": "clip",
+   "attrs": [
+    300,
+    150
+   ],
+   "mix": "normal",
+   "filter": "none"
+  }
+ ],
+ "canto": [
+  {
+   "tag": "DIV",
+   "id": "",
+   "cls": "hb-topo",
+   "rect": [
+    2,
+    4,
+    716,
+    41
+   ],
+   "pos": "relative",
+   "z": "1",
+   "display": "flex",
+   "vis": "visible",
+   "op": "1",
+   "pe": "auto",
+   "bg": "rgba(0, 0, 0, 0)",
+   "transform": "none",
+   "clip": "none",
+   "overflow": "visible",
+   "attrs": null,
+   "mix": "normal",
+   "filter": "none"
+  },
+  {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "hb-voltar",
+   "rect": [
+    620,
+    8,
+    88,
+    32
+   ],
+   "pos": "static",
+   "z": "auto",
+   "display": "block",
+   "vis": "visible",
+   "op": "1",
+   "pe": "auto",
+   "bg": "rgba(8, 10, 13, 0.72)",
+   "transform": "none",
+   "clip": "none",
+   "overflow": "visible",
+   "attrs": null,
+   "mix": "normal",
+   "filter": "none"
+  },
+  {
+   "tag": "DIV",
+   "id": "",
+   "cls": "hb-centro",
+   "rect": [
+    12,
+    45,
+    696,
+    352
+   ],
+   "pos": "relative",
+   "z": "1",
+   "display": "flex",
+   "vis": "visible",
+   "op": "1",
+   "pe": "auto",
+   "bg": "rgba(0, 0, 0, 0)",
+   "transform": "none",
+   "clip": "none",
+   "overflow": "visible",
+   "attrs": null,
+   "mix": "normal",
+   "filter": "none"
+  },
+  {
+   "tag": "DIV",
+   "id": "motoBtn",
+   "cls": "",
+   "rect": [
+    597,
+    14,
+    109,
+    35
+   ],
+   "pos": "fixed",
+   "z": "130",
+   "display": "block",
+   "vis": "visible",
+   "op": "1",
+   "pe": "auto",
+   "bg": "rgba(16, 18, 23, 0.92)",
+   "transform": "none",
+   "clip": "none",
+   "overflow": "visible",
+   "attrs": null,
+   "mix": "normal",
+   "filter": "none"
+  }
+ ],
+ "vistos": [
+  {
+   "xy": [
+    690,
+    150
+   ],
+   "topo": "DIV",
+   "pilha": [
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-centro",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-tela on",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "hub",
+     "cls": "on",
+     "pe": "auto",
+     "bg": "rgb(9, 11, 15)"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  {
+   "xy": [
+    700,
+    165
+   ],
+   "topo": "DIV",
+   "pilha": [
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-centro",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-tela on",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "hub",
+     "cls": "on",
+     "pe": "auto",
+     "bg": "rgb(9, 11, 15)"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  },
+  {
+   "xy": [
+    710,
+    130
+   ],
+   "topo": "DIV",
+   "pilha": [
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-tela on",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "hub",
+     "cls": "on",
+     "pe": "auto",
+     "bg": "rgb(9, 11, 15)"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "BODY",
+     "id": "",
+     "cls": "hub-on",
+     "pe": "auto",
+     "bg": "rgb(9, 11, 15)"
+    }
+   ]
+  },
+  {
+   "xy": [
+    675,
+    148
+   ],
+   "topo": "DIV",
+   "pilha": [
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-centro",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "",
+     "cls": "hb-tela on",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+     "tag": "DIV",
+     "id": "hub",
+     "cls": "on",
+     "pe": "auto",
+     "bg": "rgb(9, 11, 15)"
+    },
+    {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "pe": "auto",
+     "bg": "rgba(0, 0, 0, 0)"
+    }
+   ]
+  }
+ ],
+ "bodyBg": "rgb(9, 11, 15)",
+ "htmlBg": "rgb(9, 11, 15)",
+ "total": 1,
+ "s": 7.22
+}

@@ -1,0 +1,132 @@
+{
+ "carro_chegou_s": 15.13,
+ "pedidos_ms": [
+  2026
+ ],
+ "chegadas_ms": [
+  15335
+ ],
+ "amostras_total": 24902,
+ "top_funcoes": [
+  {
+   "arq": "nativo",
+   "fn": "(program)",
+   "linha": 0,
+   "ms": 7924.4
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "Jr",
+   "linha": 6,
+   "ms": 1427.2
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "texImage2D",
+   "linha": 6,
+   "ms": 117.6
+  },
+  {
+   "arq": "nativo",
+   "fn": "(garbage collector)",
+   "linha": 0,
+   "ms": 30.8
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "(anônimo)",
+   "linha": 6,
+   "ms": 22.4
+  },
+  {
+   "arq": "pista.js?v=18",
+   "fn": "(anônimo)",
+   "linha": 74,
+   "ms": 16.8
+  },
+  {
+   "arq": "nativo",
+   "fn": "(idle)",
+   "linha": 0,
+   "ms": 16.0
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "Pr",
+   "linha": 6,
+   "ms": 16.0
+  },
+  {
+   "arq": "jogo.js?v=18",
+   "fn": "fmt",
+   "linha": 458,
+   "ms": 13.2
+  },
+  {
+   "arq": "nativo",
+   "fn": "getContext",
+   "linha": 0,
+   "ms": 12.4
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "n",
+   "linha": 6,
+   "ms": 12.4
+  },
+  {
+   "arq": "hud.js?v=18",
+   "fn": "relogio",
+   "linha": 496,
+   "ms": 8.8
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "Pt",
+   "linha": 6,
+   "ms": 8.0
+  },
+  {
+   "arq": "nativo",
+   "fn": "Blob",
+   "linha": 0,
+   "ms": 7.6
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "setSize",
+   "linha": 6,
+   "ms": 7.2
+  },
+  {
+   "arq": "pista.js?v=18",
+   "fn": "(anônimo)",
+   "linha": 120,
+   "ms": 6.8
+  },
+  {
+   "arq": "nativo",
+   "fn": "createObjectURL",
+   "linha": 0,
+   "ms": 6.8
+  },
+  {
+   "arq": "pista.js?v=18",
+   "fn": "(anônimo)",
+   "linha": 106,
+   "ms": 6.4
+  },
+  {
+   "arq": "pista.js?v=18",
+   "fn": "(anônimo)",
+   "linha": 155,
+   "ms": 6.0
+  },
+  {
+   "arq": "three.min.js",
+   "fn": "render",
+   "linha": 6,
+   "ms": 6.0
+  }
+ ]
+}

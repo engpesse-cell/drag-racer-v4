@@ -1,0 +1,412 @@
+ON-LOG v1 build=202611141755 amostras=135 eventos=4
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=dyno carro=- dpr=2.00 nivel=ULTRA cap=60 tela=1440x848 gpu=Apple GPU
+2.57 carro | - | cam=auto env=dyno marcha=0 rpm=0
+5.24 camera | livre
+5.24 ambiente | rua
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+3.43 | net | ABRIU wss://bancada.listerfy.com.br/rt
+3.43 | net_envia | hello {"type":"hello","nick":"PILOTO","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+4.86 | loading | abriu: Ferrari 458 Italia
+4.86 | modelo | pedindo ferrari.glb
+4.93 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.77 | estado | trem de forca zerado (troca de ambiente dyno -> rua)
+6.46 | modelo | descartado (pedido velho) impreza/scene
+6.61 | foco | PERDEU FOCO
+7.74 | modelo | ferrari OK tri=358788 nos=59
+7.88 | loading | fechou em 3017 ms
+8.81 | foco | RECUPEROU FOCO
+11.09 | visibilidade | aba escondida
+11.24 | foco | PERDEU FOCO
+18.68 | motor | es_load(engines/atg-video-2/08_ferrari_f136_v8.mr)=1 fs=ok(15273b) nome=
+18.68 | motor | vmax 325 km/h -> relacao final 6.25
+18.68 | motor | limite de giro = 9000 (mr dizia 9000)
+18.70 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.71 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.71 | foco | RECUPEROU FOCO
+18.71 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.72 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.73 | visibilidade | aba visivel
+18.73 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.74 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.75 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.76 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.78 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.79 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.80 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.81 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.83 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.84 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.85 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.86 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.87 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.89 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.90 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.91 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.92 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.93 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.95 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.96 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.97 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.98 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+18.99 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.00 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.02 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.04 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.05 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.06 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.07 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.08 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.09 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.12 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.13 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.14 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.15 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.17 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.18 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.19 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.20 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.21 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.23 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.24 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.25 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.26 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.27 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.29 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.30 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.31 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.32 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.34 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.35 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.36 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.37 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.39 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.40 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.41 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.43 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.44 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.45 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.46 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.48 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.49 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.50 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.51 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.52 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.53 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.55 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.56 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.57 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.58 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.59 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.61 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.62 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.63 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.64 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.65 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.66 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.68 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.85 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.86 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.88 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.91 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.92 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.93 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.95 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.97 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.98 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+19.99 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.01 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.02 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.03 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.05 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.06 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.07 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.09 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.10 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.12 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.13 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.15 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.16 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.17 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.19 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.20 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.21 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.22 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.23 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.25 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.26 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.27 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.28 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.29 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.30 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.32 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.33 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.34 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.35 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.37 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.38 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.39 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.41 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.42 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.43 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.44 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.45 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.47 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.49 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.50 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.51 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.52 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.54 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.55 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.56 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.57 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.59 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.60 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.61 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.63 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.64 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.65 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.66 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.68 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.69 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.70 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.71 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.72 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.73 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.75 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.76 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.77 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.78 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.79 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.81 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.82 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.83 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+20.85 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.05 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.06 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.07 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.09 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.13 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.14 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.15 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.16 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.17 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.19 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.20 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.21 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.22 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.24 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.25 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.26 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.27 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.28 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.29 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.31 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.32 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.33 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.34 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.35 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.36 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.38 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.39 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.40 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.41 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.43 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.44 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.46 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.47 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.48 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.49 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.51 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.52 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.53 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.54 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.55 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.57 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.58 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.59 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.61 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.62 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.63 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.64 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.65 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.67 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.68 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.70 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.71 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.72 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.74 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.75 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.76 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.77 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.79 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.80 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.81 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.82 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.84 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.85 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.86 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.87 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.89 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.90 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.91 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.92 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.94 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.95 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.96 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.97 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+21.99 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+22.00 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+22.01 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+22.03 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+22.04 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+23.50 | ERRO_JS | TypeError: AUD.ES is not a function. (In 'AUD.ES('es_starter', null, ['number'], [0])', 'AUD.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:6730
+23.65 | net_envia | ping {"type":"ping","t":1794607440033}
+26.82 | visibilidade | aba escondida
+27.85 | visibilidade | aba visivel
+28.01 | tela | 1440x900 dpr=2
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.03;10;100;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.13;10;105;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.25;9;114;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.35;10;100;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.46;9;116;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.78;19;313;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.94;19;159;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.13;19;196;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.24;19;105;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.37;19;133;68;1652;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.62;19;247;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.75;19;135;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;0;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.92;10;167;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.08;10;162;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.24;10;161;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.44;10;197;67;1604;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.57;10;136;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.68;10;110;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.80;10;113;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.90;10;104;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.04;13;143;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.20;13;157;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.34;13;137;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.45;13;110;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.55;13;106;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.68;13;129;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.80;13;115;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+3.92;13;119;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+4.05;22;129;65;1600;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+4.22;22;174;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+4.33;22;109;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+4.49;22;157;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+4.62;22;135;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+4.75;22;126;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+4.86;22;108;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+4.96;22;109;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.06;18;100;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.36;18;300;67;1882;27;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.48;18;119;18;45282;27;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.60;18;114;18;45282;27;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.70;18;100;20;45346;24;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.80;18;100;21;45378;23;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.97;18;176;22;45410;23;0;0.00;1.00;0;0.0;0;0;0;2;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.08;19;107;22;45410;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.20;19;117;24;45414;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.30;19;100;25;45446;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.40;19;100;27;45450;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.58;19;180;27;45450;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.68;19;103;28;45442;22;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.78;19;100;32;45470;22;0;0.00;1.00;0;0.0;0;0;37;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.90;19;117;34;45484;22;0;0.00;1.00;0;0.0;0;0;75;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.01;19;117;36;45508;22;0;0.00;1.00;0;0.0;0;0;113;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.13;25;116;37;45520;22;0;0.00;1.00;0;0.0;0;0;151;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.23;25;103;77;289156;22;0;0.00;1.00;0;0.0;0;0;189;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.35;25;114;80;289172;22;0;0.00;1.00;0;0.0;0;0;227;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.45;25;100;79;289160;22;0;0.00;1.00;0;0.0;0;0;265;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.55;25;100;80;289172;22;0;0.00;1.00;0;0.0;0;0;303;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.70;25;149;79;289140;22;0;0.00;1.00;0;0.0;0;0;303;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.80;25;101;81;289144;22;0;0.00;1.00;0;0.0;0;0;417;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.90;25;100;83;289168;22;0;0.00;1.00;0;0.0;0;0;455;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.00;25;100;83;289168;22;0;0.00;1.00;0;0.0;0;0;493;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.19;22;188;83;289168;22;0;0.00;1.00;0;0.0;0;0;569;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.30;22;112;84;289170;22;0;0.00;1.00;0;0.0;0;0;607;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.40;22;100;85;289182;22;0;0.00;1.00;0;0.0;0;0;645;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.50;22;100;86;289194;22;0;0.00;1.00;0;0.0;0;0;683;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.60;22;100;86;289194;22;0;0.00;1.00;0;0.0;0;0;721;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.70;22;100;86;289194;22;0;0.00;1.00;0;0.0;0;0;759;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.83;22;137;86;289194;22;0;0.00;1.00;0;0.0;0;0;759;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+8.95;22;113;87;289206;22;0;0.00;1.00;0;0.0;0;0;835;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+9.05;22;100;87;289206;22;0;0.00;1.00;0;0.0;0;0;873;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+9.63;17;587;87;289206;23;0;0.00;1.00;0;0.0;0;0;1101;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+10.11;17;477;87;289206;23;0;0.00;1.00;0;0.0;0;0;1291;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+10.22;17;108;87;289206;23;0;0.00;1.00;0;0.0;0;0;1329;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.16;1;7942;87;289206;23;0;0.00;1.00;0;0.0;0;0;4293;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.36;1;195;87;289206;23;0;0.00;1.00;0;0.0;0;0;4369;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.46;1;107;88;289218;23;0;0.00;1.00;0;0.0;0;0;4407;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.59;1;131;88;289218;23;0;0.00;1.00;0;0.0;0;0;4445;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.70;1;102;87;289216;23;0;0.00;1.00;0;0.0;0;0;4483;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.82;1;120;85;289192;23;0;0.00;1.00;0;0.0;0;0;4521;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+18.94;1;128;81;289134;23;0;0.00;1.00;0;0.0;0;0;4597;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.25;17;307;76;289074;24;0;0.00;1.00;0;0.0;0;0;4635;3;rua;livre;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.37;17;122;171;289984;21;0;0.00;1.00;0;0.0;0;0;4749;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.48;17;106;172;289986;21;0;0.00;1.00;0;0.0;0;0;4787;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.58;17;100;172;289986;21;0;0.00;1.00;0;0.0;0;0;4825;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.70;17;117;172;289986;21;0;0.00;1.00;0;0.0;0;0;4863;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.80;17;100;172;289986;21;0;0.00;1.00;0;0.0;0;0;4901;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+19.93;17;133;173;289998;21;0;0.00;1.00;0;0.0;0;0;4939;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.03;17;100;172;289996;21;0;0.00;1.00;0;0.0;0;0;4977;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.15;17;117;172;289996;21;0;0.00;1.00;0;0.0;0;0;5053;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.25;17;100;172;289996;21;0;0.00;1.00;0;0.0;0;0;5091;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.45;24;204;172;289996;21;0;0.00;1.00;0;0.0;0;0;5091;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.56;24;112;173;290008;21;0;0.00;1.00;0;0.0;0;0;5205;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.66;24;100;173;290008;21;0;0.00;1.00;0;0.0;0;0;5243;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.78;24;117;173;290008;21;0;0.00;1.00;0;0.0;0;0;5281;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+20.88;24;101;173;290008;21;0;0.00;1.00;0;0.0;0;0;5319;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.00;24;115;173;290008;21;0;0.00;1.00;0;0.0;0;0;5357;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.10;24;101;174;290020;21;0;0.00;1.00;0;0.0;0;0;5395;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.23;24;133;174;290020;21;0;0.00;1.00;0;0.0;0;0;5433;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.33;24;100;174;290020;21;0;0.00;1.00;0;0.0;0;0;5471;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.43;24;101;174;290020;21;0;0.00;1.00;0;0.0;0;0;5509;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.59;25;165;174;290020;21;0;0.00;1.00;0;0.0;41;0;5509;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.92;25;327;174;290020;21;0;0.00;1.00;0;0.0;36;0;5661;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.06;25;139;174;290020;21;0;0.00;1.00;0;0.0;33.7;0;5677;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.20;25;141;174;290020;21;0;0.00;1.00;0;0.0;33.1;0;5678;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.34;25;140;174;290020;21;0;0.00;1.00;0;0.0;32.9;0;5680;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.48;25;140;174;290020;21;0;0.00;1.00;0;0.0;32.4;0;5680;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.62;6;138;174;290020;21;0;0.00;1.00;0;0.0;32.2;0;5682;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.76;6;140;174;290020;21;0;0.00;1.00;0;0.0;32.3;0;5683;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.90;6;142;174;290020;21;0;0.00;1.00;0;0.0;32.3;0;5683;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.05;6;144;174;290020;21;0;0.00;1.00;0;0.0;33.1;0;5685;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.40;6;351;174;290020;21;0;0.00;1.00;0;0.0;33.4;0;5687;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.54;6;146;174;290020;21;0;0.00;1.00;0;0.0;33.6;0;5688;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.69;6;146;174;290020;21;0;0.00;1.00;0;0.0;33.9;0;5688;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.84;6;146;174;290020;21;0;0.00;1.00;0;0.0;33.8;0;5688;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+23.98;6;147;174;290020;21;0;0.00;1.00;0;0.0;33.8;0;5688;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+24.13;6;145;174;290020;21;0;0.00;1.00;0;0.0;33.9;0;5688;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+24.27;6;144;174;290020;21;0;0.00;1.00;0;0.0;33.9;0;5690;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+24.41;6;143;174;290020;21;0;0.00;1.00;0;0.0;33.4;0;5690;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+24.77;6;360;174;290020;21;0;0.00;1.00;0;0.0;33.5;0;5692;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+24.92;6;146;174;290020;21;0;0.00;1.00;0;0.0;33.4;0;5694;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.07;6;150;174;290020;21;0;0.00;1.00;0;0.0;34.2;0;5694;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.22;6;147;174;290020;21;0;0.00;1.00;0;0.0;34.1;0;5694;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.36;6;147;174;290020;21;0;0.00;1.00;0;0.0;33.8;0;5694;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.52;6;152;174;290020;21;0;0.00;1.00;0;0.0;34.4;0;5694;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.67;6;152;174;290020;21;0;0.00;1.00;0;0.0;34.6;0;5696;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.82;7;154;174;290020;21;0;0.00;1.00;0;0.0;34.9;0;5697;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+27.41;1;1589;174;290020;21;0;0.00;1.00;0;0.0;39.2;0;5701;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+27.59;1;180;172;289996;21;0;0.00;1.00;0;0.0;39.5;0;5701;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+27.75;1;161;172;289996;21;0;0.00;1.00;0;0.0;38.3;0;5701;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+27.92;1;164;172;289996;21;0;0.00;1.00;0;0.0;38.3;0;5702;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+28.08;1;167;172;289996;21;0;0.00;1.00;0;0.0;37.3;0;5702;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+28.24;1;157;172;289996;21;0;0.00;1.00;0;0.0;37;0;5703;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+28.40;1;159;172;289996;21;0;0.00;1.00;0;0.0;37;0;5703;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+28.56;6;157;172;289996;21;0;0.00;1.00;0;0.0;36.6;0;5703;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+28.95;6;398;172;289996;21;0;0.00;1.00;0;0.0;36.7;0;5705;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+--- resumo ---
+fps_min=1 pior_quadro_ms=7942 fps_medio=15 dc_medio=108

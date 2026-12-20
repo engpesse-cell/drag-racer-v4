@@ -1,0 +1,115 @@
+{
+ "carro": "ferrari",
+ "dinamica": 4500,
+ "seg": 1.6,
+ "cellas": [
+  {
+   "arquivo": "ferrari_t004_f0006.wav",
+   "thr": 0.04,
+   "freio": 6,
+   "rpm": 786.7,
+   "afr": 12.97,
+   "ar": 16.1,
+   "rms": 0.264,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t004_f0140.wav",
+   "thr": 0.04,
+   "freio": 140,
+   "rpm": 839.5,
+   "afr": 12.98,
+   "ar": 16.1,
+   "rms": 0.2695,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t004_f0560.wav",
+   "thr": 0.04,
+   "freio": 560,
+   "rpm": 837.3,
+   "afr": 12.96,
+   "ar": 16,
+   "rms": 0.2657,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t050_f0006.wav",
+   "thr": 0.5,
+   "freio": 6,
+   "rpm": 10506.4,
+   "afr": 13.34,
+   "ar": 555.8,
+   "rms": 0.229,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t050_f0140.wav",
+   "thr": 0.5,
+   "freio": 140,
+   "rpm": 12560.2,
+   "afr": 13.34,
+   "ar": 562.1,
+   "rms": 0.2189,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t050_f0560.wav",
+   "thr": 0.5,
+   "freio": 560,
+   "rpm": 12591.5,
+   "afr": 13.34,
+   "ar": 562,
+   "rms": 0.2164,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t100_f0006.wav",
+   "thr": 1.0,
+   "freio": 6,
+   "rpm": 13874.5,
+   "afr": 13.34,
+   "ar": 831,
+   "rms": 0.235,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t100_f0140.wav",
+   "thr": 1.0,
+   "freio": 140,
+   "rpm": 13944.9,
+   "afr": 13.34,
+   "ar": 831.1,
+   "rms": 0.2404,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  },
+  {
+   "arquivo": "ferrari_t100_f0560.wav",
+   "thr": 1.0,
+   "freio": 560,
+   "rpm": 13944.9,
+   "afr": 13.34,
+   "ar": 830.3,
+   "rms": 0.2389,
+   "n": 70656,
+   "taxa": 44100,
+   "estado": "QUEIMANDO"
+  }
+ ]
+}

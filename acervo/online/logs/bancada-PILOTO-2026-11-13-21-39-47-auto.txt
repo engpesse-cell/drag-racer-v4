@@ -1,0 +1,263 @@
+ON-LOG v1 build=202611141555 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=rua carro=Ferrari 458 Italia dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+4.20 | net | ABRIU wss://bancada.listerfy.com.br/rt
+4.20 | net_envia | hello {"type":"hello","nick":"PILOTO","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+5.05 | loading | abriu: Ferrari 458 Italia
+5.05 | modelo | pedindo ferrari.glb
+5.96 | estado | trem de forca zerado (troca de ambiente dyno -> rua)
+8.52 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+10.26 | foco | PERDEU FOCO
+10.28 | visibilidade | aba escondida
+13.33 | loading | fechou em 8278 ms
+16.41 | modelo | descartado (pedido velho) impreza/scene
+21.38 | foco | RECUPEROU FOCO
+21.39 | visibilidade | aba visivel
+22.07 | modelo | ferrari OK tri=358788 nos=59
+22.20 | loading | fechou em 17152 ms
+24.20 | net_envia | ping {"type":"ping","t":1794605727190}
+33.04 | motor | es_load(engines/atg-video-2/08_ferrari_f136_v8.mr)=1 fs=ok(15273b) nome=Ferrari F136
+33.04 | motor | vmax 325 km/h -> relacao final 6.25
+33.04 | motor | limite de giro = 9000 (mr dizia 9000)
+35.95 | tecla | Space DOWN rpm=850 marcha=0 clt=0.00 pedal=0.00 ign=1
+36.44 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.58 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.60 | tecla | Space DOWN rpm=8640 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.69 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.78 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.86 | tecla | Space DOWN rpm=8640 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.95 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.04 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.12 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.20 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.28 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.36 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.45 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.52 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.72 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.72 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.78 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.87 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.94 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.02 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.11 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.20 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.28 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.36 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.45 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.54 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.61 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.65 | tecla | ShiftLeft DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.70 | tecla | Space DOWN rpm=8981 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.85 | tecla | Space DOWN rpm=8981 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.87 | tecla | Digit1 DOWN rpm=8746 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.87 | marcha | 0 -> 1 rpm=8746 clt=1.00 kmh=0.0
+38.88 | tecla | Digit1 UP   rpm=8640 marcha=1 clt=1.00 pedal=1.00
+38.91 | tecla | ShiftLeft UP   rpm=8640 marcha=1 clt=1.00 pedal=1.00
+42.44 | tecla | ShiftLeft DOWN rpm=8775 marcha=1 clt=0.00 pedal=1.00 ign=1
+42.56 | tecla | Digit2 DOWN rpm=8892 marcha=1 clt=1.00 pedal=1.00 ign=1
+42.56 | marcha | 1 -> 2 rpm=8892 clt=1.00 kmh=62.0
+42.65 | tecla | ShiftLeft UP   rpm=8746 marcha=2 clt=1.00 pedal=1.00
+42.65 | tecla | Digit2 UP   rpm=8746 marcha=2 clt=0.00 pedal=0.95
+43.38 | tecla | ShiftLeft DOWN rpm=7497 marcha=2 clt=0.00 pedal=0.95 ign=1
+43.49 | tecla | ShiftLeft UP   rpm=8259 marcha=2 clt=1.00 pedal=0.95
+44.09 | tecla | ShiftLeft DOWN rpm=8856 marcha=2 clt=0.00 pedal=0.95 ign=1
+44.15 | tecla | Digit3 DOWN rpm=8801 marcha=2 clt=1.00 pedal=0.95 ign=1
+44.15 | marcha | 2 -> 3 rpm=8801 clt=1.00 kmh=86.7
+44.20 | net_envia | ping {"type":"ping","t":1794605747190}
+44.24 | tecla | Digit3 UP   rpm=8745 marcha=3 clt=1.00 pedal=0.95
+44.30 | tecla | ShiftLeft UP   rpm=8739 marcha=3 clt=1.00 pedal=0.95
+44.69 | tecla | ShiftLeft DOWN rpm=6352 marcha=3 clt=0.00 pedal=0.90 ign=1
+44.81 | tecla | ShiftLeft UP   rpm=8186 marcha=3 clt=1.00 pedal=0.90
+45.14 | tecla | ShiftLeft DOWN rpm=6818 marcha=3 clt=0.00 pedal=0.90 ign=1
+45.26 | tecla | Digit4 DOWN rpm=7977 marcha=3 clt=1.00 pedal=0.90 ign=1
+45.26 | marcha | 3 -> 4 rpm=7977 clt=1.00 kmh=95.7
+45.33 | tecla | Digit4 UP   rpm=8189 marcha=4 clt=1.00 pedal=0.90
+45.36 | tecla | ShiftLeft UP   rpm=8238 marcha=4 clt=1.00 pedal=0.90
+47.81 | tecla | ShiftLeft DOWN rpm=6336 marcha=4 clt=0.00 pedal=0.86 ign=1
+47.94 | tecla | Digit5 DOWN rpm=6336 marcha=4 clt=1.00 pedal=0.86 ign=1
+47.94 | marcha | 4 -> 5 rpm=6336 clt=1.00 kmh=128.1
+47.98 | tecla | ShiftLeft UP   rpm=7477 marcha=5 clt=1.00 pedal=0.86
+48.02 | tecla | Digit5 UP   rpm=5356 marcha=5 clt=0.00 pedal=0.81
+48.88 | tecla | ShiftLeft DOWN rpm=5857 marcha=5 clt=0.00 pedal=0.81 ign=1
+49.12 | tecla | Digit6 DOWN rpm=6946 marcha=5 clt=1.00 pedal=0.81 ign=1
+49.12 | marcha | 5 -> 6 rpm=6946 clt=1.00 kmh=141.2
+49.23 | tecla | ShiftLeft UP   rpm=7544 marcha=6 clt=1.00 pedal=0.81
+49.24 | tecla | Digit6 UP   rpm=7418 marcha=6 clt=0.00 pedal=0.70
+52.34 | tecla | ShiftLeft DOWN rpm=5294 marcha=6 clt=0.00 pedal=0.70 ign=1
+52.52 | tecla | Digit4 DOWN rpm=5822 marcha=6 clt=1.00 pedal=0.70 ign=1
+52.52 | marcha | 6 -> 5 rpm=5822 clt=1.00 kmh=191.3
+52.53 | tecla | Digit4 UP   rpm=6003 marcha=4 clt=1.00 pedal=0.70
+52.56 | tecla | ShiftLeft UP   rpm=6555 marcha=4 clt=1.00 pedal=0.70
+54.79 | tecla | Space UP   rpm=8893 marcha=4 clt=0.00 pedal=0.67
+57.91 | tecla | ShiftLeft DOWN rpm=8214 marcha=4 clt=0.00 pedal=0.00 ign=1
+58.09 | tecla | Digit2 DOWN rpm=2745 marcha=4 clt=1.00 pedal=0.00 ign=1
+58.09 | marcha | 4 -> 3 rpm=2745 clt=1.00 kmh=165.3
+58.23 | tecla | Digit2 UP   rpm=2745 marcha=2 clt=1.00 pedal=0.00
+58.24 | tecla | ShiftLeft UP   rpm=2745 marcha=2 clt=1.00 pedal=0.00
+64.26 | net_envia | ping {"type":"ping","t":1794605767253}
+77.99 | tecla | MetaLeft DOWN rpm=4211 marcha=2 clt=0.00 pedal=0.00 ign=1
+81.87 | foco | PERDEU FOCO
+81.98 | visibilidade | aba escondida
+84.29 | net_envia | ping {"type":"ping","t":1794605787276}
+104.29 | net_envia | ping {"type":"ping","t":1794605807277}
+122.67 | foco | RECUPEROU FOCO
+122.72 | visibilidade | aba visivel
+123.89 | tecla | Space DOWN rpm=2966 marcha=2 clt=0.00 pedal=0.00 ign=1
+124.00 | tecla | Space UP   rpm=2910 marcha=2 clt=0.00 pedal=1.00
+124.29 | net_envia | ping {"type":"ping","t":1794605827284}
+124.36 | tecla | Space DOWN rpm=3376 marcha=2 clt=0.00 pedal=0.00 ign=1
+124.86 | tecla | Space DOWN rpm=4432 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.04 | tecla | Space DOWN rpm=4646 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.06 | tecla | Space DOWN rpm=4611 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.11 | tecla | Space DOWN rpm=5148 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.16 | tecla | Space UP   rpm=5480 marcha=2 clt=0.00 pedal=1.00
+132.08 | tecla | MetaLeft DOWN rpm=4694 marcha=2 clt=0.00 pedal=0.00 ign=1
+132.24 | tecla | MetaLeft UP   rpm=4655 marcha=2 clt=0.00 pedal=0.00
+132.51 | foco | PERDEU FOCO
+132.54 | visibilidade | aba escondida
+139.60 | foco | RECUPEROU FOCO
+139.65 | visibilidade | aba visivel
+140.38 | tecla | MetaLeft DOWN rpm=4510 marcha=2 clt=0.00 pedal=0.00 ign=1
+140.56 | tecla | MetaLeft UP   rpm=4567 marcha=2 clt=0.00 pedal=0.00
+140.88 | foco | PERDEU FOCO
+140.88 | visibilidade | aba escondida
+142.41 | foco | RECUPEROU FOCO
+142.46 | visibilidade | aba visivel
+144.30 | net_envia | ping {"type":"ping","t":1794605847293}
+144.54 | tecla | MetaLeft DOWN rpm=4429 marcha=2 clt=0.00 pedal=0.00 ign=1
+144.63 | tecla | ShiftLeft DOWN rpm=4492 marcha=2 clt=0.00 pedal=0.00 ign=1
+145.07 | tecla | ShiftLeft UP   rpm=1363 marcha=2 clt=1.00 pedal=0.00
+145.07 | tecla | MetaLeft UP   rpm=1363 marcha=2 clt=0.00 pedal=0.00
+151.45 | tecla | MetaLeft DOWN rpm=2880 marcha=2 clt=0.00 pedal=0.00 ign=1
+151.61 | tecla | MetaLeft UP   rpm=3006 marcha=2 clt=0.00 pedal=0.00
+152.07 | foco | PERDEU FOCO
+152.09 | visibilidade | aba escondida
+164.31 | net_envia | ping {"type":"ping","t":1794605867283}
+185.21 | net_envia | ping {"type":"ping","t":1794605888187}
+194.22 | visibilidade | aba visivel
+194.91 | foco | RECUPEROU FOCO
+199.83 | tecla | MetaLeft DOWN rpm=1296 marcha=2 clt=0.00 pedal=0.00 ign=1
+199.98 | tecla | ShiftLeft DOWN rpm=1292 marcha=2 clt=0.00 pedal=0.00 ign=1
+200.20 | tecla | MetaLeft UP   rpm=904 marcha=2 clt=1.00 pedal=0.00
+200.25 | tecla | ShiftLeft UP   rpm=884 marcha=2 clt=1.00 pedal=0.00
+205.22 | net_envia | ping {"type":"ping","t":1794605908192}
+207.45 | tecla | MetaLeft DOWN rpm=927 marcha=2 clt=0.00 pedal=0.00 ign=1
+207.56 | tecla | MetaLeft UP   rpm=949 marcha=2 clt=0.00 pedal=0.00
+207.79 | foco | PERDEU FOCO
+209.97 | visibilidade | aba escondida
+217.75 | visibilidade | aba visivel
+225.35 | net_envia | ping {"type":"ping","t":1794605928329}
+227.24 | foco | RECUPEROU FOCO
+229.55 | tecla | Space DOWN rpm=811 marcha=2 clt=0.00 pedal=0.00 ign=1
+229.57 | tecla | Space UP   rpm=825 marcha=2 clt=0.00 pedal=1.00
+229.67 | tecla | Space DOWN rpm=825 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.19 | tecla | Space DOWN rpm=843 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.26 | tecla | Space DOWN rpm=875 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.36 | tecla | Space DOWN rpm=920 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.46 | tecla | Space DOWN rpm=834 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.56 | tecla | Space DOWN rpm=700 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.66 | tecla | Space DOWN rpm=602 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.95 | tecla | Space DOWN rpm=602 marcha=2 clt=0.00 pedal=1.00 ign=1
+231.06 | tecla | Space DOWN rpm=474 marcha=2 clt=0.00 pedal=1.00 ign=1
+231.16 | tecla | Space UP   rpm=344 marcha=2 clt=0.00 pedal=1.00
+231.25 | tecla | Space DOWN rpm=344 marcha=2 clt=0.00 pedal=0.84 ign=1
+231.34 | tecla | Space UP   rpm=344 marcha=2 clt=0.00 pedal=1.00
+231.38 | tecla | Space DOWN rpm=376 marcha=2 clt=0.00 pedal=0.84 ign=1
+231.40 | tecla | Space UP   rpm=441 marcha=2 clt=0.00 pedal=1.00
+232.32 | tecla | Space DOWN rpm=919 marcha=2 clt=0.00 pedal=0.00 ign=1
+232.59 | tecla | Space UP   rpm=783 marcha=2 clt=0.00 pedal=1.00
+234.25 | foco | PERDEU FOCO
+235.32 | foco | RECUPEROU FOCO
+235.58 | tecla | Space DOWN rpm=870 marcha=2 clt=0.00 pedal=0.00 ign=1
+235.85 | tecla | Space UP   rpm=577 marcha=2 clt=0.00 pedal=1.00
+236.24 | tecla | Space DOWN rpm=719 marcha=2 clt=0.00 pedal=0.52 ign=1
+236.75 | tecla | Space DOWN rpm=642 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.81 | tecla | Space DOWN rpm=556 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.90 | tecla | Space DOWN rpm=488 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.98 | tecla | Space DOWN rpm=612 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.06 | tecla | Space DOWN rpm=533 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.15 | tecla | Space DOWN rpm=685 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.16 | tecla | Space UP   rpm=685 marcha=2 clt=0.00 pedal=1.00
+237.60 | tecla | ShiftLeft DOWN rpm=844 marcha=2 clt=0.00 pedal=0.52 ign=1
+238.15 | tecla | ShiftLeft UP   rpm=959 marcha=2 clt=1.00 pedal=0.00
+238.66 | tecla | Space DOWN rpm=925 marcha=2 clt=0.00 pedal=0.00 ign=1
+238.84 | tecla | Space UP   rpm=925 marcha=2 clt=0.00 pedal=1.00
+239.21 | tecla | Space DOWN rpm=919 marcha=2 clt=0.00 pedal=0.00 ign=1
+239.84 | tecla | Space DOWN rpm=1066 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.86 | tecla | Space DOWN rpm=1103 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.92 | tecla | Space DOWN rpm=1195 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.98 | tecla | Space DOWN rpm=1060 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.04 | tecla | Space DOWN rpm=1060 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.12 | tecla | Space DOWN rpm=998 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.23 | tecla | Space DOWN rpm=1098 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.31 | tecla | Space DOWN rpm=1248 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.37 | tecla | Space DOWN rpm=1030 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.47 | tecla | Space DOWN rpm=1030 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.54 | tecla | Space DOWN rpm=993 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.63 | tecla | Space DOWN rpm=875 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.71 | tecla | Space DOWN rpm=901 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.80 | tecla | Space DOWN rpm=959 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.02 | tecla | Space DOWN rpm=959 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.04 | tecla | Space DOWN rpm=1020 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.06 | tecla | Space DOWN rpm=1135 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.12 | tecla | Space DOWN rpm=1235 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.24 | tecla | Space DOWN rpm=1197 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.31 | tecla | Space DOWN rpm=1126 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.41 | tecla | Space DOWN rpm=989 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.47 | tecla | Space DOWN rpm=942 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.54 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.62 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.72 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.81 | tecla | Space DOWN rpm=940 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.88 | tecla | Space DOWN rpm=791 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.90 | tecla | ShiftLeft DOWN rpm=791 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.97 | tecla | Space DOWN rpm=5167 marcha=2 clt=1.00 pedal=1.00 ign=1
+242.05 | tecla | Space DOWN rpm=6715 marcha=2 clt=1.00 pedal=1.00 ign=1
+242.21 | tecla | Space UP   rpm=7244 marcha=2 clt=1.00 pedal=1.00
+242.23 | tecla | Digit2 DOWN rpm=7244 marcha=2 clt=1.00 pedal=0.84 ign=1
+242.24 | tecla | Digit2 UP   rpm=7700 marcha=2 clt=1.00 pedal=0.84
+242.28 | tecla | ShiftLeft UP   rpm=7700 marcha=2 clt=1.00 pedal=0.69
+242.93 | tecla | Space DOWN rpm=1339 marcha=2 clt=0.00 pedal=0.00 ign=1
+243.07 | tecla | Space UP   rpm=1350 marcha=2 clt=0.00 pedal=1.00
+243.44 | tecla | ShiftLeft DOWN rpm=1169 marcha=2 clt=0.00 pedal=0.31 ign=1
+243.60 | tecla | ShiftLeft UP   rpm=1170 marcha=2 clt=1.00 pedal=0.00
+244.13 | tecla | ShiftLeft DOWN rpm=1026 marcha=2 clt=0.00 pedal=0.00 ign=1
+244.24 | tecla | Digit1 DOWN rpm=946 marcha=2 clt=1.00 pedal=0.00 ign=1
+244.24 | marcha | 2 -> 1 rpm=946 clt=1.00 kmh=10.0
+244.33 | tecla | Digit1 UP   rpm=903 marcha=1 clt=1.00 pedal=0.00
+244.37 | tecla | ShiftLeft UP   rpm=889 marcha=1 clt=1.00 pedal=0.00
+244.56 | tecla | Space DOWN rpm=860 marcha=1 clt=0.92 pedal=0.00 ign=1
+244.67 | tecla | Space UP   rpm=6063 marcha=1 clt=0.84 pedal=1.00
+244.78 | tecla | Space DOWN rpm=7547 marcha=1 clt=0.77 pedal=0.66 ign=1
+244.94 | tecla | Space UP   rpm=8844 marcha=1 clt=0.66 pedal=1.00
+245.37 | net_envia | ping {"type":"ping","t":1794605948341}
+245.67 | tecla | Space DOWN rpm=1324 marcha=1 clt=0.47 pedal=0.00 ign=1
+245.76 | tecla | Space UP   rpm=6869 marcha=1 clt=0.45 pedal=1.00
+247.74 | tecla | Space DOWN rpm=2687 marcha=1 clt=0.00 pedal=0.00 ign=1
+247.98 | tecla | Space UP   rpm=2965 marcha=1 clt=0.00 pedal=1.00
+255.38 | tecla | Space DOWN rpm=3611 marcha=1 clt=0.00 pedal=0.00 ign=1
+255.52 | tecla | Space UP   rpm=3706 marcha=1 clt=0.00 pedal=1.00
+265.39 | net_envia | ping {"type":"ping","t":1794605968361}
+267.05 | tecla | Space DOWN rpm=2589 marcha=1 clt=0.00 pedal=0.00 ign=1
+267.19 | tecla | Space UP   rpm=2532 marcha=1 clt=0.00 pedal=1.00
+269.10 | tecla | Space DOWN rpm=2938 marcha=1 clt=0.00 pedal=0.00 ign=1
+269.38 | tecla | Space UP   rpm=3232 marcha=1 clt=0.00 pedal=1.00
+272.14 | tela | 1440x900 dpr=2
+272.29 | visibilidade | aba escondida
+273.22 | visibilidade | aba visivel
+273.54 | tecla | Space DOWN rpm=2927 marcha=1 clt=0.00 pedal=0.00 ign=1
+273.65 | tecla | Space UP   rpm=3609 marcha=1 clt=0.00 pedal=1.00
+277.75 | tecla | ShiftLeft DOWN rpm=9129 marcha=1 clt=0.00 pedal=0.00 ign=1
+277.82 | tecla | Digit2 DOWN rpm=6973 marcha=1 clt=1.00 pedal=0.00 ign=1
+277.82 | marcha | 1 -> 2 rpm=6973 clt=1.00 kmh=62.0
+277.90 | tecla | Digit2 UP   rpm=6116 marcha=2 clt=1.00 pedal=0.00
+277.90 | tecla | ShiftLeft UP   rpm=6116 marcha=2 clt=1.00 pedal=0.00
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.07;11;135520;242;388070;21;4486;0.00;1.00;2;43.8;17.1;0;7701;3;rua;livre;1.00;51;22;0.00;4486;9000;-;ferrari
+--- resumo ---
+fps_min=11 pior_quadro_ms=135520 fps_medio=11 dc_medio=242

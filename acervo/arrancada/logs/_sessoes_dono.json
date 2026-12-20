@@ -1,0 +1,965 @@
+[
+ {
+  "s": "smwkyjfoo2n8zl",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:21:00.171401+00:00",
+  "t1": "2026-11-17T17:21:12.168996+00:00",
+  "dur": 11.997595,
+  "n": 7,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+86309ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "sem-id",
+  "dev": "iPhone",
+  "tela": null,
+  "t0": "2026-11-17T17:21:28.660443+00:00",
+  "t1": "2026-11-17T20:00:15.117536+00:00",
+  "dur": 9526.457093,
+  "n": 34,
+  "buracos": [
+   [
+    0.0,
+    97.8
+   ],
+   [
+    97.8,
+    103.2
+   ],
+   [
+    201.0,
+    101.0
+   ],
+   [
+    302.0,
+    95.0
+   ],
+   [
+    397.0,
+    83.0
+   ],
+   [
+    480.0,
+    55.2
+   ],
+   [
+    535.2,
+    1433.1
+   ],
+   [
+    1974.4,
+    52.9
+   ],
+   [
+    2027.3,
+    100.9
+   ],
+   [
+    2128.2,
+    108.9
+   ],
+   [
+    2237.0,
+    88.7
+   ],
+   [
+    2325.8,
+    10.6
+   ],
+   [
+    2338.3,
+    96.9
+   ],
+   [
+    2438.6,
+    33.0
+   ],
+   [
+    2473.6,
+    143.2
+   ],
+   [
+    2618.7,
+    267.9
+   ],
+   [
+    2886.6,
+    100.6
+   ],
+   [
+    2989.2,
+    89.8
+   ],
+   [
+    3079.0,
+    4244.3
+   ],
+   [
+    7323.3,
+    203.9
+   ],
+   [
+    7527.3,
+    341.8
+   ],
+   [
+    7872.4,
+    29.2
+   ],
+   [
+    7901.6,
+    1609.3
+   ],
+   [
+    9510.9,
+    15.6
+   ]
+  ],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ },
+ {
+  "s": "smwkylpv1462xx",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:21:28.923435+00:00",
+  "t1": "2026-11-17T17:22:46.666241+00:00",
+  "dur": 77.742806,
+  "n": 40,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+75692ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkynt97hvuk6",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:23:06.419653+00:00",
+  "t1": "2026-11-17T17:24:30.478788+00:00",
+  "dur": 84.059135,
+  "n": 43,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+82568ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkyq0xhbvsd1",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:24:49.623509+00:00",
+  "t1": "2026-11-17T17:26:13.622787+00:00",
+  "dur": 83.999278,
+  "n": 43,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+82320ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkys6u14upst",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:26:30.663797+00:00",
+  "t1": "2026-11-17T17:27:34.619053+00:00",
+  "dur": 63.955256,
+  "n": 33,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+62750ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkyu83xshld1",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:28:05.591894+00:00",
+  "t1": "2026-11-17T17:29:09.636144+00:00",
+  "dur": 64.04425,
+  "n": 33,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+61367ms [click] (195,420) alvo=body.corrida-on \"17.088s402 / 402 mreação 0.9\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ17\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ17\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkyw06dsdok5",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:29:28.614900+00:00",
+  "t1": "2026-11-17T17:30:20.644913+00:00",
+  "dur": 52.030013,
+  "n": 27,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+11942ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on \"0.480s0 / 402 mCONTA-GIROKM/\" > html \"DRAG RACER V4 — THE NEXT GEN\" | acao=SEM ACAO",
+   "+46942ms [click] (195,420) alvo=body.corrida-on \"16.970s402 / 402 mreação 0.7\" | topo=div.res-linhas \"VELOCIDADE FINAL146 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ16\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ16\" | acao=SEM ACAO"
+  ],
+  "namb": 2
+ },
+ {
+  "s": "smwkyx6oqf4mqs",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:30:23.695126+00:00",
+  "t1": "2026-11-17T17:31:21.873458+00:00",
+  "dur": 58.178332,
+  "n": 30,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+16105ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on \"0.598s0 / 402 mCONTA-GIROKM/\" > html \"DRAG RACER V4 — THE NEXT GEN\" | acao=SEM ACAO",
+   "+56829ms [click] (195,420) alvo=body.corrida-on \"13.888s402 / 402 mreação 0.8\" | topo=div.res-linhas \"VELOCIDADE FINAL201 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ13\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ13\" | acao=SEM ACAO"
+  ],
+  "namb": 2
+ },
+ {
+  "s": "smwkzrw7mvfq5r",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T17:54:17.455381+00:00",
+  "t1": "2026-11-17T17:54:17.455381+00:00",
+  "dur": 0.0,
+  "n": 1,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ },
+ {
+  "s": "smwkzrxp18pwr6",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T17:54:23.093775+00:00",
+  "t1": "2026-11-17T17:55:13.990609+00:00",
+  "dur": 50.896834,
+  "n": 23,
+  "buracos": [
+   [
+    28.2,
+    8.7
+   ]
+  ],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+7374ms [tela] fecha()",
+   "+44370ms [pointerdown] (154,420) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\"",
+   "+44371ms [click] (153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\"",
+   "+46337ms [pointerdown] (278,137) alvo=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" | topo=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" > div#garagem.on \"DRAG RACER V4Correm Subaru I\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\"",
+   "+46341ms [click] (278,136) alvo=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" | topo=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" > div#garagem.on \"DRAG RACER V4Correm Subaru I\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\""
+  ],
+  "namb": 13
+ },
+ {
+  "s": "smwkzt5iv61zy1",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T17:55:17.524853+00:00",
+  "t1": "2026-11-17T17:56:54.510814+00:00",
+  "dur": 96.985961,
+  "n": 42,
+  "buracos": [
+   [
+    60.8,
+    4.6
+   ],
+   [
+    65.4,
+    12.1
+   ],
+   [
+    77.4,
+    5.4
+   ]
+  ],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+89912ms [click] (160,237) alvo=span \"os 21 modelos · 8 com carro\" | topo=span \"os 21 modelos · 8 com carro\" > button.hb-bt \"Garagemos 21 modelos · 8 com\" > div.hb-grade \"Garagemos 21 modelos · 8 com\" | acao=button.hb-bt \"Garagemos 21 modelos · 8 com\"",
+   "+89912ms [tela] fecha()",
+   "+89921ms [tela] fecha()",
+   "+92015ms [pointerdown] (557,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"4CILSubaru Impreza EJ25276hp\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"4CILSubaru Impreza EJ25276hp\"",
+   "+92016ms [click] (556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"4CILSubaru Impreza EJ25276hp\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"4CILSubaru Impreza EJ25276hp\""
+  ],
+  "namb": 51
+ },
+ {
+  "s": "smwkzvbfccnl26",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T17:56:58.823102+00:00",
+  "t1": "2026-11-17T18:00:23.063452+00:00",
+  "dur": 204.24035,
+  "n": 83,
+  "buracos": [
+   [
+    54.3,
+    12.0
+   ],
+   [
+    80.4,
+    4.4
+   ],
+   [
+    84.9,
+    4.2
+   ],
+   [
+    139.3,
+    6.7
+   ],
+   [
+    172.2,
+    12.0
+   ],
+   [
+    184.2,
+    12.7
+   ]
+  ],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+15956ms [click] (947,583) alvo=div#menu.tela.on \"MOTORES MEDIDOS NO DYNODRAG \" | topo=div#menu.tela.on \"MOTORES MEDIDOS NO DYNODRAG \" > canvas#pista3d > body.garagem-on.gar-preview.menu-on \"0.000s0 mCONTA-GIROKM/H0km/h\" | acao=SEM ACAO",
+   "+17183ms [pointerdown] (233,734) alvo=button#bt-entrar.bt.bt-p \"ENTRAR\" | topo=button#bt-entrar.bt.bt-p \"ENTRAR\" > div.menu-bt \"ENTRARCONFIGURAÇÕES\" > div.menu-in \"MOTORES MEDIDOS NO DYNODRAG \" | acao=button#bt-entrar.bt.bt-p \"ENTRAR\"",
+   "+17192ms [click] (232,733) alvo=button#bt-entrar.bt.bt-p \"ENTRAR\" | topo=button#bt-entrar.bt.bt-p \"ENTRAR\" > div.menu-bt \"ENTRARCONFIGURAÇÕES\" > div.menu-in \"MOTORES MEDIDOS NO DYNODRAG \" | acao=button#bt-entrar.bt.bt-p \"ENTRAR\"",
+   "+19787ms [pointerdown] (683,418) alvo=span \"corte\" | topo=span \"corte\" > div \"6200corte\" > div.gc-num \"380hp475Nm6200corte1470kg\" | acao=button.gar-card \"8CILCorvette C5 LS1380hp475N\"",
+   "+19803ms [click] (682,417) alvo=span \"corte\" | topo=span \"corte\" > div \"6200corte\" > div.gc-num \"380hp475Nm6200corte1470kg\" | acao=button.gar-card \"8CILCorvette C5 LS1380hp475N\""
+  ],
+  "namb": 17
+ },
+ {
+  "s": "smwkzxnwf80it9",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T17:58:45.648451+00:00",
+  "t1": "2026-11-17T17:59:49.726365+00:00",
+  "dur": 64.077914,
+  "n": 33,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+62021ms [click] (195,420) alvo=body.corrida-on \"13.888s402 / 402 mreação 0.8\" | topo=div.res-linhas \"VELOCIDADE FINAL201 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ13\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ13\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkzzk6mtsai2",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T18:00:14.653282+00:00",
+  "t1": "2026-11-17T18:02:20.510370+00:00",
+  "dur": 125.857088,
+  "n": 64,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+123029ms [click] (195,420) alvo=body.corrida-on \"14.010s402 / 402 mreação 0.8\" | topo=div.res-linhas \"VELOCIDADE FINAL195 km/hREAÇ\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ14\" > div#res.tela.ganhou.on \"CHEGADA · 402 MVITÓRIAVOCÊ14\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwkzzrysywaaz",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:00:27.975808+00:00",
+  "t1": "2026-11-17T18:01:50.223547+00:00",
+  "dur": 82.247739,
+  "n": 42,
+  "buracos": [],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+66507ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g \"GARAGEM\" | topo=button#pausa-gar.bt.bt-g \"GARAGEM\" > div#pausa-ac \"CONTINUARREINICIAR CORRIDAGA\" > div.pausa-card \"DRAG RACER V4PAUSACONTINUARR\" | acao=SEM ACAO",
+   "+66695ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g \"GARAGEM\" | topo=button#pausa-gar.bt.bt-g \"GARAGEM\" > div#pausa-ac \"CONTINUARREINICIAR CORRIDAGA\" > div.pausa-card \"DRAG RACER V4PAUSACONTINUARR\" | acao=SEM ACAO",
+   "+66711ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g \"GARAGEM\" | topo=button#pausa-gar.bt.bt-g \"GARAGEM\" > div#pausa-ac \"CONTINUARREINICIAR CORRIDAGA\" > div.pausa-card \"DRAG RACER V4PAUSACONTINUARR\" | acao=SEM ACAO",
+   "+79573ms [pointerdown] (836,548) alvo=button#cfg-som.seg \"LIGADO\" | topo=button#cfg-som.seg \"LIGADO\" > div.cfg-l \"SOMLIGADO\" > div.cfg \"SOMLIGADOQUALIDADEALTOMÉDIOB\" | acao=SEM ACAO",
+   "+79670ms [click] (836,547) alvo=button#cfg-som.seg \"LIGADO\" | topo=button#cfg-som.seg \"LIGADO\" > div.cfg-l \"SOMLIGADO\" > div.cfg \"SOMLIGADOQUALIDADEALTOMÉDIOB\" | acao=SEM ACAO"
+  ],
+  "namb": 31
+ },
+ {
+  "s": "smwl01wdr3k34u",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:02:03.816677+00:00",
+  "t1": "2026-11-17T18:02:03.816677+00:00",
+  "dur": 0.0,
+  "n": 1,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ },
+ {
+  "s": "smwl01yusaj03o",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:02:09.110303+00:00",
+  "t1": "2026-11-17T18:02:39.268156+00:00",
+  "dur": 30.157853,
+  "n": 17,
+  "buracos": [],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+7963ms [tela] abre(loja)",
+   "+20081ms [pointerdown] (826,235) alvo=span \"510 hp · 637 Nm · 1421 kg\" | topo=span \"510 hp · 637 Nm · 1421 kg\" > button.hb-bt \"Corvette Z06510 hp · 637 Nm \" > div.hb-grade \"Ferrari 458 Italia561 hp · 5\" | acao=button.hb-bt \"Corvette Z06510 hp · 637 Nm \"",
+   "+20084ms [click] (825,235) alvo=span \"510 hp · 637 Nm · 1421 kg\" | topo=span \"510 hp · 637 Nm · 1421 kg\" > button.hb-bt \"Corvette Z06510 hp · 637 Nm \" > div.hb-grade \"Ferrari 458 Italia561 hp · 5\" | acao=button.hb-bt \"Corvette Z06510 hp · 637 Nm \"",
+   "+20084ms [tela] fecha()",
+   "+20085ms [tela] fecha()"
+  ],
+  "namb": 15
+ },
+ {
+  "s": "smwl02oeehiafe",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:02:42.893617+00:00",
+  "t1": "2026-11-17T18:05:04.724938+00:00",
+  "dur": 141.831321,
+  "n": 28,
+  "buracos": [
+   [
+    25.9,
+    11.8
+   ],
+   [
+    37.6,
+    12.0
+   ],
+   [
+    49.6,
+    10.1
+   ],
+   [
+    59.7,
+    8.4
+   ],
+   [
+    68.2,
+    12.1
+   ],
+   [
+    80.2,
+    11.6
+   ],
+   [
+    91.9,
+    6.0
+   ],
+   [
+    107.3,
+    12.0
+   ],
+   [
+    119.3,
+    9.6
+   ],
+   [
+    128.9,
+    11.0
+   ]
+  ],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+5024ms [click] (138,191) alvo=button.hb-bt \"Garagemos 21 modelos · 8 com\" | topo=button.hb-bt \"Garagemos 21 modelos · 8 com\" > div.hb-grade \"Garagemos 21 modelos · 8 com\" > div.hb-tela.on \"HUB · AMBIENTESMENU← VOLTARG\" | acao=button.hb-bt \"Garagemos 21 modelos · 8 com\"",
+   "+5025ms [tela] fecha()",
+   "+5037ms [tela] fecha()",
+   "+8932ms [pointerdown] (320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\"",
+   "+8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card \"6CILBMW E36 M52B28186hp280Nm\" > div.gar-grade \"4CILHonda Civic Si176hp174Nm\" | acao=button.gar-card \"6CILBMW E36 M52B28186hp280Nm\""
+  ],
+  "namb": 11
+ },
+ {
+  "s": "smwl05sac1ht0z",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:05:08.420335+00:00",
+  "t1": "2026-11-17T18:09:33.158382+00:00",
+  "dur": 264.738047,
+  "n": 88,
+  "buracos": [
+   [
+    13.1,
+    12.1
+   ],
+   [
+    25.1,
+    11.5
+   ],
+   [
+    36.7,
+    11.9
+   ],
+   [
+    48.6,
+    10.2
+   ],
+   [
+    64.3,
+    4.0
+   ],
+   [
+    68.3,
+    11.6
+   ],
+   [
+    79.9,
+    9.6
+   ],
+   [
+    89.5,
+    5.5
+   ],
+   [
+    227.1,
+    12.0
+   ],
+   [
+    239.1,
+    11.2
+   ],
+   [
+    250.3,
+    12.0
+   ]
+  ],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+177870ms [click] (653,602) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ14\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\"",
+   "+197363ms [pointerdown] (606,607) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ14\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\"",
+   "+197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 402 MVITÓRIAVOCÊ14\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\"",
+   "+200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 402 MNA METAVOCÊ0.\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\"",
+   "+200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 402 MNA METAVOCÊ0.\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\""
+  ],
+  "namb": 29
+ },
+ {
+  "s": "smwl0bkk9hh8sv",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:09:37.380655+00:00",
+  "t1": "2026-11-17T18:11:14.962676+00:00",
+  "dur": 97.582021,
+  "n": 50,
+  "buracos": [],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+36866ms [tela] abre(menu)",
+   "+95872ms [pointerdown] (219,252) alvo=button.hb-bt \"Garagemos 21 modelos · 8 com\" | topo=button.hb-bt \"Garagemos 21 modelos · 8 com\" > div.hb-grade \"Garagemos 21 modelos · 8 com\" > div.hb-tela.on \"HUB · AMBIENTESMENU← VOLTARG\" | acao=button.hb-bt \"Garagemos 21 modelos · 8 com\"",
+   "+95897ms [click] (219,252) alvo=button.hb-bt \"Garagemos 21 modelos · 8 com\" | topo=span \"os 21 modelos · 8 com carro\" > button.hb-bt \"Garagemos 21 modelos · 8 com\" > div.hb-grade \"Garagemos 21 modelos · 8 com\" | acao=button.hb-bt \"Garagemos 21 modelos · 8 com\"",
+   "+95898ms [tela] fecha()",
+   "+95908ms [tela] fecha()"
+  ],
+  "namb": 9
+ },
+ {
+  "s": "smwl0dq8j9m6vo",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T18:11:18.423384+00:00",
+  "t1": "2026-11-17T18:27:07.431730+00:00",
+  "dur": 949.008346,
+  "n": 174,
+  "buracos": [
+   [
+    9.4,
+    4.5
+   ],
+   [
+    79.5,
+    12.0
+   ],
+   [
+    96.3,
+    4.2
+   ],
+   [
+    100.4,
+    6.3
+   ],
+   [
+    119.4,
+    4.7
+   ],
+   [
+    126.4,
+    8.4
+   ],
+   [
+    134.7,
+    9.4
+   ],
+   [
+    144.2,
+    12.0
+   ],
+   [
+    156.1,
+    12.0
+   ],
+   [
+    168.1,
+    6.6
+   ],
+   [
+    183.1,
+    12.0
+   ],
+   [
+    197.1,
+    8.3
+   ],
+   [
+    205.4,
+    12.0
+   ],
+   [
+    217.4,
+    12.0
+   ],
+   [
+    229.4,
+    6.4
+   ],
+   [
+    243.8,
+    12.0
+   ],
+   [
+    257.9,
+    8.3
+   ],
+   [
+    266.2,
+    12.1
+   ],
+   [
+    280.3,
+    4.1
+   ],
+   [
+    360.5,
+    12.0
+   ],
+   [
+    372.5,
+    10.9
+   ],
+   [
+    383.4,
+    11.9
+   ],
+   [
+    395.3,
+    12.1
+   ],
+   [
+    407.4,
+    6.0
+   ],
+   [
+    422.5,
+    12.0
+   ],
+   [
+    434.4,
+    9.7
+   ],
+   [
+    444.1,
+    11.9
+   ],
+   [
+    456.0,
+    12.0
+   ],
+   [
+    468.0,
+    6.5
+   ],
+   [
+    483.2,
+    12.0
+   ],
+   [
+    497.2,
+    7.9
+   ],
+   [
+    505.1,
+    12.0
+   ],
+   [
+    517.1,
+    12.0
+   ],
+   [
+    529.1,
+    6.4
+   ],
+   [
+    544.5,
+    12.0
+   ],
+   [
+    556.5,
+    9.6
+   ],
+   [
+    566.1,
+    12.0
+   ],
+   [
+    578.1,
+    12.0
+   ],
+   [
+    604.7,
+    12.0
+   ],
+   [
+    616.7,
+    41.6
+   ],
+   [
+    658.3,
+    4.2
+   ],
+   [
+    666.4,
+    11.9
+   ],
+   [
+    678.4,
+    40.8
+   ],
+   [
+    726.5,
+    10.2
+   ],
+   [
+    736.7,
+    43.4
+   ],
+   [
+    787.3,
+    10.2
+   ],
+   [
+    797.6,
+    43.3
+   ],
+   [
+    844.8,
+    4.2
+   ],
+   [
+    849.0,
+    9.9
+   ],
+   [
+    860.9,
+    40.8
+   ],
+   [
+    908.8,
+    7.6
+   ],
+   [
+    918.5,
+    28.6
+   ]
+  ],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+49018ms [pointerdown] (1178,818) alvo=b \"LARGAR\" | topo=b \"LARGAR\" > button.hb-bt.hb-largar \"LARGAR804 m · bmw\" > div.hb-tela.on \"PRÉ-CORRIDAANTES DE LARGAR← \" | acao=button.hb-bt.hb-largar \"LARGAR804 m · bmw\"",
+   "+49034ms [click] (1177,817) alvo=b \"LARGAR\" | topo=b \"LARGAR\" > button.hb-bt.hb-largar \"LARGAR804 m · bmw\" > div.hb-tela.on \"PRÉ-CORRIDAANTES DE LARGAR← \" | acao=button.hb-bt.hb-largar \"LARGAR804 m · bmw\"",
+   "+49034ms [tela] fecha()",
+   "+326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 804 MVITÓRIAVOCÊ32\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\"",
+   "+326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · 804 MVITÓRIAVOCÊ32\" | acao=button#res-denovo.bt.bt-p \"CORRER DE NOVO\""
+  ],
+  "namb": 44
+ },
+ {
+  "s": "smwl0fpmj3hh2p",
+  "dev": "iPhone",
+  "tela": "390x844",
+  "t0": "2026-11-17T18:12:47.725753+00:00",
+  "t1": "2026-11-17T18:14:13.653051+00:00",
+  "dur": 85.927298,
+  "n": 44,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+81715ms [click] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on \"17.088s402 / 402 mreação 0.9\" > html \"DRAG RACER V4 — THE NEXT GEN\" | acao=SEM ACAO"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwl2yo8wqua5f",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T19:23:32.544037+00:00",
+  "t1": "2026-11-17T19:23:32.544037+00:00",
+  "dur": 0.0,
+  "n": 1,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ },
+ {
+  "s": "smwl331qkpxtm0",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T19:26:55.898437+00:00",
+  "t1": "2026-11-17T19:32:37.698757+00:00",
+  "dur": 341.80032,
+  "n": 167,
+  "buracos": [
+   [
+    317.1,
+    10.4
+   ]
+  ],
+  "scripts": null,
+  "globais": null,
+  "ult5": [
+   "+190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · — M—VOCÊ—ETvsRIVAL\" | acao=SEM ACAO",
+   "+190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · — M—VOCÊ—ETvsRIVAL\" | acao=SEM ACAO",
+   "+194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · — M—VOCÊ—ETvsRIVAL\" | acao=SEM ACAO",
+   "+194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" | topo=button#res-denovo.bt.bt-p \"CORRER DE NOVO\" > div.res-bt \"CORRER DE NOVOGARAGEM\" > div.res-card \"CHEGADA · — M—VOCÊ—ETvsRIVAL\" | acao=SEM ACAO",
+   "+302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on \"0.000s0 mCONTA-GIROKM/H0km/h\" > html \"DRAG RACER V4 — THE NEXT GEN\" | acao=SEM ACAO"
+  ],
+  "namb": 51
+ },
+ {
+  "s": "smwl3aden1c3ik",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T19:32:38.575364+00:00",
+  "t1": "2026-11-17T19:32:49.902693+00:00",
+  "dur": 11.327329,
+  "n": 7,
+  "buracos": [],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+58ms [tela] abre(login)"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwl3afvyyd4dl",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T19:32:40.834366+00:00",
+  "t1": "2026-11-17T19:32:40.834366+00:00",
+  "dur": 0.0,
+  "n": 1,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ },
+ {
+  "s": "smwl3b1awgb391",
+  "dev": "Mac",
+  "tela": "390x844",
+  "t0": "2026-11-17T19:33:08.430376+00:00",
+  "t1": "2026-11-17T19:33:40.284597+00:00",
+  "dur": 31.854221,
+  "n": 16,
+  "buracos": [
+   [
+    3.9,
+    6.7
+   ],
+   [
+    12.7,
+    5.4
+   ]
+  ],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+2679ms [tela] abre(pre)",
+   "+2691ms [tela] abre(pre)",
+   "+3306ms [click] (0,0) alvo=button.hb-bt.hb-largar \"LARGAR402 m · ej25\" | topo=div.hb-tela.on \"PRÉ-CORRIDAANTES DE LARGAR← \" > div#hub.on \"DRAG RACER V4ACESSODRAG RACE\" > canvas#pista3d | acao=button.hb-bt.hb-largar \"LARGAR402 m · ej25\"",
+   "+4663ms [tela] fecha()",
+   "+23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on \"0.348s0 / 402 mcâmera ladoCO\" > html \"DRAG RACER V4 — THE NEXT GEN\" | acao=SEM ACAO"
+  ],
+  "namb": 10
+ },
+ {
+  "s": "smwl49k6cg6vht",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T19:59:59.456811+00:00",
+  "t1": "2026-11-17T20:00:01.822405+00:00",
+  "dur": 2.365594,
+  "n": 2,
+  "buracos": [],
+  "scripts": "log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js",
+  "globais": "THREE=undefined __jogo=undefined Jogo=object HUB=object",
+  "ult5": [
+   "+99ms [tela] abre(login)"
+  ],
+  "namb": 1
+ },
+ {
+  "s": "smwl49w4tph9d0",
+  "dev": "Mac",
+  "tela": "1440x900",
+  "t0": "2026-11-17T20:00:14.845474+00:00",
+  "t1": "2026-11-17T20:00:14.845474+00:00",
+  "dur": 0.0,
+  "n": 1,
+  "buracos": [],
+  "scripts": null,
+  "globais": null,
+  "ult5": [],
+  "namb": 0
+ }
+]

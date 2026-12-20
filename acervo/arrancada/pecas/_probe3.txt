@@ -1,0 +1,33 @@
+
+######## /var/www/bancada/models/sketchfab/corsa-b-final.glb
+nos 4 | tris 11628 | bbox (m) [3.73, 1.415, 1.733] | centro [-0.134, 0.708, -0.0]
+--- nenhum nome casou; os 12 maiores nos ---
+  Circle_Chrome_0                              tris= 11522 ext=[3.73, 1.415, 1.733] centro=[-0.134, 0.708, -0.0] mat=PaletteMaterial001,texture
+  Car_Lights Front_0                           tris=    80 ext=[3.506, 0.224, 1.33] centro=[-0.184, 0.684, 0.0] mat=PaletteMaterial002,texture
+  Car_Lights Back_0                            tris=    22 ext=[0.148, 0.221, 1.488] centro=[1.497, 0.8, -0.0] mat=PaletteMaterial003,texture
+  Car_Lights Indicators Back_0                 tris=     4 ext=[0.112, 0.039, 1.488] centro=[1.479, 0.765, -0.0] mat=PaletteMaterial004,texture
+
+######## /var/www/bancada/models/hayabusa/scene.gltf
+nos 16 | tris 26014 | bbox (m) [0.822, 1.179, 2.161] | centro [-0.0, 0.588, -0.04]
+--- 4 no(s) com nome/material de roda ---
+  Wheel_F_pivot_rims_Material.003_0            tris=  1200 ext=[0.117, 0.456, 0.456] centro=[0.0, 0.297, 0.74] mat=Material.003,texture
+  Wheel_B_pivot_rims_Material.003_0            tris=   908 ext=[0.23, 0.472, 0.472] centro=[0.006, 0.309, -0.74] mat=Material.003,texture
+  Wheel_F_pivot_tyres_Material.005_0           tris=   512 ext=[0.121, 0.598, 0.598] centro=[0.0, 0.298, 0.741] mat=Material.005,texture
+  Wheel_B_Motion_pivot_tyres_Material.005_0    tris=   512 ext=[0.192, 0.619, 0.619] centro=[-0.0, 0.31, -0.74] mat=Material.005,texture
+--- eixos distintos entre os nos de roda (candidatos a frente/tras) ---
+
+######## /var/www/bancada/models/kart/scene.gltf
+nos 27 | tris 3310 | bbox (m) [224.279, 122.036, 354.188] | centro [-5.366, 6.271, 55.884]
+--- nenhum nome casou; os 12 maiores nos ---
+  Cube.002_Material.001_0                      tris=   300 ext=[54.776, 14.618, 14.27] centro=[-5.904, -1.358, 132.511] mat=Material.001,texture
+  Cube_Material_0                              tris=   252 ext=[178.148, 80.891, 303.784] centro=[-7.11, 1.721, 81.086] mat=Material,texture
+  Cube_Material.002_0                          tris=   242 ext=[106.749, 78.988, 264.922] centro=[-4.847, 0.769, 61.655] mat=Material.002,texture
+  Cube.001_Material.008_0                      tris=   220 ext=[77.799, 67.093, 86.926] centro=[-8.504, 33.742, 26.699] mat=Material.008,texture
+  Cylinder.007_Material.001_0                  tris=   214 ext=[36.091, 18.781, 30.843] centro=[-6.063, 55.811, 101.404] mat=Material.001,texture
+  Cube_Material.004_0                          tris=   212 ext=[90.934, 39.053, 51.696] centro=[-3.392, 15.22, -39.864] mat=Material.004,texture
+  Cube_Material.003_0                          tris=   210 ext=[201.693, 42.17, 241.645] centro=[-4.827, -17.64, 109.05] mat=Material.003,texture
+  Cylinder.011_Material_0                      tris=   166 ext=[24.721, 29.72, 48.718] centro=[-57.616, 8.574, -72.283] mat=Material,texture
+  Cylinder.009_Material_0                      tris=   166 ext=[29.83, 29.72, 47.564] centro=[48.65, 8.574, -74.151] mat=Material,texture
+  Cylinder.010_Material.001_0                  tris=   156 ext=[32.677, 42.962, 72.449] centro=[-37.82, 39.203, -65.481] mat=Material.001,texture
+  Cylinder.008_Material.001_0                  tris=   156 ext=[40.767, 43.741, 70.471] centro=[36.464, 39.592, -61.431] mat=Material.001,texture
+  Cylinder.010_Material_0                      tris=   112 ext=[20.948, 29.72, 48.718] centro=[-35.728, 32.581, -53.605] mat=Material,texture

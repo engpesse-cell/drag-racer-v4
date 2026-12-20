@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prancha — corpo sem rodas + aro extraído + pneu por código</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0f;color:#dfe3e8;
+            font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+  #c{position:fixed;inset:0;display:block}
+  #h{position:fixed;left:0;top:0;right:0;height:46px;display:flex;align-items:center;
+     gap:22px;padding:0 18px;border-bottom:1px solid #1b1f27;z-index:5;background:#0b0c0f}
+  #h .t{font-size:14px;letter-spacing:.15em;color:#fff}
+  #h .s{font-size:11px;color:#7d8794;letter-spacing:.04em}
+  #h .s b{color:#5ad07a;font-weight:500}
+  #h .s u{color:#e5a23b;text-decoration:none}
+  .c{position:absolute;z-index:3;pointer-events:none}
+  .id{position:absolute;left:8px;top:6px;font-size:12px;color:#fff;letter-spacing:.12em;
+      text-shadow:0 1px 4px #000}
+  .meta{position:absolute;left:0;bottom:0;right:0;font-size:9.5px;color:#9aa3b0;line-height:1.6;
+        padding:6px 9px 7px;background:linear-gradient(transparent,rgba(6,8,11,.94) 32%)}
+  .meta em{color:#5ad07a;font-style:normal}
+  .rz{position:absolute;right:8px;top:7px;font-size:8.5px;color:#6f7885;letter-spacing:.05em}
+  #res{position:absolute;z-index:4;padding:10px 14px;font-size:10px;line-height:1.75;
+       color:#8b93a0;border-right:1px solid #161a21;border-bottom:1px solid #161a21;
+       box-sizing:border-box;background:#0d1015}
+  #res h2{font-size:11px;color:#fff;letter-spacing:.14em;margin:0 0 8px;font-weight:500}
+  #res b{color:#5ad07a;font-weight:500}
+  #res u{color:#e5a23b;text-decoration:none}
+  #res .pe{margin-top:9px;font-size:9px;color:#6f7885;line-height:1.7}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="h">
+  <span class="t">AROS EXTRAÍDOS + PNEU POR CÓDIGO</span>
+  <span class="s">corpo: rodas <b>REMOVIDAS DA MALHA</b></span>
+  <span class="s">aro: <b>geometria do GLB</b> · pneu: <b>revolução de perfil</b></span>
+  <span class="s" id="tot">carregando…</span>
+</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script>
+var CARROS = [
+  {id:'audi',    rot:'AUDI',        aro:'models/aros/audi_aro_15_dianteiro.glb',      pol:15, larg:205, serie:60},
+  {id:'2jz',     rot:'SUPRA 2JZ',   aro:'models/aros/2jz_aro_17_dianteiro.glb',       pol:17, larg:255, serie:40},
+  {id:'ej22b',   rot:'IMPREZA 22B', aro:'models/aros/ej22b_aro_17_dianteiro.glb',     pol:17, larg:225, serie:45},
+  {id:'bmw',     rot:'BMW',         aro:'models/aros/bmw_aro_17_dianteiro.glb',       pol:17, larg:225, serie:45},
+  {id:'hayabusa',rot:'HAYABUSA',    aro:'models/aros/hayabusa_aro_17_dianteiro.glb',  pol:17, larg:120, serie:70},
+  {id:'corvette',rot:'CORVETTE',    aro:'models/aros/corvette_aro_17_dianteiro.glb',  pol:17, larg:275, serie:40},
+  {id:'ferrari', rot:'FERRARI',     aro:'models/aros/ferrari_aro_20_dianteiro.glb',   pol:20, larg:235, serie:35}
+];
+
+var canvas = document.getElementById('c');
+var rend = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+rend.setPixelRatio(1);
+if (THREE.SRGBColorSpace) rend.outputColorSpace = THREE.SRGBColorSpace;
+if (THREE.ACESFilmicToneMapping) rend.toneMapping = THREE.ACESFilmicToneMapping;
+rend.toneMappingExposure = 0.80;
+rend.setScissorTest(true);
+rend.setClearColor(0x0b0c0f, 1);
+
+var dl = new THREE.DRACOLoader(); dl.setDecoderPath('/models/draco/');
+var ld = new THREE.GLTFLoader(); ld.setDRACOLoader(dl);
+
+function luzes(sc){
+  sc.add(new THREE.HemisphereLight(0xdce8ff, 0x151a22, 1.0));
+  var d1 = new THREE.DirectionalLight(0xffffff, 1.5); d1.position.set(4,6,5); sc.add(d1);
+  var d2 = new THREE.DirectionalLight(0x9db8d8, 0.7); d2.position.set(-5,2.5,-4); sc.add(d2);
+  var d3 = new THREE.DirectionalLight(0xffd9b0, 0.3); d3.position.set(0,-3.5,2); sc.add(d3);
+}
+function limpa(root, clay){
+  root.traverse(function(o){
+    if (!o.isMesh) return;
+    var g = o.geometry;
+    for (var k in g.attributes) { if (!g.attributes[k]) delete g.attributes[k]; }
+    if (!g.attributes.normal && g.attributes.position) g.computeVertexNormals();
+    if (clay) o.material = new THREE.MeshStandardMaterial(
+      {color:0x6f7986, metalness:0.22, roughness:0.68, side:THREE.FrontSide});
+  });
+}
+function pneuParametrico(larg, rAro, flanco){
+  var hw = larg/2, sh = Math.min(flanco*0.30, hw*0.16);
+  var pts = [
+    new THREE.Vector2(rAro*0.99,        -hw*0.90), new THREE.Vector2(rAro,             -hw*0.98),
+    new THREE.Vector2(rAro+flanco*0.55, -hw*1.00), new THREE.Vector2(rAro+flanco-sh,   -hw*0.97),
+    new THREE.Vector2(rAro+flanco,      -hw*0.78), new THREE.Vector2(rAro+flanco,       hw*0.78),
+    new THREE.Vector2(rAro+flanco-sh,    hw*0.97), new THREE.Vector2(rAro+flanco*0.55,  hw*1.00),
+    new THREE.Vector2(rAro,              hw*0.98), new THREE.Vector2(rAro*0.99,         hw*0.90)
+  ];
+  var geo = new THREE.LatheGeometry(pts, 128); geo.rotateX(Math.PI/2);
+  return new THREE.Mesh(geo, new THREE.MeshStandardMaterial(
+    {color:0x14151a, roughness:0.93, metalness:0.02, side:THREE.DoubleSide}));
+}
+
+var cenas = [], resumo = {};
+
+function pinta(idx, C){
+  var r = resumo[C.id] || {}, el = document.getElementById('m'+idx);
+  if (!el) return;
+  var h = '';
+  if (r.tris != null) h += r.malhas+' malhas · '+r.tris.toLocaleString('pt-BR')+
+                          ' tris · <em>rodas removidas</em>';
+  if (r.aro_tris != null) h += '<br>aro <em>'+r.aro_pol+'"</em> · '+
+                                r.aro_tris.toLocaleString('pt-BR')+' tris do GLB · pneu <em>'+
+                                r.pneu+'</em> por código';
+  el.innerHTML = h;
+  document.getElementById('tot').innerHTML =
+    'corpos sem rodas <b>'+(window.__ok||0)+'/7</b> · aros extraídos <b>'+
+    (window.__aros||0)+'/7</b>';
+}
+
+function celRect(i, W, H){
+  var col = i % 4, row = Math.floor(i/4);
+  var cw = W/4, ch = (H-46)/2;
+  return [col*cw, 46 + row*ch, cw, ch];
+}
+function insetRect(r){
+  var w = r[2]*0.44, h = r[3]*0.54;
+  return [r[0] + r[2] - w - 2, r[1] + r[3] - h - 2, w, h];
+}
+
+CARROS.forEach(function(C, idx){
+  var box = document.createElement('div'); box.className='c';
+  box.innerHTML = '<div class="id">'+C.rot+'</div>' +
+                  '<div class="meta" id="m'+idx+'">…</div>' +
+                  '<div class="rz">corpo + aro/pneu</div>';
+  document.body.appendChild(box);
+
+  var sc = new THREE.Scene(); sc.background = new THREE.Color(0x0f1218); luzes(sc);
+  var gr = new THREE.Group(); sc.add(gr);
+  var cam = new THREE.PerspectiveCamera(32, 1.2, 0.004, 900);
+  cenas.push({tipo:'corpo', idx:idx, sc:sc, cam:cam, giro:gr});
+
+  ld.load('models/'+C.id+'-sem-rodas.glb', function(gl){
+    limpa(gl.scene, true);
+    gr.add(gl.scene);
+    var bb = new THREE.Box3().setFromObject(gl.scene);
+    var c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
+    gl.scene.position.sub(c);
+    /* enquadra pela esfera envolvente, respeitando o aspecto da célula */
+    var R = 0.5*Math.sqrt(s.x*s.x + s.y*s.y + s.z*s.z);
+    var vf = cam.fov*Math.PI/180;
+    var hf = 2*Math.atan(Math.tan(vf/2)*cam.aspect);
+    var d = R/Math.sin(Math.min(vf,hf)/2)*1.00;
+    cam.position.set(d*0.58, d*0.30, d*0.66); cam.lookAt(0,0,0);
+    var t = 0, nm = 0;
+    gl.scene.traverse(function(o){ if (o.isMesh){ nm++;
+      var ix = o.geometry.index;
+      t += (ix ? ix.count : o.geometry.attributes.position.count)/3; } });
+    if (!resumo[C.id]) resumo[C.id] = {id:C.id};
+    resumo[C.id].malhas = nm; resumo[C.id].tris = Math.round(t);
+    window.__ok = (window.__ok||0)+1;
+    pinta(idx, C);
+  }, undefined, function(){
+    document.getElementById('m'+idx).innerHTML='<span style="color:#e5a23b">erro ao abrir</span>';
+  });
+
+  var sc2 = new THREE.Scene(); sc2.background = new THREE.Color(0x0d1015); luzes(sc2);
+  var roda = new THREE.Group(); sc2.add(roda);
+  var cam2 = new THREE.PerspectiveCamera(26, 1.0, 0.003, 60);
+  cenas.push({tipo:'roda', idx:idx, sc:sc2, cam:cam2, giro:roda});
+
+  var R_ARO = C.pol*0.0254/2, LARG_M = C.larg/1000, FLANCO = LARG_M*C.serie/100;
+  ld.load(C.aro, function(gl){
+    limpa(gl.scene, false);
+    gl.scene.traverse(function(o){
+      if (o.isMesh) o.material = new THREE.MeshStandardMaterial(
+        {color:0xb4bcc6, metalness:0.90, roughness:0.28, side:THREE.DoubleSide});
+    });
+    var b0 = new THREE.Box3().setFromObject(gl.scene);
+    var s0 = b0.getSize(new THREE.Vector3());
+    var rMed = Math.max(s0.x, s0.y)/2;
+    if (rMed > 1e-6 && Math.abs(rMed - R_ARO) > 1e-4) gl.scene.scale.multiplyScalar(R_ARO/rMed);
+    var b1 = new THREE.Box3().setFromObject(gl.scene);
+    gl.scene.position.sub(b1.getCenter(new THREE.Vector3()));
+    roda.add(gl.scene);
+    roda.add(pneuParametrico(LARG_M, R_ARO, FLANCO));
+
+    var bx = new THREE.Box3().setFromObject(roda), sz = bx.getSize(new THREE.Vector3());
+    var R_EXT = Math.max(sz.x, sz.y)/2;
+    var d2 = Math.max(R_EXT, sz.z*0.5) * 3.05;
+    cam2.position.set(d2*0.66, d2*0.48, d2*0.60); cam2.lookAt(0,0,0);
+
+    var t = 0;
+    gl.scene.traverse(function(o){ if (o.isMesh){ var ix = o.geometry.index;
+      t += (ix ? ix.count : o.geometry.attributes.position.count)/3; } });
+    if (!resumo[C.id]) resumo[C.id] = {id:C.id};
+    resumo[C.id].aro_pol = C.pol; resumo[C.id].aro_tris = Math.round(t);
+    resumo[C.id].pneu = C.larg+'/'+C.serie+'R'+C.pol;
+    window.__aros = (window.__aros||0)+1;
+    pinta(idx, C);
+  }, undefined, function(){
+    document.getElementById('m'+idx).innerHTML += '<br><span style="color:#e5a23b">aro não abriu</span>';
+  });
+});
+
+/* oitava célula: painel de números + pendências medidas */
+var res = document.createElement('div'); res.id = 'res';
+res.innerHTML =
+  '<h2>FECHAMENTO</h2>' +
+  '<b>7 carros</b> com rodas removidas da malha (não escondidas)<br>' +
+  '<b>7 aros</b> extraídos da geometria do GLB<br>' +
+  'pneu: <b>código</b> (largura / série / aro da ficha)<br>' +
+  'aro: cubo na origem · face +Z · 1 un = 1 m<br>' +
+  '<div class="pe">' +
+  'pendente — <u>corsa16</u>: GLB de 11.628 tris em 5.542 ilhas soltas<br>' +
+  'sem nó nem ilha de roda · precisa de modelo melhor<br>' +
+  '<u>c10</u>: roda fundida no corpo (sem nó de roda)<br>' +
+  '<u>kart</u>: fora da frota do jogo' +
+  '</div>';
+document.body.appendChild(res);
+
+function posiciona(){
+  var W = innerWidth, H = innerHeight;
+  rend.setSize(W, H);
+  var boxes = document.querySelectorAll('.c');
+  CARROS.forEach(function(C, idx){
+    var r = celRect(idx, W, H), box = boxes[idx];
+    box.style.left = r[0]+'px'; box.style.top = r[1]+'px';
+    box.style.width = r[2]+'px'; box.style.height = r[3]+'px';
+    cenas.forEach(function(o){
+      if (o.idx !== idx) return;
+      var q = (o.tipo === 'corpo') ? r : insetRect(r);
+      o.rect = q; o.cam.aspect = q[2]/q[3]; o.cam.updateProjectionMatrix();
+    });
+  });
+  var r7 = celRect(7, W, H);
+  res.style.left = r7[0]+'px'; res.style.top = r7[1]+'px';
+  res.style.width = r7[2]+'px'; res.style.height = r7[3]+'px';
+}
+addEventListener('resize', posiciona);
+posiciona();
+
+var t0 = performance.now();
+function quadros(s){
+  var H = innerHeight;
+  rend.setScissorTest(false); rend.clear(); rend.setScissorTest(true);
+  for (var i=0;i<cenas.length;i++){
+    var o = cenas[i];
+    if (!o.rect) continue;
+    var x = o.rect[0], y = H - o.rect[1] - o.rect[3], w = o.rect[2], h = o.rect[3];
+    rend.setViewport(x, y, w, h); rend.setScissor(x, y, w, h);
+    if (o.tipo === 'roda'){ o.giro.rotation.y = s*0.55; o.giro.rotation.x = 0.14; }
+    else { o.giro.rotation.y = -0.38 + Math.sin(s*0.10)*0.06; }
+    rend.render(o.sc, o.cam);
+  }
+}
+window.__quadro = function(t){ quadros(t||1.0); };
+(function laco(){
+  requestAnimationFrame(laco);
+  if (window.__para) return;
+  quadros((performance.now()-t0)/1000);
+})();
+window.__resumo = function(){ return resumo; };
+</script>
+</body>
+</html>

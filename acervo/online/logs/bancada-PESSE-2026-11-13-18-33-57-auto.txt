@@ -1,0 +1,53 @@
+ON-LOG v1 build=202611140735 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=dyno carro=Chevrolet Opala 3.8 dpr=2.00 nivel=LEVE cap=30 tela=1440x848 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+4.86 | net | ABRIU wss://bancada.listerfy.com.br/rt
+4.86 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":30,"invested":0,"races":0,"power":0,"torque":0}}
+8.00 | loading | fechou em 8001 ms
+9.71 | modelo | impreza/scene OK tri=80038 nos=282
+9.98 | loading | fechou em 9985 ms
+18.47 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+18.50 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+18.68 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+18.68 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+18.73 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.86 ign=0
+18.82 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+19.24 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+19.36 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+19.43 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+19.49 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+21.51 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+21.59 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+21.68 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+21.78 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+21.89 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.63 ign=0
+22.06 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+23.45 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+23.53 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+23.62 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+23.68 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+23.77 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+23.85 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+23.93 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+24.00 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+24.15 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+24.20 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+24.79 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+24.86 | net_envia | ping {"type":"ping","t":1794594831524}
+24.88 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+24.95 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+25.02 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+25.08 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.78 ign=0
+25.17 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+25.23 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+25.32 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+30.70 | loading | abriu: Ferrari 458 Italia
+30.70 | modelo | pedindo ferrari.glb
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.07;24;100;73;1952;0;0;0.00;1.00;0;0.0;0;0;6839;3;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+--- resumo ---
+fps_min=24 pior_quadro_ms=100 fps_medio=24 dc_medio=73

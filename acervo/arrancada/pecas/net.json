@@ -1,0 +1,141 @@
+{
+ "recursos": [
+  {
+   "nome": "DRACOLoader.js",
+   "inicio": 1968,
+   "dur": 11,
+   "bytes": 4849,
+   "tipo": "script"
+  },
+  {
+   "nome": "audi-opt.glb",
+   "inicio": 5940,
+   "dur": 33,
+   "bytes": 1245800,
+   "tipo": "xmlhttprequest"
+  },
+  {
+   "nome": "draco_wasm_wrapper.js",
+   "inicio": 8481,
+   "dur": 7,
+   "bytes": 12526,
+   "tipo": "xmlhttprequest"
+  },
+  {
+   "nome": "draco_decoder.wasm",
+   "inicio": 8485,
+   "dur": 12,
+   "bytes": 195283,
+   "tipo": "xmlhttprequest"
+  }
+ ],
+ "etapas": [
+  [
+   1629,
+   "Pista.monta inicio"
+  ],
+  [
+   1724,
+   "Pista.monta fim"
+  ],
+  [
+   1959,
+   "loop inicio"
+  ],
+  [
+   1966,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   5413,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   5415,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   13598,
+   "glb jogador chegou"
+  ],
+  [
+   13598,
+   "glb jogador pintado"
+  ],
+  [
+   13625,
+   "glb jogador chegou"
+  ],
+  [
+   13626,
+   "glb jogador pintado"
+  ],
+  [
+   13637,
+   "glb jogador chegou"
+  ],
+  [
+   13637,
+   "glb jogador pintado"
+  ]
+ ],
+ "carregaFila": {
+  "inicio": 1795290701824,
+  "versao": "15",
+  "total": 12,
+  "prontos": [
+   {
+    "src": "/three.min.js",
+    "ms": 82
+   },
+   {
+    "src": "/models/GLTFLoader.js",
+    "ms": 89
+   },
+   {
+    "src": "rodas.js",
+    "ms": 90
+   },
+   {
+    "src": "pista.js",
+    "ms": 90
+   },
+   {
+    "src": "transito.js",
+    "ms": 90
+   },
+   {
+    "src": "fisica.js",
+    "ms": 90
+   },
+   {
+    "src": "cameras.js",
+    "ms": 90
+   },
+   {
+    "src": "hud.js",
+    "ms": 97
+   },
+   {
+    "src": "sfx.js",
+    "ms": 98
+   },
+   {
+    "src": "som.js",
+    "ms": 99
+   },
+   {
+    "src": "exposicao.js",
+    "ms": 99
+   },
+   {
+    "src": "jogo.js",
+    "ms": 116
+   }
+  ],
+  "erro": null,
+  "fim": 116
+ },
+ "carro_chegou_s": 13.41,
+ "espera_s": 70.0
+}

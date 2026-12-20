@@ -1,0 +1,6 @@
+14:54:35.310 motor: Corvette C6 Z06 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:54:35.373 auto: em D, 1ª engatada · 0 km/h
+14:54:35.375 t · 800 rpm · movido 4 · escorreg 796 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:54:35.578 t · 800 rpm · movido 88 · escorreg 712 · embreagem 23% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:54:35.778 t · 800 rpm · movido 184 · escorreg 616 · embreagem 20% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:54:35.995 t · 800 rpm · movido 288 · escorreg 512 · embreagem 15% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06

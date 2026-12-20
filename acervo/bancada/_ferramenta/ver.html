@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><body>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script>
+var R = new THREE.WebGLRenderer({ antialias: true });
+R.setSize(1280, 720); document.body.style.margin = 0; document.body.appendChild(R.domElement);
+var S = new THREE.Scene(); S.background = new THREE.Color(0x202228);
+S.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
+var D = new THREE.DirectionalLight(0xffffff, 1.1); D.position.set(3, 6, 4); S.add(D);
+var C = new THREE.PerspectiveCamera(35, 1280 / 720, 0.1, 200);
+var L = new THREE.GLTFLoader();
+var d = new THREE.DRACOLoader(); d.setDecoderPath('/models/draco/'); L.setDRACOLoader(d);
+L.load('/models/' + (new URLSearchParams(location.search).get('m') || 'ferrari.glb'), function (g) {
+  var m = g.scene; S.add(m);
+  var bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new THREE.Vector3());
+  var s = bb.getSize(new THREE.Vector3());
+  C.position.set(c.x + s.z * 1.5, c.y + s.y * 1.6, c.z + s.z * 1.6);
+  C.lookAt(c);
+  var nomes = []; m.traverse(function (o) { if (o.isMesh) nomes.push(o.name || '?'); });
+  window.__v = { dim: [s.x, s.y, s.z].map(function (v) { return Math.round(v * 100) / 100; }), nomes: nomes.slice(0, 30) };
+  R.render(S, C); window.__pronto = true;
+}, undefined, function (e) { window.__v = { erro: String(e) }; });
+function anima() { requestAnimationFrame(anima); R.render(S, C); }
+anima();
+</script>

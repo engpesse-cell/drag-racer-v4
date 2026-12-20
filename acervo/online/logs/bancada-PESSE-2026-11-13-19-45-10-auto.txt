@@ -1,0 +1,20 @@
+ON-LOG v1 build=202611141005 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=rua carro=Chevrolet Opala 3.8 dpr=2.00 nivel=MEDIO cap=30 tela=1440x900 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+18.00 | loading | fechou em 18001 ms
+18.65 | modelo | impreza/scene OK tri=80038 nos=282
+22.59 | loading | fechou em 22594 ms
+22.91 | foco | RECUPEROU FOCO
+22.91 | visibilidade | aba visivel
+26.09 | net | ABRIU wss://bancada.listerfy.com.br/rt
+26.10 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+28.82 | loading | abriu: Ferrari 458 Italia
+28.82 | modelo | pedindo ferrari.glb
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.03;23;100;208;22136;15;0;0.00;1.00;0;0.0;0;0;493;2;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+--- resumo ---
+fps_min=23 pior_quadro_ms=100 fps_medio=23 dc_medio=208

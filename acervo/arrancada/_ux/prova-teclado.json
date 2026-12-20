@@ -1,0 +1,86 @@
+{
+ "viewport": "678x322",
+ "passos": [
+  {
+   "passo": "1 login: foco inicial na acao primaria",
+   "tela": "login",
+   "n": 2,
+   "cortados": 0,
+   "rolam": 0,
+   "doc": [
+    678,
+    322
+   ],
+   "foco": {
+    "txt": "ENTRARir para o menu",
+    "outline": "2px rgb(233, 166, 62)"
+   },
+   "sel": "ENTRARir para o menu"
+  },
+  {
+   "passo": "2 ENTER = entrar no menu",
+   "tela": "menu",
+   "n": 7,
+   "cortados": 0,
+   "rolam": 0,
+   "doc": [
+    678,
+    322
+   ],
+   "foco": {
+    "txt": "Garagemos 21 modelos",
+    "outline": "2px rgb(233, 166, 62)"
+   },
+   "sel": "Garagemos 21 modelos ·"
+  },
+  {
+   "passo": "3 seta direita x3 ate Pista",
+   "tela": "menu",
+   "n": 7,
+   "cortados": 0,
+   "rolam": 0,
+   "doc": [
+    678,
+    322
+   ],
+   "foco": {
+    "txt": "Pistapré-corrida: pi",
+    "outline": "2px rgb(233, 166, 62)"
+   },
+   "sel": "Pistapré-corrida: pist"
+  },
+  {
+   "passo": "4 ENTER = pre-corrida",
+   "tela": "pre",
+   "n": 22,
+   "cortados": 0,
+   "rolam": 13,
+   "doc": [
+    678,
+    322
+   ],
+   "foco": {
+    "txt": "LARGAR402 m · ej25",
+    "outline": "2px rgb(233, 166, 62)"
+   },
+   "sel": "LARGAR402 m · ej25"
+  }
+ ],
+ "falhas": [
+  "seta ↑ nao acelera na corrida (conflito de teclado)"
+ ],
+ "chegou_no_largar_por_seta": true,
+ "corrida_abriu": true,
+ "antes": {
+  "kmh": 0,
+  "rpm": 0,
+  "m": null
+ },
+ "depois": {
+  "kmh": 0,
+  "rpm": 0,
+  "m": null
+ },
+ "esc_na_corrida_abriu_hub": false,
+ "erros_js": []
+}

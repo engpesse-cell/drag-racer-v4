@@ -1,0 +1,72 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>som — bancada de medição</title></head>
+<body>
+<script src="/engine_sim.js"></script>
+<script>
+// som_mede_pagina.html — mede o PCM do engine_sim no mesmo ambiente do jogo (browser).
+// Devolve, por ponto de giro, o PCM cru em base64: a análise (FFT) roda no node, fora
+// da página, para não misturar o custo da conta com o custo da simulação.
+var BLOCK = 1024, FREQ = 4500;
+
+window.__mede = async function (engines, NBLOCOS) {
+  var out = [];
+  var mod = await createEngineSim({ locateFile: function (f) { return '/' + f; } });
+  if (mod && mod.then) mod = await mod;
+  if (!mod || !mod.FS || !mod.ccall) throw new Error('modulo sem FS/ccall');
+  var ptr = mod._malloc(BLOCK * 4);
+  var g = function (f) { try { return mod.ccall(f, 'number', [], []); } catch (e) { return 0; } };
+  var v = function (f, a) { try { mod.ccall(f, null, (a || []).map(function () { return 'number'; }), a || []); } catch (e) {} };
+
+  var saida = [];
+  for (var i = 0; i < engines.length; i++) {
+    var e = engines[i];
+    var dir = e.mr.split('/').slice(0, -1).join('/');
+    var r = await fetch('/' + e.mr);
+    if (!r.ok) { saida.push({ id: e.id, erro: 'mr http ' + r.status }); continue; }
+    var txt = await r.text();
+    try { mod.FS.mkdirTree('/assets/' + dir); } catch (err) {}
+    mod.FS.writeFile('/assets/' + e.mr, txt);
+    mod.FS.writeFile('/assets/web_main.mr',
+      'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + e.mr +
+      '"\nuse_default_theme()\nset_engine(' + e.node + '())\n');
+    var ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + e.mr, '/assets/web_main.mr']);
+    if (!ok) { saida.push({ id: e.id, erro: 'es_load: ' + mod.ccall('es_error', 'string', [], []) }); continue; }
+
+    v('es_set_sim_freq', [FREQ]);
+    v('es_ignition', [1]);
+    v('es_set_soft_cut', [0]);
+    v('es_set_rev_limit', [e.redline - 90]);
+    v('es_set_misfire', [0]);
+    v('es_set_dyno', [1, 850]);
+    v('es_set_throttle', [0.10]);
+    for (var k = 0; k < 90; k++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+
+    var cyl = g('es_cylinders');
+    var pontos = [];
+    [0.10, 0.35, 0.65, 0.97].forEach(function () {});
+    for (var p = 0; p < 4; p++) {
+      var alvo = Math.round(e.redline * [0.10, 0.35, 0.65, 0.97][p]);
+      v('es_set_dyno', [1, alvo]);
+      v('es_set_throttle', [1.0]);
+      for (var k2 = 0; k2 < 60; k2++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+      var pcm = new Float32Array(BLOCK * NBLOCOS), o = 0, heap = mod.HEAPF32, base = ptr >> 2;
+      var pk = 0, sq = 0;
+      for (var k3 = 0; k3 < NBLOCOS; k3++) {
+        mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+        for (var n = 0; n < BLOCK; n++) { var x = heap[base + n]; pcm[o++] = x; var a = Math.abs(x); if (a > pk) pk = a; sq += x * x; }
+      }
+      // pcm -> base64 de int16 (metade do tamanho, sem perda audível)
+      var bytes = new Uint8Array(pcm.length * 2), dv = new DataView(bytes.buffer);
+      for (var n2 = 0; n2 < pcm.length; n2++) dv.setInt16(n2 * 2, Math.max(-32767, Math.min(32767, Math.round(pcm[n2] * 32767))), true);
+      var bin = '';
+      for (var b = 0; b < bytes.length; b += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(b, b + 8192));
+      pontos.push({ alvoRpm: alvo, rpm: Math.round(g('es_rpm')), pico: +pk.toFixed(4),
+                    rms: +Math.sqrt(sq / pcm.length).toFixed(4), sr: FREQ, pcm16: btoa(bin) });
+    }
+    saida.push({ id: e.id, nome: e.nome, cil: cyl, redline: e.redline, pontos: pontos });
+  }
+  return saida;
+};
+window.__pronto = true;
+</script>
+</body></html>

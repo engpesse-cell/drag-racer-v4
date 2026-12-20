@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>thumb roda</title>
+<style>html,body{margin:0;height:100%;background:#0e1116;overflow:hidden}</style>
+</head>
+<body>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/roda.js"></script>
+<script>
+var q = new URLSearchParams(location.search);
+var espec = q.get('m') || 'procedural:5';
+var raio = parseFloat(q.get('r')) || 0.332;
+var larg = parseFloat(q.get('w')) || 0.295;
+
+var cena = new THREE.Scene();
+cena.background = new THREE.Color(0x11151a);
+var cam = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.01, 40);
+var R = new THREE.WebGLRenderer({ antialias: true });
+R.setPixelRatio(1); R.setSize(innerWidth, innerHeight);
+document.body.appendChild(R.domElement);
+cena.add(new THREE.HemisphereLight(0xe8f0f8, 0x2b2418, 1.15));
+[[-2.2, 2.6, 2.0, 1.2], [2.6, 1.0, -1.6, 0.7], [0, -1.8, 1.2, 0.35]].forEach(function (c) {
+  var l = new THREE.DirectionalLight(0xffffff, c[3]); l.position.set(c[0], c[1], c[2]); cena.add(l);
+});
+
+function enquadra(obj) {
+  cena.add(obj);
+  var box = new THREE.Box3().setFromObject(obj);
+  var cen = new THREE.Vector3(); box.getCenter(cen);
+  var tam = new THREE.Vector3(); box.getSize(tam);
+  var d = Math.max(tam.x, tam.y, tam.z) * 2.1;
+  obj.position.sub(cen);
+  cam.position.set(d * 0.62, d * 0.42, d * 0.66);
+  cam.lookAt(0, 0, 0);
+  obj.rotation.z = -0.12;
+}
+
+if (espec.indexOf('matriz:') === 0) {
+  var pp = espec.split(':');
+  var aroM = parseFloat(pp[1]) || 18, acabM = pp[2] || 'prata';
+  RODA.carregarMatriz('/models/rodas/alloy_wheels.glb', function (e, m) {
+    if (e || !m) return;
+    enquadra(RODA.gerarDaMatriz(m, { raio: raio, largura: larg, aro: aroM, acabamento: acabM }));
+  });
+} else if (espec.indexOf('arquivo:') === 0) {
+  var loader = new THREE.GLTFLoader();
+  var dl = new THREE.DRACOLoader(); dl.setDecoderPath('/models/draco/'); loader.setDRACOLoader(dl);
+  loader.load(espec.slice(8), function (g) { enquadra(g.scene); }, undefined, function () {});
+} else {
+  var n = parseInt(espec.split(':')[1], 10) || 5;
+  enquadra(RODA.solitaria(raio, larg, { raios: n, dish: 0.38, acabamento: n >= 10 ? 'prata' : 'cromado' }));
+}
+(function laco() { requestAnimationFrame(laco); R.render(cena, cam); })();
+</script>
+</body>
+</html>

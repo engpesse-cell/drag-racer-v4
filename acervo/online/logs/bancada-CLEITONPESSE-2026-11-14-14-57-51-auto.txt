@@ -1,0 +1,25 @@
+ON-LOG v1 build=202611141150 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=rua carro=- dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+0.89 | foco | PERDEU FOCO
+0.97 | visibilidade | aba escondida
+4.78 | modelo | impreza/scene OK tri=80038 nos=282
+5.13 | loading | fechou em 5127 ms
+13.16 | foco | RECUPEROU FOCO
+13.16 | visibilidade | aba visivel
+13.95 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+13.95 | foco | PERDEU FOCO
+13.95 | tecla | MetaLeft UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+13.95 | visibilidade | aba escondida
+371.97 | foco | RECUPEROU FOCO
+372.07 | visibilidade | aba visivel
+375.56 | net | ABRIU wss://bancada.listerfy.com.br/rt
+375.56 | net_envia | hello {"type":"hello","nick":"CLEITON PESSE","car":"audi","profile":{"xp":144,"invested":0,"races":0,"power":0,"torque":0}}
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00;25;100;222;125960;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+--- resumo ---
+fps_min=25 pior_quadro_ms=100 fps_medio=25 dc_medio=222

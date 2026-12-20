@@ -1,0 +1,27 @@
+ON-LOG v1 build=202611141423 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=dyno carro=- dpr=2.00 nivel=ALTO cap=30 tela=1440x900 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+1.93 | net | ABRIU wss://bancada.listerfy.com.br/rt
+1.93 | net_envia | hello {"type":"hello","nick":"PILOTO28","car":"audi","profile":{"xp":144,"invested":0,"races":0,"power":0,"torque":0}}
+2.13 | net_envia | lobby {"type":"lobby","color":"#e7b021","nick":""}
+4.19 | net_envia | presence_get {"type":"presence_get"}
+4.85 | modelo | impreza/scene OK tri=80038 nos=282
+4.99 | loading | fechou em 4990 ms
+15.97 | net_envia | presence_get {"type":"presence_get"}
+26.12 | net_envia | presence_get {"type":"presence_get"}
+26.12 | net_envia | ping {"type":"ping","t":1794677670994}
+31.02 | net_envia | presence_get {"type":"presence_get"}
+32.56 | foco | RECUPEROU FOCO
+32.59 | visibilidade | aba visivel
+34.03 | net_envia | presence_get {"type":"presence_get"}
+37.03 | net_envia | presence_get {"type":"presence_get"}
+42.18 | loading | abriu: Ferrari 458 Italia
+42.18 | modelo | pedindo ferrari.glb
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.04;9;100;247;160666;0;0;0.00;1.00;0;0.0;0;0;0;1;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+--- resumo ---
+fps_min=9 pior_quadro_ms=100 fps_medio=9 dc_medio=247

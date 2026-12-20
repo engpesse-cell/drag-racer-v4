@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>QA C1 — medidor de draw calls da beira/rota66</title>
+<style>body{margin:0;background:#111;color:#ddd;font:13px monospace}#log{padding:6px;white-space:pre;line-height:1.35;height:80px;overflow:hidden}</style>
+</head><body>
+<div id="log">carregando…</div>
+<script>
+/* BANCADA DE MEDIÇÃO C1 (palco) — monta o MESMO mundo do jogo (three + pista + cenario)
+   num canvas real (WebGL) e lê renderer.info.render.calls/triangles.
+   Uso: _qa_c1.html?f=cenario.js  (o arquivo de cenário a medir; cache-buster automático)
+   Publica window.__medir(x), __tela(x), __pista(id), __c1(on). */
+(function () {
+  var log = document.getElementById('log');
+  function diz(s) { log.textContent += '\n' + s; console.log(s); }
+  var F = new URLSearchParams(location.search).get('f') || 'cenario.js';
+  var CB = '?qa=' + Date.now();
+
+  var FILA = ['/three.min.js', '/pista.js', (F.indexOf('/') === 0 ? F : '/' + F)];
+  var i = 0;
+  function proximo() {
+    if (i >= FILA.length) return monta();
+    var s = document.createElement('script');
+    s.src = FILA[i] + CB;
+    s.onload = function () { i++; proximo(); };
+    s.onerror = function () { diz('FALHOU script ' + FILA[i]); };
+    document.head.appendChild(s);
+  }
+  proximo();
+
+  var scene, renderer, cam;
+
+  function monta() {
+    try {
+      diz('three r' + THREE.REVISION + ' · pista ' + (window.Pista ? 'ok' : 'AUSENTE') + ' · cenario ' + (window.Cenario ? 'ok' : 'AUSENTE'));
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1280, 720, false);
+      renderer.domElement.style.width = '640px';
+      renderer.domElement.style.display = 'block';
+      document.body.appendChild(renderer.domElement);
+      scene = new THREE.Scene();
+      cam = new THREE.PerspectiveCamera(58, 1280 / 720, 0.1, 2000);
+
+      if (window.Pista && Pista.monta) Pista.monta(scene);
+      var diag = null;
+      if (window.Cenario && Cenario.aplica) diag = Cenario.aplica(scene, renderer, {});
+      diz('cenario.aplica -> ' + JSON.stringify(diag));
+
+      posiciona(-30);
+      render();
+      window.__sc = scene; window.__cam = cam;
+      window.__medir = function (x) { posiciona(x); render(); return le(); };
+      window.__pista = function (id) { var r = Cenario.pista(id); render(); return { pista: r, medido: le(), pecas: Cenario.pecas() }; };
+      window.__c1 = function (on) { var r = Cenario.c1(on); render(); return r; };
+      window.__inventario = function () { return (window.Cenario && Cenario.inventario) ? Cenario.inventario() : { semInventario: true }; };
+
+      // LEGIBILIDADE: para cada peça do C1, quantas instâncias caem DENTRO do quadro e o
+      // tamanho em PIXELS da mais próxima. "Marca legível" = pixel, não opinião.
+      // Chave da peça = dimensões do canvas da textura.
+      window.__tela = function (x) {
+        posiciona(x); render();
+        var out = {}, mm = new THREE.Matrix4(), bx = new THREE.Box3(), v = new THREE.Vector3();
+        var WIN = { x0: 0, y0: 0, x1: 1280, y1: 720 };
+        scene.traverse(function (o) {
+          if (!o.isInstancedMesh || !o.visible) return;
+          var img = o.material && o.material.map && o.material.map.image;
+          if (!img || !img.width) return;
+          var nomes = { '512x192': 'cascalho', '256x176': 'remendo', '96x512': 'junta', '64x128': 'mourao' };
+          var nome = nomes[img.width + 'x' + img.height];
+          if (!nome) return;
+          if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+          var dentro = 0, perto = 1e9, pxPerto = null;
+          for (var j = 0; j < o.count; j++) {
+            o.getMatrixAt(j, mm);
+            bx.copy(o.geometry.boundingBox).applyMatrix4(mm);
+            var d = bx.getCenter(new THREE.Vector3()).distanceTo(cam.position);
+            var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, atras = false;
+            for (var c = 0; c < 8; c++) {
+              v.set(c & 1 ? bx.max.x : bx.min.x, c & 2 ? bx.max.y : bx.min.y, c & 4 ? bx.max.z : bx.min.z);
+              v.applyMatrix4(cam.matrixWorldInverse);
+              if (v.z > -0.5) { atras = true; break; }
+              v.applyMatrix4(cam.projectionMatrix);
+              var sx = (v.x * 0.5 + 0.5) * 1280, sy = (v.y * 0.5 + 0.5) * 720;
+              if (sx < x0) x0 = sx; if (sx > x1) x1 = sx;
+              if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+            }
+            if (atras) continue;
+            // caixa projetada intersecta a tela?
+            if (x1 < WIN.x0 || x0 > WIN.x1 || y1 < WIN.y0 || y0 > WIN.y1) continue;
+            dentro++;
+            if (d < perto) {
+              perto = d;
+              var w = Math.min(x1, WIN.x1) - Math.max(x0, WIN.x0);
+              var h = Math.min(y1, WIN.y1) - Math.max(y0, WIN.y0);
+              pxPerto = [Math.round(Math.max(0, w)), Math.round(Math.max(0, h))];
+            }
+          }
+          out[nome] = { no_quadro: dentro, mais_perto_m: perto === 1e9 ? null : +perto.toFixed(1), tamanho_px: pxPerto };
+        });
+        return out;
+      };
+      // print do framebuffer (preserveDrawingBuffer) para diff ligado x desligado
+      window.__png = function () { return renderer.domElement.toDataURL('image/png'); };
+      window.__pronto = true;
+      diz('PRONTO · ' + JSON.stringify(window.__medir(-30)));
+    } catch (e) { diz('ERRO monta: ' + e.message + '\n' + (e.stack || '')); window.__erro = String(e.message); }
+  }
+
+  function posiciona(x) {
+    cam.position.set(x - 12, 2.35, 6.6);
+    cam.lookAt(x + 46, 1.0, -4.0);
+    cam.updateMatrixWorld(true);
+    if (window.Cenario && Cenario.atualiza) Cenario.atualiza(0.016, x, 0);
+    if (window.Pista && Pista.arrastaVia) Pista.arrastaVia(x);
+    // QA: se o pista.js do ar nao tem arrastaVia (fita infinita), o harness desloca o SET
+    // inteiro para o carro continuar sobre o asfalto — senao a 2 km so' ha' deserto e o
+    // C1 fica sem referencia (medida viraria mentira).
+    else if (window.Pista && Pista.grupo) Pista.grupo.position.x = x - 500;
+  }
+
+  function render() {
+    renderer.render(scene, cam);
+    renderer.render(scene, cam);   // 2º quadro: buffers já subiram
+  }
+
+  function le() {
+    var r = renderer.info.render, m = renderer.info.memory;
+    return { calls: r.calls, tri: r.triangles, geo: m.geometries, tex: m.textures };
+  }
+})();
+</script>
+</body></html>

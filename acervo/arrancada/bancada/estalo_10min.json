@@ -1,0 +1,302 @@
+[
+ {
+  "n": 2879520,
+  "pico": 0.5924,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 31,
+   "perdidos": 0,
+   "nivel": 0.34,
+   "canto": 0.147,
+   "cantoMs": 23850,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0.147,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1465,
+   "mediaBorda": 0.01767,
+   "internoP999": 0.0889,
+   "internoMax": 0.248
+  },
+  "indice": 0
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5748,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 3,
+   "perdidos": 0,
+   "nivel": 0.295,
+   "canto": 0,
+   "cantoMs": 24859,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1133,
+   "mediaBorda": 0.0176,
+   "internoP999": 0.0924,
+   "internoMax": 0.2393
+  },
+  "indice": 1
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5763,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.108,
+   "canto": 0,
+   "cantoMs": 20859,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1033,
+   "mediaBorda": 0.01713,
+   "internoP999": 0.0868,
+   "internoMax": 0.228
+  },
+  "indice": 2
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5676,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.025,
+   "canto": 0,
+   "cantoMs": 16573,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1136,
+   "mediaBorda": 0.01715,
+   "internoP999": 0.087,
+   "internoMax": 0.2481
+  },
+  "indice": 3
+ },
+ {
+  "n": 2879520,
+  "pico": 0.625,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 112,
+   "perdidos": 0,
+   "nivel": 0.037,
+   "canto": 0,
+   "cantoMs": 16573,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.0976,
+   "mediaBorda": 0.01701,
+   "internoP999": 0.0873,
+   "internoMax": 0.2624
+  },
+  "indice": 4
+ },
+ {
+  "n": 2879520,
+  "pico": 0.554,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.077,
+   "canto": 0.268,
+   "cantoMs": 20559,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0.268,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1393,
+   "mediaBorda": 0.01726,
+   "internoP999": 0.0883,
+   "internoMax": 0.2541
+  },
+  "indice": 5
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5932,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.083,
+   "canto": 0.147,
+   "cantoMs": 24559,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0.147,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.118,
+   "mediaBorda": 0.01776,
+   "internoP999": 0.0886,
+   "internoMax": 0.2358
+  },
+  "indice": 6
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5854,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.099,
+   "canto": 0,
+   "cantoMs": 24859,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.116,
+   "mediaBorda": 0.0176,
+   "internoP999": 0.0919,
+   "internoMax": 0.2392
+  },
+  "indice": 7
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5833,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.109,
+   "canto": 0,
+   "cantoMs": 20859,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1036,
+   "mediaBorda": 0.01709,
+   "internoP999": 0.0878,
+   "internoMax": 0.2322
+  },
+  "indice": 8
+ },
+ {
+  "n": 2879520,
+  "pico": 0.5845,
+  "nan": 0,
+  "nulos": 0,
+  "cil": 4,
+  "blocos": 2813,
+  "stats": {
+   "type": "stats",
+   "queued": 0,
+   "perdidos": 1661,
+   "nivel": 0.026,
+   "canto": 0,
+   "cantoMs": 16573,
+   "cantoRpm": 1500,
+   "custoMs": 0,
+   "custoMax": 0,
+   "alvoCanto": 0,
+   "torcida": 0.13,
+   "modo": "caixa"
+  },
+  "deltas": {
+   "nBordas": 2811,
+   "maxBorda": 0.1184,
+   "mediaBorda": 0.01707,
+   "internoP999": 0.0867,
+   "internoMax": 0.2067
+  },
+  "indice": 9
+ }
+]

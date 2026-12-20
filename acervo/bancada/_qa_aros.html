@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QA — aros só com número, sem foto e sem placa</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0f;overflow:hidden;font-family:ui-sans-serif,system-ui,sans-serif}
+  #c{display:block;width:100vw;height:100vh}
+  .rot{position:absolute;color:#e9e7e2;font-size:12px;line-height:1.45;pointer-events:none;width:260px;margin-left:-130px;text-align:center}
+  .rot b{display:block;font-size:14px;letter-spacing:.10em;color:#fff}
+  .rot span{display:block;color:#8b8f98;font-size:10.5px;font-family:ui-monospace,monospace;letter-spacing:.01em}
+  #topo{position:absolute;top:14px;left:18px;color:#6f747e;font-size:10.5px;font-family:ui-monospace,monospace;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="topo">carregando…</div>
+<script src="/three.min.js"></script>
+<script src="/hdr-env.js?v=1"></script>
+<script src="/pecas/aro-malha.js?v=3"></script>
+<script>
+/* ---------------------------------------------------------------------------
+   PROVA: cada aro abaixo e' definido por 6 numeros (raios, largura no cubo,
+   largura no talao, espessura, concavidade, torcao) + a ficha de montagem
+   (aro, largura J, ET, PCD, furos, cubo). Nenhuma foto, nenhuma GPU.
+   --------------------------------------------------------------------------- */
+var A = window.AroMalha;
+
+A.DESENHOS.te37   = { raios: 6,  largIni: 0.042, largFim: 0.032, esp: 0.021, dish: 0.009, torcao: 0,    nome: '6 retos, face plana' };
+A.DESENHOS.rpf1   = { raios: 10, largIni: 0.026, largFim: 0.019, esp: 0.020, dish: 0.022, torcao: 0,    duplo: true, nome: '5 pares finos' };
+A.DESENHOS.fuchs  = { raios: 5,  largIni: 0.088, largFim: 0.066, esp: 0.038, dish: 0.046, torcao: 0.05, nome: '5 petalas, dish fundo' };
+A.DESENHOS.bbsrs  = { raios: 20, largIni: 0.017, largFim: 0.013, esp: 0.017, dish: 0.030, torcao: 0,    nome: 'malha 20' };
+A.DESENHOS.turb12 = { raios: 12, largIni: 0.030, largFim: 0.020, esp: 0.024, dish: 0.028, torcao: 0.45, nome: 'turbina 12' };
+A.DESENHOS.raiada3= { raios: 3,  largIni: 0.110, largFim: 0.070, esp: 0.040, dish: 0.020, torcao: 0.10, nome: '3 raios largos' };
+
+var LISTA = [
+  { d: 'te37',    f: { aroPol: 18, larguraPol: 9.5,  et: 35, pcd: 114.3, furos: 5, cubo: 73.1 }, cor: 0x8b9099, rug: 0.30 },
+  { d: 'rpf1',    f: { aroPol: 17, larguraPol: 9.0,  et: 35, pcd: 114.3, furos: 5, cubo: 73.1 }, cor: 0x9aa3ad, rug: 0.26 },
+  { d: 'fuchs',   f: { aroPol: 16, larguraPol: 7.0,  et: 35, pcd: 130,   furos: 5, cubo: 71.6 }, cor: 0xa8853f, rug: 0.34 },
+  { d: 'bbsrs',   f: { aroPol: 17, larguraPol: 8.5,  et: 20, pcd: 112,   furos: 5, cubo: 57.1 }, cor: 0xb9bec6, rug: 0.16 },
+  { d: 'turb12',  f: { aroPol: 19, larguraPol: 10.0, et: 40, pcd: 120,   furos: 5, cubo: 72.6 }, cor: 0x6d727a, rug: 0.34 },
+  { d: 'raiada3', f: { aroPol: 17, larguraPol: 9.0,  et: 42, pcd: 114.3, furos: 5, cubo: 64.1 }, cor: 0x33383f, rug: 0.26 }
+];
+
+var renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.82;
+
+var cena = new THREE.Scene();
+cena.background = new THREE.Color(0x0b0c0f);
+
+var cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100);
+cam.position.set(0, 0, 5.0);
+cam.lookAt(0, 0, 0);
+
+cena.add(new THREE.HemisphereLight(0xbfd4ff, 0x14151a, 0.45));
+var sol = new THREE.DirectionalLight(0xffffff, 1.5); sol.position.set(3.2, 5.5, 6); cena.add(sol);
+var sol2 = new THREE.DirectionalLight(0xffe2c4, 1.0); sol2.position.set(-5, 1.5, 3); cena.add(sol2);
+
+if (window.HDRENV) {
+  HDRENV.carrega('env/ceu.hdr', function (texH) {
+    var pm = new THREE.PMREMGenerator(renderer); pm.compileEquirectangularShader();
+    cena.environment = pm.fromEquirectangular(texH).texture;
+    texH.dispose(); pm.dispose();
+  }, function (e) { console.warn('hdr falhou', e); });
+}
+
+var pneu = new THREE.MeshStandardMaterial({ color: 0x15161b, roughness: 0.94, metalness: 0.0 });
+var matDisco = new THREE.MeshStandardMaterial({ color: 0x4a4d54, roughness: 0.62, metalness: 0.75 });
+var matPinca = new THREE.MeshStandardMaterial({ color: 0x8d2f2f, roughness: 0.55, metalness: 0.35 });
+var grupos = [], rotulos = [];
+
+function geometria(m) {
+  var g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(m.posicoes), 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(m.indices), 1));
+  g.computeVertexNormals();
+  return g;
+}
+
+var cols = 3, dx = 1.32, dy = 1.26, total = 0, bytes = 0;
+
+LISTA.forEach(function (item, i) {
+  var m = A.constroi(item.f, item.d);
+  total += m.indices.length / 3;
+  bytes += m.posicoes.length * 4 + m.indices.length * 4;
+
+  var mat = new THREE.MeshStandardMaterial({ color: item.cor, metalness: 0.9, roughness: item.rug, side: THREE.DoubleSide });
+  var aro = new THREE.Mesh(geometria(m), mat);
+  aro.rotation.y = Math.PI;   // o gerador desenha a face para -Z; vira pra camera
+
+  var R = item.f.aroPol * 0.0254 / 2;
+  var roda = new THREE.Group();
+  // pneu: toro em volta do talão (mesma medida da ficha, nao e' enfeite)
+  var t = new THREE.Mesh(new THREE.TorusGeometry(R + 0.075, 0.078, 16, 96), pneu);
+  /* disco de freio atras dos raios: fecha o fundo e da escala (a janela vazada
+     mostra o disco, como na roda de verdade) */
+  var discoF = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.76, R * 0.76, 0.022, 56), matDisco);
+  discoF.rotation.x = Math.PI / 2; discoF.position.z = -0.052;
+  var pinca = new THREE.Mesh(new THREE.BoxGeometry(0.055, R * 0.30, 0.062), matPinca);
+  var ap = 0.9;
+  pinca.position.set(Math.cos(ap) * R * 0.70, Math.sin(ap) * R * 0.70, -0.045);
+  pinca.rotation.z = ap + Math.PI / 2;
+  roda.add(aro); roda.add(t); roda.add(discoF); roda.add(pinca);
+
+  var col = i % cols, lin = Math.floor(i / cols);
+  roda.position.set((col - (cols - 1) / 2) * dx, ((1 - lin) - 0.5) * dy, 0);
+  roda.rotation.y = -0.34;
+  cena.add(roda);
+  grupos.push(roda);
+
+  var rot = document.createElement('div');
+  rot.className = 'rot';
+  rot.innerHTML = '<b>' + item.d.toUpperCase() + '</b>' +
+    '<span>' + A.DESENHOS[item.d].nome + '</span>' +
+    '<span>' + item.f.aroPol + '" ' + item.f.larguraPol + 'J ET' + item.f.et +
+    ' · ' + item.f.furos + 'x' + String(item.f.pcd).replace('.', ',') +
+    ' · ' + (m.indices.length / 3).toLocaleString('pt-BR') + ' tri</span>';
+  document.body.appendChild(rot);
+  rotulos.push({ el: rot, obj: roda });
+});
+
+document.getElementById('topo').textContent =
+  'aro-malha.js · 6 aros · ' + total.toLocaleString('pt-BR') + ' triangulos · ' +
+  (bytes / 1024).toFixed(0) + ' KB · zero foto, zero GPU · so parametro';
+
+var v3 = new THREE.Vector3();
+function posicionaRotulos() {
+  var W = innerWidth, H = innerHeight;
+  rotulos.forEach(function (r) {
+    v3.copy(r.obj.position); v3.y -= 0.34; v3.project(cam);
+    r.el.style.left = ((v3.x * 0.5 + 0.5) * W) + 'px';
+    r.el.style.top = ((-v3.y * 0.5 + 0.5) * H + 6) + 'px';
+  });
+}
+
+addEventListener('resize', function () {
+  cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+var t0 = performance.now();
+(function laco() {
+  requestAnimationFrame(laco);
+  var s = (performance.now() - t0) / 1000;
+  grupos.forEach(function (g, i) {
+    g.rotation.y = Math.sin(s * 0.45 + i * 0.7) * 0.16;   // balanco pra mostrar o dish
+    g.rotation.x = 0.06;
+    g.children[0].rotation.z = s * (0.25 + i * 0.03);      // giro do aro
+  });
+  renderer.render(cena, cam);
+  posicionaRotulos();
+})();
+window.__pronto = true;
+</script>
+</body>
+</html>

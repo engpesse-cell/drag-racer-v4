@@ -1,0 +1,820 @@
+====================================================================================================
+SESSAO sem-id  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=None  idioma=None  linhas=67
+  primeira recebida 2026-11-17T01:50:37.467084+00:00 (BR 22:50:37)  ms_desde_abertura=0
+  ultima   recebida 2026-11-17T15:44:58.160110+00:00 (BR 12:44:58)  ms_desde_abertura=2003 enviados=2
+  duracao servidor=50060.7s  duracao cliente=2.0s
+  GAP servidor=101.0s cliente=0.0s  entre ms=0 e 0  (BR 22:50:37->22:52:18)
+  GAP servidor=38.6s cliente=0.0s  entre ms=0 e 0  (BR 22:52:18->22:52:57)
+  GAP servidor=74.2s cliente=0.0s  entre ms=0 e 0  (BR 22:52:57->22:54:11)
+  GAP servidor=21.4s cliente=0.0s  entre ms=0 e 1  (BR 22:54:11->22:54:32)
+  GAP servidor=760.6s cliente=-0.0s  entre ms=1 e 0  (BR 22:54:32->23:07:13)
+  GAP servidor=123.1s cliente=0.0s  entre ms=0 e 0  (BR 23:07:13->23:09:16)
+  GAP servidor=4672.9s cliente=0.0s  entre ms=0 e 0  (BR 23:09:16->00:27:09)
+  GAP servidor=2562.9s cliente=0.0s  entre ms=0 e 0  (BR 00:27:09->01:09:52)
+  GAP servidor=10078.4s cliente=0.0s  entre ms=0 e 0  (BR 01:09:52->03:57:50)
+  GAP servidor=77.7s cliente=0.0s  entre ms=0 e 0  (BR 03:57:50->03:59:08)
+  GAP servidor=7916.2s cliente=0.0s  entre ms=0 e 1  (BR 03:59:08->06:11:04)
+  GAP servidor=67.5s cliente=-0.0s  entre ms=1 e 0  (BR 06:11:04->06:12:12)
+  GAP servidor=707.2s cliente=0.0s  entre ms=0 e 0  (BR 06:12:12->06:23:59)
+  GAP servidor=10.2s cliente=0.0s  entre ms=0 e 0  (BR 06:23:59->06:24:09)
+  GAP servidor=7.4s cliente=0.0s  entre ms=0 e 0  (BR 06:24:09->06:24:16)
+  GAP servidor=40.8s cliente=0.0s  entre ms=0 e 0  (BR 06:24:16->06:24:57)
+  GAP servidor=73.9s cliente=0.0s  entre ms=0 e 1  (BR 06:24:57->06:26:11)
+  GAP servidor=25.6s cliente=0.0s  entre ms=1 e 1  (BR 06:26:11->06:26:37)
+  GAP servidor=30.6s cliente=-0.0s  entre ms=1 e 0  (BR 06:26:37->06:27:07)
+  GAP servidor=18.9s cliente=0.0s  entre ms=0 e 0  (BR 06:27:07->06:27:26)
+  GAP servidor=97.9s cliente=0.0s  entre ms=0 e 0  (BR 06:27:26->06:29:04)
+  GAP servidor=124.5s cliente=0.0s  entre ms=0 e 0  (BR 06:29:04->06:31:09)
+  GAP servidor=80.3s cliente=0.0s  entre ms=0 e 0  (BR 06:31:09->06:32:29)
+  GAP servidor=64.1s cliente=0.0s  entre ms=0 e 0  (BR 06:32:29->06:33:33)
+  GAP servidor=649.8s cliente=0.0s  entre ms=0 e 0  (BR 06:33:33->06:44:23)
+  GAP servidor=78.5s cliente=0.0s  entre ms=0 e 0  (BR 06:44:23->06:45:41)
+  GAP servidor=55.4s cliente=0.0s  entre ms=0 e 0  (BR 06:45:41->06:46:37)
+  GAP servidor=52.1s cliente=0.0s  entre ms=0 e 0  (BR 06:46:37->06:47:29)
+  GAP servidor=24.3s cliente=0.0s  entre ms=0 e 0  (BR 06:47:29->06:47:53)
+  GAP servidor=10578.5s cliente=0.0s  entre ms=0 e 0  (BR 06:47:53->09:44:12)
+  GAP servidor=66.7s cliente=0.0s  entre ms=0 e 1  (BR 09:44:12->09:45:18)
+  GAP servidor=1745.7s cliente=-0.0s  entre ms=1 e 0  (BR 09:45:18->10:14:24)
+  GAP servidor=727.4s cliente=0.0s  entre ms=0 e 1  (BR 10:14:24->10:26:31)
+  GAP servidor=62.0s cliente=-0.0s  entre ms=1 e 0  (BR 10:26:31->10:27:33)
+  GAP servidor=46.3s cliente=-2.0s  entre ms=2002 e 0  (BR 10:27:35->10:28:22)
+  GAP servidor=442.2s cliente=0.0s  entre ms=0 e 0  (BR 10:28:22->10:35:44)
+  GAP servidor=205.5s cliente=0.0s  entre ms=0 e 1  (BR 10:35:44->10:39:09)
+  GAP servidor=42.7s cliente=-2.0s  entre ms=2003 e 0  (BR 10:39:11->10:39:54)
+  GAP servidor=678.2s cliente=-2.0s  entre ms=2003 e 0  (BR 10:39:56->10:51:14)
+  GAP servidor=102.6s cliente=-6.3s  entre ms=6297 e 0  (BR 10:51:20->10:53:03)
+  GAP servidor=12.3s cliente=0.0s  entre ms=0 e 0  (BR 10:53:03->10:53:15)
+  GAP servidor=75.0s cliente=-2.0s  entre ms=2004 e 1  (BR 10:53:17->10:54:32)
+  GAP servidor=1675.9s cliente=-0.0s  entre ms=1 e 0  (BR 10:54:32->11:22:28)
+  GAP servidor=3235.8s cliente=0.0s  entre ms=0 e 0  (BR 11:22:28->12:16:24)
+  GAP servidor=660.1s cliente=0.0s  entre ms=0 e 0  (BR 12:16:24->12:27:24)
+  GAP servidor=18.3s cliente=-4.0s  entre ms=4008 e 1  (BR 12:27:28->12:27:46)
+  GAP servidor=13.2s cliente=-2.0s  entre ms=2003 e 0  (BR 12:27:48->12:28:02)
+  GAP servidor=108.7s cliente=-2.0s  entre ms=2004 e 0  (BR 12:28:04->12:29:52)
+  GAP servidor=23.1s cliente=-2.0s  entre ms=2001 e 0  (BR 12:29:54->12:30:17)
+  GAP servidor=20.8s cliente=-2.0s  entre ms=2001 e 0  (BR 12:30:19->12:30:40)
+  GAP servidor=853.3s cliente=-2.0s  entre ms=2004 e 0  (BR 12:30:42->12:44:56)
+  [build] +288ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] AUSENTE
+  [globais] AUSENTE
+  total linhas buffer=1
+  ULTIMAS 12 linhas do buffer:
+     +288ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"a
+====================================================================================================
+SESSAO smwkq8w6pr1tv2  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=102
+  primeira recebida 2026-11-17T13:27:36.556948+00:00 (BR 10:27:36)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:39:08.108271+00:00 (BR 10:39:08)  ms_desde_abertura=694326 enviados=103
+  duracao servidor=691.6s  duracao cliente=694.3s
+  GAP servidor=1.3s cliente=4.0s  entre ms=None e 4007  (BR 10:27:36->10:27:37)
+  GAP servidor=11.3s cliente=12.0s  entre ms=80271 e 92272  (BR 10:28:54->10:29:06)
+  GAP servidor=8.5s cliente=8.5s  entre ms=92272 e 100783  (BR 10:29:06->10:29:14)
+  GAP servidor=12.1s cliente=12.0s  entre ms=100783 e 112783  (BR 10:29:14->10:29:26)
+  GAP servidor=11.9s cliente=12.0s  entre ms=112783 e 124784  (BR 10:29:26->10:29:38)
+  GAP servidor=6.1s cliente=6.1s  entre ms=124784 e 130878  (BR 10:29:38->10:29:44)
+  GAP servidor=12.7s cliente=12.0s  entre ms=142474 e 154474  (BR 10:29:56->10:30:08)
+  GAP servidor=6.6s cliente=7.3s  entre ms=154474 e 161822  (BR 10:30:08->10:30:15)
+  GAP servidor=12.0s cliente=12.0s  entre ms=161822 e 173822  (BR 10:30:15->10:30:27)
+  GAP servidor=12.0s cliente=12.0s  entre ms=173822 e 185822  (BR 10:30:27->10:30:39)
+  GAP servidor=8.6s cliente=8.6s  entre ms=185822 e 194429  (BR 10:30:39->10:30:48)
+  GAP servidor=4.3s cliente=4.2s  entre ms=203288 e 207532  (BR 10:30:57->10:31:01)
+  GAP servidor=7.3s cliente=7.3s  entre ms=207532 e 214873  (BR 10:31:01->10:31:08)
+  GAP servidor=10.2s cliente=10.2s  entre ms=214873 e 225072  (BR 10:31:08->10:31:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=225072 e 237072  (BR 10:31:18->10:31:30)
+  GAP servidor=12.0s cliente=12.0s  entre ms=237072 e 249073  (BR 10:31:30->10:31:42)
+  GAP servidor=6.5s cliente=6.5s  entre ms=249073 e 255528  (BR 10:31:42->10:31:49)
+  GAP servidor=12.0s cliente=12.0s  entre ms=264778 e 276779  (BR 10:31:58->10:32:10)
+  GAP servidor=9.7s cliente=9.5s  entre ms=276779 e 286323  (BR 10:32:10->10:32:20)
+  GAP servidor=11.8s cliente=12.0s  entre ms=286323 e 298323  (BR 10:32:20->10:32:32)
+  GAP servidor=7.5s cliente=7.3s  entre ms=298323 e 305623  (BR 10:32:32->10:32:39)
+  GAP servidor=8.2s cliente=8.0s  entre ms=305623 e 313623  (BR 10:32:39->10:32:47)
+  GAP servidor=5.0s cliente=4.4s  entre ms=318923 e 323324  (BR 10:32:52->10:32:57)
+  GAP servidor=4.7s cliente=4.9s  entre ms=323324 e 328176  (BR 10:32:57->10:33:02)
+  GAP servidor=51.2s cliente=51.6s  entre ms=328176 e 379737  (BR 10:33:02->10:33:53)
+  GAP servidor=4.1s cliente=4.1s  entre ms=383838 e 387924  (BR 10:33:57->10:34:01)
+  GAP servidor=12.0s cliente=12.0s  entre ms=387924 e 399924  (BR 10:34:01->10:34:13)
+  GAP servidor=41.0s cliente=41.0s  entre ms=399924 e 440874  (BR 10:34:13->10:34:54)
+  GAP servidor=4.6s cliente=4.0s  entre ms=440874 e 444874  (BR 10:34:54->10:34:59)
+  GAP servidor=11.8s cliente=12.0s  entre ms=448774 e 460774  (BR 10:35:02->10:35:14)
+  GAP servidor=41.8s cliente=41.1s  entre ms=460774 e 501874  (BR 10:35:14->10:35:56)
+  GAP servidor=4.0s cliente=4.2s  entre ms=501874 e 506079  (BR 10:35:56->10:36:00)
+  GAP servidor=3.6s cliente=4.0s  entre ms=506079 e 510124  (BR 10:36:00->10:36:03)
+  GAP servidor=12.0s cliente=12.0s  entre ms=510124 e 522125  (BR 10:36:03->10:36:15)
+  GAP servidor=40.7s cliente=40.7s  entre ms=522125 e 562784  (BR 10:36:15->10:36:56)
+  GAP servidor=12.0s cliente=12.0s  entre ms=570725 e 582725  (BR 10:37:04->10:37:16)
+  GAP servidor=41.0s cliente=41.0s  entre ms=582725 e 623689  (BR 10:37:16->10:37:57)
+  GAP servidor=4.2s cliente=4.1s  entre ms=623689 e 627775  (BR 10:37:57->10:38:01)
+  GAP servidor=11.9s cliente=12.0s  entre ms=631475 e 643475  (BR 10:38:05->10:38:17)
+  GAP servidor=41.2s cliente=41.1s  entre ms=643475 e 684621  (BR 10:38:17->10:38:58)
+  [build] +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2328ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2328ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=60
+  ULTIMAS 12 linhas do buffer:
+     +63916ms [click] (524,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM A
+     +64293ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao
+     +64376ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM A
+     +64456ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao
+     +64533ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM A
+     +64599ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao
+     +64699ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM A
+     +64782ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao
+     +64848ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM A
+     +66797ms [pointerdown] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Cor
+     +66801ms [click] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Su
+     +66987ms [promise] Can't find variable: falhou
+====================================================================================================
+SESSAO smwkqjeorbh9ns  ua= Version/17.0 Mobile/15E148 Safari/604.1  tela=390x844  idioma=en-US  linhas=51
+  primeira recebida 2026-11-17T13:35:44.145264+00:00 (BR 10:35:44)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:37:24.155092+00:00 (BR 10:37:24)  ms_desde_abertura=100003 enviados=51
+  duracao servidor=100.0s  duracao cliente=100.0s
+  gaps>4s: nenhum
+  [build] AUSENTE
+  [scripts] AUSENTE
+  [globais] AUSENTE
+  total linhas buffer=60
+  ULTIMAS 12 linhas do buffer:
+     +94642ms [TRAVA] tarefa longa de 573ms
+     +94642ms [TRAVA] tarefa longa de 464ms
+     +95875ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ13" > div#res.tela.ganhou.on "CHEGADA · 402 MV
+     +96410ms [TRAVA] tarefa longa de 687ms
+     +96421ms [TRAVA] tarefa longa de 481ms
+     +96422ms [TRAVA] tarefa longa de 532ms
+     +96915ms [TRAVA] tarefa longa de 484ms
+     +97524ms [TRAVA] tarefa longa de 521ms
+     +98587ms [TRAVA] tarefa longa de 395ms
+     +98588ms [TRAVA] tarefa longa de 663ms
+     +99679ms [TRAVA] tarefa longa de 586ms
+     +99679ms [TRAVA] tarefa longa de 484ms
+====================================================================================================
+SESSAO smwkqnt6251i13  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=22
+  primeira recebida 2026-11-17T13:39:13.709000+00:00 (BR 10:39:13)  ms_desde_abertura=4003
+  ultima   recebida 2026-11-17T13:39:54.053987+00:00 (BR 10:39:54)  ms_desde_abertura=44076 enviados=23
+  duracao servidor=40.3s  duracao cliente=40.1s
+  GAP servidor=1.4s cliente=12.0s  entre ms=None e 12015  (BR 10:39:20->10:39:21)
+  [build] +300ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2669ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2669ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=27
+  ULTIMAS 12 linhas do buffer:
+     +8693ms [tela] abre(dino)
+     +14672ms [pointerdown] (1323,90) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO PAPEL←" | acao=button.hb-voltar "←
+     +14686ms [click] (1322,89) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO PAPEL←" | acao=button.hb-voltar "← VOLTA
+     +14686ms [tela] abre(menu)
+     +15921ms [pointerdown] (719,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Loja & Preparaçãoc
+     +15949ms [click] (718,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Loja & Preparaçãocatálog
+     +15949ms [tela] abre(loja)
+     +15952ms [tela] abre(loja)
+     +18841ms [pointerdown] (570,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "Ferrari 458 Italia561 hp · 5" > div.hb-tela.on "LOJA & PREPARAÇÃOO QUE 
+     +18843ms [click] (569,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "Ferrari 458 Italia561 hp · 5" > div.hb-tela.on "LOJA & PREPARAÇÃOO QUE EXIST"
+     +18843ms [tela] fecha()
+     +18844ms [tela] fecha()
+====================================================================================================
+SESSAO smwkqorps7dmww  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=261
+  primeira recebida 2026-11-17T13:39:56.979826+00:00 (BR 10:39:56)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:51:12.572302+00:00 (BR 10:51:12)  ms_desde_abertura=678135 enviados=262
+  duracao servidor=675.6s  duracao cliente=678.1s
+  GAP servidor=1.6s cliente=4.0s  entre ms=None e 4006  (BR 10:39:56->10:39:58)
+  GAP servidor=7.8s cliente=7.8s  entre ms=452800 e 460648  (BR 10:47:27->10:47:35)
+  GAP servidor=10.8s cliente=10.8s  entre ms=463059 e 473891  (BR 10:47:37->10:47:48)
+  GAP servidor=12.1s cliente=12.0s  entre ms=473891 e 485892  (BR 10:47:48->10:48:00)
+  GAP servidor=4.6s cliente=4.7s  entre ms=485892 e 490625  (BR 10:48:00->10:48:05)
+  GAP servidor=12.0s cliente=12.0s  entre ms=501195 e 513195  (BR 10:48:15->10:48:27)
+  GAP servidor=12.0s cliente=12.0s  entre ms=513195 e 525196  (BR 10:48:27->10:48:39)
+  GAP servidor=12.0s cliente=12.0s  entre ms=527196 e 539196  (BR 10:48:41->10:48:53)
+  GAP servidor=12.0s cliente=12.0s  entre ms=539196 e 551197  (BR 10:48:53->10:49:05)
+  GAP servidor=12.0s cliente=12.0s  entre ms=559447 e 571448  (BR 10:49:13->10:49:25)
+  GAP servidor=10.7s cliente=10.7s  entre ms=571448 e 582134  (BR 10:49:25->10:49:36)
+  GAP servidor=12.0s cliente=12.0s  entre ms=582134 e 594134  (BR 10:49:36->10:49:48)
+  GAP servidor=12.0s cliente=12.0s  entre ms=594134 e 606134  (BR 10:49:48->10:50:00)
+  GAP servidor=6.4s cliente=6.4s  entre ms=606134 e 612523  (BR 10:50:00->10:50:06)
+  GAP servidor=9.9s cliente=9.9s  entre ms=620263 e 630195  (BR 10:50:14->10:50:24)
+  GAP servidor=12.0s cliente=12.0s  entre ms=630195 e 642195  (BR 10:50:24->10:50:36)
+  GAP servidor=12.0s cliente=12.0s  entre ms=648151 e 660140  (BR 10:50:42->10:50:54)
+  GAP servidor=12.0s cliente=12.0s  entre ms=660140 e 672135  (BR 10:50:54->10:51:06)
+  [build] +204ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2643ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2643ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=12
+  ULTIMAS 12 linhas do buffer:
+     +204ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"a
+     +2643ms [init] log iniciado
+     +2643ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+     +2643ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+     +2644ms [tempo] DCL=0ms load=0ms total=0ms
+     +2644ms [tempo] first-contentful-paint=717ms
+     +2645ms [init] HUB instrumentado
+     +2646ms [tela] abre(login)
+     +190238ms [pointerdown] (745,617) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=
+     +190325ms [click] (745,616) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=button
+     +190325ms [tela] abre(menu)
+     +190326ms [tela] abre(menu)
+====================================================================================================
+SESSAO smwkr3cinn8yfm  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=38
+  primeira recebida 2026-11-17T13:51:21.818201+00:00 (BR 10:51:21)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:53:13.480608+00:00 (BR 10:53:13)  ms_desde_abertura=118859 enviados=41
+  duracao servidor=111.7s  duracao cliente=118.9s
+  GAP servidor=1.2s cliente=8.4s  entre ms=None e 8397  (BR 10:51:21->10:51:23)
+  GAP servidor=12.0s cliente=12.0s  entre ms=14590 e 26594  (BR 10:51:29->10:51:41)
+  GAP servidor=11.9s cliente=11.8s  entre ms=26594 e 38432  (BR 10:51:41->10:51:53)
+  GAP servidor=12.1s cliente=12.0s  entre ms=38432 e 50432  (BR 10:51:53->10:52:05)
+  GAP servidor=6.4s cliente=7.0s  entre ms=111856 e 118859  (BR 10:53:07->10:53:13)
+  [build] +241ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +6900ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +6900ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=35
+  ULTIMAS 12 linhas do buffer:
+     +70802ms [pointerdown] (410,666) alvo=p.menu-s "Escolha o motor, largue na á" | topo=p.menu-s "Escolha o motor, largue na á" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " 
+     +70878ms [click] (409,665) alvo=p.menu-s "Escolha o motor, largue na á" | topo=p.menu-s "Escolha o motor, largue na á" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao
+     +70963ms [pointerdown] (410,666) alvo=p.menu-s "Escolha o motor, largue na á" | topo=p.menu-s "Escolha o motor, largue na á" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " 
+     +71070ms [click] (409,665) alvo=p.menu-s "Escolha o motor, largue na á" | topo=p.menu-s "Escolha o motor, largue na á" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao
+     +74064ms [pointerdown] (542,582) alvo=div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | topo=div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d | acao=SEM ACAO
+     +74222ms [click] (542,581) alvo=div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | topo=div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d | acao=SEM ACAO
+     +74986ms [pointerdown] (1007,440) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > div.gp-ficha "495 hp · 637 Nm · 1421 kg · " > div.gp-pe "Chevrolet Corvette 
+     +75155ms [click] (1006,439) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > div.gp-ficha "495 hp · 637 Nm · 1421 kg · " > div.gp-pe "Chevrolet Corvette Z06495
+     +97779ms [pointerdown] (369,728) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button.bt.bt-g "CONFIGURA
+     +97830ms [click] (369,727) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button.bt.bt-g "CONFIGURAÇÕES"
+     +99196ms [pointerdown] (942,636) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d | acao=SEM
+     +99197ms [click] (941,635) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d | acao=SEM ACAO
+====================================================================================================
+SESSAO smwkr5ohkrffe1  ua= Version/17.0 Mobile/15E148 Safari/604.1  tela=390x844  idioma=en-US  linhas=36
+  primeira recebida 2026-11-17T13:53:03.421702+00:00 (BR 10:53:03)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:54:13.442841+00:00 (BR 10:54:13)  ms_desde_abertura=70098 enviados=36
+  duracao servidor=70.0s  duracao cliente=70.1s
+  gaps>4s: nenhum
+  [build] AUSENTE
+  [scripts] AUSENTE
+  [globais] AUSENTE
+  total linhas buffer=60
+  ULTIMAS 12 linhas do buffer:
+     +64966ms [TRAVA] tarefa longa de 352ms
+     +64966ms [TRAVA] tarefa longa de 209ms
+     +65714ms [TRAVA] tarefa longa de 517ms
+     +65715ms [TRAVA] tarefa longa de 217ms
+     +67390ms [TRAVA] tarefa longa de 1304ms
+     +67391ms [TRAVA] tarefa longa de 360ms
+     +68682ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ15" > div#res.tela.ganhou.on "CHEGADA · 402 MV
+     +69020ms [TRAVA] tarefa longa de 461ms
+     +69020ms [TRAVA] tarefa longa de 813ms
+     +69020ms [TRAVA] tarefa longa de 295ms
+     +69732ms [TRAVA] tarefa longa de 299ms
+     +69732ms [TRAVA] tarefa longa de 399ms
+====================================================================================================
+SESSAO smwkr5xzd1uwek  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=544
+  primeira recebida 2026-11-17T13:53:18.876863+00:00 (BR 10:53:18)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T16:08:22.783812+00:00 (BR 13:08:22)  ms_desde_abertura=8106724 enviados=545
+  duracao servidor=8103.9s  duracao cliente=8106.7s
+  GAP servidor=0.9s cliente=4.0s  entre ms=None e 4008  (BR 10:53:18->10:53:19)
+  GAP servidor=12.1s cliente=12.0s  entre ms=26437 e 38438  (BR 10:53:42->10:53:54)
+  GAP servidor=11.9s cliente=12.0s  entre ms=38438 e 50438  (BR 10:53:54->10:54:06)
+  GAP servidor=4.1s cliente=4.1s  entre ms=59737 e 63836  (BR 10:54:15->10:54:19)
+  GAP servidor=8.9s cliente=8.9s  entre ms=63836 e 72689  (BR 10:54:19->10:54:28)
+  GAP servidor=12.0s cliente=12.0s  entre ms=85086 e 97089  (BR 10:54:40->10:54:52)
+  GAP servidor=4.3s cliente=4.3s  entre ms=101189 e 105539  (BR 10:54:56->10:55:01)
+  GAP servidor=11.3s cliente=11.5s  entre ms=109639 e 121090  (BR 10:55:05->10:55:16)
+  GAP servidor=5.2s cliente=5.2s  entre ms=132640 e 137840  (BR 10:55:28->10:55:33)
+  GAP servidor=7.3s cliente=7.3s  entre ms=144040 e 151293  (BR 10:55:39->10:55:47)
+  GAP servidor=4.9s cliente=4.9s  entre ms=153293 e 158240  (BR 10:55:49->10:55:53)
+  GAP servidor=4.0s cliente=4.0s  entre ms=164340 e 168295  (BR 10:56:00->10:56:04)
+  GAP servidor=12.0s cliente=12.0s  entre ms=170394 e 182395  (BR 10:56:06->10:56:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=182395 e 194395  (BR 10:56:18->10:56:30)
+  GAP servidor=11.0s cliente=11.0s  entre ms=194395 e 205403  (BR 10:56:30->10:56:41)
+  GAP servidor=12.0s cliente=12.0s  entre ms=205403 e 217404  (BR 10:56:41->10:56:53)
+  GAP servidor=12.0s cliente=12.0s  entre ms=217404 e 229404  (BR 10:56:53->10:57:05)
+  GAP servidor=5.9s cliente=6.0s  entre ms=229404 e 235401  (BR 10:57:05->10:57:11)
+  GAP servidor=12.0s cliente=12.0s  entre ms=244843 e 256844  (BR 10:57:20->10:57:32)
+  GAP servidor=6.4s cliente=6.4s  entre ms=256844 e 263284  (BR 10:57:32->10:57:39)
+  GAP servidor=4.0s cliente=4.0s  entre ms=274234 e 278205  (BR 10:57:49->10:57:53)
+  GAP servidor=12.1s cliente=12.0s  entre ms=281751 e 293751  (BR 10:57:57->10:58:09)
+  GAP servidor=9.6s cliente=9.7s  entre ms=293751 e 303488  (BR 10:58:09->10:58:19)
+  GAP servidor=11.2s cliente=11.2s  entre ms=303488 e 314737  (BR 10:58:19->10:58:30)
+  GAP servidor=12.0s cliente=12.0s  entre ms=314737 e 326737  (BR 10:58:30->10:58:42)
+  GAP servidor=7.3s cliente=7.3s  entre ms=326737 e 334034  (BR 10:58:42->10:58:49)
+  GAP servidor=11.9s cliente=12.0s  entre ms=342909 e 354909  (BR 10:58:58->10:59:10)
+  GAP servidor=40.8s cliente=40.8s  entre ms=354909 e 395732  (BR 10:59:10->10:59:51)
+  GAP servidor=53.4s cliente=53.3s  entre ms=403234 e 456575  (BR 10:59:58->11:00:52)
+  GAP servidor=49.5s cliente=49.4s  entre ms=468014 e 517408  (BR 11:01:03->11:01:53)
+  GAP servidor=11.9s cliente=12.0s  entre ms=525009 e 537010  (BR 11:02:00->11:02:12)
+  GAP servidor=41.2s cliente=41.2s  entre ms=537010 e 578231  (BR 11:02:12->11:02:53)
+  GAP servidor=8.6s cliente=8.6s  entre ms=585531 e 594170  (BR 11:03:01->11:03:09)
+  GAP servidor=44.9s cliente=44.9s  entre ms=594170 e 639057  (BR 11:03:09->11:03:54)
+  GAP servidor=52.6s cliente=52.7s  entre ms=647157 e 699856  (BR 11:04:02->11:04:55)
+  GAP servidor=11.3s cliente=11.3s  entre ms=706757 e 718063  (BR 11:05:02->11:05:13)
+  GAP servidor=42.6s cliente=42.6s  entre ms=718063 e 760650  (BR 11:05:13->11:05:56)
+  GAP servidor=53.5s cliente=53.6s  entre ms=767954 e 821529  (BR 11:06:03->11:06:57)
+  GAP servidor=12.2s cliente=12.0s  entre ms=828493 e 840493  (BR 11:07:04->11:07:16)
+  GAP servidor=41.7s cliente=41.9s  entre ms=840493 e 882408  (BR 11:07:16->11:07:58)
+  GAP servidor=12.0s cliente=12.0s  entre ms=889287 e 901287  (BR 11:08:05->11:08:17)
+  GAP servidor=41.9s cliente=41.9s  entre ms=901287 e 943217  (BR 11:08:17->11:08:58)
+  GAP servidor=48.4s cliente=48.6s  entre ms=955602 e 1004204  (BR 11:09:11->11:09:59)
+  GAP servidor=6.3s cliente=6.3s  entre ms=1011180 e 1017474  (BR 11:10:06->11:10:13)
+  GAP servidor=45.5s cliente=45.5s  entre ms=1019474 e 1065005  (BR 11:10:15->11:11:00)
+  GAP servidor=12.0s cliente=12.0s  entre ms=1071961 e 1083961  (BR 11:11:07->11:11:19)
+  GAP servidor=41.8s cliente=41.8s  entre ms=1083961 e 1125803  (BR 11:11:19->11:12:01)
+  GAP servidor=11.9s cliente=12.0s  entre ms=1132676 e 1144677  (BR 11:12:08->11:12:20)
+  GAP servidor=42.0s cliente=41.9s  entre ms=1144677 e 1186613  (BR 11:12:20->11:13:02)
+  GAP servidor=12.0s cliente=12.0s  entre ms=1193479 e 1205480  (BR 11:13:09->11:13:21)
+  GAP servidor=41.9s cliente=41.9s  entre ms=1205480 e 1247408  (BR 11:13:21->11:14:03)
+  GAP servidor=11.9s cliente=12.0s  entre ms=1254288 e 1266288  (BR 11:14:10->11:14:22)
+  GAP servidor=41.9s cliente=41.9s  entre ms=1266288 e 1308200  (BR 11:14:22->11:15:03)
+  GAP servidor=48.7s cliente=48.7s  entre ms=1320375 e 1369066  (BR 11:15:16->11:16:04)
+  GAP servidor=51.7s cliente=51.6s  entre ms=1378315 e 1429951  (BR 11:16:14->11:17:05)
+  GAP servidor=53.2s cliente=53.3s  entre ms=1437651 e 1490903  (BR 11:17:13->11:18:06)
+  GAP servidor=51.1s cliente=51.1s  entre ms=1500753 e 1551854  (BR 11:18:16->11:19:07)
+  GAP servidor=53.2s cliente=53.1s  entre ms=1559605 e 1612755  (BR 11:19:15->11:20:08)
+  GAP servidor=4.0s cliente=4.0s  entre ms=1616656 e 1620657  (BR 11:20:12->11:20:16)
+  GAP servidor=49.1s cliente=49.1s  entre ms=1624506 e 1673620  (BR 11:20:20->11:21:09)
+  GAP servidor=53.2s cliente=53.2s  entre ms=1681307 e 1734463  (BR 11:21:17->11:22:10)
+  GAP servidor=11.8s cliente=12.0s  entre ms=1741748 e 1753749  (BR 11:22:17->11:22:29)
+  GAP servidor=41.6s cliente=41.6s  entre ms=1753749 e 1795349  (BR 11:22:29->11:23:11)
+  GAP servidor=12.0s cliente=12.0s  entre ms=1802961 e 1814961  (BR 11:23:18->11:23:30)
+  GAP servidor=41.2s cliente=41.2s  entre ms=1814961 e 1856146  (BR 11:23:30->11:24:12)
+  GAP servidor=9.1s cliente=9.1s  entre ms=1863350 e 1872450  (BR 11:24:19->11:24:28)
+  GAP servidor=42.5s cliente=42.5s  entre ms=1874450 e 1916944  (BR 11:24:30->11:25:12)
+  GAP servidor=11.9s cliente=12.0s  entre ms=1923792 e 1935792  (BR 11:25:19->11:25:31)
+  GAP servidor=41.9s cliente=41.9s  entre ms=1935792 e 1977730  (BR 11:25:31->11:26:13)
+  GAP servidor=54.2s cliente=54.2s  entre ms=1984655 e 2038851  (BR 11:26:20->11:27:14)
+  GAP servidor=53.5s cliente=53.4s  entre ms=2046555 e 2099947  (BR 11:27:22->11:28:15)
+  GAP servidor=11.7s cliente=11.7s  entre ms=2107747 e 2119453  (BR 11:28:23->11:28:35)
+  GAP servidor=41.8s cliente=41.6s  entre ms=2119453 e 2161103  (BR 11:28:35->11:29:17)
+  GAP servidor=53.1s cliente=53.1s  entre ms=2168938 e 2221996  (BR 11:29:24->11:30:17)
+  GAP servidor=12.8s cliente=12.7s  entre ms=2229837 e 2242537  (BR 11:30:25->11:30:38)
+  GAP servidor=40.4s cliente=40.4s  entre ms=2242537 e 2282937  (BR 11:30:38->11:31:18)
+  GAP servidor=53.2s cliente=53.2s  entre ms=2290638 e 2343838  (BR 11:31:26->11:32:19)
+  GAP servidor=51.1s cliente=51.2s  entre ms=2353741 e 2404939  (BR 11:32:29->11:33:20)
+  GAP servidor=53.3s cliente=53.4s  entre ms=2412739 e 2466089  (BR 11:33:28->11:34:21)
+  GAP servidor=53.0s cliente=53.1s  entre ms=2473940 e 2526992  (BR 11:34:29->11:35:22)
+  GAP servidor=49.6s cliente=49.6s  entre ms=2534903 e 2584541  (BR 11:35:30->11:36:20)
+  GAP servidor=7.7s cliente=7.7s  entre ms=2584541 e 2592244  (BR 11:36:20->11:36:28)
+  GAP servidor=143.2s cliente=142.7s  entre ms=2596244 e 2738952  (BR 11:36:32->11:38:55)
+  GAP servidor=50.0s cliente=50.0s  entre ms=2742953 e 2792948  (BR 11:38:58->11:39:48)
+  GAP servidor=8.0s cliente=7.9s  entre ms=2797046 e 2804994  (BR 11:39:52->11:40:00)
+  GAP servidor=184.0s cliente=183.6s  entre ms=2804994 e 2988595  (BR 11:40:00->11:43:04)
+  GAP servidor=280.7s cliente=280.1s  entre ms=2990695 e 3270830  (BR 11:43:06->11:47:47)
+  GAP servidor=47.0s cliente=2.0s  entre ms=3272827 e 3274824  (BR 11:47:48->11:48:35)
+  GAP servidor=0.2s cliente=45.0s  entre ms=3274824 e 3319805  (BR 11:48:35->11:48:35)
+  GAP servidor=180.8s cliente=179.9s  entre ms=3321806 e 3501702  (BR 11:48:37->11:51:38)
+  GAP servidor=57.0s cliente=57.1s  entre ms=3505900 e 3563050  (BR 11:51:41->11:52:39)
+  GAP servidor=55.1s cliente=55.2s  entre ms=3569150 e 3624301  (BR 11:52:44->11:53:40)
+  GAP servidor=4.2s cliente=4.2s  entre ms=3628551 e 3632759  (BR 11:53:44->11:53:48)
+  GAP servidor=5.6s cliente=5.6s  entre ms=3632759 e 3638351  (BR 11:53:48->11:53:54)
+  GAP servidor=47.2s cliente=47.0s  entre ms=3638351 e 3685401  (BR 11:53:54->11:54:41)
+  GAP servidor=4.3s cliente=4.3s  entre ms=3689552 e 3693817  (BR 11:54:45->11:54:49)
+  GAP servidor=52.5s cliente=52.5s  entre ms=3693817 e 3746352  (BR 11:54:49->11:55:42)
+  GAP servidor=55.7s cliente=55.7s  entre ms=3752451 e 3808152  (BR 11:55:48->11:56:43)
+  GAP servidor=27.4s cliente=27.4s  entre ms=3814603 e 3841957  (BR 11:56:50->11:57:17)
+  GAP servidor=54.4s cliente=54.4s  entre ms=3848552 e 3902953  (BR 11:57:24->11:58:18)
+  GAP servidor=53.3s cliente=53.3s  entre ms=3910604 e 3963904  (BR 11:58:26->11:59:19)
+  GAP servidor=49.8s cliente=49.8s  entre ms=3974969 e 4024764  (BR 11:59:30->12:00:20)
+  GAP servidor=12.0s cliente=12.0s  entre ms=4032363 e 4044364  (BR 12:00:28->12:00:40)
+  GAP servidor=41.2s cliente=41.3s  entre ms=4044364 e 4085634  (BR 12:00:40->12:01:21)
+  GAP servidor=53.4s cliente=53.4s  entre ms=4093103 e 4146471  (BR 12:01:28->12:02:22)
+  GAP servidor=12.0s cliente=11.9s  entre ms=4153929 e 4165863  (BR 12:02:29->12:02:41)
+  GAP servidor=41.5s cliente=41.4s  entre ms=4165863 e 4207311  (BR 12:02:41->12:03:23)
+  GAP servidor=54.5s cliente=54.5s  entre ms=4213775 e 4268226  (BR 12:03:29->12:04:24)
+  GAP servidor=4.0s cliente=4.0s  entre ms=4268226 e 4272234  (BR 12:04:24->12:04:28)
+  GAP servidor=53.1s cliente=53.0s  entre ms=4276229 e 4329277  (BR 12:04:32->12:05:25)
+  GAP servidor=52.9s cliente=52.9s  entre ms=4337327 e 4390227  (BR 12:05:33->12:06:26)
+  GAP servidor=4.1s cliente=4.0s  entre ms=4392227 e 4396236  (BR 12:06:28->12:06:32)
+  GAP servidor=52.5s cliente=52.5s  entre ms=4400226 e 4452727  (BR 12:06:36->12:07:28)
+  GAP servidor=4.5s cliente=4.5s  entre ms=4452727 e 4457227  (BR 12:07:28->12:07:33)
+  GAP servidor=52.3s cliente=52.2s  entre ms=4461576 e 4513778  (BR 12:07:37->12:08:29)
+  GAP servidor=52.8s cliente=52.8s  entre ms=4521977 e 4574737  (BR 12:08:37->12:09:30)
+  GAP servidor=4.1s cliente=4.1s  entre ms=4574737 e 4578827  (BR 12:09:30->12:09:34)
+  GAP servidor=51.0s cliente=50.9s  entre ms=4584827 e 4635728  (BR 12:09:40->12:10:31)
+  GAP servidor=50.3s cliente=50.4s  entre ms=4646292 e 4696642  (BR 12:10:42->12:11:32)
+  GAP servidor=11.9s cliente=12.0s  entre ms=4704478 e 4716478  (BR 12:11:40->12:11:52)
+  GAP servidor=41.1s cliente=41.1s  entre ms=4716478 e 4757529  (BR 12:11:52->12:12:33)
+  GAP servidor=12.0s cliente=12.0s  entre ms=4765077 e 4777077  (BR 12:12:40->12:12:52)
+  GAP servidor=18.4s cliente=18.4s  entre ms=4777077 e 4795443  (BR 12:12:52->12:13:11)
+  GAP servidor=57.2s cliente=57.2s  entre ms=4799526 e 4856679  (BR 12:13:15->12:14:12)
+  GAP servidor=4.0s cliente=4.0s  entre ms=4858680 e 4862688  (BR 12:14:14->12:14:18)
+  GAP servidor=47.3s cliente=47.3s  entre ms=4866785 e 4914075  (BR 12:14:22->12:15:09)
+  GAP servidor=4.1s cliente=4.2s  entre ms=4914075 e 4918225  (BR 12:15:09->12:15:14)
+  GAP servidor=115.7s cliente=115.6s  entre ms=4920323 e 5035929  (BR 12:15:16->12:17:11)
+  GAP servidor=4.1s cliente=4.2s  entre ms=5040531 e 5044691  (BR 12:17:16->12:17:21)
+  GAP servidor=12.1s cliente=12.0s  entre ms=5044691 e 5056691  (BR 12:17:21->12:17:33)
+  GAP servidor=39.9s cliente=40.4s  entre ms=5056691 e 5097130  (BR 12:17:33->12:18:12)
+  GAP servidor=4.1s cliente=4.1s  entre ms=5101531 e 5105629  (BR 12:18:17->12:18:21)
+  GAP servidor=52.7s cliente=52.7s  entre ms=5105629 e 5158332  (BR 12:18:21->12:19:14)
+  GAP servidor=56.4s cliente=56.4s  entre ms=5162885 e 5219330  (BR 12:19:18->12:20:15)
+  GAP servidor=12.0s cliente=12.0s  entre ms=5227132 e 5239132  (BR 12:20:22->12:20:34)
+  GAP servidor=41.1s cliente=41.1s  entre ms=5239132 e 5280230  (BR 12:20:34->12:21:16)
+  GAP servidor=11.9s cliente=11.9s  entre ms=5288088 e 5299979  (BR 12:21:23->12:21:35)
+  GAP servidor=41.2s cliente=41.2s  entre ms=5299979 e 5341142  (BR 12:21:35->12:22:17)
+  GAP servidor=12.0s cliente=12.0s  entre ms=5348630 e 5360630  (BR 12:22:24->12:22:36)
+  GAP servidor=41.5s cliente=41.2s  entre ms=5360630 e 5401879  (BR 12:22:36->12:23:17)
+  GAP servidor=4.0s cliente=4.0s  entre ms=5405678 e 5409684  (BR 12:23:21->12:23:25)
+  GAP servidor=12.1s cliente=12.0s  entre ms=5409684 e 5421689  (BR 12:23:25->12:23:37)
+  GAP servidor=41.0s cliente=41.1s  entre ms=5421689 e 5462778  (BR 12:23:37->12:24:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=5470227 e 5482227  (BR 12:24:26->12:24:38)
+  GAP servidor=41.4s cliente=41.5s  entre ms=5482227 e 5523677  (BR 12:24:38->12:25:19)
+  GAP servidor=4.1s cliente=4.1s  entre ms=5523677 e 5527789  (BR 12:25:19->12:25:23)
+  GAP servidor=10.2s cliente=10.2s  entre ms=5531726 e 5541930  (BR 12:25:27->12:25:37)
+  GAP servidor=42.7s cliente=42.6s  entre ms=5541930 e 5584575  (BR 12:25:37->12:26:20)
+  GAP servidor=37.4s cliente=37.4s  entre ms=5592425 e 5629777  (BR 12:26:28->12:27:05)
+  GAP servidor=117.6s cliente=117.5s  entre ms=5633777 e 5751236  (BR 12:27:09->12:29:07)
+  GAP servidor=32.9s cliente=32.8s  entre ms=5759431 e 5792272  (BR 12:29:15->12:29:48)
+  GAP servidor=115.2s cliente=115.1s  entre ms=5798468 e 5913577  (BR 12:29:54->12:31:49)
+  GAP servidor=55.6s cliente=55.6s  entre ms=5919577 e 5975220  (BR 12:31:55->12:32:51)
+  GAP servidor=33.2s cliente=33.2s  entre ms=5983320 e 6016517  (BR 12:32:59->12:33:32)
+  GAP servidor=117.7s cliente=117.7s  entre ms=6020518 e 6138267  (BR 12:33:36->12:35:34)
+  GAP servidor=44.8s cliente=44.7s  entre ms=6142267 e 6187015  (BR 12:35:38->12:36:23)
+  GAP servidor=118.3s cliente=118.1s  entre ms=6191015 e 6309115  (BR 12:36:26->12:38:25)
+  GAP servidor=4.1s cliente=4.2s  entre ms=6309115 e 6313361  (BR 12:38:25->12:38:29)
+  GAP servidor=37.9s cliente=37.9s  entre ms=6317361 e 6355262  (BR 12:38:33->12:39:11)
+  GAP servidor=54.6s cliente=54.6s  entre ms=6362560 e 6417161  (BR 12:39:18->12:40:13)
+  GAP servidor=12.0s cliente=12.0s  entre ms=6425024 e 6437023  (BR 12:40:21->12:40:33)
+  GAP servidor=41.0s cliente=41.0s  entre ms=6437023 e 6478029  (BR 12:40:33->12:41:14)
+  GAP servidor=8.1s cliente=8.1s  entre ms=6485567 e 6493660  (BR 12:41:21->12:41:29)
+  GAP servidor=43.6s cliente=43.6s  entre ms=6495660 e 6539253  (BR 12:41:31->12:42:15)
+  GAP servidor=59.3s cliente=59.2s  entre ms=6543253 e 6602459  (BR 12:42:19->12:43:18)
+  GAP servidor=55.3s cliente=55.3s  entre ms=6608505 e 6663810  (BR 12:43:24->12:44:19)
+  GAP servidor=4.1s cliente=4.1s  entre ms=6671046 e 6675101  (BR 12:44:27->12:44:31)
+  GAP servidor=22.4s cliente=22.4s  entre ms=6675101 e 6697508  (BR 12:44:31->12:44:53)
+  GAP servidor=57.2s cliente=57.3s  entre ms=6701509 e 6758807  (BR 12:44:57->12:45:54)
+  GAP servidor=12.0s cliente=12.0s  entre ms=6766715 e 6778715  (BR 12:46:02->12:46:14)
+  GAP servidor=41.1s cliente=41.1s  entre ms=6778715 e 6819807  (BR 12:46:14->12:46:55)
+  GAP servidor=4.1s cliente=4.2s  entre ms=6824055 e 6828305  (BR 12:47:00->12:47:04)
+  GAP servidor=9.4s cliente=9.4s  entre ms=6828305 e 6837706  (BR 12:47:04->12:47:13)
+  GAP servidor=43.3s cliente=43.3s  entre ms=6837706 e 6881008  (BR 12:47:13->12:47:57)
+  GAP servidor=4.4s cliente=4.4s  entre ms=6881008 e 6885454  (BR 12:47:57->12:48:01)
+  GAP servidor=54.8s cliente=54.7s  entre ms=6887454 e 6942203  (BR 12:48:03->12:48:58)
+  GAP servidor=57.1s cliente=57.0s  entre ms=6947353 e 7004401  (BR 12:49:03->12:50:00)
+  GAP servidor=55.6s cliente=55.4s  entre ms=7010457 e 7065863  (BR 12:50:06->12:51:02)
+  GAP servidor=4.0s cliente=4.1s  entre ms=7065863 e 7069962  (BR 12:51:02->12:51:06)
+  GAP servidor=10.2s cliente=10.2s  entre ms=7073900 e 7084150  (BR 12:51:09->12:51:20)
+  GAP servidor=40.7s cliente=40.6s  entre ms=7086150 e 7126762  (BR 12:51:22->12:52:02)
+  GAP servidor=4.1s cliente=4.0s  entre ms=7126762 e 7130799  (BR 12:52:02->12:52:06)
+  GAP servidor=4.6s cliente=4.6s  entre ms=7134964 e 7139549  (BR 12:52:10->12:52:15)
+  GAP servidor=7.3s cliente=7.3s  entre ms=7139549 e 7146811  (BR 12:52:15->12:52:22)
+  GAP servidor=40.9s cliente=40.9s  entre ms=7146811 e 7187700  (BR 12:52:22->12:53:03)
+  GAP servidor=7.6s cliente=7.6s  entre ms=7195748 e 7203397  (BR 12:53:11->12:53:19)
+  GAP servidor=43.3s cliente=43.3s  entre ms=7205397 e 7248649  (BR 12:53:21->12:54:04)
+  GAP servidor=55.0s cliente=55.0s  entre ms=7254696 e 7309647  (BR 12:54:10->12:55:05)
+  GAP servidor=56.9s cliente=56.9s  entre ms=7314750 e 7371603  (BR 12:55:10->12:56:07)
+  GAP servidor=10.2s cliente=10.2s  entre ms=7379283 e 7389473  (BR 12:56:15->12:56:25)
+  GAP servidor=43.1s cliente=43.0s  entre ms=7389473 e 7432508  (BR 12:56:25->12:57:08)
+  GAP servidor=4.0s cliente=3.9s  entre ms=7432508 e 7436417  (BR 12:57:08->12:57:12)
+  GAP servidor=6.9s cliente=7.0s  entre ms=7440204 e 7447203  (BR 12:57:16->12:57:23)
+  GAP servidor=40.8s cliente=40.8s  entre ms=7449205 e 7490054  (BR 12:57:25->12:58:06)
+  GAP servidor=115.5s cliente=114.9s  entre ms=7496502 e 7611415  (BR 12:58:12->13:00:08)
+  GAP servidor=115.5s cliente=115.1s  entre ms=7617512 e 7732599  (BR 13:00:13->13:02:09)
+  GAP servidor=57.0s cliente=56.9s  entre ms=7736600 e 7793541  (BR 13:02:12->13:03:09)
+  GAP servidor=118.2s cliente=117.6s  entre ms=7797536 e 7915146  (BR 13:03:13->13:05:11)
+  GAP servidor=3.6s cliente=4.1s  entre ms=7915146 e 7919245  (BR 13:05:11->13:05:15)
+  GAP servidor=53.7s cliente=53.2s  entre ms=7923194 e 7976372  (BR 13:05:19->13:06:12)
+  GAP servidor=4.6s cliente=5.0s  entre ms=7976372 e 7981370  (BR 13:06:12->13:06:17)
+  GAP servidor=4.2s cliente=4.2s  entre ms=7981370 e 7985570  (BR 13:06:17->13:06:21)
+  GAP servidor=7.9s cliente=8.0s  entre ms=7985570 e 7993520  (BR 13:06:21->13:06:29)
+  GAP servidor=45.0s cliente=44.6s  entre ms=7993520 e 8038117  (BR 13:06:29->13:07:14)
+  GAP servidor=4.3s cliente=4.3s  entre ms=8042476 e 8046781  (BR 13:07:18->13:07:22)
+  GAP servidor=10.6s cliente=10.6s  entre ms=8046781 e 8057417  (BR 13:07:22->13:07:33)
+  GAP servidor=41.7s cliente=41.7s  entre ms=8057417 e 8099072  (BR 13:07:33->13:08:15)
+  [build] +239ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2869ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2869ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=16
+  ULTIMAS 12 linhas do buffer:
+     +2870ms [tempo] DCL=0ms load=0ms total=0ms
+     +2870ms [tempo] first-contentful-paint=680ms
+     +2870ms [init] HUB instrumentado
+     +2872ms [tela] abre(login)
+     +4162ms [pointerdown] (736,569) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir para o menu"
+     +4164ms [click] (736,568) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir para o menu"
+     +4164ms [tela] abre(menu)
+     +4165ms [tela] abre(menu)
+     +8227ms [pointerdown] (769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.
+     +8252ms [click] (768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt 
+     +8252ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+====================================================================================================
+SESSAO smwkr7lobmstbu  ua= Version/17.0 Mobile/15E148 Safari/604.1  tela=390x844  idioma=en-US  linhas=33
+  primeira recebida 2026-11-17T13:54:32.771986+00:00 (BR 10:54:32)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T13:55:36.738441+00:00 (BR 10:55:36)  ms_desde_abertura=64002 enviados=33
+  duracao servidor=64.0s  duracao cliente=64.0s
+  gaps>4s: nenhum
+  [build] AUSENTE
+  [scripts] AUSENTE
+  [globais] AUSENTE
+  total linhas buffer=60
+  ULTIMAS 12 linhas do buffer:
+     +58664ms [TRAVA] tarefa longa de 224ms
+     +59196ms [TRAVA] tarefa longa de 526ms
+     +60547ms [TRAVA] tarefa longa de 202ms
+     +60547ms [TRAVA] tarefa longa de 1144ms
+     +60772ms [TRAVA] tarefa longa de 201ms
+     +61462ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ15" > div#res.tela.ganhou.on "CHEGADA · 402 MV
+     +61870ms [TRAVA] tarefa longa de 304ms
+     +61870ms [TRAVA] tarefa longa de 376ms
+     +61870ms [TRAVA] tarefa longa de 391ms
+     +62283ms [TRAVA] tarefa longa de 407ms
+     +62605ms [TRAVA] tarefa longa de 308ms
+     +63368ms [TRAVA] tarefa longa de 751ms
+====================================================================================================
+SESSAO smwks7io1hh5p7  ua=like Gecko) Version/18.5 Safari/605.1.15  tela=393x852  idioma=pt-BR  linhas=2
+  primeira recebida 2026-11-17T14:22:28.571786+00:00 (BR 11:22:28)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T14:22:30.619342+00:00 (BR 11:22:30)  ms_desde_abertura=2007 enviados=2
+  duracao servidor=2.0s  duracao cliente=2.0s
+  gaps>4s: nenhum
+  [build] +224ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +36ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +36ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=7
+  ULTIMAS 12 linhas do buffer:
+     +34ms [init] log iniciado
+     +36ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+     +36ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+     +43ms [tempo] DCL=0ms load=0ms total=0ms
+     +46ms [init] HUB instrumentado
+     +50ms [tela] abre(login)
+     +224ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"a
+====================================================================================================
+SESSAO smwku4v7igqfle  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=87
+  primeira recebida 2026-11-17T15:16:24.502926+00:00 (BR 12:16:24)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:27:22.592160+00:00 (BR 12:27:22)  ms_desde_abertura=658025 enviados=87
+  duracao servidor=658.1s  duracao cliente=658.0s
+  GAP servidor=7.9s cliente=7.9s  entre ms=22075 e 29934  (BR 12:16:46->12:16:54)
+  GAP servidor=10.5s cliente=10.5s  entre ms=29934 e 40425  (BR 12:16:54->12:17:04)
+  GAP servidor=5.4s cliente=5.4s  entre ms=40425 e 45830  (BR 12:17:04->12:17:10)
+  GAP servidor=4.3s cliente=4.1s  entre ms=47830 e 51928  (BR 12:17:12->12:17:16)
+  GAP servidor=4.1s cliente=4.2s  entre ms=51928 e 56087  (BR 12:17:16->12:17:20)
+  GAP servidor=12.0s cliente=12.0s  entre ms=56087 e 68088  (BR 12:17:20->12:17:32)
+  GAP servidor=8.8s cliente=8.7s  entre ms=68088 e 76826  (BR 12:17:32->12:17:41)
+  GAP servidor=12.0s cliente=12.0s  entre ms=76826 e 88826  (BR 12:17:41->12:17:53)
+  GAP servidor=11.7s cliente=12.0s  entre ms=88826 e 100826  (BR 12:17:53->12:18:05)
+  GAP servidor=6.8s cliente=6.7s  entre ms=100826 e 107489  (BR 12:18:05->12:18:12)
+  GAP servidor=4.1s cliente=4.1s  entre ms=112928 e 117026  (BR 12:18:17->12:18:21)
+  GAP servidor=12.0s cliente=12.0s  entre ms=117026 e 129026  (BR 12:18:21->12:18:33)
+  GAP servidor=9.1s cliente=9.1s  entre ms=129026 e 138126  (BR 12:18:33->12:18:42)
+  GAP servidor=12.1s cliente=12.0s  entre ms=138126 e 150126  (BR 12:18:42->12:18:54)
+  GAP servidor=11.9s cliente=12.0s  entre ms=150126 e 162126  (BR 12:18:54->12:19:06)
+  GAP servidor=6.5s cliente=6.6s  entre ms=162126 e 168682  (BR 12:19:06->12:19:13)
+  GAP servidor=7.0s cliente=6.8s  entre ms=178426 e 185276  (BR 12:19:22->12:19:29)
+  GAP servidor=11.9s cliente=12.0s  entre ms=185276 e 197276  (BR 12:19:29->12:19:41)
+  GAP servidor=12.0s cliente=12.0s  entre ms=201326 e 213326  (BR 12:19:45->12:19:57)
+  GAP servidor=10.8s cliente=11.0s  entre ms=218927 e 229886  (BR 12:20:03->12:20:14)
+  GAP servidor=12.0s cliente=12.0s  entre ms=238528 e 250529  (BR 12:20:22->12:20:34)
+  GAP servidor=9.8s cliente=9.8s  entre ms=250529 e 260327  (BR 12:20:34->12:20:44)
+  GAP servidor=12.0s cliente=12.0s  entre ms=260327 e 272326  (BR 12:20:44->12:20:56)
+  GAP servidor=19.3s cliente=19.3s  entre ms=272326 e 291626  (BR 12:20:56->12:21:16)
+  GAP servidor=11.9s cliente=11.9s  entre ms=299485 e 311376  (BR 12:21:23->12:21:35)
+  GAP servidor=41.2s cliente=41.2s  entre ms=311376 e 352530  (BR 12:21:35->12:22:17)
+  GAP servidor=12.0s cliente=12.0s  entre ms=360027 e 372027  (BR 12:22:24->12:22:36)
+  GAP servidor=41.4s cliente=41.2s  entre ms=372027 e 413275  (BR 12:22:36->12:23:17)
+  GAP servidor=4.0s cliente=4.0s  entre ms=417075 e 421080  (BR 12:23:21->12:23:25)
+  GAP servidor=12.1s cliente=12.0s  entre ms=421080 e 433086  (BR 12:23:25->12:23:37)
+  GAP servidor=41.0s cliente=41.1s  entre ms=433086 e 474174  (BR 12:23:37->12:24:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=481624 e 493624  (BR 12:24:26->12:24:38)
+  GAP servidor=41.5s cliente=41.4s  entre ms=493624 e 535073  (BR 12:24:38->12:25:19)
+  GAP servidor=10.2s cliente=10.2s  entre ms=543123 e 553327  (BR 12:25:27->12:25:37)
+  GAP servidor=42.8s cliente=42.6s  entre ms=553327 e 595971  (BR 12:25:37->12:26:20)
+  GAP servidor=12.0s cliente=12.0s  entre ms=603822 e 615822  (BR 12:26:28->12:26:40)
+  GAP servidor=22.0s cliente=21.9s  entre ms=615822 e 637684  (BR 12:26:40->12:27:02)
+  [build] +245ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +66ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +66ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=20
+  ULTIMAS 12 linhas do buffer:
+     +1633ms [pointerdown] (779,618) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=bu
+     +1659ms [click] (779,617) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=button.h
+     +1659ms [tela] abre(menu)
+     +1661ms [tela] abre(menu)
+     +2853ms [pointerdown] (175,252) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOL
+     +2879ms [click] (175,251) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=butt
+     +2879ms [tela] fecha()
+     +2889ms [tela] fecha()
+     +7764ms [pointerdown] (407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFerrari 458 Italia584hp5"
+     +7778ms [click] (406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFerrari 458 Italia584hp5"
+     +10026ms [pointerdown] (160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p 
+====================================================================================================
+SESSAO smwkuj08uj8lhl  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=9
+  primeira recebida 2026-11-17T15:27:30.327806+00:00 (BR 12:27:30)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:27:44.565443+00:00 (BR 12:27:44)  ms_desde_abertura=20026 enviados=11
+  duracao servidor=14.2s  duracao cliente=20.0s
+  GAP servidor=0.2s cliente=6.0s  entre ms=None e 6009  (BR 12:27:30->12:27:30)
+  [build] +464ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +5730ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +5730ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=28
+  ULTIMAS 12 linhas do buffer:
+     +12964ms [pointerdown] (238,833) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Cor
+     +12966ms [click] (237,832) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Su
+     +16001ms [pointerdown] (500,272) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.garagem-on.gar-preview.menu-on "0.000s0 mCONTA-GIROKM/H
+     +16037ms [click] (499,272) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.garagem-on.gar-preview.menu-on "0.000s0 mCONTA-GIROKM/H0km/h"
+     +18684ms [pointerdown] (840,483) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.garagem-on.gar-preview.menu-on "0.000s0 mCONTA-GIROKM/H
+     +18702ms [click] (839,482) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.garagem-on.gar-preview.menu-on "0.000s0 mCONTA-GIROKM/H0km/h"
+     +19536ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19769ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19819ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19903ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+     +19985ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "VER EM 3D" | acao=SEM ACAO
+====================================================================================================
+SESSAO smwkujhm4esyui  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=7
+  primeira recebida 2026-11-17T15:27:49.432712+00:00 (BR 12:27:49)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:28:00.843760+00:00 (BR 12:28:00)  ms_desde_abertura=14026 enviados=8
+  duracao servidor=11.4s  duracao cliente=14.0s
+  GAP servidor=1.4s cliente=4.0s  entre ms=None e 4006  (BR 12:27:49->12:27:50)
+  [build] +269ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2890ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2890ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=22
+  ULTIMAS 12 linhas do buffer:
+     +4557ms [tela] abre(menu)
+     +4558ms [tela] abre(menu)
+     +6743ms [pointerdown] (243,248) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.
+     +6745ms [click] (242,248) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt 
+     +6745ms [tela] fecha()
+     +6750ms [tela] fecha()
+     +9273ms [pointerdown] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Corr
+     +9287ms [click] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Sub
+     +11310ms [pointerdown] (354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=bu
+     +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.g
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+====================================================================================================
+SESSAO smwkujtdooydlf  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=54
+  primeira recebida 2026-11-17T15:28:05.021068+00:00 (BR 12:28:05)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:29:50.250480+00:00 (BR 12:29:50)  ms_desde_abertura=108162 enviados=55
+  duracao servidor=105.2s  duracao cliente=108.2s
+  GAP servidor=1.1s cliente=4.0s  entre ms=None e 4007  (BR 12:28:05->12:28:06)
+  [build] +302ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +3131ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +3131ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=12
+  ULTIMAS 12 linhas do buffer:
+     +302ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"a
+     +3131ms [init] log iniciado
+     +3131ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+     +3131ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+     +3132ms [tempo] DCL=0ms load=0ms total=0ms
+     +3132ms [tempo] first-contentful-paint=613ms
+     +3133ms [init] HUB instrumentado
+     +3134ms [tela] abre(login)
+     +105199ms [pointerdown] (687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir para o menu"
+     +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir para o menu"
+     +105360ms [tela] abre(menu)
+     +105361ms [tela] abre(menu)
+====================================================================================================
+SESSAO smwkum6t7x6k5v  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=12
+  primeira recebida 2026-11-17T15:29:55.672221+00:00 (BR 12:29:55)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:30:17.154071+00:00 (BR 12:30:17)  ms_desde_abertura=24329 enviados=13
+  duracao servidor=21.5s  duracao cliente=24.3s
+  GAP servidor=1.1s cliente=4.0s  entre ms=None e 4002  (BR 12:29:55->12:29:56)
+  [build] +298ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=22
+  ULTIMAS 12 linhas do buffer:
+     +4414ms [tela] abre(menu)
+     +4415ms [tela] abre(menu)
+     +5536ms [pointerdown] (186,213) alvo=b "Garagem" | topo=b "Garagem" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Garagemos 21 modelos · 8 com"
+     +5565ms [click] (186,212) alvo=b "Garagem" | topo=b "Garagem" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Garagemos 21 modelos · 8 com"
+     +5565ms [tela] fecha()
+     +5570ms [tela] fecha()
+     +6695ms [pointerdown] (531,214) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Impreza EJ25276hp"
+     +6696ms [click] (530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Impreza EJ25276hp"
+     +8006ms [pointerdown] (288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp280Nm"
+     +8019ms [click] (288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp280Nm"
+     +8736ms [pointerdown] (560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Corr
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Sub
+====================================================================================================
+SESSAO smwkumq5v73zrx  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=11
+  primeira recebida 2026-11-17T15:30:20.557603+00:00 (BR 12:30:20)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:30:39.951031+00:00 (BR 12:30:39)  ms_desde_abertura=22042 enviados=12
+  duracao servidor=19.4s  duracao cliente=22.0s
+  GAP servidor=1.4s cliente=4.0s  entre ms=None e 4005  (BR 12:30:20->12:30:21)
+  [build] +318ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2938ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2938ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=16
+  ULTIMAS 12 linhas do buffer:
+     +2939ms [tempo] DCL=0ms load=0ms total=0ms
+     +2939ms [tempo] first-contentful-paint=614ms
+     +2940ms [init] HUB instrumentado
+     +2941ms [tela] abre(login)
+     +4839ms [pointerdown] (650,547) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=bu
+     +4842ms [click] (649,546) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=button.h
+     +4842ms [tela] abre(menu)
+     +4843ms [tela] abre(menu)
+     +7753ms [pointerdown] (481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, vitórias e carteir" > button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=butto
+     +7779ms [click] (481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" 
+     +7779ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+====================================================================================================
+SESSAO smwkun7tv5lw6l  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=110
+  primeira recebida 2026-11-17T15:30:43.254903+00:00 (BR 12:30:43)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T15:44:55.502679+00:00 (BR 12:44:55)  ms_desde_abertura=854723 enviados=111
+  duracao servidor=852.2s  duracao cliente=854.7s
+  GAP servidor=1.8s cliente=4.0s  entre ms=None e 4035  (BR 12:30:43->12:30:45)
+  GAP servidor=10.0s cliente=9.9s  entre ms=10237 e 20185  (BR 12:30:50->12:31:00)
+  GAP servidor=12.0s cliente=12.0s  entre ms=20185 e 32185  (BR 12:31:00->12:31:12)
+  GAP servidor=5.5s cliente=5.5s  entre ms=32185 e 37735  (BR 12:31:12->12:31:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=37735 e 49735  (BR 12:31:18->12:31:30)
+  GAP servidor=12.0s cliente=12.0s  entre ms=49735 e 61735  (BR 12:31:30->12:31:42)
+  GAP servidor=6.1s cliente=6.1s  entre ms=61735 e 67883  (BR 12:31:42->12:31:48)
+  GAP servidor=4.4s cliente=4.3s  entre ms=73883 e 78184  (BR 12:31:54->12:31:58)
+  GAP servidor=11.9s cliente=12.0s  entre ms=78184 e 90184  (BR 12:31:58->12:32:10)
+  GAP servidor=8.2s cliente=8.2s  entre ms=90184 e 98384  (BR 12:32:10->12:32:19)
+  GAP servidor=12.0s cliente=12.0s  entre ms=98384 e 110383  (BR 12:32:19->12:32:31)
+  GAP servidor=12.0s cliente=12.0s  entre ms=110383 e 122383  (BR 12:32:31->12:32:43)
+  GAP servidor=6.7s cliente=6.7s  entre ms=122383 e 129083  (BR 12:32:43->12:32:49)
+  GAP servidor=12.0s cliente=12.0s  entre ms=138536 e 150536  (BR 12:32:59->12:33:11)
+  GAP servidor=6.7s cliente=6.7s  entre ms=150536 e 157283  (BR 12:33:11->12:33:18)
+  GAP servidor=7.8s cliente=7.8s  entre ms=160082 e 167847  (BR 12:33:20->12:33:28)
+  GAP servidor=7.2s cliente=7.1s  entre ms=192182 e 199331  (BR 12:33:52->12:34:00)
+  GAP servidor=12.0s cliente=12.0s  entre ms=209381 e 221381  (BR 12:34:10->12:34:22)
+  GAP servidor=5.6s cliente=5.6s  entre ms=223481 e 229081  (BR 12:34:24->12:34:29)
+  GAP servidor=12.0s cliente=12.0s  entre ms=265681 e 277681  (BR 12:35:06->12:35:18)
+  GAP servidor=10.7s cliente=10.6s  entre ms=277681 e 288329  (BR 12:35:18->12:35:29)
+  GAP servidor=4.4s cliente=4.4s  entre ms=302133 e 306529  (BR 12:35:42->12:35:47)
+  GAP servidor=12.0s cliente=12.0s  entre ms=310629 e 322629  (BR 12:35:51->12:36:03)
+  GAP servidor=5.8s cliente=5.8s  entre ms=324629 e 330379  (BR 12:36:05->12:36:11)
+  GAP servidor=4.7s cliente=4.7s  entre ms=332379 e 337082  (BR 12:36:13->12:36:17)
+  GAP servidor=12.0s cliente=12.0s  entre ms=353578 e 365578  (BR 12:36:34->12:36:46)
+  GAP servidor=11.8s cliente=12.0s  entre ms=375931 e 387931  (BR 12:36:56->12:37:08)
+  GAP servidor=12.0s cliente=12.0s  entre ms=395592 e 407592  (BR 12:37:16->12:37:28)
+  GAP servidor=53.5s cliente=54.1s  entre ms=410277 e 464336  (BR 12:37:31->12:38:25)
+  GAP servidor=46.1s cliente=46.1s  entre ms=464336 e 510476  (BR 12:38:25->12:39:11)
+  GAP servidor=61.9s cliente=61.9s  entre ms=510476 e 572374  (BR 12:39:11->12:40:13)
+  GAP servidor=60.9s cliente=60.9s  entre ms=572374 e 633236  (BR 12:40:13->12:41:14)
+  GAP servidor=61.2s cliente=61.2s  entre ms=633236 e 694467  (BR 12:41:14->12:42:15)
+  GAP servidor=63.2s cliente=63.2s  entre ms=694467 e 757671  (BR 12:42:15->12:43:18)
+  GAP servidor=61.3s cliente=61.3s  entre ms=757671 e 819017  (BR 12:43:18->12:44:19)
+  GAP servidor=33.7s cliente=33.7s  entre ms=819017 e 852723  (BR 12:44:19->12:44:53)
+  [build] +262ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2758ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2758ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=8
+  ULTIMAS 12 linhas do buffer:
+     +262ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"a
+     +2758ms [init] log iniciado
+     +2758ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+     +2758ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+     +2759ms [tempo] DCL=0ms load=0ms total=0ms
+     +2759ms [tempo] first-contentful-paint=565ms
+     +2760ms [init] HUB instrumentado
+     +2761ms [tela] abre(login)
+====================================================================================================
+SESSAO smwkv5jtjwvbvx  ua=like Gecko) Version/27.2 Safari/605.1.15  tela=1440x900  idioma=pt-BR  linhas=118
+  primeira recebida 2026-11-17T15:44:59.149124+00:00 (BR 12:44:59)  ms_desde_abertura=None
+  ultima   recebida 2026-11-17T16:08:15.202507+00:00 (BR 13:08:15)  ms_desde_abertura=1398903 enviados=119
+  duracao servidor=1396.1s  duracao cliente=1398.9s
+  GAP servidor=1.0s cliente=4.0s  entre ms=None e 4007  (BR 12:44:59->12:45:00)
+  GAP servidor=7.8s cliente=7.7s  entre ms=28150 e 35899  (BR 12:45:24->12:45:32)
+  GAP servidor=12.0s cliente=12.0s  entre ms=41150 e 53150  (BR 12:45:37->12:45:49)
+  GAP servidor=12.0s cliente=12.0s  entre ms=66558 e 78558  (BR 12:46:02->12:46:14)
+  GAP servidor=9.7s cliente=9.7s  entre ms=78558 e 88248  (BR 12:46:14->12:46:24)
+  GAP servidor=8.0s cliente=8.1s  entre ms=88248 e 96299  (BR 12:46:24->12:46:32)
+  GAP servidor=12.0s cliente=12.0s  entre ms=96299 e 108299  (BR 12:46:32->12:46:44)
+  GAP servidor=10.5s cliente=10.5s  entre ms=108299 e 118848  (BR 12:46:44->12:46:55)
+  GAP servidor=3.9s cliente=4.2s  entre ms=123898 e 128148  (BR 12:47:00->12:47:04)
+  GAP servidor=9.4s cliente=9.4s  entre ms=128148 e 137548  (BR 12:47:04->12:47:13)
+  GAP servidor=11.7s cliente=11.7s  entre ms=137548 e 149297  (BR 12:47:13->12:47:25)
+  GAP servidor=4.5s cliente=4.5s  entre ms=158603 e 163147  (BR 12:47:34->12:47:39)
+  GAP servidor=10.5s cliente=10.5s  entre ms=165697 e 176196  (BR 12:47:41->12:47:52)
+  GAP servidor=5.4s cliente=5.4s  entre ms=227995 e 233357  (BR 12:48:44->12:48:49)
+  GAP servidor=9.2s cliente=9.2s  entre ms=253295 e 262545  (BR 12:49:09->12:49:18)
+  GAP servidor=12.0s cliente=12.0s  entre ms=262545 e 274545  (BR 12:49:18->12:49:30)
+  GAP servidor=12.0s cliente=12.0s  entre ms=280545 e 292545  (BR 12:49:36->12:49:48)
+  GAP servidor=7.3s cliente=7.3s  entre ms=292545 e 299894  (BR 12:49:48->12:49:56)
+  GAP servidor=10.3s cliente=10.3s  entre ms=313195 e 323544  (BR 12:50:09->12:50:19)
+  GAP servidor=10.2s cliente=10.2s  entre ms=323544 e 333743  (BR 12:50:19->12:50:29)
+  GAP servidor=8.4s cliente=8.5s  entre ms=333743 e 342208  (BR 12:50:29->12:50:38)
+  GAP servidor=9.8s cliente=9.8s  entre ms=342208 e 352043  (BR 12:50:38->12:50:48)
+  GAP servidor=9.0s cliente=8.9s  entre ms=355793 e 364700  (BR 12:50:51->12:51:01)
+  GAP servidor=10.2s cliente=10.2s  entre ms=373743 e 383993  (BR 12:51:09->12:51:20)
+  GAP servidor=8.1s cliente=8.1s  entre ms=385993 e 394106  (BR 12:51:22->12:51:30)
+  GAP servidor=9.4s cliente=9.5s  entre ms=396106 e 405593  (BR 12:51:32->12:51:41)
+  GAP servidor=11.6s cliente=11.2s  entre ms=405593 e 416792  (BR 12:51:41->12:51:53)
+  GAP servidor=56.8s cliente=56.9s  entre ms=430642 e 487506  (BR 12:52:06->12:53:03)
+  GAP servidor=60.9s cliente=61.0s  entre ms=487506 e 548489  (BR 12:53:03->12:54:04)
+  GAP servidor=61.0s cliente=61.0s  entre ms=548489 e 609453  (BR 12:54:04->12:55:05)
+  GAP servidor=62.0s cliente=62.0s  entre ms=609453 e 671436  (BR 12:55:05->12:56:07)
+  GAP servidor=60.9s cliente=60.9s  entre ms=671436 e 732347  (BR 12:56:07->12:57:08)
+  GAP servidor=57.5s cliente=57.5s  entre ms=732347 e 789895  (BR 12:57:08->12:58:06)
+  GAP servidor=121.9s cliente=121.4s  entre ms=789895 e 911247  (BR 12:58:06->13:00:08)
+  GAP servidor=121.2s cliente=121.2s  entre ms=911247 e 1032404  (BR 13:00:08->13:02:09)
+  GAP servidor=60.4s cliente=60.9s  entre ms=1032404 e 1093348  (BR 13:02:09->13:03:09)
+  GAP servidor=122.1s cliente=121.6s  entre ms=1093348 e 1214990  (BR 13:03:09->13:05:11)
+  GAP servidor=61.0s cliente=61.2s  entre ms=1214990 e 1276214  (BR 13:05:11->13:06:12)
+  GAP servidor=61.7s cliente=61.7s  entre ms=1276214 e 1337922  (BR 13:06:12->13:07:14)
+  GAP servidor=60.8s cliente=61.0s  entre ms=1337922 e 1398903  (BR 13:07:14->13:08:15)
+  [build] +288ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts] +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais] +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  total linhas buffer=22
+  ULTIMAS 12 linhas do buffer:
+     +4747ms [tela] abre(menu)
+     +4748ms [tela] abre(menu)
+     +6126ms [pointerdown] (151,256) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOL
+     +6143ms [click] (150,256) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" 
+     +6144ms [tela] fecha()
+     +6148ms [tela] fecha()
+     +8270ms [pointerdown] (320,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Corr
+     +8286ms [click] (319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Sub
+     +11325ms [pointerdown] (722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.g
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-car
+     +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +12097ms [console.warn] carro falhou /models/corvette.glb {}

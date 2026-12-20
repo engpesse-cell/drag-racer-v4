@@ -1,0 +1,134 @@
+[
+ {
+  "id": "civic",
+  "cen": "real",
+  "cil": 4,
+  "rpm": 8245,
+  "onset_ms": 0.0,
+  "dur_ms": 352,
+  "slip_max": 0.062,
+  "niveis": {
+   "mix": -16.4,
+   "semPneu": -16.4,
+   "soPneu": -41.8,
+   "soVoz": -29.1,
+   "soMotor": -16.6
+  },
+  "pico_pneu": -34.4,
+  "canto_900_2600": 0.9,
+  "emenda_mix": {
+   "interno_p999": 0.129,
+   "borda_max": 0.112,
+   "borda_p99": 0.104,
+   "razao": 0.87,
+   "cliques": 0
+  },
+  "emenda_motor": {
+   "interno_p999": 0.044,
+   "borda_max": 0.025,
+   "borda_p99": 0.025,
+   "razao": 0.57,
+   "cliques": 0
+  },
+  "piso_pneu": -41.8
+ },
+ {
+  "id": "civic",
+  "cen": "ref",
+  "cil": 4,
+  "rpm": 8245,
+  "onset_ms": 10.7,
+  "dur_ms": 971,
+  "slip_max": 0.45,
+  "niveis": {
+   "mix": -15.4,
+   "semPneu": -16.3,
+   "soPneu": -21.2,
+   "soVoz": -29.1,
+   "soMotor": -16.5
+  },
+  "pico_pneu": -20.4,
+  "canto_900_2600": 9.1,
+  "emenda_mix": {
+   "interno_p999": 0.186,
+   "borda_max": 0.124,
+   "borda_p99": 0.117,
+   "razao": 0.67,
+   "cliques": 0
+  },
+  "emenda_motor": {
+   "interno_p999": 0.044,
+   "borda_max": 0.025,
+   "borda_p99": 0.025,
+   "razao": 0.58,
+   "cliques": 0
+  },
+  "piso_pneu": -21.2
+ },
+ {
+  "id": "vr6",
+  "cen": "real",
+  "cil": 6,
+  "rpm": 5372,
+  "onset_ms": 0,
+  "dur_ms": 0,
+  "slip_max": 0.064,
+  "niveis": {
+   "mix": -14.3,
+   "semPneu": -14.3,
+   "soPneu": -174.0,
+   "soVoz": -29.1,
+   "soMotor": -14.4
+  },
+  "pico_pneu": -120.0,
+  "canto_900_2600": 0.0,
+  "emenda_mix": {
+   "interno_p999": 0.122,
+   "borda_max": 0.105,
+   "borda_p99": 0.101,
+   "razao": 0.86,
+   "cliques": 0
+  },
+  "emenda_motor": {
+   "interno_p999": 0.042,
+   "borda_max": 0.031,
+   "borda_p99": 0.027,
+   "razao": 0.75,
+   "cliques": 0
+  },
+  "piso_pneu": -174.0
+ },
+ {
+  "id": "vr6",
+  "cen": "ref",
+  "cil": 6,
+  "rpm": 5372,
+  "onset_ms": 10.7,
+  "dur_ms": 971,
+  "slip_max": 0.45,
+  "niveis": {
+   "mix": -13.5,
+   "semPneu": -14.3,
+   "soPneu": -21.2,
+   "soVoz": -29.1,
+   "soMotor": -14.5
+  },
+  "pico_pneu": -20.4,
+  "canto_900_2600": 12.6,
+  "emenda_mix": {
+   "interno_p999": 0.183,
+   "borda_max": 0.136,
+   "borda_p99": 0.126,
+   "razao": 0.74,
+   "cliques": 0
+  },
+  "emenda_motor": {
+   "interno_p999": 0.043,
+   "borda_max": 0.051,
+   "borda_p99": 0.043,
+   "razao": 1.2,
+   "cliques": 0
+  },
+  "piso_pneu": -21.2
+ }
+]

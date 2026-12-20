@@ -1,0 +1,33 @@
+ON-LOG v1 build=202611141423 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=rua carro=- dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+1.79 | modelo | impreza/scene OK tri=80038 nos=282
+1.85 | net | ABRIU wss://bancada.listerfy.com.br/rt
+1.85 | net_envia | hello {"type":"hello","nick":"PILOTO36","car":"audi","profile":{"xp":144,"invested":0,"races":0,"power":0,"torque":0}}
+1.97 | loading | fechou em 1972 ms
+2.08 | net_envia | lobby {"type":"lobby","color":"#e7b021","nick":""}
+4.08 | net_envia | presence_get {"type":"presence_get"}
+4.79 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+4.90 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+5.22 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.29 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+5.39 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.46 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+5.55 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.62 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+5.71 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.78 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+5.87 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+5.98 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+7.08 | net_envia | presence_get {"type":"presence_get"}
+22.26 | net_envia | ping {"type":"ping","t":1794677113578}
+27.99 | loading | abriu: Ferrari 458 Italia
+27.99 | modelo | pedindo ferrari_lod1.glb
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.03;23;100;123;151900;0;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+--- resumo ---
+fps_min=23 pior_quadro_ms=100 fps_medio=23 dc_medio=123

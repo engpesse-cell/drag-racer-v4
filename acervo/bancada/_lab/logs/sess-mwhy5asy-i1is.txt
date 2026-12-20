@@ -1,0 +1,260 @@
+14:50:43.438 H → 2ª · 187 ms
+14:50:43.549 embreagem SOLTA — fecha em 0,22 s
+14:50:43.600 t · 5974 rpm · movido 6726 · escorreg 752 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 94 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:50:43.634 H +2ª engatada · 187 ms
+14:50:43.802 t · 4878 rpm · movido 4878 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 98 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:44.018 t · 5081 rpm · movido 5081 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 102 km/h · slip 5% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:44.235 t · 5272 rpm · movido 5272 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 106 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:44.465 t · 5442 rpm · movido 5442 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 110 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:44.667 t · 5609 rpm · movido 5609 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 113 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:44.868 t · 5772 rpm · movido 5772 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 116 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.085 t · 5943 rpm · movido 5943 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 120 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.302 t · 6108 rpm · movido 6108 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 123 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.535 t · 6251 rpm · movido 6251 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 126 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.751 t · 6402 rpm · movido 6402 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 130 km/h · slip 4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.782 embreagem PISADA — pedal no fundo (SHIFT)
+14:50:45.832 H → 3ª · 140 ms
+14:50:45.899 embreagem SOLTA — fecha em 0,22 s
+14:50:45.968 t · 5844 rpm · movido 6198 · escorreg 354 · embreagem 100% (ABERTA) · pedal 1.00 · velocidade 130 km/h · slip 0% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:50:45.984 H +3ª engatada · 140 ms
+14:50:46.168 t · 4785 rpm · movido 4785 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 133 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:46.385 t · 4891 rpm · movido 4891 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 136 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:46.607 t · 4984 rpm · movido 4984 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 139 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:46.818 t · 5080 rpm · movido 5080 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 141 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:47.035 t · 5177 rpm · movido 5177 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 144 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:47.250 t · 5272 rpm · movido 5272 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 147 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:47.452 t · 5358 rpm · movido 5358 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 149 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:47.678 t · 5443 rpm · movido 5443 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 152 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:47.884 t · 5529 rpm · movido 5529 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 154 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:48.101 t · 5618 rpm · movido 5618 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 157 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:48.318 t · 5704 rpm · movido 5704 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 159 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:48.534 t · 5789 rpm · movido 5789 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 161 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:48.749 t · 5860 rpm · movido 5860 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 163 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:48.951 t · 5937 rpm · movido 5937 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 166 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:49.152 t · 6012 rpm · movido 6012 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 168 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:49.368 t · 6090 rpm · movido 6090 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 170 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:49.585 t · 6166 rpm · movido 6166 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 172 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:49.819 t · 6234 rpm · movido 6234 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 174 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:50.035 t · 6306 rpm · movido 6306 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 176 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:50.252 t · 6377 rpm · movido 6377 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 178 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:50.468 t · 6446 rpm · movido 6446 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 180 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:50.685 t · 6512 rpm · movido 6512 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 182 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:50.891 t · 6567 rpm · movido 6567 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 184 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:51.101 t · 6629 rpm · movido 6629 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 186 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:51.301 t · 6687 rpm · movido 6687 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 187 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:51.518 t · 6747 rpm · movido 6747 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 189 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:51.735 t · 6806 rpm · movido 6806 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 191 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:51.962 t · 6859 rpm · movido 6859 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 192 km/h · slip 3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:52.168 t · 6913 rpm · movido 6913 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 194 km/h · slip 2% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:52.382 embreagem PISADA — pedal no fundo (SHIFT)
+14:50:52.385 t · 6967 rpm · movido 6967 · escorreg 0 · embreagem 0% (TRAVADA) · pedal 1.00 · velocidade 195 km/h · slip 2% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:50:52.432 H → 4ª · 132 ms
+14:50:52.565 embreagem SOLTA — fecha em 0,22 s
+14:50:52.568 H +4ª engatada · 132 ms
+14:50:52.586 t · 6610 rpm · movido 5253 · escorreg 1357 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 195 km/h · slip 1% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:52.807 t · 5270 rpm · movido 5270 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 197 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:53.033 t · 5310 rpm · movido 5310 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 198 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:53.234 t · 5351 rpm · movido 5351 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 200 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:53.435 t · 5392 rpm · movido 5392 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 201 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:53.652 t · 5435 rpm · movido 5435 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 203 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:53.868 t · 5477 rpm · movido 5477 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 205 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:54.102 t · 5515 rpm · movido 5515 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 206 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:54.318 t · 5556 rpm · movido 5556 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 208 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:54.534 t · 5596 rpm · movido 5596 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 209 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:54.735 t · 5633 rpm · movido 5633 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 211 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:54.952 t · 5673 rpm · movido 5673 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 212 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:55.174 t · 5709 rpm · movido 5709 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 213 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:55.384 t · 5746 rpm · movido 5746 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 215 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:55.585 t · 5780 rpm · movido 5780 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 216 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:55.802 t · 5818 rpm · movido 5818 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 217 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:56.018 t · 5854 rpm · movido 5854 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 219 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:56.245 t · 5887 rpm · movido 5887 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 220 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:56.452 t · 5921 rpm · movido 5921 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 221 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:56.668 t · 5956 rpm · movido 5956 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 223 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:56.885 t · 5991 rpm · movido 5991 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 224 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:57.101 t · 6025 rpm · movido 6025 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 225 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:57.317 t · 6053 rpm · movido 6053 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 226 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:57.528 t · 6085 rpm · movido 6085 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 227 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:57.735 t · 6115 rpm · movido 6115 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 229 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:57.951 t · 6147 rpm · movido 6147 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 230 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:58.168 t · 6177 rpm · movido 6177 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 231 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:58.391 t · 6205 rpm · movido 6205 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 232 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:58.602 t · 6234 rpm · movido 6234 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 233 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:58.818 t · 6263 rpm · movido 6263 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 234 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:59.035 t · 6292 rpm · movido 6292 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 235 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:59.251 t · 6320 rpm · movido 6320 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 236 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:59.463 t · 6343 rpm · movido 6343 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 237 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:59.668 t · 6369 rpm · movido 6369 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 238 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:50:59.885 t · 6395 rpm · movido 6395 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 239 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:00.102 t · 6421 rpm · movido 6421 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 240 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:00.318 t · 6447 rpm · movido 6447 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 241 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:00.533 t · 6468 rpm · movido 6468 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 242 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:00.735 t · 6491 rpm · movido 6491 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 243 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:00.952 t · 6515 rpm · movido 6515 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 243 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:01.168 t · 6538 rpm · movido 6538 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 244 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:01.385 t · 6561 rpm · movido 6561 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 245 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:01.606 t · 6582 rpm · movido 6582 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 246 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:01.818 t · 6604 rpm · movido 6604 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 247 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.035 t · 6626 rpm · movido 6626 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 248 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.252 t · 6647 rpm · movido 6647 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 248 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.468 t · 6668 rpm · movido 6668 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 249 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.680 t · 6685 rpm · movido 6685 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 250 km/h · slip 4% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.694 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:02.766 H → 5ª · 146 ms
+14:51:02.884 t · 6273 rpm · movido 6663 · escorreg 390 · embreagem 0% (ABERTA) · pedal 0.16 · velocidade 249 km/h · slip 0% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:02.918 H +5ª engatada · 146 ms
+14:51:02.932 embreagem SOLTA — fecha em 0,22 s
+14:51:03.088 t · 5082 rpm · movido 5057 · escorreg 25 · embreagem 100% (ESCORREGANDO) · pedal 0.91 · velocidade 249 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:03.292 t · 4939 rpm · movido 4939 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 249 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:03.502 t · 4953 rpm · movido 4953 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 250 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:03.751 t · 4967 rpm · movido 4967 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 251 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:03.968 t · 4981 rpm · movido 4981 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 252 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:04.185 t · 4994 rpm · movido 4994 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 252 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:04.402 t · 5008 rpm · movido 5008 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 253 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:04.618 t · 5021 rpm · movido 5021 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 254 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:04.821 t · 5031 rpm · movido 5031 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 254 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:05.035 t · 5044 rpm · movido 5044 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 255 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:05.252 t · 5057 rpm · movido 5057 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 255 km/h · slip 3% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:05.466 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:05.468 t · 5064 rpm · movido 5064 · escorreg 0 · embreagem 0% (TRAVADA) · pedal 0.33 · velocidade 256 km/h · slip 1% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:05.549 H → 4ª · 149 ms
+14:51:05.666 embreagem SOLTA — fecha em 0,22 s
+14:51:05.686 t · 4421 rpm · movido 5039 · escorreg 618 · embreagem 100% (ABERTA) · pedal 0.01 · velocidade 254 km/h · slip 0% · carga 0Nm · marcha 5 · Corvette C6 Z06
+14:51:05.702 H −4ª engatada · 149 ms
+14:51:05.893 t · 6740 rpm · movido 6740 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 252 km/h · slip -3% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:06.101 t · 6691 rpm · movido 6691 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 250 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:06.302 t · 6644 rpm · movido 6644 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 248 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:06.518 t · 6594 rpm · movido 6594 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 246 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:06.735 t · 6544 rpm · movido 6544 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 245 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:06.966 t · 6498 rpm · movido 6498 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 243 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:07.168 t · 6453 rpm · movido 6453 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 241 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:07.385 t · 6405 rpm · movido 6405 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 239 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:07.602 t · 6357 rpm · movido 6357 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 238 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:07.818 t · 6310 rpm · movido 6310 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 236 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:08.037 t · 6271 rpm · movido 6271 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 234 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:08.252 t · 6225 rpm · movido 6225 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 233 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:08.468 t · 6179 rpm · movido 6179 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 231 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:08.668 t · 6137 rpm · movido 6137 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 229 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:08.885 t · 6092 rpm · movido 6092 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 228 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:09.110 t · 6051 rpm · movido 6051 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 226 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:09.318 t · 6009 rpm · movido 6009 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 225 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:09.535 t · 5965 rpm · movido 5965 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 223 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:09.752 t · 5922 rpm · movido 5922 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 221 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:09.968 t · 5880 rpm · movido 5880 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 220 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:10.182 t · 5844 rpm · movido 5844 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 218 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:10.385 t · 5805 rpm · movido 5805 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 217 km/h · slip -2% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:10.549 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:10.599 H → 3ª · 145 ms
+14:51:10.602 t · 5667 rpm · movido 5765 · escorreg 98 · embreagem 0% (ABERTA) · pedal 0.00 · velocidade 215 km/h · slip 0% · carga 0Nm · marcha 4 · Corvette C6 Z06
+14:51:10.699 embreagem SOLTA — fecha em 0,22 s
+14:51:10.752 H −3ª engatada · 145 ms
+14:51:10.818 t · 5815 rpm · movido 7069 · escorreg 1254 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 214 km/h · slip -5% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:11.035 t · 7120 rpm · movido 7265 · escorreg 145 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 211 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:11.253 t · 7120 rpm · movido 7124 · escorreg 4 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 210 km/h · slip -3% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:11.468 t · 7120 rpm · movido 7272 · escorreg 152 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 209 km/h · slip -4% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:11.685 t · 7120 rpm · movido 7243 · escorreg 123 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 208 km/h · slip -4% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:11.901 t · 7120 rpm · movido 7130 · escorreg 10 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 207 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:12.118 t · 7068 rpm · movido 7068 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 205 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:12.327 t · 7016 rpm · movido 7016 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 204 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:12.534 t · 6958 rpm · movido 6958 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 202 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:12.735 t · 6902 rpm · movido 6902 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 201 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:12.952 t · 6843 rpm · movido 6843 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 199 km/h · slip -1% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:13.049 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:13.149 H → 2ª · 213 ms
+14:51:13.168 t · 6356 rpm · movido 6872 · escorreg 516 · embreagem 0% (ABERTA) · pedal 0.00 · velocidade 198 km/h · slip 0% · carga 0Nm · marcha 3 · Corvette C6 Z06
+14:51:13.266 embreagem SOLTA — fecha em 0,22 s
+14:51:13.398 H −2ª engatada · 213 ms
+14:51:13.399 t · 6066 rpm · movido 8753 · escorreg 2688 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 196 km/h · slip -6% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:13.602 t · 7120 rpm · movido 7141 · escorreg 21 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 192 km/h · slip -22% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:13.818 t · 7120 rpm · movido 7157 · escorreg 37 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 187 km/h · slip -20% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.034 t · 7120 rpm · movido 7129 · escorreg 9 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 182 km/h · slip -18% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.252 t · 7120 rpm · movido 8179 · escorreg 1059 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 178 km/h · slip -4% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.472 t · 7120 rpm · movido 7684 · escorreg 564 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 175 km/h · slip -8% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.685 t · 7120 rpm · movido 7160 · escorreg 40 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 171 km/h · slip -12% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.866 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:14.886 t · 7120 rpm · movido 7812 · escorreg 692 · embreagem 0% (ESCORREGANDO) · pedal 0.00 · velocidade 168 km/h · slip -2% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:14.932 H → 1ª · 331 ms
+14:51:15.099 embreagem SOLTA — fecha em 0,22 s
+14:51:15.102 t · 6078 rpm · movido 7974 · escorreg 1896 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 167 km/h · slip 0% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:51:15.268 H −1ª engatada · 331 ms
+14:51:15.318 t · 6332 rpm · movido 6332 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 166 km/h · slip -46% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:15.545 t · 6997 rpm · movido 6997 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 162 km/h · slip -39% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:15.752 t · 7120 rpm · movido 7149 · escorreg 29 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 158 km/h · slip -36% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:15.968 t · 7120 rpm · movido 7142 · escorreg 22 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 153 km/h · slip -35% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:16.185 t · 7120 rpm · movido 7139 · escorreg 19 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 149 km/h · slip -33% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:16.402 t · 7120 rpm · movido 7147 · escorreg 27 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 145 km/h · slip -31% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:16.619 t · 7120 rpm · movido 7154 · escorreg 34 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 141 km/h · slip -29% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:16.835 t · 7084 rpm · movido 7320 · escorreg 236 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 137 km/h · slip -25% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:17.035 t · 7120 rpm · movido 7145 · escorreg 25 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 133 km/h · slip -24% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:17.252 t · 7120 rpm · movido 6967 · escorreg 153 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 129 km/h · slip -24% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:17.468 t · 7109 rpm · movido 7147 · escorreg 38 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 124 km/h · slip -19% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:17.695 t · 7084 rpm · movido 7321 · escorreg 237 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 120 km/h · slip -14% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:17.902 t · 7120 rpm · movido 7072 · escorreg 48 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 116 km/h · slip -14% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:18.102 t · 7084 rpm · movido 7406 · escorreg 323 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 112 km/h · slip -7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:18.318 t · 7120 rpm · movido 7719 · escorreg 599 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 108 km/h · slip -3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:18.535 t · 7109 rpm · movido 7169 · escorreg 60 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 106 km/h · slip -5% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:18.769 t · 7120 rpm · movido 7236 · escorreg 116 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 105 km/h · slip -3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:18.985 t · 7120 rpm · movido 6936 · escorreg 184 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 103 km/h · slip -6% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:19.202 t · 7032 rpm · movido 7032 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 101 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:19.418 t · 6890 rpm · movido 6890 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 99 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:19.635 t · 6751 rpm · movido 6751 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 97 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:19.842 t · 6635 rpm · movido 6635 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 95 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:20.052 t · 6504 rpm · movido 6504 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 93 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:20.252 t · 6381 rpm · movido 6381 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 91 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:20.468 t · 6251 rpm · movido 6251 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 90 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:20.685 t · 6123 rpm · movido 6123 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 88 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:20.914 t · 6007 rpm · movido 6007 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 86 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:21.118 t · 5891 rpm · movido 5891 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 84 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:21.216 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:21.316 H → Nª · 450 ms
+14:51:21.335 t · 5428 rpm · movido 5922 · escorreg 494 · embreagem 0% (ABERTA) · pedal 0.00 · velocidade 83 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:21.432 embreagem SOLTA — fecha em 0,22 s
+14:51:21.552 t · 4557 rpm · movido 5907 · escorreg 1350 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 83 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:21.768 H −0ª engatada · 450 ms
+14:51:21.769 t · 3806 rpm · movido 0 · escorreg 3806 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 83 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:21.984 t · 3254 rpm · movido 0 · escorreg 3254 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 83 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:22.185 t · 2719 rpm · movido 0 · escorreg 2719 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 82 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:22.402 t · 2223 rpm · movido 0 · escorreg 2223 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 82 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:22.618 t · 1793 rpm · movido 0 · escorreg 1793 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 82 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:22.835 t · 1424 rpm · movido 0 · escorreg 1424 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 82 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:23.057 embreagem PISADA — pedal no fundo (SHIFT)
+14:51:23.059 t · 1128 rpm · movido 0 · escorreg 1128 · embreagem 0% (ABERTA) · pedal 0.00 · velocidade 82 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:23.216 H → 1ª · 450 ms
+14:51:23.268 t · 857 rpm · movido 0 · escorreg 857 · embreagem 0% (ABERTA) · pedal 0.00 · velocidade 81 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:23.333 embreagem SOLTA — fecha em 0,22 s
+14:51:23.485 t · 816 rpm · movido 0 · escorreg 816 · embreagem 100% (ABERTA) · pedal 0.00 · velocidade 81 km/h · slip 0% · carga 0Nm · marcha N · Corvette C6 Z06
+14:51:23.668 H +1ª engatada · 450 ms
+14:51:23.690 t · 1608 rpm · movido 1608 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 80 km/h · slip -72% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:23.902 t · 2760 rpm · movido 2760 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 77 km/h · slip -50% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:24.129 t · 3871 rpm · movido 3871 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 73 km/h · slip -26% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:24.335 t · 4974 rpm · movido 4974 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 71 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:24.551 t · 4870 rpm · movido 4870 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 69 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:24.752 t · 4774 rpm · movido 4774 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 68 km/h · slip -2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:24.967 t · 4672 rpm · movido 4672 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 67 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:25.200 t · 4580 rpm · movido 4580 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 65 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:25.402 t · 4488 rpm · movido 4488 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 64 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:25.618 t · 4391 rpm · movido 4391 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 63 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:25.834 t · 4297 rpm · movido 4297 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 61 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:26.035 t · 4210 rpm · movido 4210 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 60 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:26.270 t · 4125 rpm · movido 4125 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 59 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:26.485 t · 4035 rpm · movido 4035 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 57 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:26.702 t · 3947 rpm · movido 3947 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 56 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:26.918 t · 3859 rpm · movido 3859 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 55 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:27.135 t · 3774 rpm · movido 3774 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 54 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:27.341 t · 3703 rpm · movido 3703 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 53 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:27.552 t · 3622 rpm · movido 3622 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 51 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:27.768 t · 3540 rpm · movido 3540 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 50 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:27.985 t · 3460 rpm · movido 3460 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 49 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:28.202 t · 3381 rpm · movido 3381 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 48 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:28.412 t · 3315 rpm · movido 3315 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 47 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:28.618 t · 3243 rpm · movido 3243 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 46 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:28.835 t · 3168 rpm · movido 3168 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 45 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:29.035 t · 3099 rpm · movido 3099 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 44 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:29.252 t · 3027 rpm · movido 3027 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 43 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:29.485 t · 2961 rpm · movido 2961 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 42 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:29.701 t · 2891 rpm · movido 2891 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 41 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:29.902 t · 2827 rpm · movido 2827 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 40 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:30.118 t · 2759 rpm · movido 2759 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 39 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:30.335 t · 2692 rpm · movido 2692 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 38 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:30.558 t · 2632 rpm · movido 2632 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 37 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:51:30.769 t · 2569 rpm · movido 2569 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 36 km/h · slip -1% · carga 0Nm · marcha 1 · Corvette C6 Z06

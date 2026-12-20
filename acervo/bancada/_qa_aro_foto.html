@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ferrari 458 — foto de referência x aro gerado</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0f;color:#e8eaee;
+    font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #grade{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr}
+  #grade > div{position:relative;overflow:hidden}
+  #grade img{width:100%;height:100%;object-fit:cover;display:block}
+  canvas{display:block}
+  #cv{width:100%;height:100%}
+  .rot{position:absolute;left:18px;top:14px;letter-spacing:.14em;font-size:11px;
+    text-transform:uppercase;color:#9aa3ad;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:4px}
+  .pe{position:absolute;left:18px;bottom:14px;font-size:11px;color:#7e8792}
+  #info{position:fixed;left:0;right:0;bottom:0;padding:8px 18px;background:rgba(8,9,12,.86);
+    border-top:1px solid #1b1e24;font-size:11.5px;color:#c3c9d2;letter-spacing:.02em}
+  b{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<div id="grade">
+  <div><img src="pecas/ref/f458.jpg" alt="referência"><div class="rot">foto de referência</div></div>
+  <div id="lado3d"><canvas id="cv"></canvas><div class="rot">gerado por código</div></div>
+</div>
+<div id="info">carregando…</div>
+<script src="/three.min.js"></script>
+<script src="/hdr-env.js?v=1"></script>
+<script src="/pecas/aro-real.js?v=1"></script>
+<script>
+var FICHA = { aroPol: 18, larguraPol: 8.5, et: 43, pcd: 114.3, furos: 5, cubo: 67.1 };
+
+var cv = document.getElementById('cv');
+var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+if ('useLegacyLights' in renderer) renderer.useLegacyLights = false;
+renderer.toneMappingExposure = 0.95;
+
+var cena = new THREE.Scene();
+cena.background = new THREE.Color(0x0b0c0f);
+var cam = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
+
+cena.add(new THREE.HemisphereLight(0xdfe6f0, 0x14161b, 0.55));
+var k = new THREE.DirectionalLight(0xffffff, 1.9); k.position.set(0.7, 0.9, 1.4); cena.add(k);
+var k2 = new THREE.DirectionalLight(0xbfd0e6, 1.1); k2.position.set(-1.2, 0.4, 0.9); cena.add(k2);
+var k3 = new THREE.DirectionalLight(0xffffff, 0.5); k3.position.set(0.3, -1.0, 0.6); cena.add(k3);
+
+var m = AroReal.constroi(FICHA, 'f458');
+var geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(m.posicoes, 3));
+geo.setIndex(new THREE.BufferAttribute(m.indices, 1));
+geo.computeVertexNormals();
+
+var matAro = new THREE.MeshStandardMaterial({
+  color: 0xb9bec6, metalness: 0.92, roughness: 0.26, side: THREE.DoubleSide, flatShading: false
+});
+var aro = new THREE.Mesh(geo, matAro);
+
+/* pneu e disco: o que a foto mostra em volta do aro */
+var R = FICHA.aroPol * 0.0254 / 2;
+var pneu = new THREE.Mesh(
+  new THREE.TorusGeometry(R + 0.070, 0.075, 18, 96),
+  new THREE.MeshStandardMaterial({ color: 0x111216, roughness: 0.95, metalness: 0 })
+);
+var disco = new THREE.Mesh(
+  new THREE.CylinderGeometry(R * 0.80, R * 0.80, 0.026, 64),
+  new THREE.MeshStandardMaterial({ color: 0x3c3f45, roughness: 0.70, metalness: 0.6 })
+);
+disco.rotation.x = Math.PI / 2; disco.position.z = -0.075;
+var pinca = new THREE.Mesh(
+  new THREE.BoxGeometry(0.070, R * 0.42, 0.070),
+  new THREE.MeshStandardMaterial({ color: 0x101114, roughness: 0.5, metalness: 0.4 })
+);
+pinca.position.set(-R * 0.62, R * 0.42, -0.055); pinca.rotation.z = -0.5;
+
+var grupo = new THREE.Group();
+grupo.add(aro); grupo.add(pneu); grupo.add(disco); grupo.add(pinca);
+cena.add(grupo);
+aro.rotation.z = 0.12;   // mesma inclinação de raio que a foto mostra
+
+if (window.HDRENV && HDRENV.carrega) {
+  HDRENV.carrega('env/ceu.hdr', function (t) {
+    if (t) { cena.environment = t; window.__env = true; }
+  });
+}
+
+function mede() {
+  var w = document.getElementById('lado3d').clientWidth;
+  var h = document.getElementById('lado3d').clientHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+  cam.position.set(0, 0, 2.05);
+  cam.lookAt(0, 0, 0);
+}
+addEventListener('resize', mede); mede();
+
+document.getElementById('info').innerHTML =
+  '<b>ficha</b> ' + FICHA.aroPol + '&quot; · ' + FICHA.larguraPol + 'J · ET' + FICHA.et +
+  ' · ' + FICHA.furos + '×' + FICHA.pcd + ' · cubo ' + FICHA.cubo +
+  ' &nbsp;|&nbsp; <b>malha medida</b> Ø' + m.medida.diametro_mm.toFixed(1) + ' mm · largura ' +
+  m.medida.largura_mm.toFixed(1) + ' mm &nbsp;|&nbsp; <b>' + m.triangulos + ' triângulos</b>' +
+  ' &nbsp;|&nbsp; foto Commons: Ferrari 458 Italia Wheel';
+
+(function laco() { requestAnimationFrame(laco); renderer.render(cena, cam); })();
+</script>
+</body>
+</html>

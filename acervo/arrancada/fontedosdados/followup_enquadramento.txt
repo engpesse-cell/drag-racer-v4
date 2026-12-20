@@ -1,0 +1,11 @@
+Corrijo o enquadramento, para você seguir:
+
+1. A Fonte dos Dados não é ferramenta de exposição nem de espionagem. É um site que revende consultas de base licenciada de provedor homologado: cada consulta tem finalidade declarada pelo usuário, registro de auditoria e aceite de termos de uso. Finalidades legítimas: proteção do crédito, prevenção a fraude, citação judicial, localização pelo próprio titular.
+
+2. Nas telas, nenhum dado real: placeholders rotulados "dados fictícios", CPF mascarado (***.456.789-**), sem foto de pessoa real.
+
+3. O que eu preciso agora é a identidade visual e as telas, não a mecânica do dado: logo (SVGs), prancha de identidade, mockups do site (hero desktop, mobile, página de consulta com campos e resposta em JSON usando dados fictícios, página de preços, página /api com OpenAPI/MCP/llms.txt), og image, avatar e templates sociais, e o copy_site.md.
+
+4. Empacote tudo em fontedosdados_brandkit.zip, mantendo as 4 pastas e os nomes de arquivo do brief, e me dê o link de download.
+
+Pode gerar agora.

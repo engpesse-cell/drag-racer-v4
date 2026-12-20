@@ -1,0 +1,1099 @@
+[
+ {
+  "i": "BASE",
+  "nome": "(nada escondido)",
+  "escuros_pct": 59.71
+ },
+ {
+  "i": 34,
+  "nome": "Group_34",
+  "tipo": "Group",
+  "filhos": 4,
+  "vis": true,
+  "cor": "#2b3138",
+  "bboxY": [
+   -0.5,
+   1.1
+  ],
+  "bboxZ": [
+   -0.3,
+   3.5
+  ],
+  "bboxX": [
+   -46,
+   300
+  ],
+  "escuros_pct": 98.06,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 38,
+  "nome": "Group_38",
+  "tipo": "Group",
+  "filhos": 8,
+  "vis": false,
+  "cor": "#22262b",
+  "bboxY": [
+   0,
+   7.3
+  ],
+  "bboxZ": [
+   -12.3,
+   3.3
+  ],
+  "bboxX": [
+   -0.0,
+   8
+  ],
+  "escuros_pct": 98.09,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 39,
+  "nome": "portico",
+  "tipo": "Group",
+  "filhos": 4,
+  "vis": false,
+  "cor": "#2b3138",
+  "bboxY": [
+   0,
+   8.2
+  ],
+  "bboxZ": [
+   -13.8,
+   4.8
+  ],
+  "bboxX": [
+   402,
+   402
+  ],
+  "escuros_pct": 97.9,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 40,
+  "nome": "Group_40",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   26,
+   26
+  ],
+  "escuros_pct": 97.86,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 41,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": false,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   21,
+   32
+  ],
+  "escuros_pct": 97.87,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 42,
+  "nome": "PointLight_42",
+  "tipo": "PointLight",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   Infinity,
+   -Infinity
+  ],
+  "bboxZ": [
+   Infinity,
+   -Infinity
+  ],
+  "bboxX": [
+   Infinity,
+   -Infinity
+  ],
+  "escuros_pct": 98.32,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.3,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 43,
+  "nome": "Group_43",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   114,
+   114
+  ],
+  "escuros_pct": 97.88,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 44,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   109,
+   120
+  ],
+  "escuros_pct": 97.89,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.3,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 45,
+  "nome": "PointLight_45",
+  "tipo": "PointLight",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   Infinity,
+   -Infinity
+  ],
+  "bboxZ": [
+   Infinity,
+   -Infinity
+  ],
+  "bboxX": [
+   Infinity,
+   -Infinity
+  ],
+  "escuros_pct": 97.81,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 46,
+  "nome": "Group_46",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   202,
+   202
+  ],
+  "escuros_pct": 97.9,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 47,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   197,
+   208
+  ],
+  "escuros_pct": 97.87,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 48,
+  "nome": "Group_48",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   290,
+   290
+  ],
+  "escuros_pct": 97.79,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 49,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   285,
+   296
+  ],
+  "escuros_pct": 97.9,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 50,
+  "nome": "Group_50",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   378,
+   378
+  ],
+  "escuros_pct": 97.85,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 51,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   373,
+   384
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 52,
+  "nome": "Group_52",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   466,
+   466
+  ],
+  "escuros_pct": 97.89,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.3,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 53,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   461,
+   472
+  ],
+  "escuros_pct": 97.8,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 54,
+  "nome": "Group_54",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   554,
+   554
+  ],
+  "escuros_pct": 97.89,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 55,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   549,
+   560
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 56,
+  "nome": "Group_56",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   642,
+   642
+  ],
+  "escuros_pct": 97.81,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 57,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   637,
+   648
+  ],
+  "escuros_pct": 97.89,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 58,
+  "nome": "Group_58",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   730,
+   730
+  ],
+  "escuros_pct": 97.84,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 59,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   725,
+   736
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 60,
+  "nome": "Group_60",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   818,
+   818
+  ],
+  "escuros_pct": 97.88,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 61,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   813,
+   824
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 62,
+  "nome": "Group_62",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   906,
+   906
+  ],
+  "escuros_pct": 97.82,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 63,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   901,
+   912
+  ],
+  "escuros_pct": 97.86,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 64,
+  "nome": "Group_64",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   994,
+   994
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 65,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   989,
+   1000
+  ],
+  "escuros_pct": 97.84,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 66,
+  "nome": "Group_66",
+  "tipo": "Group",
+  "filhos": 3,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   15
+  ],
+  "bboxZ": [
+   -13.5,
+   -8.9
+  ],
+  "bboxX": [
+   1082,
+   1082
+  ],
+  "escuros_pct": 97.88,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 67,
+  "nome": "poca-luz",
+  "tipo": "Mesh",
+  "filhos": 0,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   0,
+   0
+  ],
+  "bboxZ": [
+   -15.6,
+   -4.6
+  ],
+  "bboxX": [
+   1077,
+   1088
+  ],
+  "escuros_pct": 97.77,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 68,
+  "nome": "Group_68",
+  "tipo": "Group",
+  "filhos": 22,
+  "vis": true,
+  "cor": "#ffffff",
+  "bboxY": [
+   -3.5,
+   7.2
+  ],
+  "bboxZ": [
+   -28.8,
+   4.6
+  ],
+  "bboxX": [
+   -573,
+   1100
+  ],
+  "escuros_pct": 97.92,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 69,
+  "nome": "torre",
+  "tipo": "Group",
+  "filhos": 11,
+  "vis": false,
+  "cor": "#262c33",
+  "bboxY": [
+   0,
+   23.9
+  ],
+  "bboxZ": [
+   -36.7,
+   -28.1
+  ],
+  "bboxX": [
+   7,
+   22
+  ],
+  "escuros_pct": 97.87,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 70,
+  "nome": "placar",
+  "tipo": "Group",
+  "filhos": 4,
+  "vis": false,
+  "cor": "#191d21",
+  "bboxY": [
+   0,
+   8.6
+  ],
+  "bboxZ": [
+   -32.4,
+   -30.2
+  ],
+  "bboxX": [
+   -9,
+   -0.0
+  ],
+  "escuros_pct": 97.83,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 71,
+  "nome": "Group_71",
+  "tipo": "Group",
+  "filhos": 16,
+  "vis": true,
+  "cor": "#1b2026",
+  "bboxY": [
+   0,
+   11.4
+  ],
+  "bboxZ": [
+   -65.3,
+   -36.7
+  ],
+  "bboxX": [
+   -77,
+   156
+  ],
+  "escuros_pct": 97.88,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 72,
+  "nome": "Group_72",
+  "tipo": "Group",
+  "filhos": 5,
+  "vis": true,
+  "cor": "#ffffff",
+  "bboxY": [
+   -4.7,
+   24
+  ],
+  "bboxZ": [
+   -86.4,
+   -28.1
+  ],
+  "bboxX": [
+   -45,
+   1100
+  ],
+  "escuros_pct": 97.87,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 106,
+  "nome": "Group_106",
+  "tipo": "Group",
+  "filhos": 103,
+  "vis": true,
+  "cor": "#8a8f96",
+  "bboxY": [
+   -4.7,
+   24
+  ],
+  "bboxZ": [
+   -166,
+   91
+  ],
+  "bboxX": [
+   -573,
+   1230
+  ],
+  "escuros_pct": 98.32,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.6
+   ]
+  }
+ },
+ {
+  "i": 108,
+  "nome": "Group_108",
+  "tipo": "Group",
+  "filhos": 1,
+  "vis": true,
+  "cor": null,
+  "bboxY": [
+   -0.1,
+   1.4
+  ],
+  "bboxZ": [
+   -0.9,
+   0.9
+  ],
+  "bboxX": [
+   -4,
+   0
+  ],
+  "escuros_pct": 97.91,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ },
+ {
+  "i": 109,
+  "nome": "transito",
+  "tipo": "Group",
+  "filhos": 4,
+  "vis": true,
+  "cor": "#ffffff",
+  "bboxY": [
+   -0.4,
+   0.4
+  ],
+  "bboxZ": [
+   -0.9,
+   0.9
+  ],
+  "bboxX": [
+   -2,
+   2
+  ],
+  "escuros_pct": 6.79,
+  "frame": {
+   "x": 0.2,
+   "cam": [
+    -8.4,
+    2.5
+   ]
+  }
+ }
+]

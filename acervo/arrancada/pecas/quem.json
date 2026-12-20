@@ -1,0 +1,342 @@
+{
+ "estados": [
+  {
+   "estado": "baseline (tela como o dono ve)",
+   "preto_px": 5245,
+   "pct": 31.22
+  },
+  {
+   "estado": "SO canvas (sem DOM por cima)",
+   "preto_px": 3191,
+   "pct": 18.99
+  },
+  {
+   "estado": "so hud",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_hud.png"
+  },
+  {
+   "estado": "so garagem",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_garagem.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so log-flutuante",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_logflutuante.png"
+  },
+  {
+   "estado": "so hub",
+   "preto_px": 0,
+   "pct": 0.0,
+   "png": "/root/arrancada/pecas/quem_2_hub.png"
+  },
+  {
+   "estado": "so motoBtn",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_motoBtn.png"
+  },
+  {
+   "estado": "so motoOnline",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_motoOnline.png"
+  },
+  {
+   "estado": "so motoOnlineTopo",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_motoOnlineTopo.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so arrancada-status",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_arrancadastatus.png"
+  },
+  {
+   "estado": "so menu",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_menu.png"
+  },
+  {
+   "estado": "so bt-menu",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_btmenu.png"
+  },
+  {
+   "estado": "so res",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_res.png"
+  },
+  {
+   "estado": "so pausa",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_pausa.png"
+  },
+  {
+   "estado": "so gar-preview",
+   "preto_px": 140,
+   "pct": 0.83,
+   "png": "/root/arrancada/pecas/quem_2_garpreview.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  },
+  {
+   "estado": "so ",
+   "preto_px": 16800,
+   "pct": 100.0,
+   "png": "/root/arrancada/pecas/quem_2_.png"
+  }
+ ],
+ "jogavel_s": 16.08,
+ "erros": [
+  "restaura: Page.screenshot: Timeout 9000ms exceeded.\nCall log:\n  - taking page screenshot\n"
+ ],
+ "filhos_body": [
+  "hud",
+  "garagem",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "log-flutuante",
+  "hub",
+  "motoBtn",
+  "motoOnline",
+  "motoOnlineTopo",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "arrancada-status",
+  "menu",
+  "bt-menu",
+  "res",
+  "pausa",
+  "gar-preview",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ]
+}

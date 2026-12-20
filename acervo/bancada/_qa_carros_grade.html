@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Prancha — carros sem rodas</title>
+<style>
+html,body{margin:0;background:#0b0c0f;color:#dfe3e8;font:12px/1.4 monospace}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.c{position:relative;aspect-ratio:4/3;background:#12151a}
+.c b{position:absolute;left:6px;top:4px;color:#9fb3c8;font-weight:400}
+canvas{display:block}
+</style></head>
+<body><div class="g" id="g"></div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script>
+const lista = ['audi','2jz','ej22b','bmw','hayabusa','corvette','ferrari'];
+const dl = new THREE.DRACOLoader(); dl.setDecoderPath('/models/draco/');
+const ld = new THREE.GLTFLoader(); ld.setDRACOLoader(dl);
+const g = document.getElementById('g');
+lista.forEach(id => {
+  const div = document.createElement('div'); div.className = 'c';
+  const b = document.createElement('b'); b.textContent = id; div.appendChild(b);
+  g.appendChild(div);
+  const w = div.clientWidth || 420, h = div.clientHeight || 315;
+  const r = new THREE.WebGLRenderer({antialias:true, alpha:false});
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(w,h);
+  r.outputColorSpace = THREE.SRGBColorSpace; div.appendChild(r.domElement);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x12151a);
+  const cam = new THREE.PerspectiveCamera(36, w/h, 0.01, 200);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x28303c, 2.4));
+  const d1 = new THREE.DirectionalLight(0xffffff, 2.4); d1.position.set(3,5,4); sc.add(d1);
+  const d2 = new THREE.DirectionalLight(0x9db8d8, 1.5); d2.position.set(-4,2.5,-3); sc.add(d2);
+  const gr = new THREE.Group(); sc.add(gr);
+  ld.load('models/' + id + '-sem-rodas.glb', gl => {
+    gr.add(gl.scene);
+    const bb = new THREE.Box3().setFromObject(gl.scene);
+    const c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
+    const m = Math.max(s.x, s.y, s.z);
+    gr.position.sub(c);
+    cam.position.set(m*0.95, m*0.5, m*1.2); cam.lookAt(0,0,0);
+    let t = 0, nm = 0;
+    gl.scene.traverse(o => { if (o.isMesh) { nm++; const i = o.geometry.index; t += (i ? i.count : o.geometry.attributes.position.count)/3; } });
+    b.textContent = id + ' · ' + nm + ' malhas · ' + Math.round(t) + ' tris';
+    window.__ok = (window.__ok||0)+1;
+    (function loop(){requestAnimationFrame(loop); r.render(sc,cam);})();
+  }, undefined, e => { b.textContent = id + ' ERRO'; });
+});
+</script></body></html>

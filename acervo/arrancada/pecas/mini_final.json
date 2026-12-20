@@ -1,0 +1,124 @@
+{
+ "img": [
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_civic.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/ej25.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_vr6.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_kohler.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_opala.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_trx.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_shovel.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/carro_busa.png",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/bmw.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/audi.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_c10.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/ls.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/2jz.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/ej22b.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_radial5.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_radial9.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/ferrari.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_lfa.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_merlin.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/motor_f1.webp",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/img/mini/carro_corsa16.png",
+   "nw": 480,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/mini/corvette.png",
+   "nw": 900,
+   "vis": true
+  },
+  {
+   "src": "https://bancada.listerfy.com.br/arte/lote/v4/logo-emblema.png",
+   "nw": 1285,
+   "vis": false
+  }
+ ],
+ "quebradas": 0,
+ "erros": [],
+ "cards": 22,
+ "falhas_http": [],
+ "todas_4xx": 0
+}

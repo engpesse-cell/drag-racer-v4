@@ -1,0 +1,70 @@
+19:24:08.194 motor: Corvette LS7 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+19:24:08.275 auto: em D, 1ª engatada · 0 km/h
+19:24:08.279 t · 636 rpm · movido 0 · escorreg 635 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (0.0 L/h) · massa 1474kg · Corvette LS7
+19:24:09.408 t · 666 rpm · movido 5 · escorreg 661 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (0.2 L/h) · massa 1474kg · Corvette LS7
+19:24:10.248 t · 587 rpm · movido 74 · escorreg 513 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (1.3 L/h) · massa 1474kg · Corvette LS7
+19:24:10.627 t · 705 rpm · movido 120 · escorreg 585 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (1.8 L/h) · massa 1474kg · Corvette LS7
+19:24:10.942 t · 654 rpm · movido 167 · escorreg 487 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (2.2 L/h) · massa 1474kg · Corvette LS7
+19:24:11.340 t · 566 rpm · movido 213 · escorreg 353 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (83.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:11.642 t · 639 rpm · movido 259 · escorreg 380 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (75.3 L/100km) · massa 1474kg · Corvette LS7
+19:24:12.010 t · 719 rpm · movido 306 · escorreg 413 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (68.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:12.276 t · 689 rpm · movido 329 · escorreg 360 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (65.9 L/100km) · massa 1474kg · Corvette LS7
+19:24:12.684 t · 594 rpm · movido 375 · escorreg 218 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (60.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:13.071 t · 605 rpm · movido 422 · escorreg 183 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (56.1 L/100km) · massa 1474kg · Corvette LS7
+19:24:13.288 t · 657 rpm · movido 445 · escorreg 212 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (54.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:13.706 t · 710 rpm · movido 491 · escorreg 219 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (50.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:13.917 t · 667 rpm · movido 515 · escorreg 153 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (48.5 L/100km) · massa 1474kg · Corvette LS7
+19:24:14.344 t · 590 rpm · movido 561 · escorreg 29 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (45.3 L/100km) · massa 1474kg · Corvette LS7
+19:24:14.714 t · 618 rpm · movido 607 · escorreg 10 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (42.5 L/100km) · massa 1474kg · Corvette LS7
+19:24:15.116 t · 716 rpm · movido 650 · escorreg 66 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 2% · carga 0Nm · marcha 1 · tanque 68.0L (40.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:15.516 t · 659 rpm · movido 672 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (36.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:15.742 t · 670 rpm · movido 668 · escorreg 2 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip -1% · carga 0Nm · marcha 1 · tanque 68.0L (34.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:15.983 t · 659 rpm · movido 660 · escorreg 1 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip -1% · carga 0Nm · marcha 1 · tanque 68.0L (31.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:16.206 t · 653 rpm · movido 653 · escorreg 0 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip -1% · carga 0Nm · marcha 1 · tanque 68.0L (29.7 L/100km) · massa 1474kg · Corvette LS7
+19:24:16.633 t · 634 rpm · movido 643 · escorreg 9 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (26.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:16.959 t · 632 rpm · movido 647 · escorreg 15 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (23.7 L/100km) · massa 1474kg · Corvette LS7
+19:24:17.148 MOTOR AO VIVO no lab: engine_sim (wasm) gerando o som
+19:24:17.330 t · 679 rpm · movido 654 · escorreg 25 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (22.1 L/100km) · massa 1474kg · Corvette LS7
+19:24:17.760 t · 646 rpm · movido 653 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (20.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:17.810 descanso de embreagem: engate 100% (a caixa devolveu o pedal) — no borboleta quem abre/fecha é você (C/V)
+19:24:17.812 borboleta (F1-DCT): 60 ms sobe / 45 ms desce · sem pedal · blip na redução · puxada durante a troca vai para a fila
+19:24:17.965 t · 640 rpm · movido 649 · escorreg 9 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (13.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:18.180 t · 664 rpm · movido 651 · escorreg 13 · embreagem 100% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (12.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:18.228 motor: Corvette LS7 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+19:24:18.400 t · 600 rpm · movido 28 · escorreg 572 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 2% · carga 0Nm · marcha 1 · tanque 68.0L (-12.5 L/h) · massa 1474kg · Corvette LS7
+19:24:18.614 t · 575 rpm · movido 128 · escorreg 448 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (-0.3 L/h) · massa 1474kg · Corvette LS7
+19:24:18.815 t · 679 rpm · movido 221 · escorreg 459 · embreagem 100% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (86.4 L/100km) · massa 1474kg · Corvette LS7
+19:24:19.031 t · 77 rpm · movido 328 · escorreg 251 · embreagem 100% (TRAVADA) · pedal 0.51 · velocidade 5 km/h · slip 4% · carga 0Nm · marcha 1 · tanque 68.0L (43.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:19.247 t · 353 rpm · movido 511 · escorreg 158 · embreagem 100% (TRAVADA) · pedal 0.77 · velocidade 7 km/h · slip 6% · carga 0Nm · marcha 1 · tanque 68.0L (57.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:19.464 t · 736 rpm · movido 759 · escorreg 23 · embreagem 100% (TRAVADA) · pedal 0.90 · velocidade 11 km/h · slip 7% · carga 0Nm · marcha 1 · tanque 68.0L (75.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:19.680 t · 1105 rpm · movido 1041 · escorreg 63 · embreagem 100% (TRAVADA) · pedal 0.95 · velocidade 15 km/h · slip 8% · carga 0Nm · marcha 1 · tanque 68.0L (89.9 L/100km) · massa 1474kg · Corvette LS7
+19:24:19.898 t · 1366 rpm · movido 1353 · escorreg 13 · embreagem 100% (TRAVADA) · pedal 0.98 · velocidade 19 km/h · slip 9% · carga 0Nm · marcha 1 · tanque 68.0L (103.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:20.116 t · 1714 rpm · movido 1667 · escorreg 47 · embreagem 100% (TRAVADA) · pedal 0.99 · velocidade 23 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (116.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:20.334 t · 2073 rpm · movido 2025 · escorreg 49 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 28 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (125.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:20.547 t · 2440 rpm · movido 2398 · escorreg 42 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 34 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (134.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:20.764 t · 2795 rpm · movido 2782 · escorreg 13 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 39 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (141.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:20.981 t · 3095 rpm · movido 3179 · escorreg 84 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 44 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (149.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:21.197 t · 3720 rpm · movido 3646 · escorreg 74 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 50 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (157.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:21.414 t · 4232 rpm · movido 4161 · escorreg 71 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 55 km/h · slip 6% · carga 0Nm · marcha 1 · tanque 68.0L (167.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:21.631 t · 4656 rpm · movido 4708 · escorreg 52 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 61 km/h · slip 9% · carga 0Nm · marcha 1 · tanque 68.0L (177.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:21.848 t · 5246 rpm · movido 5207 · escorreg 40 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 66 km/h · slip 10% · carga 0Nm · marcha 1 · tanque 68.0L (183.4 L/100km) · massa 1474kg · Corvette LS7
+19:24:22.072 t · 5637 rpm · movido 5549 · escorreg 88 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 72 km/h · slip 9% · carga 0Nm · marcha 1 · tanque 67.9L (181.1 L/100km) · massa 1474kg · Corvette LS7
+19:24:22.284 t · 5829 rpm · movido 5782 · escorreg 47 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 77 km/h · slip 5% · carga 0Nm · marcha 1 · tanque 67.9L (174.9 L/100km) · massa 1474kg · Corvette LS7
+19:24:22.499 t · 5886 rpm · movido 5942 · escorreg 56 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 83 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (168.3 L/100km) · massa 1474kg · Corvette LS7
+19:24:22.714 t · 6261 rpm · movido 6273 · escorreg 13 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 88 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (162.3 L/100km) · massa 1474kg · Corvette LS7
+19:24:22.931 t · 6567 rpm · movido 6592 · escorreg 25 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 92 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (156.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:23.147 t · 6905 rpm · movido 6888 · escorreg 17 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 96 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (151.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:23.365 t · 6872 rpm · movido 6872 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (67.1 L/100km) · massa 1474kg · Corvette LS7
+19:24:23.586 t · 6731 rpm · movido 6731 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 95 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (18.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:23.797 t · 6902 rpm · movido 6902 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (86.1 L/100km) · massa 1474kg · Corvette LS7
+19:24:24.016 t · 6866 rpm · movido 6865 · escorreg 2 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (46.3 L/100km) · massa 1474kg · Corvette LS7
+19:24:24.217 t · 6735 rpm · movido 6735 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 95 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (13.9 L/100km) · massa 1474kg · Corvette LS7
+19:24:24.432 t · 6872 rpm · movido 6894 · escorreg 22 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (89.5 L/100km) · massa 1474kg · Corvette LS7
+19:24:24.631 t · 6882 rpm · movido 6880 · escorreg 2 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (54.7 L/100km) · massa 1474kg · Corvette LS7
+19:24:24.848 t · 6738 rpm · movido 6738 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 95 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (14.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:25.065 t · 6899 rpm · movido 6887 · escorreg 12 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 96 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (79.6 L/100km) · massa 1474kg · Corvette LS7
+19:24:25.281 t · 6875 rpm · movido 6872 · escorreg 3 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (49.4 L/100km) · massa 1474kg · Corvette LS7
+19:24:25.497 t · 6731 rpm · movido 6731 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 95 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (14.8 L/100km) · massa 1474kg · Corvette LS7
+19:24:25.714 t · 6894 rpm · movido 6901 · escorreg 6 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 67.9L (91.2 L/100km) · massa 1474kg · Corvette LS7
+19:24:25.932 t · 6865 rpm · movido 6866 · escorreg 1 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 97 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (48.0 L/100km) · massa 1474kg · Corvette LS7
+19:24:26.147 t · 6724 rpm · movido 6724 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 95 km/h · slip -4% · carga 0Nm · marcha 1 · tanque 67.9L (13.0 L/100km) · massa 1474kg · Corvette LS7

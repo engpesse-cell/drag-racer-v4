@@ -1,0 +1,514 @@
+ON-LOG v1 build=202611141555 amostras=225 eventos=2
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=rua carro=Ferrari 458 Italia dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+2.58 carro | Ferrari 458 Italia | cam=livre env=rua marcha=2 rpm=4326
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+4.20 | net | ABRIU wss://bancada.listerfy.com.br/rt
+4.20 | net_envia | hello {"type":"hello","nick":"PILOTO","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+5.05 | loading | abriu: Ferrari 458 Italia
+5.05 | modelo | pedindo ferrari.glb
+5.96 | estado | trem de forca zerado (troca de ambiente dyno -> rua)
+8.52 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+10.26 | foco | PERDEU FOCO
+10.28 | visibilidade | aba escondida
+13.33 | loading | fechou em 8278 ms
+16.41 | modelo | descartado (pedido velho) impreza/scene
+21.38 | foco | RECUPEROU FOCO
+21.39 | visibilidade | aba visivel
+22.07 | modelo | ferrari OK tri=358788 nos=59
+22.20 | loading | fechou em 17152 ms
+24.20 | net_envia | ping {"type":"ping","t":1794605727190}
+33.04 | motor | es_load(engines/atg-video-2/08_ferrari_f136_v8.mr)=1 fs=ok(15273b) nome=Ferrari F136
+33.04 | motor | vmax 325 km/h -> relacao final 6.25
+33.04 | motor | limite de giro = 9000 (mr dizia 9000)
+35.95 | tecla | Space DOWN rpm=850 marcha=0 clt=0.00 pedal=0.00 ign=1
+36.44 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.58 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.60 | tecla | Space DOWN rpm=8640 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.69 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.78 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.86 | tecla | Space DOWN rpm=8640 marcha=0 clt=0.00 pedal=1.00 ign=1
+36.95 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.04 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.12 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.20 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.28 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.36 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.45 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.52 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.72 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.72 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.78 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.87 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+37.94 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.02 | tecla | Space DOWN rpm=8942 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.11 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.20 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.28 | tecla | Space DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.36 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.45 | tecla | Space DOWN rpm=8981 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.54 | tecla | Space DOWN rpm=8828 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.61 | tecla | Space DOWN rpm=8746 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.65 | tecla | ShiftLeft DOWN rpm=8892 marcha=0 clt=0.00 pedal=1.00 ign=1
+38.70 | tecla | Space DOWN rpm=8981 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.85 | tecla | Space DOWN rpm=8981 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.87 | tecla | Digit1 DOWN rpm=8746 marcha=0 clt=1.00 pedal=1.00 ign=1
+38.87 | marcha | 0 -> 1 rpm=8746 clt=1.00 kmh=0.0
+38.88 | tecla | Digit1 UP   rpm=8640 marcha=1 clt=1.00 pedal=1.00
+38.91 | tecla | ShiftLeft UP   rpm=8640 marcha=1 clt=1.00 pedal=1.00
+42.44 | tecla | ShiftLeft DOWN rpm=8775 marcha=1 clt=0.00 pedal=1.00 ign=1
+42.56 | tecla | Digit2 DOWN rpm=8892 marcha=1 clt=1.00 pedal=1.00 ign=1
+42.56 | marcha | 1 -> 2 rpm=8892 clt=1.00 kmh=62.0
+42.65 | tecla | ShiftLeft UP   rpm=8746 marcha=2 clt=1.00 pedal=1.00
+42.65 | tecla | Digit2 UP   rpm=8746 marcha=2 clt=0.00 pedal=0.95
+43.38 | tecla | ShiftLeft DOWN rpm=7497 marcha=2 clt=0.00 pedal=0.95 ign=1
+43.49 | tecla | ShiftLeft UP   rpm=8259 marcha=2 clt=1.00 pedal=0.95
+44.09 | tecla | ShiftLeft DOWN rpm=8856 marcha=2 clt=0.00 pedal=0.95 ign=1
+44.15 | tecla | Digit3 DOWN rpm=8801 marcha=2 clt=1.00 pedal=0.95 ign=1
+44.15 | marcha | 2 -> 3 rpm=8801 clt=1.00 kmh=86.7
+44.20 | net_envia | ping {"type":"ping","t":1794605747190}
+44.24 | tecla | Digit3 UP   rpm=8745 marcha=3 clt=1.00 pedal=0.95
+44.30 | tecla | ShiftLeft UP   rpm=8739 marcha=3 clt=1.00 pedal=0.95
+44.69 | tecla | ShiftLeft DOWN rpm=6352 marcha=3 clt=0.00 pedal=0.90 ign=1
+44.81 | tecla | ShiftLeft UP   rpm=8186 marcha=3 clt=1.00 pedal=0.90
+45.14 | tecla | ShiftLeft DOWN rpm=6818 marcha=3 clt=0.00 pedal=0.90 ign=1
+45.26 | tecla | Digit4 DOWN rpm=7977 marcha=3 clt=1.00 pedal=0.90 ign=1
+45.26 | marcha | 3 -> 4 rpm=7977 clt=1.00 kmh=95.7
+45.33 | tecla | Digit4 UP   rpm=8189 marcha=4 clt=1.00 pedal=0.90
+45.36 | tecla | ShiftLeft UP   rpm=8238 marcha=4 clt=1.00 pedal=0.90
+47.81 | tecla | ShiftLeft DOWN rpm=6336 marcha=4 clt=0.00 pedal=0.86 ign=1
+47.94 | tecla | Digit5 DOWN rpm=6336 marcha=4 clt=1.00 pedal=0.86 ign=1
+47.94 | marcha | 4 -> 5 rpm=6336 clt=1.00 kmh=128.1
+47.98 | tecla | ShiftLeft UP   rpm=7477 marcha=5 clt=1.00 pedal=0.86
+48.02 | tecla | Digit5 UP   rpm=5356 marcha=5 clt=0.00 pedal=0.81
+48.88 | tecla | ShiftLeft DOWN rpm=5857 marcha=5 clt=0.00 pedal=0.81 ign=1
+49.12 | tecla | Digit6 DOWN rpm=6946 marcha=5 clt=1.00 pedal=0.81 ign=1
+49.12 | marcha | 5 -> 6 rpm=6946 clt=1.00 kmh=141.2
+49.23 | tecla | ShiftLeft UP   rpm=7544 marcha=6 clt=1.00 pedal=0.81
+49.24 | tecla | Digit6 UP   rpm=7418 marcha=6 clt=0.00 pedal=0.70
+52.34 | tecla | ShiftLeft DOWN rpm=5294 marcha=6 clt=0.00 pedal=0.70 ign=1
+52.52 | tecla | Digit4 DOWN rpm=5822 marcha=6 clt=1.00 pedal=0.70 ign=1
+52.52 | marcha | 6 -> 5 rpm=5822 clt=1.00 kmh=191.3
+52.53 | tecla | Digit4 UP   rpm=6003 marcha=4 clt=1.00 pedal=0.70
+52.56 | tecla | ShiftLeft UP   rpm=6555 marcha=4 clt=1.00 pedal=0.70
+54.79 | tecla | Space UP   rpm=8893 marcha=4 clt=0.00 pedal=0.67
+57.91 | tecla | ShiftLeft DOWN rpm=8214 marcha=4 clt=0.00 pedal=0.00 ign=1
+58.09 | tecla | Digit2 DOWN rpm=2745 marcha=4 clt=1.00 pedal=0.00 ign=1
+58.09 | marcha | 4 -> 3 rpm=2745 clt=1.00 kmh=165.3
+58.23 | tecla | Digit2 UP   rpm=2745 marcha=2 clt=1.00 pedal=0.00
+58.24 | tecla | ShiftLeft UP   rpm=2745 marcha=2 clt=1.00 pedal=0.00
+64.26 | net_envia | ping {"type":"ping","t":1794605767253}
+77.99 | tecla | MetaLeft DOWN rpm=4211 marcha=2 clt=0.00 pedal=0.00 ign=1
+81.87 | foco | PERDEU FOCO
+81.98 | visibilidade | aba escondida
+84.29 | net_envia | ping {"type":"ping","t":1794605787276}
+104.29 | net_envia | ping {"type":"ping","t":1794605807277}
+122.67 | foco | RECUPEROU FOCO
+122.72 | visibilidade | aba visivel
+123.89 | tecla | Space DOWN rpm=2966 marcha=2 clt=0.00 pedal=0.00 ign=1
+124.00 | tecla | Space UP   rpm=2910 marcha=2 clt=0.00 pedal=1.00
+124.29 | net_envia | ping {"type":"ping","t":1794605827284}
+124.36 | tecla | Space DOWN rpm=3376 marcha=2 clt=0.00 pedal=0.00 ign=1
+124.86 | tecla | Space DOWN rpm=4432 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.04 | tecla | Space DOWN rpm=4646 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.06 | tecla | Space DOWN rpm=4611 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.11 | tecla | Space DOWN rpm=5148 marcha=2 clt=0.00 pedal=1.00 ign=1
+125.16 | tecla | Space UP   rpm=5480 marcha=2 clt=0.00 pedal=1.00
+132.08 | tecla | MetaLeft DOWN rpm=4694 marcha=2 clt=0.00 pedal=0.00 ign=1
+132.24 | tecla | MetaLeft UP   rpm=4655 marcha=2 clt=0.00 pedal=0.00
+132.51 | foco | PERDEU FOCO
+132.54 | visibilidade | aba escondida
+139.60 | foco | RECUPEROU FOCO
+139.65 | visibilidade | aba visivel
+140.38 | tecla | MetaLeft DOWN rpm=4510 marcha=2 clt=0.00 pedal=0.00 ign=1
+140.56 | tecla | MetaLeft UP   rpm=4567 marcha=2 clt=0.00 pedal=0.00
+140.88 | foco | PERDEU FOCO
+140.88 | visibilidade | aba escondida
+142.41 | foco | RECUPEROU FOCO
+142.46 | visibilidade | aba visivel
+144.30 | net_envia | ping {"type":"ping","t":1794605847293}
+144.54 | tecla | MetaLeft DOWN rpm=4429 marcha=2 clt=0.00 pedal=0.00 ign=1
+144.63 | tecla | ShiftLeft DOWN rpm=4492 marcha=2 clt=0.00 pedal=0.00 ign=1
+145.07 | tecla | ShiftLeft UP   rpm=1363 marcha=2 clt=1.00 pedal=0.00
+145.07 | tecla | MetaLeft UP   rpm=1363 marcha=2 clt=0.00 pedal=0.00
+151.45 | tecla | MetaLeft DOWN rpm=2880 marcha=2 clt=0.00 pedal=0.00 ign=1
+151.61 | tecla | MetaLeft UP   rpm=3006 marcha=2 clt=0.00 pedal=0.00
+152.07 | foco | PERDEU FOCO
+152.09 | visibilidade | aba escondida
+164.31 | net_envia | ping {"type":"ping","t":1794605867283}
+185.21 | net_envia | ping {"type":"ping","t":1794605888187}
+194.22 | visibilidade | aba visivel
+194.91 | foco | RECUPEROU FOCO
+199.83 | tecla | MetaLeft DOWN rpm=1296 marcha=2 clt=0.00 pedal=0.00 ign=1
+199.98 | tecla | ShiftLeft DOWN rpm=1292 marcha=2 clt=0.00 pedal=0.00 ign=1
+200.20 | tecla | MetaLeft UP   rpm=904 marcha=2 clt=1.00 pedal=0.00
+200.25 | tecla | ShiftLeft UP   rpm=884 marcha=2 clt=1.00 pedal=0.00
+205.22 | net_envia | ping {"type":"ping","t":1794605908192}
+207.45 | tecla | MetaLeft DOWN rpm=927 marcha=2 clt=0.00 pedal=0.00 ign=1
+207.56 | tecla | MetaLeft UP   rpm=949 marcha=2 clt=0.00 pedal=0.00
+207.79 | foco | PERDEU FOCO
+209.97 | visibilidade | aba escondida
+217.75 | visibilidade | aba visivel
+225.35 | net_envia | ping {"type":"ping","t":1794605928329}
+227.24 | foco | RECUPEROU FOCO
+229.55 | tecla | Space DOWN rpm=811 marcha=2 clt=0.00 pedal=0.00 ign=1
+229.57 | tecla | Space UP   rpm=825 marcha=2 clt=0.00 pedal=1.00
+229.67 | tecla | Space DOWN rpm=825 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.19 | tecla | Space DOWN rpm=843 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.26 | tecla | Space DOWN rpm=875 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.36 | tecla | Space DOWN rpm=920 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.46 | tecla | Space DOWN rpm=834 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.56 | tecla | Space DOWN rpm=700 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.66 | tecla | Space DOWN rpm=602 marcha=2 clt=0.00 pedal=1.00 ign=1
+230.95 | tecla | Space DOWN rpm=602 marcha=2 clt=0.00 pedal=1.00 ign=1
+231.06 | tecla | Space DOWN rpm=474 marcha=2 clt=0.00 pedal=1.00 ign=1
+231.16 | tecla | Space UP   rpm=344 marcha=2 clt=0.00 pedal=1.00
+231.25 | tecla | Space DOWN rpm=344 marcha=2 clt=0.00 pedal=0.84 ign=1
+231.34 | tecla | Space UP   rpm=344 marcha=2 clt=0.00 pedal=1.00
+231.38 | tecla | Space DOWN rpm=376 marcha=2 clt=0.00 pedal=0.84 ign=1
+231.40 | tecla | Space UP   rpm=441 marcha=2 clt=0.00 pedal=1.00
+232.32 | tecla | Space DOWN rpm=919 marcha=2 clt=0.00 pedal=0.00 ign=1
+232.59 | tecla | Space UP   rpm=783 marcha=2 clt=0.00 pedal=1.00
+234.25 | foco | PERDEU FOCO
+235.32 | foco | RECUPEROU FOCO
+235.58 | tecla | Space DOWN rpm=870 marcha=2 clt=0.00 pedal=0.00 ign=1
+235.85 | tecla | Space UP   rpm=577 marcha=2 clt=0.00 pedal=1.00
+236.24 | tecla | Space DOWN rpm=719 marcha=2 clt=0.00 pedal=0.52 ign=1
+236.75 | tecla | Space DOWN rpm=642 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.81 | tecla | Space DOWN rpm=556 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.90 | tecla | Space DOWN rpm=488 marcha=2 clt=0.00 pedal=1.00 ign=1
+236.98 | tecla | Space DOWN rpm=612 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.06 | tecla | Space DOWN rpm=533 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.15 | tecla | Space DOWN rpm=685 marcha=2 clt=0.00 pedal=1.00 ign=1
+237.16 | tecla | Space UP   rpm=685 marcha=2 clt=0.00 pedal=1.00
+237.60 | tecla | ShiftLeft DOWN rpm=844 marcha=2 clt=0.00 pedal=0.52 ign=1
+238.15 | tecla | ShiftLeft UP   rpm=959 marcha=2 clt=1.00 pedal=0.00
+238.66 | tecla | Space DOWN rpm=925 marcha=2 clt=0.00 pedal=0.00 ign=1
+238.84 | tecla | Space UP   rpm=925 marcha=2 clt=0.00 pedal=1.00
+239.21 | tecla | Space DOWN rpm=919 marcha=2 clt=0.00 pedal=0.00 ign=1
+239.84 | tecla | Space DOWN rpm=1066 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.86 | tecla | Space DOWN rpm=1103 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.92 | tecla | Space DOWN rpm=1195 marcha=2 clt=0.00 pedal=1.00 ign=1
+239.98 | tecla | Space DOWN rpm=1060 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.04 | tecla | Space DOWN rpm=1060 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.12 | tecla | Space DOWN rpm=998 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.23 | tecla | Space DOWN rpm=1098 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.31 | tecla | Space DOWN rpm=1248 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.37 | tecla | Space DOWN rpm=1030 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.47 | tecla | Space DOWN rpm=1030 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.54 | tecla | Space DOWN rpm=993 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.63 | tecla | Space DOWN rpm=875 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.71 | tecla | Space DOWN rpm=901 marcha=2 clt=0.00 pedal=1.00 ign=1
+240.80 | tecla | Space DOWN rpm=959 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.02 | tecla | Space DOWN rpm=959 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.04 | tecla | Space DOWN rpm=1020 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.06 | tecla | Space DOWN rpm=1135 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.12 | tecla | Space DOWN rpm=1235 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.24 | tecla | Space DOWN rpm=1197 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.31 | tecla | Space DOWN rpm=1126 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.41 | tecla | Space DOWN rpm=989 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.47 | tecla | Space DOWN rpm=942 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.54 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.62 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.72 | tecla | Space DOWN rpm=824 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.81 | tecla | Space DOWN rpm=940 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.88 | tecla | Space DOWN rpm=791 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.90 | tecla | ShiftLeft DOWN rpm=791 marcha=2 clt=0.00 pedal=1.00 ign=1
+241.97 | tecla | Space DOWN rpm=5167 marcha=2 clt=1.00 pedal=1.00 ign=1
+242.05 | tecla | Space DOWN rpm=6715 marcha=2 clt=1.00 pedal=1.00 ign=1
+242.21 | tecla | Space UP   rpm=7244 marcha=2 clt=1.00 pedal=1.00
+242.23 | tecla | Digit2 DOWN rpm=7244 marcha=2 clt=1.00 pedal=0.84 ign=1
+242.24 | tecla | Digit2 UP   rpm=7700 marcha=2 clt=1.00 pedal=0.84
+242.28 | tecla | ShiftLeft UP   rpm=7700 marcha=2 clt=1.00 pedal=0.69
+242.93 | tecla | Space DOWN rpm=1339 marcha=2 clt=0.00 pedal=0.00 ign=1
+243.07 | tecla | Space UP   rpm=1350 marcha=2 clt=0.00 pedal=1.00
+243.44 | tecla | ShiftLeft DOWN rpm=1169 marcha=2 clt=0.00 pedal=0.31 ign=1
+243.60 | tecla | ShiftLeft UP   rpm=1170 marcha=2 clt=1.00 pedal=0.00
+244.13 | tecla | ShiftLeft DOWN rpm=1026 marcha=2 clt=0.00 pedal=0.00 ign=1
+244.24 | tecla | Digit1 DOWN rpm=946 marcha=2 clt=1.00 pedal=0.00 ign=1
+244.24 | marcha | 2 -> 1 rpm=946 clt=1.00 kmh=10.0
+244.33 | tecla | Digit1 UP   rpm=903 marcha=1 clt=1.00 pedal=0.00
+244.37 | tecla | ShiftLeft UP   rpm=889 marcha=1 clt=1.00 pedal=0.00
+244.56 | tecla | Space DOWN rpm=860 marcha=1 clt=0.92 pedal=0.00 ign=1
+244.67 | tecla | Space UP   rpm=6063 marcha=1 clt=0.84 pedal=1.00
+244.78 | tecla | Space DOWN rpm=7547 marcha=1 clt=0.77 pedal=0.66 ign=1
+244.94 | tecla | Space UP   rpm=8844 marcha=1 clt=0.66 pedal=1.00
+245.37 | net_envia | ping {"type":"ping","t":1794605948341}
+245.67 | tecla | Space DOWN rpm=1324 marcha=1 clt=0.47 pedal=0.00 ign=1
+245.76 | tecla | Space UP   rpm=6869 marcha=1 clt=0.45 pedal=1.00
+247.74 | tecla | Space DOWN rpm=2687 marcha=1 clt=0.00 pedal=0.00 ign=1
+247.98 | tecla | Space UP   rpm=2965 marcha=1 clt=0.00 pedal=1.00
+255.38 | tecla | Space DOWN rpm=3611 marcha=1 clt=0.00 pedal=0.00 ign=1
+255.52 | tecla | Space UP   rpm=3706 marcha=1 clt=0.00 pedal=1.00
+265.39 | net_envia | ping {"type":"ping","t":1794605968361}
+267.05 | tecla | Space DOWN rpm=2589 marcha=1 clt=0.00 pedal=0.00 ign=1
+267.19 | tecla | Space UP   rpm=2532 marcha=1 clt=0.00 pedal=1.00
+269.10 | tecla | Space DOWN rpm=2938 marcha=1 clt=0.00 pedal=0.00 ign=1
+269.38 | tecla | Space UP   rpm=3232 marcha=1 clt=0.00 pedal=1.00
+272.14 | tela | 1440x900 dpr=2
+272.29 | visibilidade | aba escondida
+273.22 | visibilidade | aba visivel
+273.54 | tecla | Space DOWN rpm=2927 marcha=1 clt=0.00 pedal=0.00 ign=1
+273.65 | tecla | Space UP   rpm=3609 marcha=1 clt=0.00 pedal=1.00
+277.75 | tecla | ShiftLeft DOWN rpm=9129 marcha=1 clt=0.00 pedal=0.00 ign=1
+277.82 | tecla | Digit2 DOWN rpm=6973 marcha=1 clt=1.00 pedal=0.00 ign=1
+277.82 | marcha | 1 -> 2 rpm=6973 clt=1.00 kmh=62.0
+277.90 | tecla | Digit2 UP   rpm=6116 marcha=2 clt=1.00 pedal=0.00
+277.90 | tecla | ShiftLeft UP   rpm=6116 marcha=2 clt=1.00 pedal=0.00
+285.42 | net_envia | ping {"type":"ping","t":1794605988398}
+287.75 | tecla | ShiftLeft DOWN rpm=4465 marcha=2 clt=0.00 pedal=0.00 ign=1
+287.90 | tecla | Digit1 DOWN rpm=2108 marcha=2 clt=1.00 pedal=0.00 ign=1
+287.90 | marcha | 2 -> 1 rpm=2108 clt=1.00 kmh=43.2
+287.98 | tecla | Digit1 UP   rpm=1538 marcha=1 clt=1.00 pedal=0.00
+288.03 | tecla | ShiftLeft UP   rpm=1359 marcha=1 clt=1.00 pedal=0.00
+290.12 | tecla | Space DOWN rpm=850 marcha=1 clt=0.35 pedal=0.00 ign=1
+290.15 | tecla | Space UP   rpm=1007 marcha=1 clt=0.35 pedal=1.00
+291.66 | tecla | Space DOWN rpm=1085 marcha=1 clt=0.00 pedal=0.00 ign=1
+291.71 | tecla | Space UP   rpm=1166 marcha=1 clt=0.00 pedal=1.00
+292.82 | tecla | Space DOWN rpm=1488 marcha=1 clt=0.00 pedal=0.00 ign=1
+292.94 | tecla | Space UP   rpm=2166 marcha=1 clt=0.00 pedal=1.00
+293.66 | tecla | Space DOWN rpm=1826 marcha=1 clt=0.00 pedal=0.00 ign=1
+294.33 | tecla | Space DOWN rpm=2206 marcha=1 clt=0.00 pedal=1.00 ign=1
+294.34 | tecla | Space UP   rpm=2335 marcha=1 clt=0.00 pedal=1.00
+298.42 | tecla | Space DOWN rpm=2508 marcha=1 clt=0.00 pedal=0.00 ign=1
+298.55 | tecla | Space UP   rpm=2498 marcha=1 clt=0.00 pedal=1.00
+305.43 | net_envia | ping {"type":"ping","t":1794606008410}
+305.50 | tecla | Space DOWN rpm=2517 marcha=1 clt=0.00 pedal=0.00 ign=1
+305.56 | tecla | Space UP   rpm=2675 marcha=1 clt=0.00 pedal=1.00
+309.66 | tecla | ShiftLeft DOWN rpm=2566 marcha=1 clt=0.00 pedal=0.00 ign=1
+309.68 | tecla | ShiftLeft UP   rpm=2119 marcha=1 clt=1.00 pedal=0.00
+310.83 | tecla | ShiftLeft DOWN rpm=851 marcha=1 clt=0.50 pedal=0.00 ign=1
+310.94 | tecla | ShiftLeft UP   rpm=850 marcha=1 clt=0.62 pedal=0.00
+312.01 | tecla | Space DOWN rpm=850 marcha=1 clt=0.40 pedal=0.00 ign=1
+312.04 | tecla | Space UP   rpm=850 marcha=1 clt=0.38 pedal=1.00
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.07;11;135520;242;388070;21;4486;0.00;1.00;2;43.8;17.1;0;7701;3;rua;livre;1.00;51;22;0.00;4486;9000;-;ferrari
+0.23;13;161;240;388026;21;4573;0.00;1.00;2;44.7;16.8;0;7701;3;rua;livre;1.00;51;22;0.00;4486;9000;-;ferrari
+0.37;13;139;240;388026;21;4535;0.00;1.00;2;44.3;16.6;0;7701;3;rua;livre;1.00;51;22;0.00;4535;9000;-;ferrari
+0.49;13;123;240;388026;21;4498;0.00;1.00;2;43.9;17;0;7701;3;rua;livre;1.00;51;22;0.00;4498;9000;-;ferrari
+0.63;13;132;237;388000;21;4461;0.00;1.00;2;43.6;17.5;0;7701;3;rua;livre;1.00;51;22;0.00;4461;9000;-;ferrari
+0.76;13;133;237;388000;21;4423;0.00;1.00;2;43.2;17.5;0;7701;3;rua;livre;1.00;51;22;0.00;4423;9000;-;ferrari
+0.88;13;124;237;388000;21;4386;0.00;1.00;2;42.8;17.2;0;7701;3;rua;livre;1.00;51;22;0.00;4386;9000;-;ferrari
+1.20;13;320;236;387998;21;4349;0.00;1.00;2;42.5;17.3;0;7701;3;rua;livre;1.00;51;22;0.00;4349;9000;-;ferrari
+1.36;12;153;234;387994;21;4456;0.00;1.00;2;43.5;16.8;0;7702;3;rua;livre;1.00;51;22;0.00;4349;9000;-;ferrari
+1.51;12;154;234;387994;21;4406;0.00;1.00;2;43.0;16.9;0;7702;3;rua;livre;1.00;51;22;0.00;4343;9000;-;ferrari
+1.68;12;165;235;388006;21;4375;0.00;1.00;2;42.7;16.1;0;7702;3;rua;livre;1.00;51;22;0.00;4375;9000;-;ferrari
+1.83;12;153;236;388008;21;4463;0.00;1.00;2;43.6;16.5;0;7702;3;rua;livre;1.00;51;22;0.00;4375;9000;-;ferrari
+1.95;12;120;235;388006;21;4438;0.00;1.00;2;43.4;16.4;0;7702;3;rua;livre;1.00;51;22;0.00;4438;9000;-;ferrari
+2.06;12;116;234;387974;21;4394;0.00;1.00;2;42.9;16.2;0;7702;3;rua;livre;1.00;51;22;0.00;4394;9000;-;ferrari
+2.19;12;120;235;387976;21;4357;0.00;1.00;2;42.6;16;0;7702;3;rua;livre;1.00;51;22;0.00;4357;9000;-;ferrari
+2.43;11;246;234;387974;21;4339;0.00;1.00;2;42.4;16.1;0;7702;3;rua;livre;1.00;51;22;0.00;4339;9000;-;ferrari
+2.58;11;154;234;387974;21;4326;0.00;1.00;2;42.3;15.7;0;7702;3;rua;livre;1.00;51;22;0.00;4326;9000;-;ferrari
+2.73;11;144;233;387962;21;4390;0.00;1.00;2;42.9;15.7;0;7704;3;rua;livre;1.00;51;22;0.00;4326;9000;-;ferrari
+2.88;11;153;234;387964;21;4359;0.00;1.00;2;42.6;15.8;0;7704;3;rua;livre;1.00;51;22;0.00;4359;9000;-;ferrari
+3.02;11;134;233;387952;21;3959;0.00;0.00;2;43.6;16;0;7704;3;rua;livre;0.93;51;22;1.00;3959;9000;ShiftLeft;ferrari
+3.16;11;148;230;387896;21;1932;0.00;0.00;1;43.2;15.5;0;7704;3;rua;livre;0.75;51;22;1.00;1932;9000;ShiftLeft+Digit1;ferrari
+3.27;11;111;230;387896;21;1359;0.00;0.00;1;42.8;14.8;0;7704;3;rua;livre;0.62;51;22;1.00;1359;9000;ShiftLeft;ferrari
+3.42;11;142;230;387896;21;1002;0.00;0.09;1;42.0;15.1;0;7704;3;rua;livre;0.62;51;22;0.91;1538;9000;-;ferrari
+3.64;12;220;230;387896;21;963;0.00;0.17;1;41.5;15.1;0;7704;3;rua;livre;0.62;51;22;0.83;1359;9000;-;ferrari
+3.78;12;143;227;387840;21;884;0.00;0.26;1;41.0;13.7;0;7705;3;rua;livre;0.62;51;22;0.74;884;9000;-;ferrari
+3.91;12;130;227;387840;21;862;0.00;0.34;1;31.5;13.7;0;7705;3;rua;livre;0.62;51;22;0.66;884;9000;-;ferrari
+4.03;12;120;227;387840;21;854;0.00;0.42;1;27.0;13.9;0;7705;3;rua;livre;0.62;51;22;0.58;868;9000;-;ferrari
+4.15;12;122;230;387856;21;852;0.00;0.46;1;21.8;14.2;0;7705;3;rua;livre;0.62;51;22;0.54;856;9000;-;ferrari
+4.28;12;124;230;387856;21;851;0.00;0.48;1;16.4;14.8;0;7705;3;rua;livre;0.62;51;22;0.52;853;9000;-;ferrari
+4.39;12;119;230;387856;21;850;0.00;0.50;1;10.8;14.5;0;7705;3;rua;livre;0.62;51;22;0.50;851;9000;-;ferrari
+4.52;12;127;230;387856;21;850;0.00;0.52;1;6.4;14.6;0;7705;3;rua;livre;0.62;51;22;0.48;850;9000;-;ferrari
+4.64;22;118;230;387856;21;850;0.00;0.54;1;6.1;14.4;0;7705;3;rua;livre;0.62;51;22;0.46;850;9000;-;ferrari
+4.84;22;202;230;387856;21;850;0.00;0.56;1;6.5;14.5;0;7705;3;rua;livre;0.62;51;22;0.44;850;9000;-;ferrari
+4.98;22;138;230;387856;21;850;0.00;0.58;1;5.2;13.5;0;7705;3;rua;livre;0.62;51;22;0.42;850;9000;-;ferrari
+5.08;22;103;230;387856;21;850;0.00;0.60;1;5.6;13.2;0;7706;3;rua;livre;0.62;51;22;0.40;850;9000;-;ferrari
+5.20;22;113;230;387856;21;850;0.00;0.62;1;5.2;13.4;0;7706;3;rua;livre;0.62;51;22;0.38;850;9000;-;ferrari
+5.31;22;113;230;387856;21;850;0.00;0.64;1;6.4;13.5;0;7706;3;rua;livre;0.62;51;22;0.36;850;9000;-;ferrari
+5.42;22;113;230;387856;21;927;1.00;0.66;1;6.3;13.4;0;7706;3;rua;livre;0.74;51;22;0.34;850;9000;-;ferrari
+5.54;22;119;231;387858;21;1359;0.61;0.68;1;9.2;14;0;7706;3;rua;livre;0.93;51;22;0.32;850;9000;-;ferrari
+5.66;20;120;230;387856;21;1460;0.24;0.70;1;9.9;13.8;0;7706;3;rua;livre;0.99;51;22;0.30;1141;9000;-;ferrari
+5.78;20;116;230;387856;21;1345;0.00;0.72;1;9.2;13.8;0;7706;3;rua;livre;0.99;51;22;0.28;1507;9000;-;ferrari
+6.04;20;261;230;387856;21;1325;0.00;0.75;1;9.0;13.9;0;7706;3;rua;livre;0.99;51;22;0.25;1460;9000;-;ferrari
+6.16;20;122;230;387856;21;1325;0.00;0.77;1;9.0;13.5;0;7706;3;rua;livre;0.99;51;22;0.23;1325;9000;-;ferrari
+6.28;20;124;230;387856;21;1220;0.00;0.79;1;8.3;13.3;0;7707;3;rua;livre;0.99;51;22;0.21;1325;9000;-;ferrari
+6.42;20;134;229;387854;21;1171;0.00;0.82;1;8.0;13.1;0;7707;3;rua;livre;0.99;51;22;0.18;1325;9000;-;ferrari
+6.53;20;115;229;387854;21;1157;0.00;0.87;1;7.9;13.1;0;7707;3;rua;livre;0.99;51;22;0.13;1187;9000;-;ferrari
+6.68;18;148;229;387854;21;1117;0.00;0.96;1;7.6;13.2;0;7707;3;rua;livre;0.99;51;22;0.04;1157;9000;-;ferrari
+6.79;18;111;229;387854;21;1094;0.00;1.00;1;7.4;13.3;0;7707;3;rua;livre;0.99;51;22;0.00;1094;9000;-;ferrari
+6.92;18;130;229;387854;21;1085;1.00;1.00;1;7.4;13.5;0;7707;3;rua;livre;0.99;51;22;0.00;1085;9000;Space;ferrari
+7.04;18;116;229;387854;21;1299;0.85;1.00;1;8.8;13;0;7707;3;rua;livre;0.99;51;22;0.00;1299;9000;-;ferrari
+7.22;18;186;229;387854;21;1299;0.74;1.00;1;8.8;13;0;7707;3;rua;livre;0.99;51;22;0.00;1299;9000;-;ferrari
+7.35;18;123;228;387822;21;1945;0.42;1.00;1;13.2;12.7;0;7707;3;rua;livre;0.99;51;22;0.00;1945;9000;-;ferrari
+7.47;18;122;228;387822;21;1644;0.10;1.00;1;11.2;12.5;0;7707;3;rua;livre;0.99;51;22;0.00;1945;9000;-;ferrari
+7.58;18;114;229;387824;21;1607;0.00;1.00;1;10.9;12.7;0;7707;3;rua;livre;0.99;51;22;0.00;1607;9000;-;ferrari
+7.70;20;116;229;387824;21;1575;0.00;1.00;1;10.7;13;0;7707;3;rua;livre;0.99;51;22;0.00;1575;9000;-;ferrari
+7.80;20;103;229;387824;21;1548;0.00;1.00;1;10.5;13.6;0;7707;3;rua;livre;0.99;51;22;0.00;1548;9000;-;ferrari
+7.90;20;102;228;387812;21;1539;0.00;1.00;1;10.5;14.2;0;7707;3;rua;livre;0.99;51;22;0.00;1539;9000;-;ferrari
+8.03;20;129;228;387812;21;1493;0.00;1.00;1;10.2;13.8;0;7707;3;rua;livre;0.99;51;22;0.00;1493;9000;-;ferrari
+8.17;20;137;227;387800;21;2166;1.00;1.00;1;14.7;13.5;0;7707;3;rua;livre;0.99;51;22;0.00;1498;9000;Space;ferrari
+8.40;20;229;228;387812;21;2098;0.88;1.00;1;14.3;13.3;0;7707;3;rua;livre;0.99;51;22;0.00;1475;9000;-;ferrari
+8.50;20;104;228;387812;21;2098;0.49;1.00;1;14.3;13.2;0;7707;3;rua;livre;0.99;51;22;0.00;2098;9000;-;ferrari
+8.63;20;122;229;387814;21;2178;0.22;1.00;1;14.8;13;0;7707;3;rua;livre;0.99;51;22;0.00;2098;9000;-;ferrari
+8.74;19;112;228;387802;21;1887;0.00;1.00;1;12.8;12.8;0;7707;3;rua;livre;0.99;51;22;0.00;1887;9000;-;ferrari
+8.84;19;105;227;387790;21;1856;0.00;1.00;1;12.6;12.9;0;7707;3;rua;livre;0.99;51;22;0.00;1856;9000;-;ferrari
+8.94;19;100;227;387790;21;2219;1.00;1.00;1;15.1;13.1;0;7707;3;rua;livre;0.99;51;22;0.00;1873;9000;Space;ferrari
+9.04;19;103;228;387792;21;2037;1.00;1.00;1;13.9;12.7;0;7707;3;rua;livre;0.99;51;22;0.00;2037;9000;Space;ferrari
+9.17;19;122;228;387792;21;1915;1.00;1.00;1;13.0;13;0;7707;3;rua;livre;0.99;51;22;0.00;2062;9000;Space;ferrari
+9.30;19;129;227;387790;21;1942;1.00;1.00;1;13.2;12.7;0;7707;3;rua;livre;0.99;51;22;0.00;1942;9000;Space;ferrari
+9.58;19;286;225;387746;21;2206;1.00;1.00;1;15.0;13.2;0;7707;3;rua;livre;0.99;51;22;0.00;2206;9000;Space;ferrari
+9.70;19;122;225;387746;21;2335;0.72;1.00;1;15.9;13;0;7707;3;rua;livre;0.99;51;22;0.00;2335;9000;-;ferrari
+9.82;20;121;225;387746;21;2515;0.45;1.00;1;17.1;12.9;0;7707;3;rua;livre;0.99;51;22;0.00;2335;9000;-;ferrari
+9.94;20;114;225;387746;21;2661;0.13;1.00;1;18.1;13;0;7707;3;rua;livre;0.99;51;22;0.00;2661;9000;-;ferrari
+10.06;20;124;225;387746;21;2769;0.00;1.00;1;18.9;13.6;0;7707;3;rua;livre;0.99;51;22;0.00;2769;9000;-;ferrari
+10.18;20;120;225;387746;21;2732;0.00;1.00;1;18.6;13.4;0;7707;3;rua;livre;0.99;51;22;0.00;2775;9000;-;ferrari
+10.30;20;117;225;387746;21;2705;0.00;1.00;1;18.4;12.9;0;7707;3;rua;livre;0.99;51;22;0.00;2705;9000;-;ferrari
+10.42;20;118;225;387736;21;2657;0.00;1.00;1;18.1;13.2;0;7707;3;rua;livre;0.99;51;22;0.00;2712;9000;-;ferrari
+10.54;20;117;225;387736;21;2652;0.00;1.00;1;18.1;13.3;0;7707;3;rua;livre;0.99;51;22;0.00;2652;9000;-;ferrari
+10.76;20;227;226;387748;21;2623;0.00;1.00;1;17.9;13;0;7707;3;rua;livre;0.99;51;22;0.00;2623;9000;-;ferrari
+10.89;20;131;226;387748;21;2594;0.00;1.00;1;17.7;12.7;0;7707;3;rua;livre;0.99;51;22;0.00;2594;9000;-;ferrari
+11.01;20;116;227;387750;21;2850;0.00;1.00;1;19.4;12.5;0;7708;3;rua;livre;0.99;51;22;0.00;2594;9000;-;ferrari
+11.13;20;119;228;387752;21;2791;0.00;1.00;1;19.0;12.3;0;7708;3;rua;livre;0.99;51;22;0.00;2683;9000;-;ferrari
+11.23;20;107;228;387752;21;2748;0.00;1.00;1;18.7;12.3;0;7708;3;rua;livre;0.99;51;22;0.00;2748;9000;-;ferrari
+11.34;20;102;228;387752;21;2717;0.00;1.00;1;18.5;12.6;0;7708;3;rua;livre;0.99;51;22;0.00;2717;9000;-;ferrari
+11.45;20;114;227;387750;21;2707;0.00;1.00;1;18.4;12.8;0;7708;3;rua;livre;0.99;51;22;0.00;2707;9000;-;ferrari
+11.58;20;125;227;387750;21;2663;0.00;1.00;1;18.1;12.7;0;7708;3;rua;livre;0.99;51;22;0.00;2663;9000;-;ferrari
+11.68;20;107;227;387750;21;2631;0.00;1.00;1;17.9;12.8;0;7708;3;rua;livre;0.99;51;22;0.00;2670;9000;-;ferrari
+11.94;20;261;227;387750;21;2631;0.00;1.00;1;17.9;12.8;0;7708;3;rua;livre;0.99;51;22;0.00;2631;9000;-;ferrari
+12.06;20;116;227;387750;21;2611;0.00;1.00;1;17.8;12.6;0;7708;3;rua;livre;0.99;51;22;0.00;2611;9000;-;ferrari
+12.24;20;183;226;387748;21;2489;0.00;1.00;1;16.9;12.6;0;7709;3;rua;livre;0.99;51;22;0.00;2489;9000;-;ferrari
+12.38;20;140;225;387746;21;2418;0.00;1.00;1;16.5;12.7;0;7709;3;rua;livre;0.99;51;22;0.00;2489;9000;-;ferrari
+12.48;20;101;225;387746;21;2418;0.00;1.00;1;16.5;12.7;0;7709;3;rua;livre;0.99;51;22;0.00;2418;9000;-;ferrari
+12.60;20;115;224;387744;21;2371;0.00;1.00;1;16.1;12.6;0;7709;3;rua;livre;0.99;51;22;0.00;2371;9000;-;ferrari
+12.70;20;101;223;387732;21;2343;0.00;1.00;1;16.0;12.7;0;7709;3;rua;livre;0.99;51;22;0.00;2378;9000;-;ferrari
+12.84;20;135;223;387732;21;2534;0.00;1.00;1;17.3;12.8;0;7709;3;rua;livre;0.99;51;22;0.00;2534;9000;-;ferrari
+13.13;18;295;223;387742;21;2516;0.00;1.00;1;17.1;12.6;0;7709;3;rua;livre;0.99;51;22;0.00;2516;9000;-;ferrari
+13.28;18;152;222;387710;21;2667;0.00;1.00;1;18.2;12.5;0;7709;3;rua;livre;0.99;51;22;0.00;2496;9000;-;ferrari
+13.40;18;120;222;387710;21;2609;0.00;1.00;1;17.8;12.7;0;7710;3;rua;livre;0.99;51;22;0.00;2496;9000;-;ferrari
+13.52;18;118;221;387698;21;2552;0.00;1.00;1;17.4;12.7;0;7710;3;rua;livre;0.99;51;22;0.00;2667;9000;-;ferrari
+13.63;18;115;222;387700;21;2517;0.00;1.00;1;17.1;12.6;0;7710;3;rua;livre;0.99;51;22;0.00;2517;9000;-;ferrari
+13.78;18;140;221;387688;21;2498;1.00;1.00;1;17.0;12.5;0;7710;3;rua;livre;0.99;51;22;0.00;2498;9000;Space;ferrari
+13.88;18;104;221;387688;21;2553;0.77;1.00;1;17.4;12.6;0;7710;3;rua;livre;0.99;51;22;0.00;2553;9000;-;ferrari
+13.98;18;102;221;387688;21;2594;0.45;1.00;1;17.7;12.5;0;7710;3;rua;livre;0.99;51;22;0.00;2594;9000;-;ferrari
+14.11;18;129;221;387688;21;2798;0.07;1.00;1;19.1;12.5;0;7710;3;rua;livre;0.99;51;22;0.00;2798;9000;-;ferrari
+14.34;23;227;220;387676;21;2862;0.00;1.00;1;19.5;12.7;0;7710;3;rua;livre;0.99;51;22;0.00;2594;9000;-;ferrari
+14.46;23;128;220;387676;21;2837;0.00;1.00;1;19.3;12.6;0;7710;3;rua;livre;0.99;51;22;0.00;2837;9000;-;ferrari
+14.58;23;119;220;387676;21;3091;0.00;1.00;1;21.0;12.5;0;7711;3;rua;livre;0.99;51;22;0.00;2837;9000;-;ferrari
+14.69;23;108;217;387640;21;3047;0.00;1.00;1;20.7;12.6;0;7712;3;rua;livre;0.99;51;22;0.00;3047;9000;-;ferrari
+14.80;23;104;217;387640;21;3016;0.00;1.00;1;20.5;12.6;0;7712;3;rua;livre;0.99;51;22;0.00;3016;9000;-;ferrari
+14.90;23;104;217;387640;21;2985;0.00;1.00;1;20.3;13.1;0;7712;3;rua;livre;0.99;51;22;0.00;2985;9000;-;ferrari
+15.00;23;102;217;387640;21;2945;0.00;1.00;1;20.1;13;0;7712;3;rua;livre;0.99;51;22;0.00;3005;9000;-;ferrari
+15.11;23;106;218;387652;21;2945;0.00;1.00;1;20.1;12.9;0;7712;3;rua;livre;0.99;51;22;0.00;2945;9000;-;ferrari
+15.22;20;117;218;387652;21;2888;0.00;1.00;1;19.7;12.9;0;7712;3;rua;livre;0.99;51;22;0.00;2888;9000;-;ferrari
+15.33;20;107;218;387652;21;2858;0.00;1.00;1;19.5;12.8;0;7712;3;rua;livre;0.99;51;22;0.00;2902;9000;-;ferrari
+15.50;20;169;218;387652;21;2858;0.00;1.00;1;19.5;12.8;0;7712;3;rua;livre;0.99;51;22;0.00;2902;9000;-;ferrari
+15.61;20;105;221;387708;21;2858;0.00;1.00;1;19.5;12.7;0;7712;3;rua;livre;0.99;51;22;0.00;2858;9000;-;ferrari
+15.72;20;118;221;387708;21;3107;0.00;1.00;1;21.2;12.6;0;7713;3;rua;livre;0.99;51;22;0.00;2858;9000;-;ferrari
+15.84;20;119;221;387708;21;3048;0.00;1.00;1;20.8;12.8;0;7713;3;rua;livre;0.99;51;22;0.00;2822;9000;-;ferrari
+15.96;20;117;222;387710;21;3012;0.00;1.00;1;20.5;12.5;0;7713;3;rua;livre;0.99;51;22;0.00;3012;9000;-;ferrari
+16.06;20;104;222;387710;21;2982;0.00;1.00;1;20.3;12.9;0;7713;3;rua;livre;0.99;51;22;0.00;2982;9000;-;ferrari
+16.17;22;102;222;387710;21;2962;0.00;1.00;1;20.2;13.1;0;7713;3;rua;livre;0.99;51;22;0.00;2992;9000;-;ferrari
+16.27;22;103;221;387708;21;2941;0.00;1.00;1;20.0;12.9;0;7713;3;rua;livre;0.99;51;22;0.00;2941;9000;-;ferrari
+16.41;22;137;220;387706;21;2880;0.00;1.00;1;19.6;12.4;0;7713;3;rua;livre;0.99;51;22;0.00;2941;9000;-;ferrari
+16.67;22;262;220;387706;21;2880;0.00;1.00;1;19.6;12.4;0;7713;3;rua;livre;0.99;51;22;0.00;2880;9000;-;ferrari
+16.80;22;137;220;387706;21;2797;0.00;1.00;1;19.0;11.9;0;7713;3;rua;livre;0.99;51;22;0.00;2863;9000;-;ferrari
+16.92;22;114;219;387694;21;2740;0.00;1.00;1;18.7;12.1;0;7713;3;rua;livre;0.99;51;22;0.00;2856;9000;-;ferrari
+17.02;22;101;219;387694;21;2696;0.00;1.00;1;18.4;11.9;0;7713;3;rua;livre;0.99;51;22;0.00;2696;9000;-;ferrari
+17.15;22;130;219;387704;21;2655;0.00;1.00;1;18.1;12;0;7713;3;rua;livre;0.99;51;22;0.00;2703;9000;-;ferrari
+17.27;19;124;219;387704;21;2635;0.00;1.00;1;17.9;12.1;0;7713;3;rua;livre;0.99;51;22;0.00;2635;9000;-;ferrari
+17.38;19;109;218;387692;21;2611;0.00;1.00;1;17.8;12.1;0;7713;3;rua;livre;0.99;51;22;0.00;2655;9000;-;ferrari
+17.48;19;101;218;387692;21;2575;0.00;1.00;1;17.5;12.1;0;7713;3;rua;livre;0.99;51;22;0.00;2625;9000;-;ferrari
+17.59;19;110;218;387692;21;2539;0.00;1.00;1;17.3;12.2;0;7713;3;rua;livre;0.99;51;22;0.00;2590;9000;-;ferrari
+17.84;19;243;218;387692;21;2520;0.00;1.00;1;17.2;12.3;0;7713;3;rua;livre;0.99;51;22;0.00;2520;9000;-;ferrari
+17.95;19;112;221;387718;21;2466;0.00;1.00;1;16.8;12.3;0;7713;3;rua;livre;0.99;51;22;0.00;2466;9000;-;ferrari
+18.07;19;116;221;387718;21;2423;0.00;1.00;1;16.5;11.9;0;7713;3;rua;livre;0.99;51;22;0.00;2423;9000;-;ferrari
+18.18;19;112;221;387718;21;2366;0.00;1.00;1;16.1;12.2;0;7713;3;rua;livre;0.99;51;22;0.00;2423;9000;-;ferrari
+18.30;20;123;221;387718;21;2345;0.00;1.00;1;16.0;12.4;0;7713;3;rua;livre;0.99;51;22;0.00;2381;9000;-;ferrari
+18.44;20;142;221;387718;21;2291;0.00;1.00;1;15.6;12.1;0;7713;3;rua;livre;0.99;51;22;0.00;2345;9000;-;ferrari
+18.57;20;123;221;387718;21;2254;0.00;1.00;1;15.3;12;0;7713;3;rua;livre;0.99;51;22;0.00;2297;9000;-;ferrari
+18.68;20;118;221;387718;21;2254;0.00;1.00;1;15.3;12;0;7713;3;rua;livre;0.99;51;22;0.00;2273;9000;-;ferrari
+18.79;20;110;221;387718;21;2254;0.00;1.00;1;15.3;12;0;7713;3;rua;livre;0.99;51;22;0.00;2254;9000;-;ferrari
+19.01;20;216;221;387718;21;2523;0.00;1.00;1;17.2;11.8;0;7713;3;rua;livre;0.99;51;22;0.00;2254;9000;-;ferrari
+19.15;20;140;230;387826;21;2451;0.00;1.00;1;16.7;12;0;7713;3;rua;livre;0.99;51;22;0.00;2516;9000;-;ferrari
+19.26;18;113;229;387824;21;2395;0.00;1.00;1;16.3;11.6;0;7714;3;rua;livre;0.99;51;22;0.00;2509;9000;-;ferrari
+19.36;18;102;229;387824;21;2353;0.00;1.00;1;16.0;11.9;0;7714;3;rua;livre;0.99;51;22;0.00;2353;9000;-;ferrari
+19.47;18;102;230;387826;21;2306;0.00;1.00;1;15.7;12;0;7714;3;rua;livre;0.99;51;22;0.00;2367;9000;-;ferrari
+19.60;18;132;230;387826;21;2278;0.00;1.00;1;15.5;12;0;7714;3;rua;livre;0.99;51;22;0.00;2278;9000;-;ferrari
+19.72;18;118;230;387826;21;2252;0.00;1.00;1;15.3;11.7;0;7714;3;rua;livre;0.99;51;22;0.00;2306;9000;-;ferrari
+19.85;18;135;230;387826;21;2217;0.00;1.00;1;15.1;11.8;0;7714;3;rua;livre;0.99;51;22;0.00;2217;9000;-;ferrari
+19.98;18;132;230;387826;21;2164;0.00;1.00;1;14.7;11.9;0;7714;3;rua;livre;0.99;51;22;0.00;2217;9000;-;ferrari
+20.18;18;195;230;387826;21;2164;0.00;1.00;1;14.7;11.9;0;7714;3;rua;livre;0.99;51;22;0.00;2217;9000;-;ferrari
+20.33;19;153;230;387826;21;2364;0.00;1.00;1;16.1;12.3;0;7715;3;rua;livre;0.99;51;22;0.00;2364;9000;-;ferrari
+20.45;19;123;230;387826;21;2620;0.00;1.00;1;17.8;12.6;0;7715;3;rua;livre;0.99;51;22;0.00;2364;9000;-;ferrari
+20.56;19;106;231;387828;21;2578;0.00;1.00;1;17.5;12.5;0;7715;3;rua;livre;0.99;51;22;0.00;2578;9000;-;ferrari
+20.66;19;104;231;387828;21;2547;0.00;1.00;1;17.3;12.3;0;7715;3;rua;livre;0.99;51;22;0.00;2547;9000;-;ferrari
+20.77;19;105;235;387886;21;2675;1.00;1.00;1;18.2;12.8;0;7715;3;rua;livre;0.99;51;22;0.00;2557;9000;Space;ferrari
+20.87;19;102;235;387886;21;2675;0.85;1.00;1;18.2;12.6;0;7715;3;rua;livre;0.99;51;22;0.00;2675;9000;-;ferrari
+20.99;19;119;235;387886;21;3111;0.47;1.00;1;21.2;12.5;0;7715;3;rua;livre;0.99;51;22;0.00;2605;9000;-;ferrari
+21.12;19;126;235;387886;21;3101;0.05;1.00;1;21.1;12.3;0;7715;3;rua;livre;0.99;51;22;0.00;2689;9000;-;ferrari
+21.37;19;254;235;387886;21;3080;0.00;1.00;1;21.0;12.7;0;7715;3;rua;livre;0.99;51;22;0.00;3080;9000;-;ferrari
+21.49;19;116;235;387886;21;3014;0.00;1.00;1;20.5;12.5;0;7716;3;rua;livre;0.99;51;22;0.00;3080;9000;-;ferrari
+21.59;19;105;235;387886;21;2970;0.00;1.00;1;20.2;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2970;9000;-;ferrari
+21.72;19;128;235;387886;21;2920;0.00;1.00;1;19.9;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2920;9000;-;ferrari
+21.85;19;135;235;387886;21;2878;0.00;1.00;1;19.6;12;0;7716;3;rua;livre;0.99;51;22;0.00;2878;9000;-;ferrari
+21.97;19;112;236;387888;21;2844;0.00;1.00;1;19.4;12.3;0;7716;3;rua;livre;0.99;51;22;0.00;2885;9000;-;ferrari
+22.09;19;124;236;387888;21;2844;0.00;1.00;1;19.4;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2844;9000;-;ferrari
+22.19;19;102;237;387890;21;2789;0.00;1.00;1;19.0;11.9;0;7716;3;rua;livre;0.99;51;22;0.00;2789;9000;-;ferrari
+22.29;19;101;237;387890;21;2758;0.00;1.00;1;18.8;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2758;9000;-;ferrari
+22.55;20;254;238;387892;21;2729;0.00;1.00;1;18.6;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2729;9000;-;ferrari
+22.67;20;125;238;387892;21;2695;0.00;1.00;1;18.4;12.4;0;7716;3;rua;livre;0.99;51;22;0.00;2695;9000;-;ferrari
+22.79;20;113;238;387892;21;2951;0.00;1.00;1;20.1;12.1;0;7716;3;rua;livre;0.99;51;22;0.00;2695;9000;-;ferrari
+22.89;20;105;238;387892;21;2908;0.00;1.00;1;19.8;12.1;0;7716;3;rua;livre;0.99;51;22;0.00;2908;9000;-;ferrari
+23.02;20;126;238;387892;21;2860;0.00;1.00;1;19.5;12;0;7716;3;rua;livre;0.99;51;22;0.00;2915;9000;-;ferrari
+23.14;20;127;242;387950;21;2829;0.00;1.00;1;19.3;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2887;9000;-;ferrari
+23.25;20;107;242;387950;21;2795;0.00;1.00;1;19.0;12.3;0;7716;3;rua;livre;0.99;51;22;0.00;2860;9000;-;ferrari
+23.40;20;147;242;387950;21;2751;0.00;1.00;1;18.7;12.4;0;7716;3;rua;livre;0.99;51;22;0.00;2751;9000;-;ferrari
+23.50;20;105;242;387950;21;2742;0.00;1.00;1;18.7;12.3;0;7716;3;rua;livre;0.99;51;22;0.00;2742;9000;-;ferrari
+23.72;20;222;242;387950;21;2712;0.00;1.00;1;18.5;12.5;0;7716;3;rua;livre;0.99;51;22;0.00;2751;9000;-;ferrari
+23.88;20;152;242;387950;21;2873;0.00;1.00;1;19.6;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2705;9000;-;ferrari
+23.99;20;114;242;387950;21;2814;0.00;1.00;1;19.2;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2793;9000;-;ferrari
+24.09;20;102;243;387952;21;2771;0.00;1.00;1;18.9;12;0;7716;3;rua;livre;0.99;51;22;0.00;2771;9000;-;ferrari
+24.22;20;128;243;387952;21;2711;0.00;1.00;1;18.5;12.1;0;7716;3;rua;livre;0.99;51;22;0.00;2785;9000;-;ferrari
+24.36;20;140;243;387952;21;2687;0.00;1.00;1;18.3;12;0;7716;3;rua;livre;0.99;51;22;0.00;2687;9000;-;ferrari
+24.47;20;106;242;387950;21;2666;0.00;1.00;1;18.2;12.2;0;7716;3;rua;livre;0.99;51;22;0.00;2711;9000;-;ferrari
+24.57;20;107;242;387950;21;2638;0.00;1.00;1;18.0;12.5;0;7716;3;rua;livre;0.99;51;22;0.00;2638;9000;-;ferrari
+24.70;20;132;242;387950;21;2590;0.00;1.00;1;17.6;12.7;0;7716;3;rua;livre;0.99;51;22;0.00;2590;9000;-;ferrari
+24.92;22;219;243;387952;21;2119;0.00;0.00;1;17.4;12.7;0;7716;3;rua;livre;0.85;51;22;1.00;2617;9000;ShiftLeft;ferrari
+25.07;22;142;243;387952;21;1230;0.00;0.09;1;17.1;12.3;0;7716;3;rua;livre;0.85;51;22;0.91;1230;9000;-;ferrari
+25.18;22;115;243;387952;21;1004;0.00;0.16;1;14.2;12.1;0;7716;3;rua;livre;0.85;51;22;0.84;1230;9000;-;ferrari
+25.29;22;105;243;387952;21;903;0.00;0.23;1;12.0;12.5;0;7716;3;rua;livre;0.85;51;22;0.77;1058;9000;-;ferrari
+25.39;22;104;243;387952;21;875;0.00;0.30;1;9.4;12.5;0;7716;3;rua;livre;0.85;51;22;0.70;934;9000;-;ferrari
+25.52;22;132;244;387954;21;860;0.00;0.38;1;8.4;12.3;0;7716;3;rua;livre;0.85;51;22;0.62;860;9000;-;ferrari
+25.64;22;115;244;387954;21;856;0.00;0.46;1;6.5;12.2;0;7716;3;rua;livre;0.85;51;22;0.54;856;9000;-;ferrari
+25.78;21;146;244;387954;21;851;0.00;0.48;1;5.8;12.4;0;7716;3;rua;livre;0.85;51;22;0.52;856;9000;-;ferrari
+25.92;21;135;249;388014;21;851;0.00;0.50;1;6.3;12.3;0;7716;3;rua;livre;0.85;51;22;0.50;851;9000;-;ferrari
+26.10;21;180;249;388014;21;850;0.00;0.38;1;5.9;12.2;0;7716;3;rua;livre;0.70;51;22;0.62;851;9000;ShiftLeft;ferrari
+26.25;21;149;249;388014;21;850;0.00;0.46;1;6.2;12.2;0;7716;3;rua;livre;0.66;51;22;0.54;850;9000;-;ferrari
+26.38;21;134;249;388014;21;850;0.00;0.48;1;5.9;12.5;0;7716;3;rua;livre;0.66;51;22;0.52;850;9000;-;ferrari
+26.50;21;119;249;388014;21;850;0.00;0.50;1;6.7;12.7;0;7716;3;rua;livre;0.66;51;22;0.50;850;9000;-;ferrari
+26.62;21;116;249;388014;21;850;0.00;0.52;1;6.0;12.8;0;7716;3;rua;livre;0.66;51;22;0.48;850;9000;-;ferrari
+26.73;21;117;249;388014;21;850;0.00;0.54;1;5.8;12.7;0;7716;3;rua;livre;0.66;51;22;0.46;850;9000;-;ferrari
+26.85;18;117;249;388014;21;850;0.00;0.56;1;5.7;12.6;0;7716;3;rua;livre;0.66;51;22;0.44;850;9000;-;ferrari
+26.95;18;102;249;388014;21;850;0.00;0.58;1;5.5;12.7;0;7716;3;rua;livre;0.66;51;22;0.42;850;9000;-;ferrari
+27.05;18;103;249;388014;21;850;0.00;0.59;1;5.8;12.8;0;7716;3;rua;livre;0.66;51;22;0.41;850;9000;-;ferrari
+27.28;18;224;249;388014;21;850;1.00;0.62;1;6.1;12.7;0;7716;3;rua;livre;0.86;51;22;0.38;850;9000;Space;ferrari
+27.43;18;153;249;388014;21;7088;0.72;0.65;1;11.9;13.1;0;7717;3;rua;livre;1.00;51;22;0.35;7088;9000;-;ferrari
+27.56;18;128;249;388014;21;3064;0.40;0.67;1;20.9;13.4;0;7717;3;rua;livre;1.00;51;22;0.33;2387;9000;-;ferrari
+27.68;18;124;249;388014;21;2907;0.08;0.69;1;19.8;12.9;0;7718;3;rua;livre;1.00;51;22;0.31;3184;9000;-;ferrari
+27.80;18;114;249;388014;21;2871;0.00;0.71;1;19.5;13.2;0;7718;3;rua;livre;1.00;51;22;0.29;3065;9000;-;ferrari
+27.91;20;111;249;388014;21;2838;0.00;0.73;1;19.3;13.4;0;7718;3;rua;livre;1.00;51;22;0.27;2893;9000;-;ferrari
+28.02;20;112;249;388014;21;2806;0.00;0.74;1;19.1;13.4;0;7718;3;rua;livre;1.00;51;22;0.26;2860;9000;-;ferrari
+28.13;20;112;248;388012;21;2795;0.00;0.76;1;19.0;13.7;0;7718;3;rua;livre;1.00;51;22;0.24;2827;9000;-;ferrari
+28.28;20;145;248;388012;21;2755;0.00;0.79;1;18.8;13.8;0;7718;3;rua;livre;1.00;51;22;0.21;2755;9000;-;ferrari
+28.49;20;211;248;388012;21;2733;0.00;0.81;1;18.6;13.8;0;7718;3;rua;livre;1.00;51;22;0.19;2795;9000;-;ferrari
+28.63;20;145;249;388014;21;2726;0.00;0.86;1;18.6;13.8;0;7718;3;rua;livre;1.00;51;22;0.14;2726;9000;-;ferrari
+28.77;20;136;249;388014;21;2610;0.00;0.95;1;17.8;14;0;7720;3;rua;livre;1.00;51;22;0.05;2726;9000;-;ferrari
+28.88;17;107;249;388014;21;2573;0.00;1.00;1;17.5;14.1;0;7720;3;rua;livre;1.00;51;22;0.00;2639;9000;-;ferrari
+28.99;17;110;249;388014;21;2530;0.00;1.00;1;17.2;14.1;0;7720;3;rua;livre;1.00;51;22;0.00;2596;9000;-;ferrari
+29.11;17;124;249;388014;21;2491;0.00;1.00;1;17.0;13.8;0;7720;3;rua;livre;1.00;51;22;0.00;2559;9000;-;ferrari
+29.24;17;132;249;388014;21;2449;0.00;1.00;1;16.7;14.1;0;7720;3;rua;livre;1.00;51;22;0.00;2516;9000;-;ferrari
+29.35;17;108;249;388014;21;2406;0.00;1.00;1;16.4;14.3;0;7720;3;rua;livre;1.00;51;22;0.00;2476;9000;-;ferrari
+29.48;17;132;253;388072;21;2392;0.00;1.00;1;16.3;14.4;0;7720;3;rua;livre;1.00;51;22;0.00;2392;9000;-;ferrari
+29.70;17;222;253;388072;21;2366;0.00;1.00;1;16.1;14.4;0;7720;3;rua;livre;1.00;51;22;0.00;2414;9000;-;ferrari
+29.85;17;149;253;388072;21;2331;0.00;1.00;1;15.9;14.2;0;7723;3;rua;livre;1.00;51;22;0.00;2331;9000;-;ferrari
+29.99;16;137;253;388072;21;2247;0.00;1.00;1;15.3;14.3;0;7723;3;rua;livre;1.00;51;22;0.00;2331;9000;-;ferrari
+30.11;16;121;253;388072;21;2205;0.00;1.00;1;15.0;14.3;0;7723;3;rua;livre;1.00;51;22;0.00;2205;9000;-;ferrari
+--- resumo ---
+fps_min=11 pior_quadro_ms=135520 fps_medio=19 dc_medio=232

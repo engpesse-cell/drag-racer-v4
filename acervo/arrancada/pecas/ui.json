@@ -1,0 +1,446 @@
+{
+ "html_s": 1.99,
+ "pedido_s": 2.11,
+ "jogavel_s": 8.99,
+ "etapas_carregador": [
+  [
+   2.1,
+   "[3D] 0/12 "
+  ],
+  [
+   2.28,
+   "[3D] 1/12 /three.min.js"
+  ],
+  [
+   2.31,
+   "[3D] 2/12 /models/GLTFLoader.js"
+  ],
+  [
+   2.33,
+   "[3D] 3/12 rodas.js"
+  ],
+  [
+   2.35,
+   "[3D] 4/12 pista.js"
+  ],
+  [
+   2.38,
+   "[3D] 5/12 transito.js"
+  ],
+  [
+   2.38,
+   "[3D] 6/12 fisica.js"
+  ],
+  [
+   2.4,
+   "[3D] 7/12 cameras.js"
+  ],
+  [
+   2.43,
+   "[3D] 8/12 hud.js"
+  ],
+  [
+   2.45,
+   "[3D] 9/12 sfx.js"
+  ],
+  [
+   2.47,
+   "[3D] 10/12 som.js"
+  ],
+  [
+   2.48,
+   "[3D] 11/12 exposicao.js"
+  ],
+  [
+   2.52,
+   "[3D] 12/12 jogo.js"
+  ],
+  [
+   2.52,
+   "[3D] scripts-ok"
+  ]
+ ],
+ "etapas_boot": [
+  [
+   814,
+   "imports carros/index ok"
+  ],
+  [
+   819,
+   "antes carregaSave"
+  ],
+  [
+   820,
+   "depois carregaSave"
+  ],
+  [
+   821,
+   "antes fichas"
+  ],
+  [
+   822,
+   "depois fichas"
+  ],
+  [
+   825,
+   "antes HUD.monta"
+  ],
+  [
+   828,
+   "depois HUD.monta"
+  ],
+  [
+   829,
+   "antes pintaGaragem"
+  ],
+  [
+   857,
+   "depois pintaGaragem"
+  ],
+  [
+   858,
+   "antes api()"
+  ],
+  [
+   859,
+   "depois api()"
+  ],
+  [
+   859,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   859,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   859,
+   "montaCena inicio"
+  ],
+  [
+   907,
+   "Pista.monta inicio"
+  ],
+  [
+   1141,
+   "Pista.monta fim"
+  ],
+  [
+   1142,
+   "montaCena fim"
+  ],
+  [
+   1148,
+   "particulas inicio"
+  ],
+  [
+   1490,
+   "loop inicio"
+  ]
+ ],
+ "estado": {
+  "etapas": [
+   [
+    814,
+    "imports carros/index ok"
+   ],
+   [
+    819,
+    "antes carregaSave"
+   ],
+   [
+    820,
+    "depois carregaSave"
+   ],
+   [
+    821,
+    "antes fichas"
+   ],
+   [
+    822,
+    "depois fichas"
+   ],
+   [
+    825,
+    "antes HUD.monta"
+   ],
+   [
+    828,
+    "depois HUD.monta"
+   ],
+   [
+    829,
+    "antes pintaGaragem"
+   ],
+   [
+    857,
+    "depois pintaGaragem"
+   ],
+   [
+    858,
+    "antes api()"
+   ],
+   [
+    859,
+    "depois api()"
+   ],
+   [
+    859,
+    "cena SINCRONA (teste de causa)"
+   ],
+   [
+    859,
+    "TIMEOUT DISPAROU"
+   ],
+   [
+    859,
+    "montaCena inicio"
+   ],
+   [
+    907,
+    "Pista.monta inicio"
+   ],
+   [
+    1141,
+    "Pista.monta fim"
+   ],
+   [
+    1142,
+    "montaCena fim"
+   ],
+   [
+    1148,
+    "particulas inicio"
+   ],
+   [
+    1490,
+    "loop inicio"
+   ]
+  ],
+  "estado": "corrida",
+  "fps": 4.9,
+  "x": 62.4,
+  "vel": 85,
+  "cam": [
+   79.4,
+   0.9,
+   4
+  ]
+ },
+ "ui": {
+  "canvas": {
+   "w": 720,
+   "h": 405,
+   "css": [
+    720,
+    405
+   ]
+  },
+  "pixels": [
+   {
+    "xy": [
+     660,
+     140
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   },
+   {
+    "xy": [
+     700,
+     120
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   },
+   {
+    "xy": [
+     640,
+     180
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   },
+   {
+    "xy": [
+     300,
+     120
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   },
+   {
+    "xy": [
+     60,
+     120
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   },
+   {
+    "xy": [
+     360,
+     40
+    ],
+    "el": {
+     "tag": "CANVAS",
+     "id": "pista3d",
+     "cls": "",
+     "bg": "rgba(0, 0, 0, 0)",
+     "op": "1",
+     "z": "auto",
+     "w": 720,
+     "h": 405
+    }
+   }
+  ],
+  "overlays": [
+   {
+    "id": "pista3d",
+    "cls": "",
+    "vis": "block",
+    "z": "auto",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   },
+   {
+    "id": "hud",
+    "cls": "on",
+    "vis": "block",
+    "z": "auto",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   },
+   {
+    "id": "garagem",
+    "cls": "",
+    "vis": "none",
+    "z": "20",
+    "bg": "rgba(9, 11, 15, 0.92)",
+    "op": "1"
+   },
+   {
+    "id": "log-flutuante",
+    "cls": "",
+    "vis": "block",
+    "z": "2147483647",
+    "bg": "rgba(8, 10, 13, 0.72)",
+    "op": "1"
+   },
+   {
+    "id": "hub",
+    "cls": "on",
+    "vis": "none",
+    "z": "46",
+    "bg": "rgb(9, 11, 15)",
+    "op": "1"
+   },
+   {
+    "id": "motoBtn",
+    "cls": "",
+    "vis": "block",
+    "z": "130",
+    "bg": "rgba(16, 18, 23, 0.92)",
+    "op": "1"
+   },
+   {
+    "id": "motoOnline",
+    "cls": "",
+    "vis": "none",
+    "z": "127",
+    "bg": "rgba(14, 16, 21, 0.94)",
+    "op": "1"
+   },
+   {
+    "id": "motoOnlineTopo",
+    "cls": "",
+    "vis": "none",
+    "z": "127",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   },
+   {
+    "id": "arrancada-status",
+    "cls": "",
+    "vis": "none",
+    "z": "36",
+    "bg": "rgba(8, 10, 13, 0.82)",
+    "op": "1"
+   },
+   {
+    "id": "menu",
+    "cls": "tela",
+    "vis": "none",
+    "z": "34",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   },
+   {
+    "id": "bt-menu",
+    "cls": "",
+    "vis": "none",
+    "z": "21",
+    "bg": "rgba(8, 10, 13, 0.82)",
+    "op": "1"
+   },
+   {
+    "id": "res",
+    "cls": "tela",
+    "vis": "none",
+    "z": "31",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   },
+   {
+    "id": "pausa",
+    "cls": "tela",
+    "vis": "none",
+    "z": "45",
+    "bg": "rgba(0, 0, 0, 0)",
+    "op": "1"
+   }
+  ]
+ },
+ "erros": [],
+ "png": "/root/arrancada/pecas/mancha_ui.png"
+}

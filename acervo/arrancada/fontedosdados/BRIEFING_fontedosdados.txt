@@ -1,0 +1,19 @@
+BRIEFING — FONTE DOS DADOS (fontedosdados.com.br). Você é o diretor de criação: crie 100% da identidade e do material visual.
+
+O QUE É: revende consultas de dados cadastrais — CPF, telefone, nome, vínculo, placa — de base licenciada de provedor homologado. Serviço legal: finalidade declarada em cada consulta, registro de auditoria, termos de uso. R$ 1 a consulta, sem cadastro, Pix. A mesma consulta sai por API e por servidor MCP.
+
+PARA QUEM: quem vai transferir dinheiro e quer saber com quem negocia; e o desenvolvedor cujo produto precisa dessa resposta dentro dele.
+
+CONCEITO: FONTE é origem. Todo dado tem uma fonte, e a nossa é declarada. Imagem mental: a fonte monumental clássica — pedra, água correndo, inscrição gravada na pedra. Monumento público, não escritório de investigação.
+
+TOM: sóbrio, direto, juramentado. Nada de detetive, capuz, lupa, digital, cadeado, radar, "quem está por trás".
+
+ENTREGUE (você decide tudo, sem paleta nem fonte pré-definida): símbolo e logotipo (horizontal, vertical, ícone, fundo escuro, favicon); paleta, 2 famílias Google Fonts (display e interface), ícones, cartão de visita; telas do site — home, resultado, preços, API/MCP, procedência e LGPD — desktop e mobile; social — avatar, capa, 3 posts 1080x1350, 1 story; tudo em .zip com SVG vetorial e PNG.
+
+ESTILO: tem de parecer instituição — cartório, arquivo público. Não startup: sem roxo, neon, gradiente, vidro, glow, mascote, foto de banco de imagens, terno sorrindo, 3D. Pouco texto na tela, tipografia comandando.
+
+TEXTOS: "Todo dado tem uma fonte. Esta é a nossa." / "Consulte CPF, telefone, nome, vínculo ou placa em base licenciada. R$ 1 a consulta."
+
+MOCKUPS: dados fictícios rotulados; CPF e telefone inválidos, nome inventado, sem foto de pessoa.
+
+ENTREGA: uma imagem por vez, com nome de arquivo; ao fim zipe os SVG e PNG e devolva o link. Se a cota acabar, entregue o que existe e liste o que faltou.

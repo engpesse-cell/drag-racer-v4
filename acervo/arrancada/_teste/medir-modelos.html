@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>medir caixas dos carros</title>
+<body style="margin:0;background:#111"><pre id="out" style="color:#0f0;font:12px monospace"></pre>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script>
+var MODELOS = ['hatchback-sports','sedan-sports','suv-luxury','race','race-future','ferrari','drag-racer'];
+var out = document.getElementById('out');
+var res = {};
+var L = new THREE.GLTFLoader();
+var i = 0;
+function proximo() {
+  if (i >= MODELOS.length) { window.__caixas = res; out.textContent = JSON.stringify(res, null, 1); return; }
+  var nome = MODELOS[i++];
+  L.load('/models/' + nome + '.glb', function (gl) {
+    var m = gl.scene;
+    var bb = new THREE.Box3().setFromObject(m);
+    var sz = bb.getSize(new THREE.Vector3());
+    // mesma normalizacao do jogo: comprimento 4.5 no maior eixo horizontal
+    var escala = 4.5 / Math.max(sz.x, sz.z);
+    // depois do giro -90 em Y (comprimento Z -> X), largura vem do X original
+    res[nome] = {
+      bruto: [+sz.x.toFixed(3), +sz.y.toFixed(3), +sz.z.toFixed(3)],
+      escala: +escala.toFixed(4),
+      // mundo: comprimento (X) = max*escala, altura = y*escala, largura (Z) = min(x,z)*escala
+      mundo: [+(Math.max(sz.x, sz.z) * escala).toFixed(3),
+              +(sz.y * escala).toFixed(3),
+              +(Math.min(sz.x, sz.z) * escala).toFixed(3)]
+    };
+    proximo();
+  }, undefined, function (e) { res[nome] = 'erro'; proximo(); });
+}
+proximo();
+</script>

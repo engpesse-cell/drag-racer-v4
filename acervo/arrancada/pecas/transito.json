@@ -1,0 +1,335 @@
+{
+ "estado": "corrida",
+ "cam": [
+  -8.49,
+  2.54,
+  0.55
+ ],
+ "filhos": [
+  {
+   "k": 0,
+   "tipo": "Mesh",
+   "count": 12,
+   "visivel": true,
+   "temGetMatrixAt": true,
+   "mat": {
+    "tipo": "MeshStandardMaterial",
+    "cor": "#ffffff",
+    "temMapa": false,
+    "vertex": false
+   },
+   "temInstanceColor": true
+  },
+  {
+   "k": 1,
+   "tipo": "Mesh",
+   "count": 12,
+   "visivel": true,
+   "temGetMatrixAt": true,
+   "mat": {
+    "tipo": "MeshStandardMaterial",
+    "cor": "#101820",
+    "temMapa": false,
+    "vertex": false
+   },
+   "temInstanceColor": false
+  },
+  {
+   "k": 2,
+   "tipo": "Mesh",
+   "count": 48,
+   "visivel": true,
+   "temGetMatrixAt": true,
+   "mat": {
+    "tipo": "MeshStandardMaterial",
+    "cor": "#0b0d10",
+    "temMapa": false,
+    "vertex": false
+   },
+   "temInstanceColor": false
+  },
+  {
+   "k": 3,
+   "tipo": "Points",
+   "count": 0,
+   "visivel": true,
+   "temGetMatrixAt": false,
+   "mat": {
+    "tipo": "PointsMaterial",
+    "cor": "#ffb340",
+    "temMapa": false,
+    "vertex": false
+   },
+   "temInstanceColor": false
+  }
+ ],
+ "inst": [
+  {
+   "i": 0,
+   "pos": [
+    123.17,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 132.02,
+   "cor": "#22324a"
+  },
+  {
+   "i": 1,
+   "pos": [
+    191,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 199.72,
+   "cor": "#22324a"
+  },
+  {
+   "i": 2,
+   "pos": [
+    210.1,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 218.8,
+   "cor": "#3c4a5a"
+  },
+  {
+   "i": 3,
+   "pos": [
+    251.82,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 260.49,
+   "cor": "#b8bcc2"
+  },
+  {
+   "i": 4,
+   "pos": [
+    276,
+    0.72,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 284.49,
+   "cor": "#1d3b2a"
+  },
+  {
+   "i": 5,
+   "pos": [
+    293.51,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 302.16,
+   "cor": "#2b3036"
+  },
+  {
+   "i": 6,
+   "pos": [
+    332.26,
+    0.72,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 340.75,
+   "cor": "#6b2a22"
+  },
+  {
+   "i": 7,
+   "pos": [
+    341.05,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 349.68,
+   "cor": "#22324a"
+  },
+  {
+   "i": 8,
+   "pos": [
+    382.98,
+    0.72,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 391.47,
+   "cor": "#3c4a5a"
+  },
+  {
+   "i": 9,
+   "pos": [
+    396.12,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 404.73,
+   "cor": "#22324a"
+  },
+  {
+   "i": 10,
+   "pos": [
+    415.89,
+    0.72,
+    0
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 424.39,
+   "cor": "#3c4a5a"
+  },
+  {
+   "i": 11,
+   "pos": [
+    442.94,
+    0.72,
+    -9
+   ],
+   "esc": [
+    1,
+    1,
+    1
+   ],
+   "dist": 451.53,
+   "cor": "#b8bcc2"
+  }
+ ],
+ "medir": {
+  "ligado": true,
+  "lat": 0,
+  "vlat": 0,
+  "queda": 0,
+  "batidas": 0,
+  "ultima": null,
+  "carros": 12,
+  "faixas": [
+   123.2,
+   191,
+   210.1,
+   251.8,
+   276,
+   293.5,
+   332.3,
+   341.1,
+   383,
+   396.1,
+   415.9,
+   442.9
+  ],
+  "pos": [
+   {
+    "x": 123.17,
+    "z": -9,
+    "v": 20.95
+   },
+   {
+    "x": 191,
+    "z": -9,
+    "v": 29.45
+   },
+   {
+    "x": 210.1,
+    "z": -9,
+    "v": 27
+   },
+   {
+    "x": 251.82,
+    "z": -9,
+    "v": 29.64
+   },
+   {
+    "x": 276,
+    "z": 0,
+    "v": 28.33
+   },
+   {
+    "x": 293.51,
+    "z": -9,
+    "v": 25.52
+   },
+   {
+    "x": 332.26,
+    "z": 0,
+    "v": 27.49
+   },
+   {
+    "x": 341.05,
+    "z": -9,
+    "v": 22.72
+   },
+   {
+    "x": 382.98,
+    "z": 0,
+    "v": 25.4
+   },
+   {
+    "x": 396.12,
+    "z": -9,
+    "v": 21.61
+   },
+   {
+    "x": 415.89,
+    "z": 0,
+    "v": 19.31
+   },
+   {
+    "x": 442.94,
+    "z": -9,
+    "v": 18.65
+   }
+  ]
+ },
+ "grupoVisivel": true,
+ "qtdFilhos": 4
+}

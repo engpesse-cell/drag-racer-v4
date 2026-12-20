@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosie — voz em tempo real</title>
+<style>
+  :root { --tinta:#111827; --papel:#F8F7F4; --vermelho:#B91C1C; --cinza:#6B7280; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--papel); color:var(--tinta);
+         font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         display:flex; flex-direction:column; min-height:100vh; }
+  header { padding:18px 18px 8px; }
+  h1 { font-size:19px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--cinza); font-size:13px; }
+  main { flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;
+         gap:18px; padding:8px 18px 18px; text-align:center; }
+  .anel { width:190px; height:190px; border-radius:50%; border:2px solid #DAD5CB;
+          display:grid; place-items:center; transition:border-color .2s, box-shadow .2s; }
+  .anel.on { border-color:var(--vermelho); box-shadow:0 0 0 12px rgba(185,28,28,.08); }
+  button { font:600 17px/1 inherit; padding:18px 26px; border-radius:14px; border:0;
+           background:var(--tinta); color:#fff; min-width:220px; }
+  button.danger { background:var(--vermelho); }
+  button:disabled { opacity:.45; }
+  .estado { font-size:14px; color:var(--cinza); min-height:20px; }
+  .num { font-variant-numeric:tabular-nums; font-size:15px; }
+  .caixa { width:100%; max-width:420px; border:1px solid #E4DFD5; border-radius:12px;
+           background:#fff; padding:12px 14px; text-align:left; font-size:13px; color:var(--cinza); }
+  .caixa b { color:var(--tinta); }
+  .linha { display:flex; justify-content:space-between; gap:10px; padding:3px 0; }
+  .log { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; color:#8A8578;
+         max-height:96px; overflow:auto; width:100%; max-width:420px; text-align:left; }
+  a { color:var(--tinta); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rosie — voz em tempo real</h1>
+  <div class="sub">OpenAI Realtime API. Fala e ela responde no meio segundo. Teto de minutos por dia.</div>
+</header>
+
+<main>
+  <div class="anel" id="anel"><div class="num" id="relogio">00:00</div></div>
+  <div class="estado" id="estado">parada</div>
+  <button id="btn">Falar com a Rosie</button>
+
+  <div class="caixa">
+    <div class="linha"><span>latencia (fim da fala → 1º som)</span><b id="lat">—</b></div>
+    <div class="linha"><span>minutos livres hoje</span><b id="livres">—</b></div>
+    <div class="linha"><span>custo desta sessao</span><b id="custo">R$ 0,00</b></div>
+    <div class="linha"><span>custo por minuto</span><b id="por-min">—</b></div>
+    <div class="linha"><span>voz</span><b id="voz">—</b></div>
+  </div>
+  <div class="log" id="log"></div>
+  <audio id="saida" autoplay playsinline></audio>
+</main>
+
+<script>
+const API = '/_voz/api';
+const $ = (id) => document.getElementById(id);
+const log = (t) => { const l = $('log'); l.textContent = (new Date().toLocaleTimeString('pt-BR') + ' · ' + t + '\n' + l.textContent).slice(0, 2000); };
+
+let pc = null, dc = null, mic = null, inicio = 0, t0 = null, cronometro = null;
+let info = null;
+
+async function carregaInfo() {
+  try {
+    const r = await fetch(API + '/realtime/info', { cache: 'no-store' });
+    info = await r.json();
+    $('livres').textContent = info.minutos_livres_hoje + ' min';
+    const m = info.modelos[info.modelo_padrao];
+    $('por-min').textContent = 'R$ ' + m.brl_por_minuto.toFixed(2).replace('.', ',') + ' (' + info.modelo_padrao + ')';
+    $('voz').textContent = info.voz_padrao;
+    if (info.chave !== 'presente') {
+      $('estado').textContent = 'sem chave da OpenAI no servidor';
+      $('btn').disabled = true;
+      log('servidor respondeu: chave ' + info.chave);
+    }
+  } catch (e) { log('info falhou: ' + e.message); }
+}
+
+function relogio() {
+  const s = Math.floor((Date.now() - inicio) / 1000);
+  $('relogio').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+async function abre() {
+  const r = await fetch(API + '/realtime/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({})
+  });
+  if (!r.ok) {
+    const erro = await r.json().catch(() => ({}));
+    throw new Error((erro.detail && (erro.detail.explicacao || erro.detail.erro)) || ('HTTP ' + r.status));
+  }
+  return r.json();
+}
+
+async function comeca() {
+  const btn = $('btn');
+  btn.disabled = true;
+  try {
+    // 1. destrava o audio dentro do gesto (iOS)
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') await ctx.resume();
+    log('audio destravado');
+
+    // 2. credencial efemera do nosso servidor
+    const sess = await abre();
+    log('credencial ok · modelo ' + sess.modelo + ' · R$ ' + sess.brl_por_minuto.toFixed(2) + '/min');
+    $('por-min').textContent = 'R$ ' + sess.brl_por_minuto.toFixed(2).replace('.', ',') + ' (' + sess.modelo + ')';
+    $('voz').textContent = sess.voz;
+
+    // 3. WebRTC
+    pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    const saida = $('saida');
+    pc.ontrack = (ev) => { saida.srcObject = ev.streams[0]; saida.play().catch(e => log('play: ' + e.message)); };
+    pc.onconnectionstatechange = () => log('conexao: ' + pc.connectionState);
+
+    mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    mic.getTracks().forEach(t => pc.addTrack(t, mic));
+    log('microfone aberto');
+
+    dc = pc.createDataChannel('oai-events');
+    dc.onmessage = (ev) => {
+      let e; try { e = JSON.parse(ev.data); } catch { return; }
+      if (e.type === 'input_audio_buffer.speech_stopped') { t0 = performance.now(); log('falou'); }
+      if (e.type === 'response.audio.delta' && t0) {
+        const ms = Math.round(performance.now() - t0);
+        $('lat').textContent = ms + ' ms';
+        log('primeiro som em ' + ms + ' ms');
+        t0 = null;
+      }
+      if (e.type === 'error') log('erro do canal: ' + JSON.stringify(e.error || e).slice(0, 160));
+    };
+    dc.onopen = () => {
+      log('canal aberto');
+      dc.send(JSON.stringify({
+        type: 'session.update',
+        session: {
+          type: 'realtime',
+          audio: {
+            input: { turn_detection: { type: 'server_vad', silence_duration_ms: 600 } },
+            output: { voice: sess.voz }
+          }
+        }
+      }));
+    };
+
+    const oferta = await pc.createOffer();
+    await pc.setLocalDescription(oferta);
+    log('oferta criada, esperando resposta');
+
+    const sdp = await fetch('https://api.openai.com/v1/realtime?model=' + encodeURIComponent(sess.modelo), {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + sess.valor, 'Content-Type': 'application/sdp' },
+      body: oferta.sdp
+    });
+    if (!sdp.ok) throw new Error('SDP recusado: HTTP ' + sdp.status + ' ' + (await sdp.text()).slice(0, 140));
+    await pc.setRemoteDescription({ type: 'answer', sdp: await sdp.text() });
+    log('conectado ao Realtime');
+
+    inicio = Date.now();
+    cronometro = setInterval(() => { relogio(); }, 500);
+    $('anel').classList.add('on');
+    $('estado').textContent = 'ouvindo — fale normal';
+    btn.textContent = 'Encerrar';
+    btn.classList.add('danger');
+    btn.disabled = false;
+  } catch (e) {
+    log('falhou: ' + e.message);
+    $('estado').textContent = 'nao abriu: ' + e.message.slice(0, 90);
+    btn.textContent = 'Tentar de novo';
+    btn.disabled = false;
+    desmonta();
+  }
+}
+
+function desmonta() {
+  clearInterval(cronometro);
+  if (mic) mic.getTracks().forEach(t => t.stop());
+  if (pc) try { pc.close(); } catch {}
+  pc = dc = mic = null;
+  $('anel').classList.remove('on');
+}
+
+async function termina() {
+  const segundos = (Date.now() - inicio) / 1000;
+  desmonta();
+  $('estado').textContent = 'encerrada';
+  $('btn').textContent = 'Falar com a Rosie';
+  $('btn').classList.remove('danger');
+  if (segundos > 1) {
+    try {
+      const r = await fetch(API + '/realtime/fim', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ segundos })
+      });
+      const d = await r.json();
+      $('custo').textContent = 'R$ ' + d.sessao_brl.toFixed(2).replace('.', ',');
+      $('livres').textContent = d.minutos_livres_hoje + ' min';
+      log('sessao: ' + Math.round(segundos) + ' s · R$ ' + d.sessao_brl.toFixed(2) + ' · hoje R$ ' + d.reais_hoje.toFixed(2));
+    } catch (e) { log('registro do gasto falhou: ' + e.message); }
+  }
+}
+
+$('btn').onclick = () => { (pc ? termina() : comeca()); };
+carregaInfo();
+</script>
+</body>
+</html>

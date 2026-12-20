@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe2</title>
+<style>body{background:#0b0e12;color:#c9d6e2;font:12px monospace;padding:10px;white-space:pre-wrap}</style></head><body>
+<div id="log">…</div>
+<script src="/engine_sim.js"></script>
+<script>
+var LOG=document.getElementById('log');function log(s){LOG.textContent+='\n'+s;}
+var mod=null,PTR=0,BLOCK=1024;
+function g0(fn){try{return mod.ccall(fn,'number',[],[]);}catch(e){return 0;}}
+function v(fn,a){try{mod.ccall(fn,null,(a||[]).map(function(){return 'number';}),a||[]);}catch(e){}}
+function r1(){try{mod.ccall('es_render','number',['number','number'],[PTR,BLOCK]);}catch(e){}}
+function amostra(n, cadaRenderThrottle){
+  var st=0,c=0;
+  for(var i=0;i<n;i++){ if(cadaRenderThrottle) v('es_set_throttle',[1]); r1(); st+=g0('es_torque_nm'); c++; }
+  return st/c;
+}
+(async function(){
+ try{
+  mod=await createEngineSim({locateFile:function(f){return '/'+f;},print:function(){},printErr:function(){}});
+  if(mod&&mod.then) mod=await mod;
+  mod.FS.chdir('/');
+  var mr='engines/atg-video-1/05_honda_vtec.mr';
+  var txt=await (await fetch('/'+mr)).text();
+  try{mod.FS.mkdirTree('/assets/engines/atg-video-1');}catch(e){}
+  mod.FS.writeFile('/assets/'+mr,txt);
+  mod.FS.writeFile('/assets/web_main.mr','import "engine_sim.mr"\nimport "themes/default.mr"\nimport "'+mr+'"\nuse_default_theme()\nset_engine(honda_vtec_i4())\n');
+  log('load '+mod.ccall('es_load','number',['string','string'],['/assets/'+mr,'/assets/web_main.mr']));
+  mod.ccall('es_set_sim_freq','number',['number'],[4500]);
+  v('es_ignition',[1]); v('es_set_soft_cut',[1]); v('es_set_misfire',[0]); v('es_set_rev_limit',[8310]);
+  PTR=mod._malloc(BLOCK*4);
+  var pontos=[1000,1700,2400,3900,5500,7450];
+  for(var k=0;k<pontos.length;k++){
+    v('es_set_dyno',[1,pontos[k]]);
+    v('es_set_throttle',[1]);
+    for(var w=0;w<260;w++) r1();
+    var a=amostra(150,false);           // throttle so no inicio
+    var b=amostra(150,true);            // throttle a cada bloco
+    var thr=g0('es_throttle'), map=g0('es_map_pa');
+    log('alvo '+pontos[k]+'  rpm '+Math.round(g0('es_rpm'))+'  TQ(throttle 1x) '+a.toFixed(1)+
+        '  TQ(throttle/sempre) '+b.toFixed(1)+'  thr '+thr.toFixed(2)+'  MAP '+map.toFixed(0)+' kPa');
+  }
+  document.title='PRONTO';
+ }catch(e){log('ERRO '+e);}
+})();
+</script></body></html>

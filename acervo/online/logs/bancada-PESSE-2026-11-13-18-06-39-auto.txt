@@ -1,0 +1,478 @@
+ON-LOG v1 build=202611140445 amostras=215 eventos=5
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=dyno carro=Chevrolet Opala 3.8 dpr=2.00 nivel=LEVE cap=30 tela=1440x848 gpu=Apple GPU
+1.32 camera | livre
+1.32 ambiente | rua
+2.54 carro | Ferrari 458 Italia | cam=frente env=rua marcha=0 rpm=0
+17.81 partida | rpm=760
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+16.80 | modelo | impreza/scene OK tri=80038 nos=282
+17.61 | loading | fechou em 17612 ms
+20.43 | tecla | KeyP DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+20.52 | tecla | KeyP UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+20.66 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+20.70 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+20.85 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+20.91 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+20.98 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+21.06 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+21.13 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+21.20 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+21.25 | tecla | Enter DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+21.40 | tecla | Enter UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+22.15 | loading | abriu: Golf VR6 2.8
+22.15 | modelo | pedindo audi/scene.gltf
+22.46 | net | ABRIU wss://bancada.listerfy.com.br/rt
+22.46 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+32.46 | loading | piloto pulou o carregamento
+32.46 | loading | fechou em 10310 ms
+32.86 | loading | abriu: Golf VR6 2.8
+32.86 | modelo | pedindo audi/scene.gltf
+35.26 | loading | piloto pulou o carregamento
+35.26 | loading | fechou em 2399 ms
+35.94 | loading | abriu: Golf VR6 2.8
+35.94 | modelo | pedindo audi/scene.gltf
+41.70 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+41.78 | tecla | ShiftLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+42.06 | tecla | MetaLeft UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+42.11 | tecla | ShiftLeft UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+42.46 | net_envia | ping {"type":"ping","t":1794593071005}
+48.74 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+50.36 | foco | PERDEU FOCO
+50.36 | visibilidade | aba escondida
+50.72 | modelo | audi/scene OK tri=48787 nos=116
+50.73 | modelo | audi/scene OK tri=48787 nos=116
+50.85 | loading | fechou em 14903 ms
+50.85 | loading | fechou em 14906 ms
+51.04 | modelo | audi/scene OK tri=48787 nos=116
+51.16 | loading | fechou em 15217 ms
+65.66 | net_envia | ping {"type":"ping","t":1794593094205}
+80.16 | foco | RECUPEROU FOCO
+80.41 | visibilidade | aba visivel
+81.84 | loading | abriu: Chevrolet Opala 3.8
+81.84 | modelo | pedindo sketchfab/opala_ss.glb
+85.66 | net_envia | ping {"type":"ping","t":1794593114203}
+91.86 | modelo | sketchfab/opala_ss OK tri=20418 nos=6
+92.00 | loading | fechou em 10165 ms
+99.13 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+99.22 | tecla | ShiftLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+103.10 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=1.00 pedal=0.00 ign=0
+103.25 | tecla | MetaLeft UP   rpm=0 marcha=0 clt=1.00 pedal=0.00
+103.75 | foco | PERDEU FOCO
+103.78 | visibilidade | aba escondida
+105.66 | net_envia | ping {"type":"ping","t":1794593134204}
+111.00 | foco | RECUPEROU FOCO
+111.01 | visibilidade | aba visivel
+112.55 | tecla | Space DOWN rpm=0 marcha=0 clt=0.50 pedal=0.00 ign=0
+112.65 | tecla | Space UP   rpm=0 marcha=0 clt=0.49 pedal=1.00
+112.81 | tecla | Space DOWN rpm=0 marcha=0 clt=0.46 pedal=0.42 ign=0
+112.85 | tecla | Space UP   rpm=0 marcha=0 clt=0.46 pedal=1.00
+112.96 | tecla | Space DOWN rpm=0 marcha=0 clt=0.44 pedal=0.57 ign=0
+113.03 | tecla | Space UP   rpm=0 marcha=0 clt=0.43 pedal=1.00
+113.10 | tecla | Space DOWN rpm=0 marcha=0 clt=0.42 pedal=0.79 ign=0
+113.21 | tecla | Space UP   rpm=0 marcha=0 clt=0.41 pedal=1.00
+115.17 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+115.27 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+115.37 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.63 ign=0
+115.49 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+115.60 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.63 ign=0
+116.10 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=1.00 ign=0
+116.12 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.28 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.47 ign=0
+116.30 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.40 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+116.45 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.53 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+116.60 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.67 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+116.73 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.82 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.63 ign=0
+116.87 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+116.94 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+117.00 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+117.07 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.78 ign=0
+117.15 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+120.51 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+120.56 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+120.68 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+120.71 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+120.81 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+120.89 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+121.36 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+121.39 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+121.49 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+121.54 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+121.64 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+121.71 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+121.79 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+121.86 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.11 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.15 ign=0
+122.14 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.24 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+122.31 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.41 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+122.46 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.57 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+122.62 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.74 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+122.79 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+122.94 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.47 ign=0
+123.01 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+123.36 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+123.37 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+123.51 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.52 ign=0
+123.57 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+123.66 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+123.72 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+123.83 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+123.89 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+124.17 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.04 ign=0
+124.19 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+124.29 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.74 ign=0
+124.35 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+124.45 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.73 ign=0
+124.50 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+124.61 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+124.65 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+124.75 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+124.80 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+125.04 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.25 ign=0
+125.09 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+125.19 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+125.24 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+125.32 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+125.40 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+125.66 | net_envia | ping {"type":"ping","t":1794593154205}
+125.72 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+125.77 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+125.87 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+125.94 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.04 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+126.10 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.40 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.04 ign=0
+126.42 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.54 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+126.59 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.69 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+126.74 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.84 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+126.90 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+126.99 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.63 ign=0
+127.07 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+127.17 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+127.27 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+133.60 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=0.00 ign=0
+133.68 | tecla | Space UP   rpm=760 marcha=0 clt=0.00 pedal=1.00
+133.79 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=0.62 ign=1
+133.84 | tecla | Space UP   rpm=1037 marcha=0 clt=0.00 pedal=1.00
+133.94 | tecla | Space DOWN rpm=2502 marcha=0 clt=0.00 pedal=0.66 ign=1
+134.00 | tecla | Space UP   rpm=3232 marcha=0 clt=0.00 pedal=1.00
+134.09 | tecla | Space DOWN rpm=3930 marcha=0 clt=0.00 pedal=0.65 ign=1
+134.15 | tecla | Space UP   rpm=4172 marcha=0 clt=0.00 pedal=1.00
+134.26 | tecla | Space DOWN rpm=4151 marcha=0 clt=0.00 pedal=0.58 ign=1
+134.31 | tecla | Space UP   rpm=4075 marcha=0 clt=0.00 pedal=1.00
+134.39 | tecla | Space DOWN rpm=4190 marcha=0 clt=0.00 pedal=0.75 ign=1
+134.45 | tecla | Space UP   rpm=4443 marcha=0 clt=0.00 pedal=1.00
+134.54 | tecla | Space DOWN rpm=4951 marcha=0 clt=0.00 pedal=0.78 ign=1
+134.59 | tecla | Space UP   rpm=5339 marcha=0 clt=0.00 pedal=1.00
+134.69 | tecla | Space DOWN rpm=5358 marcha=0 clt=0.00 pedal=0.66 ign=1
+134.75 | tecla | Space UP   rpm=5320 marcha=0 clt=0.00 pedal=1.00
+134.82 | tecla | Space DOWN rpm=5353 marcha=0 clt=0.00 pedal=0.79 ign=1
+134.89 | tecla | Space UP   rpm=5463 marcha=0 clt=0.00 pedal=1.00
+134.96 | tecla | Space DOWN rpm=5433 marcha=0 clt=0.00 pedal=0.69 ign=1
+135.02 | tecla | Space UP   rpm=5364 marcha=0 clt=0.00 pedal=1.00
+135.10 | tecla | Space DOWN rpm=5290 marcha=0 clt=0.00 pedal=0.75 ign=1
+135.18 | tecla | Space UP   rpm=5480 marcha=0 clt=0.00 pedal=1.00
+135.27 | tecla | Space DOWN rpm=5413 marcha=0 clt=0.00 pedal=0.63 ign=1
+135.32 | tecla | Space UP   rpm=5391 marcha=0 clt=0.00 pedal=1.00
+135.40 | tecla | Space DOWN rpm=5339 marcha=0 clt=0.00 pedal=0.72 ign=1
+135.49 | tecla | Space UP   rpm=5278 marcha=0 clt=0.00 pedal=1.00
+135.57 | tecla | Space DOWN rpm=5418 marcha=0 clt=0.00 pedal=0.70 ign=1
+135.65 | tecla | Space UP   rpm=5348 marcha=0 clt=0.00 pedal=1.00
+135.72 | tecla | Space DOWN rpm=5320 marcha=0 clt=0.00 pedal=0.79 ign=1
+135.81 | tecla | Space UP   rpm=5295 marcha=0 clt=0.00 pedal=1.00
+135.90 | tecla | Space DOWN rpm=5471 marcha=0 clt=0.00 pedal=0.84 ign=1
+135.94 | tecla | Space UP   rpm=5447 marcha=0 clt=0.00 pedal=1.00
+136.02 | tecla | Space DOWN rpm=5364 marcha=0 clt=0.00 pedal=0.86 ign=1
+136.10 | tecla | Space UP   rpm=5296 marcha=0 clt=0.00 pedal=1.00
+139.45 | loading | abriu: Ferrari 458 Italia
+139.45 | modelo | pedindo ferrari.glb
+145.66 | net_envia | ping {"type":"ping","t":1794593174206}
+150.89 | modelo | ferrari OK tri=358788 nos=59
+151.03 | loading | fechou em 11582 ms
+153.22 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+153.32 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+153.40 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.72 ign=0
+153.48 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+153.58 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.74 ign=0
+153.69 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+153.76 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+153.88 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+156.34 | tecla | Space DOWN rpm=209 marcha=0 clt=0.00 pedal=0.00 ign=0
+156.35 | tecla | Space UP   rpm=439 marcha=0 clt=0.00 pedal=1.00
+156.48 | tecla | Space DOWN rpm=439 marcha=0 clt=0.00 pedal=1.00 ign=0
+156.63 | tecla | Space UP   rpm=594 marcha=0 clt=0.00 pedal=1.00
+156.76 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=0.84 ign=0
+156.79 | tecla | Space UP   rpm=760 marcha=0 clt=0.00 pedal=1.00
+157.40 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=0.36 ign=1
+157.44 | tecla | Space UP   rpm=760 marcha=0 clt=0.00 pedal=1.00
+157.56 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=1.00 ign=1
+157.58 | tecla | Space UP   rpm=760 marcha=0 clt=0.00 pedal=1.00
+157.70 | tecla | Space DOWN rpm=760 marcha=0 clt=0.00 pedal=1.00 ign=1
+157.85 | tecla | Space UP   rpm=1434 marcha=0 clt=0.00 pedal=1.00
+157.99 | tecla | Space DOWN rpm=2116 marcha=0 clt=0.00 pedal=0.84 ign=1
+158.13 | tecla | Space UP   rpm=2714 marcha=0 clt=0.00 pedal=1.00
+160.01 | tecla | Space DOWN rpm=1054 marcha=0 clt=0.00 pedal=0.00 ign=1
+160.02 | tecla | Space UP   rpm=950 marcha=0 clt=0.00 pedal=1.00
+160.21 | tecla | Space DOWN rpm=908 marcha=0 clt=0.00 pedal=0.73 ign=1
+160.33 | tecla | Space UP   rpm=905 marcha=0 clt=0.00 pedal=1.00
+160.46 | tecla | Space DOWN rpm=1196 marcha=0 clt=0.00 pedal=0.84 ign=1
+160.48 | tecla | Space UP   rpm=1789 marcha=0 clt=0.00 pedal=1.00
+160.59 | tecla | Space DOWN rpm=1789 marcha=0 clt=0.00 pedal=1.00 ign=1
+160.72 | tecla | Space UP   rpm=2796 marcha=0 clt=0.00 pedal=1.00
+160.84 | tecla | Space DOWN rpm=3093 marcha=0 clt=0.00 pedal=0.84 ign=1
+160.95 | tecla | Space UP   rpm=3093 marcha=0 clt=0.00 pedal=1.00
+160.97 | tecla | Space DOWN rpm=3093 marcha=0 clt=0.00 pedal=0.84 ign=1
+161.08 | tecla | Space UP   rpm=3093 marcha=0 clt=0.00 pedal=1.00
+161.12 | tecla | Space DOWN rpm=4222 marcha=0 clt=0.00 pedal=0.84 ign=1
+161.25 | tecla | Space UP   rpm=4298 marcha=0 clt=0.00 pedal=1.00
+161.35 | tecla | Space DOWN rpm=4298 marcha=0 clt=0.00 pedal=1.00 ign=1
+161.47 | tecla | Space UP   rpm=4298 marcha=0 clt=0.00 pedal=1.00
+161.59 | tecla | Space DOWN rpm=4003 marcha=0 clt=0.00 pedal=0.84 ign=1
+161.71 | tecla | Space UP   rpm=3804 marcha=0 clt=0.00 pedal=1.00
+164.44 | visibilidade | aba escondida
+165.28 | visibilidade | aba visivel
+165.68 | net_envia | ping {"type":"ping","t":1794593194221}
+168.26 | tecla | Space DOWN rpm=4892 marcha=0 clt=0.00 pedal=0.00 ign=1
+168.35 | tecla | Space UP   rpm=4891 marcha=0 clt=0.00 pedal=1.00
+168.45 | tecla | Space DOWN rpm=4891 marcha=0 clt=0.00 pedal=0.68 ign=1
+168.53 | tecla | Space UP   rpm=4892 marcha=0 clt=0.00 pedal=1.00
+168.62 | tecla | Space DOWN rpm=4892 marcha=0 clt=0.00 pedal=0.84 ign=1
+168.72 | tecla | Space UP   rpm=4892 marcha=0 clt=0.00 pedal=1.00
+168.76 | tecla | Space DOWN rpm=4892 marcha=0 clt=0.00 pedal=0.84 ign=1
+168.84 | tecla | Space UP   rpm=4892 marcha=0 clt=0.00 pedal=1.00
+168.94 | tecla | Space DOWN rpm=4893 marcha=0 clt=0.00 pedal=0.68 ign=1
+169.00 | tecla | Space UP   rpm=4893 marcha=0 clt=0.00 pedal=1.00
+169.08 | tecla | Space DOWN rpm=4893 marcha=0 clt=0.00 pedal=0.87 ign=1
+169.15 | tecla | Space UP   rpm=4893 marcha=0 clt=0.00 pedal=1.00
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.04;26;100;65;21564;0;900;0.00;1.00;0;0.0;9.1;0;14170;3;dyno;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.32;2;1279;103;6718;29;900;0.00;1.00;0;0.0;9.1;0;14170;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.45;2;128;22;18078;29;0;0.00;1.00;0;0.0;9.1;0;14175;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.58;2;132;23;18090;29;0;0.00;1.00;0;0.0;9.1;0;14289;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.69;2;114;24;18122;28;0;0.00;1.00;0;0.0;9.1;0;14327;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.82;2;122;25;18134;27;0;0.00;1.00;0;0.0;9.1;0;14365;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+1.93;2;117;26;18166;27;0;0.00;1.00;0;0.0;9.1;0;14403;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.06;2;122;26;18166;27;0;0.00;1.00;0;0.0;9.1;0;14441;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.18;2;129;26;18166;27;0;0.00;1.00;0;0.0;9.1;0;14517;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.31;2;122;26;18166;27;0;0.00;1.00;0;0.0;9.1;0;14555;3;rua;livre;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.43;21;127;25;18154;27;0;0.00;1.00;0;0.0;9.1;0;14593;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.54;21;102;119;19062;21;0;0.00;1.00;0;0.0;9.1;0;14631;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.67;21;132;119;19062;21;0;0.00;1.00;0;0.0;9.1;0;14669;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.79;21;126;119;19062;21;0;0.00;1.00;0;0.0;9.1;0;14745;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+2.92;21;123;120;19064;21;0;0.00;1.00;0;0.0;9.1;0;14783;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.04;21;125;122;19088;21;0;0.00;1.00;0;0.0;9.1;0;14821;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.17;21;126;122;19088;21;0;0.00;1.00;0;0.0;9.1;0;14859;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.28;21;113;122;19088;21;0;0.00;1.00;0;0.0;9.1;0;14935;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.39;24;107;122;19088;21;0;0.00;1.00;0;0.0;9.1;0;14973;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.52;24;131;123;19090;21;0;0.00;1.00;0;0.0;9.1;0;15011;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.63;24;115;123;19090;21;0;0.00;1.00;0;0.0;9.1;0;15049;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.76;24;127;124;19102;21;0;0.00;1.00;0;0.0;9.1;0;15087;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+3.88;24;123;125;19114;21;0;0.00;1.00;0;0.0;9.1;0;15125;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.02;24;135;125;19114;21;0;0.00;1.00;0;0.0;9.1;0;15201;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.12;24;102;125;19114;21;0;0.00;1.00;0;0.0;9.1;0;15239;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.27;24;146;125;19114;21;0;0.00;1.00;0;0.0;9.1;0;15277;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.37;22;101;126;19116;21;0;0.00;1.00;0;0.0;9.1;0;15315;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.47;22;100;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15353;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.59;22;127;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15391;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.71;22;117;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15467;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.82;22;106;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15505;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+4.93;22;110;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15543;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.05;22;125;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15581;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.16;22;108;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15619;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.27;22;111;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15657;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.42;24;145;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15733;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.53;24;110;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15771;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.67;24;142;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15809;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.79;24;127;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15847;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+5.93;24;137;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15923;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.05;24;117;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15961;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.18;24;135;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;15999;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.30;24;116;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;16037;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.45;22;147;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;16113;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.56;22;113;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16151;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.66;22;103;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16189;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.82;22;157;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16227;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+6.93;22;109;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16303;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.03;22;105;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16341;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.15;22;115;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16379;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.29;22;145;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16417;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.45;19;157;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16493;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.55;19;103;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16531;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.66;19;110;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16569;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.78;19;115;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16607;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+7.91;19;126;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16645;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.05;19;146;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16721;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.16;19;105;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16759;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.28;19;124;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16797;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.40;19;118;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16835;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.51;20;108;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16873;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.62;20;112;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16911;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.76;20;139;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;16987;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.87;20;108;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17025;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+8.98;20;118;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17063;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.11;20;131;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17101;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.23;20;117;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17139;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.34;20;113;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17177;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.45;20;109;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17215;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.63;19;179;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17291;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.79;19;160;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17367;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+9.92;19;131;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17405;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.08;19;159;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17481;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.23;19;150;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17519;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.34;19;109;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17557;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.45;19;111;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17595;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.57;19;120;126;19126;21;0;0.00;1.00;0;0.0;9.1;0;17633;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.67;19;100;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17671;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.82;19;144;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17747;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+10.96;19;141;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17785;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.09;19;130;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17861;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.20;19;110;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17899;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.30;19;108;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17937;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.42;19;115;127;19128;21;0;0.00;1.00;0;0.0;9.1;0;17975;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.58;18;159;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;17975;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.71;18;129;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18089;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.85;18;144;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18127;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+11.96;18;112;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18165;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.07;18;103;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18203;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.19;18;125;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18241;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.33;18;141;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18317;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.48;18;145;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18355;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.61;20;130;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18431;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.77;20;161;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18469;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+12.94;20;169;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18545;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.07;20;135;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18583;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.20;20;125;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18621;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.32;20;123;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18697;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.46;20;138;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18735;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.59;20;134;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18773;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.72;21;125;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;18849;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+13.85;21;127;165;262712;21;0;1.00;1.00;0;0.0;9.1;0;18887;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+13.98;21;132;165;262712;21;0;1.00;1.00;0;0.0;9.1;0;18925;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+14.10;21;124;165;262712;21;0;0.86;1.00;0;0.0;9.1;0;18963;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+14.23;21;134;165;262712;21;0;1.00;1.00;0;0.0;9.1;0;19039;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+14.36;21;120;165;262712;21;0;1.00;1.00;0;0.0;9.1;0;19077;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+14.48;21;129;165;262712;21;0;0.84;1.00;0;0.0;9.1;0;19115;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+14.60;21;116;165;262712;21;0;0.50;1.00;0;0.0;9.1;0;19153;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+14.73;24;131;165;262712;21;0;0.08;1.00;0;0.0;9.1;0;19229;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+14.92;24;188;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19267;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.04;24;122;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19343;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.15;24;107;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19381;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.27;24;123;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19419;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.41;24;140;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19457;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.52;24;104;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19495;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.65;21;133;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19571;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.76;21;116;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19609;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.88;21;112;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19647;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+15.98;21;105;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19685;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.11;21;125;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19723;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.23;21;120;165;262712;21;0;0.00;1.00;0;0.0;9.1;0;19761;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.49;21;262;165;262712;21;0;0.00;1.00;0;0.0;23.6;0;19799;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.63;21;141;165;262712;21;0;0.00;1.00;0;0.0;26.9;0;19875;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.76;18;133;165;262712;21;209;0.00;1.00;0;0.0;27.8;0;19895;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+16.89;18;133;165;262712;21;439;1.00;1.00;0;0.0;28.3;0;19897;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+17.04;18;145;165;262712;21;594;1.00;1.00;0;0.0;29.6;0;19898;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+17.19;18;149;165;262712;21;760;1.00;1.00;0;0.0;30.8;0;19898;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+17.32;18;136;165;262712;21;760;1.00;1.00;0;0.0;30.1;0;19899;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft+Space;ferrari
+17.48;18;151;165;262712;21;760;1.00;1.00;0;0.0;30.9;0;19899;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+17.67;18;191;165;262712;21;760;0.68;1.00;0;0.0;30.4;0;19900;3;rua;frente;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+17.81;8;143;165;262712;21;760;0.52;1.00;0;0.0;30.2;0;19901;3;rua;cockpit;0.00;0;0;0.00;900;5500;ShiftLeft;ferrari
+17.96;8;149;157;213466;20;760;1.00;1.00;0;0.0;30.1;0;19901;3;rua;cockpit;0.00;0;0;0.00;3570;5500;ShiftLeft+Space;ferrari
+18.13;8;166;184;313544;20;760;1.00;1.00;0;0.0;29.7;0;19903;3;rua;cockpit;0.00;0;0;0.00;5482;5500;ShiftLeft+Space;ferrari
+18.26;8;135;184;313544;20;1434;1.00;1.00;0;0.0;29.2;0;19903;3;rua;cockpit;0.00;0;0;0.00;5409;5500;ShiftLeft+Space;ferrari
+18.41;8;152;184;313544;20;2116;1.00;1.00;0;0.0;30.1;0;19905;3;rua;cockpit;0.00;0;0;0.00;5336;5500;ShiftLeft;ferrari
+18.55;8;143;184;313544;20;2714;1.00;1.00;0;0.0;30.3;0;19906;3;rua;cockpit;0.00;0;0;0.00;5264;5500;ShiftLeft+Space;ferrari
+18.69;8;134;184;313544;20;3202;1.00;1.00;0;0.0;29.7;0;19906;3;rua;cockpit;0.00;0;0;0.00;5445;5500;ShiftLeft;ferrari
+18.83;7;140;184;313544;20;3306;0.84;1.00;0;0.0;29.7;0;19907;3;rua;cockpit;0.00;0;0;0.00;5373;5500;ShiftLeft;ferrari
+18.97;7;145;185;313966;20;3781;0.68;1.00;0;0.0;30.3;0;19907;3;rua;cockpit;0.00;0;0;0.00;5300;5500;ShiftLeft;ferrari
+19.12;7;146;185;313966;20;3843;0.52;1.00;0;0.0;31.1;0;19908;3;rua;cockpit;0.00;0;0;0.00;5482;5500;ShiftLeft;ferrari
+19.27;7;150;185;313966;20;3765;0.36;1.00;0;0.0;31.5;0;19909;3;rua;cockpit;0.00;0;0;0.00;5409;5500;ShiftLeft;ferrari
+19.41;7;138;185;313966;20;3588;0.20;1.00;0;0.0;30.8;0;19909;3;rua;cockpit;0.00;0;0;0.00;5336;5500;ShiftLeft;ferrari
+19.55;7;137;185;313966;20;3588;0.04;1.00;0;0.0;30.4;0;19909;3;rua;cockpit;0.00;0;0;0.00;5264;5500;ShiftLeft;ferrari
+19.69;7;149;186;313978;20;3289;0.00;1.00;0;0.0;30.5;0;19911;3;rua;cockpit;0.00;0;0;0.00;2687;5500;ShiftLeft;ferrari
+19.86;7;166;186;313978;20;3112;0.00;1.00;0;0.0;29.9;0;19911;3;rua;cockpit;0.00;0;0;0.00;1486;5500;ShiftLeft;ferrari
+20.05;7;194;187;314034;20;2330;0.00;1.00;0;0.0;29.9;0;19912;3;rua;cockpit;0.00;0;0;0.00;1092;5500;ShiftLeft;ferrari
+20.23;7;180;188;314046;20;1140;0.00;1.00;0;0.0;28.6;0;19913;3;rua;cockpit;0.00;0;0;0.00;963;5500;ShiftLeft;ferrari
+20.45;7;217;188;314046;20;1054;0.00;1.00;0;0.0;26.1;0;19914;3;rua;cockpit;0.00;0;0;0.00;911;5500;ShiftLeft;ferrari
+20.57;7;115;188;314046;20;950;1.00;1.00;0;0.0;25.3;0;19914;3;rua;cockpit;0.00;0;0;0.00;904;5500;ShiftLeft+Space;ferrari
+20.77;7;203;188;314046;20;905;1.00;1.00;0;0.0;25.5;0;19914;3;rua;cockpit;0.00;0;0;0.00;1789;5500;ShiftLeft+Space;ferrari
+20.89;10;126;188;314046;20;1196;1.00;1.00;0;0.0;26.6;0;19914;3;rua;cockpit;0.00;0;0;0.00;3091;5500;ShiftLeft;ferrari
+21.02;10;122;188;314046;20;1789;1.00;1.00;0;0.0;26.3;0;19915;3;rua;cockpit;0.00;0;0;0.00;4087;5500;ShiftLeft+Space;ferrari
+21.16;10;138;188;314046;20;2796;1.00;1.00;0;0.0;27.5;0;19917;3;rua;cockpit;0.00;0;0;0.00;4417;5500;ShiftLeft+Space;ferrari
+21.28;10;123;188;314046;20;3093;1.00;1.00;0;0.0;27.2;0;19918;3;rua;cockpit;0.00;0;0;0.00;5464;5500;ShiftLeft;ferrari
+21.51;10;231;188;314046;20;3093;1.00;1.00;0;0.0;26.2;0;19918;3;rua;cockpit;0.00;0;0;0.00;5318;5500;ShiftLeft;ferrari
+21.64;10;130;188;314046;20;4222;1.00;1.00;0;0.0;26.9;0;19918;3;rua;cockpit;0.00;0;0;0.00;5500;5500;ShiftLeft;ferrari
+21.91;7;268;188;314046;20;4298;1.00;1.00;0;0.0;26;0;19919;3;rua;cockpit;0.00;0;0;0.00;5357;5500;ShiftLeft+Space;ferrari
+22.03;7;127;188;314046;20;4003;1.00;1.00;0;0.0;26.7;0;19920;3;rua;cockpit;0.00;0;0;0.00;5284;5500;ShiftLeft;ferrari
+22.15;7;119;188;314046;20;3804;1.00;1.00;0;0.0;26.3;0;19922;3;rua;cockpit;0.00;0;0;0.00;5464;5500;ShiftLeft+Space;ferrari
+22.27;7;113;188;314046;20;3649;1.00;1.00;0;0.0;25.2;0;19923;3;rua;cockpit;0.00;0;0;0.00;5391;5500;ShiftLeft;ferrari
+22.38;7;113;189;314058;20;3578;0.84;1.00;0;0.0;24.8;0;19923;3;rua;cockpit;0.00;0;0;0.00;5318;5500;ShiftLeft;ferrari
+22.50;7;120;190;314060;20;3598;0.68;1.00;0;0.0;25.4;0;19924;3;rua;cockpit;0.00;0;0;0.00;5500;5500;ShiftLeft;ferrari
+22.62;7;122;190;314060;20;3700;0.52;1.00;0;0.0;25.7;0;19925;3;rua;cockpit;0.00;0;0;0.00;5427;5500;ShiftLeft;ferrari
+22.74;7;118;190;314060;20;3860;0.36;1.00;0;0.0;25.7;0;19926;3;rua;cockpit;0.00;0;0;0.00;5354;5500;ShiftLeft;ferrari
+22.85;7;112;190;314060;20;4044;0.20;1.00;0;0.0;25.2;0;19928;3;rua;cockpit;0.00;0;0;0.00;5282;5500;ShiftLeft;ferrari
+22.98;8;126;190;314060;20;4223;0.04;1.00;0;0.0;26.1;0;19929;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.10;8;125;190;314060;20;4407;0.00;1.00;0;0.0;25.8;0;19930;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.22;8;114;190;314060;20;4486;0.00;1.00;0;0.0;25.2;0;19930;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.33;8;114;190;314060;20;4486;0.00;1.00;0;0.0;24.9;0;19931;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.44;8;112;190;314060;20;4569;0.00;1.00;0;0.0;24.8;0;19931;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.55;8;109;190;314060;20;4574;0.00;1.00;0;0.0;25.3;0;19931;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.70;8;153;190;314060;20;4569;0.00;1.00;0;0.0;25.1;0;19931;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.82;8;118;190;314060;20;4567;0.00;1.00;0;0.0;25.3;0;19932;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+23.93;8;103;190;314060;20;4573;0.00;1.00;0;0.0;24.2;0;19932;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+24.03;10;109;190;314060;20;4599;0.00;1.00;0;0.0;24;0;19933;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+24.15;10;112;191;314062;20;4634;0.00;1.00;0;0.0;24;0;19934;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+24.47;10;325;191;314062;20;4738;0.00;1.00;0;0.0;24.5;0;19938;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+25.93;2;1458;191;314062;20;4814;0.00;1.00;0;0.0;23.5;0;19945;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.12;2;187;191;314062;20;4822;0.00;1.00;0;0.0;20.8;0;19945;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.26;2;145;191;314062;20;4841;0.00;1.00;0;0.0;21.4;0;19945;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.37;2;107;191;314062;20;4851;0.00;1.00;0;0.0;22.3;0;19945;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.56;2;193;191;314062;20;4859;0.00;1.00;0;0.0;23.5;0;19945;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.66;2;101;191;314062;20;4861;0.00;1.00;0;0.0;22.7;0;19946;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+26.86;2;199;191;314062;20;4870;0.00;1.00;0;0.0;21.5;0;19948;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.04;15;179;191;314062;20;4872;0.00;1.00;0;0.0;19.7;0;19949;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.21;15;172;191;314062;20;4874;0.00;1.00;0;0.0;19.1;0;19951;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.39;15;182;191;314062;20;4879;0.00;1.00;0;0.0;18.7;0;19952;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.55;15;160;191;314062;20;4882;0.00;1.00;0;0.0;18.2;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.73;15;172;191;314062;20;4884;0.00;1.00;0;0.0;19;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+27.90;15;176;191;314062;20;4887;0.00;1.00;0;0.0;19.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.06;12;162;191;314062;20;4888;0.00;1.00;0;0.0;18.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.23;12;167;191;314062;20;4888;0.00;1.00;0;0.0;17.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.39;12;160;191;314062;20;4890;0.00;1.00;0;0.0;17.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.55;12;155;191;314062;20;4891;0.00;1.00;0;0.0;16.8;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.69;12;148;191;314062;20;4892;0.00;1.00;0;0.0;17.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.82;12;121;191;314062;20;4892;0.00;1.00;0;0.0;17;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+28.94;12;127;191;314062;20;4892;1.00;1.00;0;0.0;17.1;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+29.06;14;120;191;314062;20;4892;1.00;1.00;0;0.0;16.5;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft+Space;ferrari
+29.18;14;116;191;314062;20;4892;1.00;1.00;0;0.0;16.3;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft+Space;ferrari
+29.29;14;116;191;314062;20;4892;1.00;1.00;0;0.0;16.3;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+29.42;14;123;191;314062;20;4892;1.00;1.00;0;0.0;16.5;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+29.54;14;120;191;314062;20;4893;1.00;1.00;0;0.0;16.5;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft+Space;ferrari
+29.64;14;102;191;314062;20;4893;1.00;1.00;0;0.0;16.7;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft+Space;ferrari
+29.76;14;124;191;314062;20;4893;1.00;1.00;0;0.0;16.6;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+29.88;14;113;191;314062;20;4893;0.68;1.00;0;0.0;16;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.02;18;143;191;314062;20;4893;0.24;1.00;0;0.0;16;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.17;18;152;191;314062;20;4892;0.00;1.00;0;0.0;15.9;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.31;18;137;191;314062;20;4893;0.00;1.00;0;0.0;16;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.42;18;111;191;314062;20;4893;0.00;1.00;0;0.0;15.7;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.53;18;110;191;314062;20;4893;0.00;1.00;0;0.0;15.4;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.68;18;151;191;314062;20;4894;0.00;1.00;0;0.0;15.2;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.81;18;130;191;314062;20;4894;0.00;1.00;0;0.0;15.2;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+30.94;18;126;191;314062;20;4893;0.00;1.00;0;0.0;15;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+31.05;21;117;191;314062;20;4894;0.00;1.00;0;0.0;14.9;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+31.18;21;131;191;314062;20;4893;0.00;1.00;0;0.0;14.8;0;19954;3;rua;cockpit;0.00;0;0;0.00;0;5500;ShiftLeft;ferrari
+--- resumo ---
+fps_min=2 pior_quadro_ms=1458 fps_medio=16 dc_medio=154

@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>medir v3</title>
+<style>body{background:#0b0e12;color:#c9d6e2;font:11px monospace;margin:0;padding:8px}
+#log{white-space:pre-wrap;line-height:1.3;max-height:97vh;overflow:auto}</style></head><body>
+<div id="log">…</div>
+<script src="/engine_sim.js"></script>
+<script>
+// v3 — UM modulo wasm para todos os motores. v2 criava um modulo por motor e o
+// navegador estourava a memoria (a pagina caia para about:blank depois de ~14 motores).
+// Aqui o modulo e' criado uma vez e es_load e' chamado por motor. Se es_load falhar
+// num motor, tenta recarregar o modulo uma vez antes de desistir.
+var LOG=document.getElementById('log');
+var EST=window.__med3={status:'boot',feito:0,total:0,curvas:{},erros:[],agora:'',reuso:0,recarregou:0};
+function log(s){LOG.textContent+='\n'+s; if(LOG.textContent.length>40000) LOG.textContent=LOG.textContent.slice(-30000);}
+var mod=null,PTR=0,BLOCK=1024;
+function g0(fn){try{return mod.ccall(fn,'number',[],[]);}catch(e){return 0;}}
+function v(fn,a){try{mod.ccall(fn,null,(a||[]).map(function(){return 'number';}),a||[]);}catch(e){}}
+function render(n){for(var i=0;i<n;i++){try{mod.ccall('es_render','number',['number','number'],[PTR,BLOCK]);}catch(e){}}}
+
+async function criaMod(){
+  mod=await createEngineSim({locateFile:function(f){return '/'+f;},print:function(){},printErr:function(){}});
+  if(mod&&mod.then) mod=await mod;
+  try{mod.FS.chdir('/');}catch(x){}
+  PTR=mod._malloc(BLOCK*4);
+}
+
+async function carrega(e){
+  var r=await fetch('/'+e.mr+'?v=1'); if(!r.ok) throw new Error('.mr http '+r.status);
+  var txt=await r.text();
+  var dir=e.mr.split('/').slice(0,-1).join('/');
+  try{mod.FS.mkdirTree('/assets/'+dir);}catch(x){}
+  mod.FS.writeFile('/assets/'+e.mr,txt);
+  mod.FS.writeFile('/assets/web_main.mr',
+    'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "'+e.mr+'"\nuse_default_theme()\nset_engine('+e.node+'())\n');
+  return mod.ccall('es_load','number',['string','string'],['/assets/'+e.mr,'/assets/web_main.mr']);
+}
+
+async function mede(e){
+  var ok=0;
+  try { ok = await carrega(e); } catch(err) { ok=0; }
+  if(!ok){
+    await criaMod(); EST.recarregou++;
+    ok = await carrega(e);
+  } else EST.reuso++;
+  if(!ok) throw new Error('es_load: '+mod.ccall('es_error','string',[],[]));
+
+  mod.ccall('es_set_sim_freq','number',['number'],[4500]);
+  v('es_ignition',[1]); v('es_set_soft_cut',[1]);
+  v('es_set_misfire',[0]); v('es_set_rev_limit',[e.redline-90]);
+  v('es_set_throttle',[1]);
+
+  var lim=Math.round(g0('es_redline'))||e.redline;
+  var ini=Math.max(600,Math.round(lim*0.20));
+  var fim=Math.round(lim*0.97);
+  var n=10, pts=[];
+  for(var i=0;i<n;i++) pts.push(Math.round((ini+(fim-ini)*(i/(n-1)))/50)*50);
+  var curva=[];
+  for(var k=0;k<pts.length;k++){
+    v('es_set_dyno',[1,pts[k]]);
+    render(140);
+    var stq=0,srpm=0,skw=0,cnt=0;
+    for(var s=0;s<180;s++){ render(1); stq+=g0('es_torque_nm'); srpm+=g0('es_rpm'); skw+=g0('es_power_kw'); cnt++; }
+    curva.push([Math.round(srpm/cnt), Math.round(stq/cnt*10)/10, Math.round(skw/cnt*10)/10]);
+  }
+  return {id:e.id, nome:mod.ccall('es_name','string',[],[]), cyl:g0('es_cylinders'),
+          redline:lim, disp:g0('es_displacement'), curva:curva};
+}
+
+(async function(){
+  try{
+    var lista=await (await fetch('/_prev/engines.json?v='+Date.now())).json();
+    EST.total=lista.length;
+    await criaMod();
+    for(var i=0;i<lista.length;i++){
+      var e=lista[i]; EST.agora=e.id; EST.status='medindo';
+      log('['+(i+1)+'/'+lista.length+'] '+e.id);
+      try{
+        var c=await mede(e); EST.curvas[e.id]=c; EST.feito++;
+        var pk=c.curva.reduce(function(a,b){return b[1]>a[1]?b:a;});
+        var pkw=c.curva.reduce(function(a,b){return b[2]>a[2]?b:a;});
+        log('   '+c.nome+' · '+pk[1]+'Nm@'+pk[0]+' · '+Math.round(pkw[2]*1.341)+'hp@'+pkw[0]+
+            ' · reuso='+EST.reuso+' recarregou='+EST.recarregou);
+      }catch(err){ EST.erros.push({id:e.id,erro:String(err&&err.message||err)}); log('   ERRO '+err); }
+      await new Promise(function(r){setTimeout(r,40);});
+    }
+    EST.status='pronto'; log('FIM '+EST.feito+'/'+EST.total);
+  }catch(e){ EST.status='falhou'; log('FALHOU '+e); }
+})();
+</script></body></html>

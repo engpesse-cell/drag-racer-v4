@@ -1,0 +1,99 @@
+=== VERSOES.JSON (atual) ===
+{"gerado": "2026-11-17T21:23:47"}
+
+==============================================================================
+SESSAO smwl2yo8wqua5f  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:23:32.544037+00:00  ultima 2026-11-17T19:23:32.544037+00:00  dur=0s  recs=1
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[]..
+  BURACOS>4s (0): []
+  SCRIPTS: (nenhum)
+  GLOBAIS: (nenhum)
+  TELAS: []
+  ULTIMOS EVENTOS:
+  BUILD REPORTADO: ausente (nao chegou a logar [build])
+
+==============================================================================
+SESSAO smwl331qkpxtm0  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:26:55.898437+00:00  ultima 2026-11-17T19:32:37.698757+00:00  dur=342s  recs=167
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[2, 3, 4]..167
+  BURACOS>4s (1): [(317.1, 10.4)]
+  SCRIPTS: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: THREE=undefined __jogo=undefined Jogo=object HUB=object
+  TELAS: ['+72366ms  fecha()', '+72377ms  fecha()', '+72366ms  fecha()', '+72377ms  fecha()', '+72366ms  fecha()', '+72377ms  fecha()', '+72366ms  fecha()', '+72377ms  fecha()']
+  ULTIMOS EVENTOS:
+    +341.8s +190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGA
+    +341.8s +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · —
+    +341.8s +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGA
+    +341.8s +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · —
+    +341.8s +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  BUILD REPORTADO gerado=2026-11-17T03:00:18 n=19
+  BUILD ATUAL      gerado=2026-11-17T21:23:47 n=19
+  DIVERGENTES: {'cameras.js': ('1dd47ec5', '9f4ec2c3'), 'som.js': ('13860d67', '1aeb3515'), 'carrega-jogo.js': ('68032712', 'da6f4276'), 'pista.js': ('bf5aa361', '189f9340'), 'index.html': ('a4740db7', 'ad21dec1'), 'sfx.js': ('af90fb9c', '43e19d13'), 'hub.js': ('3e46bce5', 'a9ce8b65'), 'hud.js': ('64b3d3f0', '6b4de0c6'), 'carros.json': ('722ee58a', '5bfc8f3b'), 'jogo.js': ('4eb9261c', 'fe598d31')}
+
+==============================================================================
+SESSAO smwl3aden1c3ik  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:32:38.575364+00:00  ultima 2026-11-17T19:32:49.902693+00:00  dur=11s  recs=7
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[2, 3, 4]..7
+  BURACOS>4s (0): []
+  SCRIPTS: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: THREE=undefined __jogo=undefined Jogo=object HUB=object
+  TELAS: ['+58ms  abre(login)', '+58ms  abre(login)', '+58ms  abre(login)', '+58ms  abre(login)', '+58ms  abre(login)', '+58ms  abre(login)']
+  ULTIMOS EVENTOS:
+  BUILD REPORTADO gerado=2026-11-17T03:00:18 n=19
+  BUILD ATUAL      gerado=2026-11-17T21:23:47 n=19
+  DIVERGENTES: {'cameras.js': ('1dd47ec5', '9f4ec2c3'), 'som.js': ('13860d67', '1aeb3515'), 'carrega-jogo.js': ('68032712', 'da6f4276'), 'pista.js': ('bf5aa361', '189f9340'), 'index.html': ('a4740db7', 'ad21dec1'), 'sfx.js': ('af90fb9c', '43e19d13'), 'hub.js': ('3e46bce5', 'a9ce8b65'), 'hud.js': ('64b3d3f0', '6b4de0c6'), 'carros.json': ('722ee58a', '5bfc8f3b'), 'jogo.js': ('4eb9261c', 'fe598d31')}
+
+==============================================================================
+SESSAO smwl3afvyyd4dl  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:32:40.834366+00:00  ultima 2026-11-17T19:32:40.834366+00:00  dur=0s  recs=1
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[]..
+  BURACOS>4s (0): []
+  SCRIPTS: (nenhum)
+  GLOBAIS: (nenhum)
+  TELAS: []
+  ULTIMOS EVENTOS:
+  BUILD REPORTADO: ausente (nao chegou a logar [build])
+
+==============================================================================
+SESSAO smwl3b1awgb391  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:33:08.430376+00:00  ultima 2026-11-17T19:33:40.284597+00:00  dur=32s  recs=16
+  tela=390x844 janela=390x844 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[2, 3, 4]..16
+  BURACOS>4s (2): [(3.9, 6.7), (12.7, 5.4)]
+  SCRIPTS: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: THREE=undefined __jogo=undefined Jogo=object HUB=object
+  TELAS: ['+2691ms  abre(pre)', '+4663ms  fecha()', '+105ms  abre(login)', '+2053ms  abre(menu)', '+2054ms  abre(menu)', '+2679ms  abre(pre)', '+2691ms  abre(pre)', '+4663ms  fecha()']
+  ULTIMOS EVENTOS:
+    +29.9s +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+    +31.9s +2052ms [click] (0,0) alvo=button.hb-bt "ENTRARir para o menu" | topo=div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" > div#hub.on "DRAG RACER V4ACESSO← VOLTARD" > canvas#pista3d | acao=button
+    +31.9s +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | aca
+    +31.9s +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | aca
+    +31.9s +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  BUILD REPORTADO gerado=2026-11-17T03:00:18 n=19
+  BUILD ATUAL      gerado=2026-11-17T21:23:47 n=19
+  DIVERGENTES: {'cameras.js': ('1dd47ec5', '9f4ec2c3'), 'som.js': ('13860d67', '1aeb3515'), 'carrega-jogo.js': ('68032712', 'da6f4276'), 'pista.js': ('bf5aa361', '189f9340'), 'index.html': ('a4740db7', 'ad21dec1'), 'sfx.js': ('af90fb9c', '43e19d13'), 'hub.js': ('3e46bce5', 'a9ce8b65'), 'hud.js': ('64b3d3f0', '6b4de0c6'), 'carros.json': ('722ee58a', '5bfc8f3b'), 'jogo.js': ('4eb9261c', 'fe598d31')}
+
+==============================================================================
+SESSAO smwl49k6cg6vht  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T19:59:59.456811+00:00  ultima 2026-11-17T20:00:01.822405+00:00  dur=2s  recs=2
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[2]..2
+  BURACOS>4s (0): []
+  SCRIPTS: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  GLOBAIS: THREE=undefined __jogo=undefined Jogo=object HUB=object
+  TELAS: ['+99ms  abre(login)']
+  ULTIMOS EVENTOS:
+  BUILD REPORTADO gerado=2026-11-17T03:00:18 n=19
+  BUILD ATUAL      gerado=2026-11-17T21:23:47 n=19
+  DIVERGENTES: {'cameras.js': ('1dd47ec5', '9f4ec2c3'), 'som.js': ('13860d67', '1aeb3515'), 'carrega-jogo.js': ('68032712', 'da6f4276'), 'pista.js': ('bf5aa361', '189f9340'), 'index.html': ('a4740db7', 'ad21dec1'), 'sfx.js': ('af90fb9c', '43e19d13'), 'hub.js': ('3e46bce5', 'a9ce8b65'), 'hud.js': ('64b3d3f0', '6b4de0c6'), 'carros.json': ('722ee58a', '5bfc8f3b'), 'jogo.js': ('4eb9261c', 'fe598d31')}
+
+==============================================================================
+SESSAO smwl49w4tph9d0  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)
+  abre 2026-11-17T20:00:14.845474+00:00  ultima 2026-11-17T20:00:14.845474+00:00  dur=0s  recs=1
+  tela=1440x900 janela=1440x900 ip=127.0.0.1 url=https://bancada.listerfy.com.br/ enviados=[]..
+  BURACOS>4s (0): []
+  SCRIPTS: (nenhum)
+  GLOBAIS: (nenhum)
+  TELAS: []
+  ULTIMOS EVENTOS:
+  BUILD REPORTADO: ausente (nao chegou a logar [build])
+
+=== fim ===

@@ -1,0 +1,128 @@
+[
+ {
+  "nome": "clique",
+  "durMs": 37.5,
+  "pico": 0.0661,
+  "picoDBFS": -23.6,
+  "rmsDBFS": -53.5,
+  "zcrHz": 1508,
+  "clips": 0
+ },
+ {
+  "nome": "hover",
+  "durMs": 10.6,
+  "pico": 0.0094,
+  "picoDBFS": -40.5,
+  "rmsDBFS": -71.9,
+  "zcrHz": 4432,
+  "clips": 0
+ },
+ {
+  "nome": "confirmar",
+  "durMs": 157.2,
+  "pico": 0.0745,
+  "picoDBFS": -22.6,
+  "rmsDBFS": -46.7,
+  "zcrHz": 658,
+  "clips": 0
+ },
+ {
+  "nome": "negar",
+  "durMs": 103.5,
+  "pico": 0.0549,
+  "picoDBFS": -25.2,
+  "rmsDBFS": -46.7,
+  "zcrHz": 251,
+  "clips": 0
+ },
+ {
+  "nome": "abrir",
+  "durMs": 87.4,
+  "pico": 0.0561,
+  "picoDBFS": -25,
+  "rmsDBFS": -48.5,
+  "zcrHz": 383,
+  "clips": 0
+ },
+ {
+  "nome": "fechar",
+  "durMs": 86.1,
+  "pico": 0.0525,
+  "picoDBFS": -25.6,
+  "rmsDBFS": -49.2,
+  "zcrHz": 436,
+  "clips": 0
+ },
+ {
+  "nome": "dinheiro",
+  "durMs": 209.6,
+  "pico": 0.0515,
+  "picoDBFS": -25.8,
+  "rmsDBFS": -48.6,
+  "zcrHz": 1252,
+  "clips": 0
+ },
+ {
+  "nome": "marcha",
+  "durMs": 39.3,
+  "pico": 0.0325,
+  "picoDBFS": -29.8,
+  "rmsDBFS": -55.5,
+  "zcrHz": 979,
+  "clips": 0
+ },
+ {
+  "nome": "camera",
+  "durMs": 136.4,
+  "pico": 0.0104,
+  "picoDBFS": -39.7,
+  "rmsDBFS": -61,
+  "zcrHz": 480,
+  "clips": 0
+ },
+ {
+  "nome": "nitro",
+  "durMs": 271.1,
+  "pico": 0.0119,
+  "picoDBFS": -38.5,
+  "rmsDBFS": -57.3,
+  "zcrHz": 315,
+  "clips": 0
+ },
+ {
+  "nome": "comprar",
+  "durMs": 75.5,
+  "pico": 0.0559,
+  "picoDBFS": -25.1,
+  "rmsDBFS": -52.8,
+  "zcrHz": 1655,
+  "clips": 0
+ },
+ {
+  "nome": "instalar",
+  "durMs": 122.4,
+  "pico": 0.0477,
+  "picoDBFS": -26.4,
+  "rmsDBFS": -50.6,
+  "zcrHz": 1352,
+  "clips": 0
+ },
+ {
+  "nome": "quebrou",
+  "durMs": 524.5,
+  "pico": 0.0578,
+  "picoDBFS": -24.8,
+  "rmsDBFS": -44.7,
+  "zcrHz": 184,
+  "clips": 0
+ },
+ {
+  "nome": "arvore",
+  "durMs": 41.5,
+  "pico": 0.1168,
+  "picoDBFS": -18.7,
+  "rmsDBFS": -44.7,
+  "zcrHz": 1278,
+  "clips": 0
+ }
+]

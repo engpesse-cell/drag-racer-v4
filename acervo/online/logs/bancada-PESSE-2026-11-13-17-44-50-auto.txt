@@ -1,0 +1,39 @@
+ON-LOG v1 build=202611140335 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=dyno carro=- dpr=2.00 nivel=LEVE cap=30 tela=1420x848 gpu=Apple GPU
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+21.41 | loading | piloto pulou o carregamento
+21.41 | loading | fechou em 21409 ms
+21.76 | modelo | impreza/scene OK tri=80038 nos=282
+22.15 | loading | fechou em 22154 ms
+24.56 | tecla | KeyP DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+24.63 | tecla | KeyP UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+25.10 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+25.21 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+25.23 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+25.29 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+25.36 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+25.48 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+25.51 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+25.59 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+25.97 | tecla | Enter DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+26.09 | tecla | Enter UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+27.16 | loading | abriu: Kart Kohler CH750
+27.16 | modelo | pedindo sketchfab/kart.glb
+28.32 | modelo | sketchfab/kart OK tri=3310 nos=51
+28.46 | loading | fechou em 1300 ms
+28.49 | loading | abriu: Golf VR6 2.8
+28.49 | modelo | pedindo audi/scene.gltf
+30.28 | net | ABRIU wss://bancada.listerfy.com.br/rt
+30.28 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+35.68 | loading | piloto pulou o carregamento
+35.68 | loading | fechou em 7193 ms
+38.20 | modelo | audi/scene OK tri=48787 nos=116
+38.33 | loading | fechou em 9838 ms
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+0.03;26;100;119;49453;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+--- resumo ---
+fps_min=26 pior_quadro_ms=100 fps_medio=26 dc_medio=119

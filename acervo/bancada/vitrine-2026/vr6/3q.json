@@ -1,0 +1,14 @@
+{
+ "ckpt": "flux1-dev-fp8.safetensors",
+ "perfil": "flux",
+ "seed": 20261129,
+ "n": 1,
+ "w": 1536,
+ "h": 768,
+ "prompt": "clean studio product shot of a 1994 Volkswagen Golf VR6 Mk3 three-door hatchback, front three-quarter view from the left, camera low at wheel height, side and front visible, light silver-white body paint, visible wheels with dark rims, smooth shaded surfaces, centered, whole car inside the frame, isolated on a flat charcoal background, soft top light, subtle contact shadow, no text, no logos, no watermark, no people, game asset, high detail, sharp edges",
+ "neg": "",
+ "segundos": 25.6,
+ "arquivos": [
+  "/root/arrancada/proto-2026/vitrine-2026/vr6/3q_1.png"
+ ]
+}

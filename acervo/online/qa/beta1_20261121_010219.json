@@ -1,0 +1,324 @@
+{
+ "quando": "20261121_010219",
+ "telas": [
+  {
+   "url": "https://bancada.listerfy.com.br/",
+   "console_erros": [],
+   "console_avisos": [],
+   "http_falhas": [],
+   "js_erros": [],
+   "medidas": {
+    "goto_s": 0.88,
+    "titulo": "ARRANCADA \u00b7 Entrada",
+    "botoes_visiveis": 4,
+    "botoes": [
+     {
+      "txt": "ENTRAR NA PISTA \u2192",
+      "id": "",
+      "cls": "primario"
+     },
+     {
+      "txt": "INSPE\u00c7\u00c3O I",
+      "id": "alternar-inspecao",
+      "cls": ""
+     },
+     {
+      "txt": "CONTROLES ?",
+      "id": "abrir-controles",
+      "cls": ""
+     },
+     {
+      "txt": "TELA CHEIA F",
+      "id": "tela-cheia",
+      "cls": ""
+     }
+    ],
+    "screenshot": "tela_principal.png"
+   },
+   "ok": true,
+   "motivo": ""
+  }
+ ],
+ "corridas": [
+  {
+   "url": "https://bancada.listerfy.com.br/antigo.html?carro=ferrari&pista=rota66&auto=1",
+   "console_erros": [],
+   "console_avisos": [
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported.",
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported.",
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported.",
+    "[arrancada] falhou em som:ligaAudio: motivo n\u00e3o informado",
+    "[arrancada] falhou em som:worker: es_load falhou: compile failed",
+    "[arrancada] falhou em som:carrega: es_load falhou: compile failed",
+    "[arrancada] falhou em som:worker: es_load falhou: compile failed",
+    "[arrancada] falhou em som:worker: es_load falhou: compile failed"
+   ],
+   "http_falhas": [],
+   "js_erros": [],
+   "medidas": {
+    "goto_s": 0.39,
+    "estado_0": {
+     "estado": "largada",
+     "fps": 0,
+     "dist": 402,
+     "carroId": null,
+     "carro": {
+      "id": null,
+      "x": 0,
+      "v": 0,
+      "rpm": 850,
+      "marcha": 1,
+      "patinando": false,
+      "cortou": false,
+      "empina": 0,
+      "direcao": null,
+      "emTroca": 0,
+      "temp": 84,
+      "quebrado": false,
+      "slip": 0
+     },
+     "rival": {
+      "x": 0,
+      "v": 0,
+      "marcha": 1
+     },
+     "reacao": null,
+     "foul": false,
+     "resultado": null,
+     "camera": "lado",
+     "tempo": 0,
+     "s60": null,
+     "cfg": {
+      "redline": 9000,
+      "marchas": [
+       3.08,
+       2.19,
+       1.63,
+       1.29,
+       1.04,
+       0.84,
+       0.69
+      ],
+      "final": 5.14,
+      "picoTq": 540,
+      "picoPotHp": 585,
+      "trocaEm": [
+       8550,
+       8550,
+       8550,
+       8550,
+       8550,
+       8550,
+       8730
+      ]
+     },
+     "som": {
+      "pronto": false,
+      "rodando": false,
+      "ctx": "none",
+      "falha": "",
+      "fila": 0,
+      "rpm": 0,
+      "blocos": 0,
+      "ms": 0,
+      "pela": "som-worklet",
+      "modo": "caixa",
+      "nivel": 0,
+      "diag": "2951 prepara engines/atg-video-2/01_subaru_ej25_eh.mr | 2952 prepara engines/atg-video-1/04_hayabusa.mr | 2957 prepara engines/bmw/M52B28.mr | 2958 prepara engines/audi/i5.mr | 2958 prepara engines/atg-video-2/07_gm_ls.mr | 2958 prepara engines/atg-video-2/03_2jz.mr | 2958 prepara engines/atg-video-2/01_subaru_ej25_eh.mr | 2958 prepara engines/ferrari/f136_v8.mr | 2958 prepara engines/atg-video-2/07_gm_ls.mr | 4258 carrega engines/ferrari/f136_v8.mr",
+      "canto": 0,
+      "torcida": 0,
+      "cantoMs": 0,
+      "cantoRpm": 0,
+      "perdidos": 0,
+      "entrada": {
+       "patinando": 0,
+       "slip": 0,
+       "v": 0,
+       "fase": "pre"
+      },
+      "precarregado": "engines/ferrari/f136_v8.mr",
+      "preMs": 0,
+      "turbo": {
+       "boost": 0,
+       "eixo": 0,
+       "bov": 0,
+       "surge": 0
+      }
+     },
+     "erro": "",
+     "arvore": {
+      "t": 0,
+      "fase": "pre",
+      "km": 0,
+      "log": []
+     },
+     "sfx": 15
+    },
+    "estado_montou": true,
+    "estado_6s": {
+     "carro": {
+      "id": null,
+      "x": 0,
+      "v": 0,
+      "rpm": 850,
+      "marcha": 1,
+      "patinando": false,
+      "cortou": false,
+      "empina": 0,
+      "direcao": null,
+      "emTroca": 0,
+      "temp": 84,
+      "quebrado": false,
+      "slip": 0
+     },
+     "estado": "largada",
+     "fase": null,
+     "tempo": 0
+    },
+    "andou_m": 0.0,
+    "rpm": 850,
+    "marcha": 1,
+    "screenshot": "falhou"
+   },
+   "ok": false,
+   "motivo": "nao andou (0.0 m)",
+   "carro": "ferrari"
+  },
+  {
+   "url": "https://bancada.listerfy.com.br/antigo.html?carro=busa&pista=rota66&auto=1",
+   "console_erros": [],
+   "console_avisos": [
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported.",
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported.",
+    "THREE.GLTFLoader: Custom UV sets in \"KHR_texture_transform\" extension not yet supported."
+   ],
+   "http_falhas": [],
+   "js_erros": [],
+   "medidas": {
+    "goto_s": 0.39,
+    "estado_0": {
+     "estado": "largada",
+     "fps": 0,
+     "dist": 402,
+     "carroId": null,
+     "carro": {
+      "id": null,
+      "x": 0,
+      "v": 0,
+      "rpm": 850,
+      "marcha": 1,
+      "patinando": false,
+      "cortou": false,
+      "empina": 0,
+      "direcao": null,
+      "emTroca": 0,
+      "temp": 84,
+      "quebrado": false,
+      "slip": 0
+     },
+     "rival": {
+      "x": 0,
+      "v": 0,
+      "marcha": 1
+     },
+     "reacao": null,
+     "foul": false,
+     "resultado": null,
+     "camera": "lado",
+     "tempo": 0,
+     "s60": null,
+     "cfg": {
+      "redline": 11000,
+      "marchas": [
+       2.615,
+       1.937,
+       1.526,
+       1.285,
+       1.136,
+       1.043
+      ],
+      "final": 3.81,
+      "picoTq": 150,
+      "picoPotHp": 174,
+      "trocaEm": [
+       10450,
+       10670,
+       10450,
+       10250,
+       10150,
+       10670
+      ]
+     },
+     "som": {
+      "pronto": false,
+      "rodando": false,
+      "ctx": "none",
+      "falha": "",
+      "fila": 0,
+      "rpm": 0,
+      "blocos": 0,
+      "ms": 0,
+      "pela": "som-worklet",
+      "modo": "caixa",
+      "nivel": 0,
+      "diag": "1653 prepara engines/atg-video-2/01_subaru_ej25_eh.mr | 1653 prepara engines/atg-video-1/04_hayabusa.mr | 1654 prepara engines/bmw/M52B28.mr | 1654 prepara engines/audi/i5.mr | 1654 prepara engines/atg-video-2/07_gm_ls.mr | 1655 prepara engines/atg-video-2/03_2jz.mr | 1655 prepara engines/atg-video-2/01_subaru_ej25_eh.mr | 1655 prepara engines/ferrari/f136_v8.mr | 1655 prepara engines/atg-video-2/07_gm_ls.mr | 2685 carrega engines/atg-video-1/04_hayabusa.mr",
+      "canto": 0,
+      "torcida": 0,
+      "cantoMs": 0,
+      "cantoRpm": 0,
+      "perdidos": 0,
+      "entrada": {
+       "patinando": 0,
+       "slip": 0,
+       "v": 0,
+       "fase": "pre"
+      },
+      "precarregado": "engines/atg-video-1/04_hayabusa.mr",
+      "preMs": 0,
+      "turbo": {
+       "boost": 0,
+       "eixo": 0,
+       "bov": 0,
+       "surge": 0
+      }
+     },
+     "erro": "",
+     "arvore": {
+      "t": 0,
+      "fase": "pre",
+      "km": 0,
+      "log": []
+     },
+     "sfx": 15
+    },
+    "estado_montou": true,
+    "estado_6s": {
+     "carro": {
+      "id": null,
+      "x": 0,
+      "v": 0,
+      "rpm": 850,
+      "marcha": 1,
+      "patinando": false,
+      "cortou": false,
+      "empina": 0,
+      "direcao": null,
+      "emTroca": 0,
+      "temp": 84,
+      "quebrado": false,
+      "slip": 0
+     },
+     "estado": "largada",
+     "fase": null,
+     "tempo": 0
+    },
+    "andou_m": 0.0,
+    "rpm": 850,
+    "marcha": 1
+   },
+   "ok": false,
+   "motivo": "nao andou (0.0 m)",
+   "carro": "busa"
+  }
+ ]
+}

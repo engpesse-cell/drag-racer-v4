@@ -1,0 +1,77 @@
+
+### smwl2yo8wqua5f  abre=19:23:31Z (19:23:31 BRS ~16:23:31)  beats=1  dur=0.0s
+  kinds: {}
+  gaps>4s: []
+  telas abertas: []
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+  ULTIMAS 3 LINHAS (qualquer tipo):
+
+### smwl331qkpxtm0  abre=19:26:55Z (19:26:55 BRS ~16:26:55)  beats=167  dur=341.6s
+  kinds: {'globais': 1, 'init': 2, 'scripts': 1, 'tempo': 1, 'tela': 13, 'erro': 8, 'build': 1, 'pointerdown': 41, 'click': 42, 'promise': 11, 'log': 1}
+  gaps>4s: [(316.8, 10.4)]
+  telas abertas: ['abre(login)', 'abre(menu)', 'abre(menu)', 'fecha()', 'fecha()', 'abre(menu)', 'abre(dino)', 'abre(dino)', 'abre(menu)', 'abre(loja)', 'abre(loja)', 'fecha()', 'fecha()']
+  erros distintos: ["Can't find variable: falhou", 'Script error. @ ?:0', 'erro @ ?:0']
+  ULTIMOS 5 EVENTOS:
+    +190503ms +190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+    +190506ms +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+    +194178ms +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+    +194239ms +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+    +302896ms +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM
+  ULTIMAS 3 LINHAS (qualquer tipo):
+    +(292612, 'promise', " Can't find variable: falhou")ms +292612ms [promise] Can't find variable: falhou
+    +(302892, 'log', ' gerado: 20014 bytes')ms +302892ms [log] gerado: 20014 bytes
+    +(302896, 'click', ' (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000')ms +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE 
+
+### smwl3aden1c3ik  abre=19:32:37Z (19:32:37 BRS ~16:32:37)  beats=7  dur=12.0s
+  kinds: {'globais': 1, 'init': 2, 'scripts': 1, 'tempo': 1, 'tela': 1, 'build': 1}
+  gaps>4s: []
+  telas abertas: ['abre(login)']
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+  ULTIMAS 3 LINHAS (qualquer tipo):
+    +(54, 'init', ' HUB instrumentado')ms +54ms [init] HUB instrumentado
+    +(58, 'tela', ' abre(login)')ms +58ms [tela] abre(login)
+    +(303, 'build', ' {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a')ms +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.j
+
+### smwl3afvyyd4dl  abre=19:32:40Z (19:32:40 BRS ~16:32:40)  beats=1  dur=0.0s
+  kinds: {}
+  gaps>4s: []
+  telas abertas: []
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+  ULTIMAS 3 LINHAS (qualquer tipo):
+
+### smwl3b1awgb391  abre=19:33:08Z (19:33:08 BRS ~16:33:08)  beats=16  dur=30.0s
+  kinds: {'init': 2, 'globais': 1, 'scripts': 1, 'tempo': 1, 'tela': 6, 'build': 1, 'click': 3, 'pointerdown': 1}
+  gaps>4s: []
+  telas abertas: ['abre(login)', 'abre(menu)', 'abre(menu)', 'abre(pre)', 'abre(pre)', 'fecha()']
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+    +2052ms +2052ms [click] (0,0) alvo=button.hb-bt "ENTRARir para o menu" | topo=div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" > div#hub.on "DRAG RACER V4ACESSO←
+    +2679ms +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V
+    +3306ms +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V
+    +23483ms +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — TH
+  ULTIMAS 3 LINHAS (qualquer tipo):
+    +(3306, 'click', ' (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | to')ms +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#
+    +(4663, 'tela', ' fecha()')ms +4663ms [tela] fecha()
+    +(23483, 'pointerdown', ' (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.')ms +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html
+
+### smwl49k6cg6vht  abre=19:59:59Z (19:59:59 BRS ~16:59:59)  beats=2  dur=2.0s
+  kinds: {'init': 2, 'globais': 1, 'scripts': 1, 'tempo': 2, 'tela': 1, 'build': 1}
+  gaps>4s: []
+  telas abertas: ['abre(login)']
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+  ULTIMAS 3 LINHAS (qualquer tipo):
+    +(96, 'init', ' HUB instrumentado')ms +96ms [init] HUB instrumentado
+    +(99, 'tela', ' abre(login)')ms +99ms [tela] abre(login)
+    +(203, 'build', ' {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a')ms +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.j
+
+### smwl49w4tph9d0  abre=20:00:14Z (20:00:14 BRS ~17:00:14)  beats=1  dur=0.0s
+  kinds: {}
+  gaps>4s: []
+  telas abertas: []
+  erros distintos: []
+  ULTIMOS 5 EVENTOS:
+  ULTIMAS 3 LINHAS (qualquer tipo):

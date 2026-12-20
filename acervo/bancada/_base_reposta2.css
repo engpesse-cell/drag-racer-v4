@@ -1,0 +1,32 @@
+/* --- bloco base reposto 2: pré-corrida e loja --- */
+.fundo{position:relative;height:100%;min-height:0;overflow:hidden}
+.fundo::before{content:"";position:absolute;inset:0;background-image:var(--pista);background-size:cover;background-position:center 42%;z-index:0}
+.fundo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#090b0fee 0%,#090b0fc4 38%,#090b0f55 70%,#090b0f22 100%),
+             linear-gradient(0deg,#090b0fee 0%,#090b0f00 52%)}
+.fundo .conteudo{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(6px,1.6vh,20px);height:100%;min-height:0;padding:var(--margem) var(--margem) clamp(8px,2vh,22px)}
+.staging .titulo{max-width:min(760px,72%)}
+.duelo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,34px);max-width:min(980px,86%)}
+.duelo>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.duelo strong{font:700 clamp(17px,2.5vw,36px)/.95 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.duelo .versus{font:700 clamp(19px,3vw,44px)/1 Barlow,sans-serif;color:var(--vermelho);transform:skewX(-8deg)}
+.staging-base{display:flex;align-items:flex-end;gap:clamp(10px,2.6vw,44px);flex-wrap:wrap;border-top:1px solid #bfc4cb44;padding-top:clamp(4px,1vh,12px)}
+.staging-base>div{display:flex;flex-direction:column;gap:3px}
+.segmentos{display:flex;gap:2px}
+.segmentos button{min-height:clamp(32px,5vh,46px)}
+
+.loja{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0;position:relative;overflow:hidden}
+.loja::before{content:"";position:absolute;inset:0;background-image:var(--pista);background-size:cover;background-position:center 45%;opacity:.42;z-index:0}
+.loja::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#090b0fe8,#090b0ff7);z-index:0}
+.loja-topo{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(6px,1.6vw,26px);padding:clamp(6px,1.4vh,16px) var(--margem);border-bottom:1px solid #bfc4cb33}
+.loja-topo .slots{display:flex;gap:2px;flex-wrap:wrap}
+.loja-corpo{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:clamp(8px,2vw,32px);align-items:start;min-height:0;overflow:hidden;padding:clamp(6px,1.6vh,22px) var(--margem)}
+.oferta{display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);min-width:0}
+.oferta .titulo h1{font-size:clamp(24px,4vw,64px)}
+.oferta .seletor{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;max-width:min(640px,92%)}
+.comparacao{background:#171b22f7;border-left:3px solid var(--vermelho);padding:clamp(6px,1.4vh,18px) clamp(8px,1.6vw,22px);display:flex;flex-direction:column;gap:clamp(4px,1vh,12px);min-width:0}
+.linha-comparacao{position:relative;display:flex;flex-direction:column;gap:1px;padding-bottom:6px;border-bottom:1px solid #bfc4cb2e}
+.linha-comparacao strong{font:700 clamp(15px,1.8vw,26px)/1 var(--mono)}
+.linha-comparacao i{display:block;height:3px;background:var(--vermelho);width:var(--medida,0%);opacity:.9}
+.delta-peca{font:700 clamp(13px,1.5vw,21px)/1 var(--mono);color:var(--aco)}
+.comparacao .acoes{display:flex;gap:6px;flex-wrap:wrap}

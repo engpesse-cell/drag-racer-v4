@@ -1,0 +1,272 @@
+### smwkieeefjcc1m | MAC | MacIntel | 393x852 | toque=true/5
+    abriu 06:47:53 BRT | fim 09:42:03 BRT | dur 10448s | morta ha 10613s | batidas=25
+    gaps: 2 buracos>4s (maior 10362s em +34s; padrao 1x10362s, 1x42s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (44):
+      +16s +14437ms [pointerdown] (270,222) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "G
+      +16s +14798ms [touchend] (257,346) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Gara
+      +16s +14799ms [tela] abre(loja)
+      +18s +17072ms [pointerdown] (300,133) alvo=b "Ferrari 458 Italia" | topo=b "Ferrari 458 Italia" > button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grad
+      +18s +17166ms [touchend] (300,133) alvo=b "Ferrari 458 Italia" | topo=b "Ferrari 458 Italia" > button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "
+      +18s +17166ms [tela] fecha()
+
+### smwkop4xmjc0nu | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 09:44:11 BRT | fim 09:45:15 BRT | dur 62s | morta ha 10420s | batidas=32
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (91):
+      +62s +61441ms [click] (195,420) alvo=body.corrida-on "17.086s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CH
+      +62s +61704ms [TRAVA] tarefa longa de 342ms
+      +62s +61997ms [TRAVA] tarefa longa de 264ms
+      +64s +62393ms [TRAVA] tarefa longa de 391ms
+      +64s +63153ms [TRAVA] tarefa longa de 465ms
+      +64s +63529ms [TRAVA] tarefa longa de 368ms
+
+### smwkoqkg001g94 | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 09:45:18 BRT | fim 09:46:36 BRT | dur 76s | morta ha 10339s | batidas=39
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (93):
+      +76s +75958ms [click] (195,420) alvo=body.corrida-on "17.046s402 / 402 mreação 1.0" | topo=div "VELOCIDADE FINAL144 km/h" > div.res-linhas "VELOCIDADE FINA
+      +78s +76243ms [TRAVA] tarefa longa de 277ms
+      +78s +77268ms [TRAVA] tarefa longa de 445ms
+      +78s +77576ms [TRAVA] tarefa longa de 303ms
+      +78s +77801ms [TRAVA] tarefa longa de 220ms
+      +78s +78035ms [TRAVA] tarefa longa de 232ms
+
+### smwkprz3k9scly | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:14:23 BRT | fim 10:27:31 BRT | dur 785s | morta ha 7885s | batidas=393
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (68):
+      +286s +286125ms [pointerdown] (697,565) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      +286s +286274ms [click] (696,565) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      +290s +289568ms [pointerdown] (587,510) alvo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." | topo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." > div#res.tela.o
+      +290s +289701ms [click] (586,509) alvo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." | topo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." > div#res.tela.on "CHE
+      +290s +290043ms [pointerdown] (594,526) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      +290s +290143ms [click] (593,525) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+
+### smwkq7kmrm64y8 | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 10:26:31 BRT | fim 10:28:09 BRT | dur 96s | morta ha 7846s | batidas=49
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (114):
+      +98s +96495ms [TRAVA] tarefa longa de 603ms
+      +98s +96495ms [TRAVA] tarefa longa de 381ms
+      +98s +96829ms [TRAVA] tarefa longa de 322ms
+      +98s +97038ms [TRAVA] tarefa longa de 207ms
+      +98s +97559ms [TRAVA] tarefa longa de 273ms
+      +98s +97559ms [TRAVA] tarefa longa de 239ms
+
+### smwkq8w6pr1tv2 | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:27:33 BRT | fim 10:39:07 BRT | dur 690s | morta ha 7188s | batidas=101
+    gaps: 38 buracos>4s (maior 52s em +328s; padrao 15x12s, 6x4s, 5x41s, 3x7s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (35):
+      +64s +63736ms [pointerdown] (525,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRE
+      +64s +63916ms [click] (524,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE N
+      +64s +64293ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRE
+      +64s +64376ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE N
+      +68s +66797ms [pointerdown] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-g
+      +68s +66801ms [click] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "
+
+### smwkq9xny1lsgp | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 10:28:21 BRT | fim 10:29:51 BRT | dur 88s | morta ha 7744s | batidas=45
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (116):
+      +90s +88333ms [TRAVA] tarefa longa de 298ms
+      +90s +88333ms [TRAVA] tarefa longa de 253ms
+      +90s +88854ms [TRAVA] tarefa longa de 243ms
+      +90s +89218ms [TRAVA] tarefa longa de 355ms
+      +90s +89786ms [TRAVA] tarefa longa de 271ms
+      +90s +89787ms [TRAVA] tarefa longa de 291ms
+
+### smwkqjeorbh9ns | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 10:35:43 BRT | fim 10:37:23 BRT | dur 98s | morta ha 7292s | batidas=50
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (95):
+      +98s +96421ms [TRAVA] tarefa longa de 481ms
+      +98s +96422ms [TRAVA] tarefa longa de 532ms
+      +98s +96915ms [TRAVA] tarefa longa de 484ms
+      +98s +97524ms [TRAVA] tarefa longa de 521ms
+      +100s +98588ms [TRAVA] tarefa longa de 663ms
+      +100s +99679ms [TRAVA] tarefa longa de 586ms
+
+### smwkqnt6251i13 | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:39:09 BRT | fim 10:39:53 BRT | dur 40s | morta ha 7143s | batidas=21
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (15):
+      +16s +15921ms [pointerdown] (719,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade 
+      +16s +15949ms [click] (718,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garag
+      +16s +15949ms [tela] abre(loja)
+      +20s +18841ms [pointerdown] (570,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "F
+      +20s +18843ms [click] (569,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "Ferrari
+      +20s +18843ms [tela] fecha()
+
+### smwkqorps7dmww | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:39:54 BRT | fim 10:51:12 BRT | dur 674s | morta ha 6464s | batidas=260
+    gaps: 17 buracos>4s (maior 12s em +474s; padrao 11x12s, 2x11s, 1x8s, 1x5s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (4):
+      +4s +2646ms [tela] abre(login)
+      +190s +190238ms [pointerdown] (745,617) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4TH
+      +190s +190325ms [click] (745,616) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT
+      +190s +190325ms [tela] abre(menu)
+
+### smwkr3cinn8yfm | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:51:14 BRT | fim 10:53:13 BRT | dur 110s | morta ha 6343s | batidas=37
+    gaps: 4 buracos>4s (maior 12s em +15s; padrao 3x12s, 1x7s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (22):
+      +76s +74986ms [pointerdown] (1007,440) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > div.gp
+      +76s +75155ms [click] (1006,439) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > div.gp-ficha
+      +98s +97779ms [pointerdown] (369,728) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.m
+      +98s +97830ms [click] (369,727) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in
+      +100s +99196ms [pointerdown] (942,636) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#m
+      +100s +99197ms [click] (941,635) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#menu.te
+
+### smwkr5ohkrffe1 | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 10:53:03 BRT | fim 10:54:13 BRT | dur 68s | morta ha 6283s | batidas=35
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (93):
+      +70s +68682ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CH
+      +70s +69020ms [TRAVA] tarefa longa de 461ms
+      +70s +69020ms [TRAVA] tarefa longa de 813ms
+      +70s +69020ms [TRAVA] tarefa longa de 295ms
+      +70s +69732ms [TRAVA] tarefa longa de 299ms
+      +70s +69732ms [TRAVA] tarefa longa de 399ms
+
+### smwkr5xzd1uwek | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 10:53:15 BRT | fim 12:38:32 BRT | dur 6313s | morta ha 23s | batidas=432
+    gaps: 154 buracos>4s (maior 280s em +2991s; padrao 32x12s, 18x53s, 16x4s, 11x41s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (7):
+      +4s +4162ms [pointerdown] (736,569) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA"
+      +4s +4164ms [click] (736,568) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | aca
+      +4s +4164ms [tela] abre(menu)
+      +8s +8227ms [pointerdown] (769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocat
+      +8s +8252ms [click] (768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo 
+      +8s +8252ms [tela] abre(loja)
+
+### smwkr7lobmstbu | IPHONE | Linux x86_64 | 390x844 | toque=true/1
+    abriu 10:54:32 BRT | fim 10:55:36 BRT | dur 62s | morta ha 6199s | batidas=32
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (91):
+      +62s +61462ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CH
+      +62s +61870ms [TRAVA] tarefa longa de 304ms
+      +62s +61870ms [TRAVA] tarefa longa de 376ms
+      +62s +61870ms [TRAVA] tarefa longa de 391ms
+      +64s +62605ms [TRAVA] tarefa longa de 308ms
+      +64s +63368ms [TRAVA] tarefa longa de 751ms
+
+### smwks7io1hh5p7 | MAC | MacIntel | 393x852 | toque=true/5
+    abriu 11:22:28 BRT | fim 11:22:30 BRT | dur 0s | morta ha 4586s | batidas=1
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (1):
+      +2s +50ms [tela] abre(login)
+
+### smwku4v7igqfle | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:16:23 BRT | fim 12:27:21 BRT | dur 656s | morta ha 694s | batidas=86
+    gaps: 37 buracos>4s (maior 43s em +553s; padrao 15x12s, 4x4s, 4x41s, 3x10s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (11):
+      +4s +2879ms [click] (175,251) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 mode
+      +4s +2879ms [tela] fecha()
+      +8s +7764ms [pointerdown] (407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=but
+      +8s +7778ms [click] (406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.ga
+      +10s +10026ms [pointerdown] (160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" >
+      +10s +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.m
+
+### smwkuj08uj8lhl | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:27:23 BRT | fim 12:27:43 BRT | dur 14s | morta ha 672s | batidas=8
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (15):
+      +16s +16001ms [pointerdown] (500,272) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#
+      +16s +16037ms [click] (499,272) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3
+      +20s +18684ms [pointerdown] (840,483) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#
+      +20s +18702ms [click] (839,482) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3
+      +20s +19536ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.
+      +20s +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt
+
+### smwkujhm4esyui | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:27:46 BRT | fim 12:28:00 BRT | dur 10s | morta ha 656s | batidas=6
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (13):
+      +10s +9273ms [pointerdown] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-gr
+      +10s +9287ms [click] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4
+      +12s +11310ms [pointerdown] (354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 
+      +12s +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia
+      +12s +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#me
+      +12s +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tel
+
+### smwkujtdooydlf | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:28:01 BRT | fim 12:29:49 BRT | dur 104s | morta ha 547s | batidas=53
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (4):
+      +4s +3134ms [tela] abre(login)
+      +106s +105199ms [pointerdown] (687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENER
+      +106s +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | a
+      +106s +105360ms [tela] abre(menu)
+
+### smwkum6t7x6k5v | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:29:52 BRT | fim 12:30:16 BRT | dur 20s | morta ha 520s | batidas=11
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (13):
+      +8s +6695ms [pointerdown] (531,214) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru 
+      +8s +6696ms [click] (530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Imprez
+      +8s +8006ms [pointerdown] (288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILB
+      +8s +8019ms [click] (288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36
+      +10s +8736ms [pointerdown] (560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-gr
+      +10s +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4
+
+### smwkumq5v73zrx | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:30:17 BRT | fim 12:30:39 BRT | dur 18s | morta ha 497s | batidas=10
+    gaps: nenhum
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (7):
+      +6s +4839ms [pointerdown] (650,547) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE 
+      +6s +4842ms [click] (649,546) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT G
+      +6s +4842ms [tela] abre(menu)
+      +8s +7753ms [pointerdown] (481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, vitórias e carteir" > button.hb-bt "Perfilcorridas, vi
+      +8s +7779ms [click] (481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Garagemo
+      +8s +7779ms [tela] abre(perfil)
+
+### smwkun7tv5lw6l | MAC | MacIntel | 1440x900 | toque=false/0
+    abriu 12:30:40 BRT | fim 12:38:24 BRT | dur 460s | morta ha 32s | batidas=101
+    gaps: 28 buracos>4s (maior 54s em +410s; padrao 13x12s, 4x6s, 3x7s, 2x4s)
+    scripts: log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js | globais: THREE=undefined __jogo=undefined Jogo=object HUB=object
+    build gerado=2026-11-17T03:00:18
+    eventos (1):
+      +4s +2761ms [tela] abre(login)
+

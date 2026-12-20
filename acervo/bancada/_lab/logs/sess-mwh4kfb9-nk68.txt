@@ -1,0 +1,21 @@
+00:57:21.286 sessao: sess-mwh4kfb9-nk68
+00:57:21.349 motor: Corvette LS7 · limite 7000 · inercia 0.55
+00:57:21.359 t · 775 rpm · pedal 0.00 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:21.360 cortador liberou em 775 rpm
+00:57:21.571 t · 724 rpm · pedal 0.00 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:21.788 t · 712 rpm · pedal 0.00 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:22.013 t · 709 rpm · pedal 0.00 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:22.290 t · 708 rpm · pedal 0.00 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:22.487 t · 834 rpm · pedal 0.42 · lenta · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:22.707 t · 1537 rpm · pedal 0.71 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:22.908 t · 2613 rpm · pedal 0.85 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:23.121 t · 4253 rpm · pedal 0.93 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:23.337 t · 5997 rpm · pedal 0.97 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:23.489 cortador ATUOU em 7003 rpm
+00:57:23.538 t · 6867 rpm · pedal 0.98 · CORTANDO · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:23.610 cortador liberou em 6781 rpm
+00:57:23.657 cortador ATUOU em 6960 rpm
+00:57:23.737 cortador liberou em 6758 rpm
+00:57:23.759 t · 6783 rpm · pedal 0.48 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:23.987 t · 6773 rpm · pedal 0.22 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7
+00:57:24.189 t · 6447 rpm · pedal 0.10 · subindo · alvo 7000 · carga 0 Nm · Corvette LS7

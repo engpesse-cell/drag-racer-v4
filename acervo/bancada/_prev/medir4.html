@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>medir v4</title>
+<style>body{background:#0b0e12;color:#c9d6e2;font:12px monospace;margin:0;padding:10px}
+#log{white-space:pre-wrap;line-height:1.4}</style></head><body>
+<div id="log">…</div>
+<script src="/engine_sim.js"></script>
+<script>
+// v4 — UM MOTOR POR CARREGAMENTO DE PAGINA.
+// v2/v3 quebravam o navegador (about:blank) ao reaproveitar/criar modulos wasm em serie.
+// Aqui cada pagina mede UM motor, grava em localStorage e recarrega com ?i=proximo.
+// O wasm nasce limpo a cada vez, o acumulado fica no localStorage.
+var LOG=document.getElementById('log');
+function log(s){LOG.textContent+='\n'+s;}
+var CHAVE='curvas_v4';
+var mod=null,PTR=0,BLOCK=1024;
+function g0(fn){try{return mod.ccall(fn,'number',[],[]);}catch(e){return 0;}}
+function v(fn,a){try{mod.ccall(fn,null,(a||[]).map(function(){return 'number';}),a||[]);}catch(e){}}
+function render(n){for(var i=0;i<n;i++){try{mod.ccall('es_render','number',['number','number'],[PTR,BLOCK]);}catch(e){}}}
+function acumula(){ try{return JSON.parse(localStorage.getItem(CHAVE)||'{}');}catch(e){return {};} }
+
+(async function(){
+  var qs=new URLSearchParams(location.search);
+  var i=parseInt(qs.get('i')||'0',10);
+  var lista=await (await fetch('/_prev/engines.json?v=1')).json();
+  var acc=acumula();
+  window.__med4={i:i, total:lista.length, acumulado:Object.keys(acc).length, erros:acc.__erros||[], status:'medindo'};
+  if(i>=lista.length){ window.__med4.status='pronto'; log('FIM'); return; }
+  var e=lista[i];
+  log('['+(i+1)+'/'+lista.length+'] '+e.id+' · '+e.node);
+  try{
+    mod=await createEngineSim({locateFile:function(f){return '/'+f;},print:function(){},printErr:function(){}});
+    if(mod&&mod.then) mod=await mod;
+    try{mod.FS.chdir('/');}catch(x){}
+    var r=await fetch('/'+e.mr+'?v=1');
+    if(!r.ok) throw new Error('.mr http '+r.status);
+    var txt=await r.text();
+    var dir=e.mr.split('/').slice(0,-1).join('/');
+    try{mod.FS.mkdirTree('/assets/'+dir);}catch(x){}
+    mod.FS.writeFile('/assets/'+e.mr,txt);
+    mod.FS.writeFile('/assets/web_main.mr','import "engine_sim.mr"\nimport "themes/default.mr"\nimport "'+e.mr+'"\nuse_default_theme()\nset_engine('+e.node+'())\n');
+    var ok=mod.ccall('es_load','number',['string','string'],['/assets/'+e.mr,'/assets/web_main.mr']);
+    if(!ok) throw new Error('es_load: '+mod.ccall('es_error','string',[],[]));
+    mod.ccall('es_set_sim_freq','number',['number'],[4500]);
+    v('es_ignition',[1]); v('es_set_soft_cut',[1]); v('es_set_misfire',[0]);
+    v('es_set_rev_limit',[e.redline-90]); v('es_set_throttle',[1]);
+    PTR=mod._malloc(BLOCK*4);
+
+    var lim=Math.round(g0('es_redline'))||e.redline;
+    var ini=Math.max(600,Math.round(lim*0.20)), fim=Math.round(lim*0.97);
+    var n=10, pts=[];
+    for(var k=0;k<n;k++) pts.push(Math.round((ini+(fim-ini)*(k/(n-1)))/50)*50);
+    var curva=[];
+    for(var k2=0;k2<pts.length;k2++){
+      v('es_set_dyno',[1,pts[k2]]); render(130);
+      var stq=0,srpm=0,skw=0,cnt=0;
+      for(var s=0;s<170;s++){ render(1); stq+=g0('es_torque_nm'); srpm+=g0('es_rpm'); skw+=g0('es_power_kw'); cnt++; }
+      curva.push([Math.round(srpm/cnt), Math.round(stq/cnt*10)/10, Math.round(skw/cnt*10)/10]);
+    }
+    acc[e.id]={id:e.id,nome:mod.ccall('es_name','string',[],[]),cyl:g0('es_cylinders'),
+               redline:lim,disp:g0('es_displacement'),curva:curva};
+    var pk=curva.reduce(function(a,b){return b[1]>a[1]?b:a;});
+    var pkw=curva.reduce(function(a,b){return b[2]>a[2]?b:a;});
+    log('   '+acc[e.id].nome+' · '+pk[1]+'Nm@'+pk[0]+' · '+Math.round(pkw[2]*1.341)+'hp@'+pkw[0]);
+  }catch(err){
+    acc.__erros=(acc.__erros||[]); acc.__erros.push({id:e.id,erro:String(err&&err.message||err)});
+    log('   ERRO '+err);
+  }
+  try{ localStorage.setItem(CHAVE, JSON.stringify(acc)); }catch(x){ log('   (localStorage cheio)'); }
+  window.__med4.acumulado=Object.keys(acc).length;
+  document.title='IFRAME_DONE';
+  setTimeout(function(){ location.href='medir4.html?i='+(i+1); }, 250);
+})();
+</script></body></html>

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "civic",
+  "cen": "real",
+  "pico": -25.1,
+  "corpo": 352,
+  "aud": 576,
+  "cauda": 715,
+  "motor": -16.8,
+  "voz": -29.1,
+  "banda": 4.0
+ },
+ {
+  "id": "civic",
+  "cen": "ref",
+  "pico": -20.4,
+  "corpo": 992,
+  "aud": 1227,
+  "cauda": 1419,
+  "motor": -15.3,
+  "voz": -29.2,
+  "banda": 8.7
+ },
+ {
+  "id": "vr6",
+  "cen": "real",
+  "pico": -25.1,
+  "corpo": 352,
+  "aud": 576,
+  "cauda": 715,
+  "motor": -15.5,
+  "voz": -29.1,
+  "banda": 8.4
+ },
+ {
+  "id": "vr6",
+  "cen": "ref",
+  "pico": -20.4,
+  "corpo": 992,
+  "aud": 1227,
+  "cauda": 1419,
+  "motor": -13.9,
+  "voz": -29.2,
+  "banda": 13.4
+ },
+ {
+  "id": "kohler",
+  "cen": "real",
+  "pico": -25.1,
+  "corpo": 352,
+  "aud": 576,
+  "cauda": 715,
+  "motor": -16.5,
+  "voz": -29.1,
+  "banda": 9.3
+ },
+ {
+  "id": "kohler",
+  "cen": "ref",
+  "pico": -20.4,
+  "corpo": 992,
+  "aud": 1227,
+  "cauda": 1419,
+  "motor": -15.0,
+  "voz": -29.2,
+  "banda": 10.1
+ },
+ {
+  "id": "shovel",
+  "cen": "real",
+  "pico": -25.1,
+  "corpo": 352,
+  "aud": 576,
+  "cauda": 715,
+  "motor": -14.8,
+  "voz": -29.1,
+  "banda": 10.7
+ },
+ {
+  "id": "shovel",
+  "cen": "ref",
+  "pico": -20.4,
+  "corpo": 992,
+  "aud": 1227,
+  "cauda": 1419,
+  "motor": -13.8,
+  "voz": -29.2,
+  "banda": 14.5
+ }
+]

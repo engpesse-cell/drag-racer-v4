@@ -1,0 +1,298 @@
+[
+ {
+  "id": "kohler",
+  "nome": "Kart Kohler CH750",
+  "pela": "som-worklet",
+  "cil": 2,
+  "redline": 3600,
+  "lenta": {
+   "rpm": 504,
+   "rms": 0.0293,
+   "bandas": {
+    "baixo": -73.1,
+    "medio": -74.6,
+    "presenca": -75,
+    "ar": -75.1
+   },
+   "canto": 0,
+   "torcida": 0.35,
+   "nivel": 0.015,
+   "perdidos": 10956,
+   "fila": 5,
+   "validas": 1
+  },
+  "alto": {
+   "rpm": 3213,
+   "rms": 0.0876,
+   "bandas": {
+    "baixo": -53.2,
+    "medio": -46.1,
+    "presenca": -68.8,
+    "ar": -81.4
+   },
+   "canto": 0,
+   "torcida": 0.34,
+   "nivel": 0.105,
+   "perdidos": 263912,
+   "fila": 6,
+   "validas": 2
+  },
+  "patinando": {
+   "rpm": 3168,
+   "rms": 0.1356,
+   "bandas": {
+    "baixo": -54.2,
+    "medio": -56.1,
+    "presenca": -57.4,
+    "ar": -64.2
+   },
+   "canto": 1,
+   "torcida": 0.133,
+   "nivel": 0.308,
+   "perdidos": 266099,
+   "fila": 2,
+   "validas": 2
+  },
+  "parado": {
+   "rpm": 0,
+   "rms": 0,
+   "bandas": null,
+   "canto": 0,
+   "torcida": 0,
+   "nivel": 0,
+   "perdidos": 0,
+   "fila": 0,
+   "validas": 0
+  },
+  "verde": {
+   "rpm": 0,
+   "rms": 0,
+   "bandas": null,
+   "canto": 0,
+   "torcida": 0,
+   "nivel": 0,
+   "perdidos": 0,
+   "fila": 0,
+   "validas": 0
+  },
+  "soMotor": {
+   "rpm": 2880,
+   "rms": 0.1373,
+   "bandas": {
+    "baixo": -41,
+    "medio": -48.1,
+    "presenca": -70.8,
+    "ar": -82.4
+   },
+   "canto": 0,
+   "torcida": 0.334,
+   "nivel": 0.047,
+   "perdidos": 415549,
+   "fila": 16,
+   "validas": 2
+  },
+  "soPneu": {
+   "rpm": 2880,
+   "rms": 0.0727,
+   "bandas": {
+    "baixo": -59.4,
+    "medio": -58.6,
+    "presenca": -59.8,
+    "ar": -67.2
+   },
+   "canto": 0.703,
+   "torcida": 0.13,
+   "nivel": 0.331,
+   "perdidos": 417791,
+   "fila": 16,
+   "validas": 3
+  },
+  "soTorcida": {
+   "rpm": 2880,
+   "rms": 0.0293,
+   "bandas": {
+    "baixo": -73.3,
+    "medio": -74.9,
+    "presenca": -74,
+    "ar": -74.8
+   },
+   "canto": 0.703,
+   "torcida": 0.13,
+   "nivel": 0.33,
+   "perdidos": 417791,
+   "fila": 4,
+   "validas": 1
+  },
+  "soAmbiente": {
+   "rpm": 2880,
+   "rms": 0.0015,
+   "bandas": {
+    "baixo": -80.2,
+    "medio": -94.2,
+    "presenca": -113.7,
+    "ar": -120
+   },
+   "canto": 0,
+   "torcida": 0.181,
+   "nivel": 0.338,
+   "perdidos": 426849,
+   "fila": 35,
+   "validas": 8
+  },
+  "arvoreNivel": 0.0057,
+  "verdeNivel": 0.0022
+ },
+ {
+  "id": "civic",
+  "nome": "Honda Civic Si",
+  "pela": "som-worklet",
+  "cil": 4,
+  "redline": 8400,
+  "lenta": {
+   "rpm": 1176,
+   "rms": 0.1466,
+   "bandas": {
+    "baixo": -43.2,
+    "medio": -54.7,
+    "presenca": -74.2,
+    "ar": -75.1
+   },
+   "canto": 0,
+   "torcida": 0.344,
+   "nivel": 0.334,
+   "perdidos": 948493,
+   "fila": 3,
+   "validas": 3
+  },
+  "alto": {
+   "rpm": 1176,
+   "rms": 0.0652,
+   "bandas": {
+    "baixo": -51.8,
+    "medio": -47.2,
+    "presenca": -70.8,
+    "ar": -82.2
+   },
+   "canto": 0,
+   "torcida": 0.317,
+   "nivel": 0.244,
+   "perdidos": 1039842,
+   "fila": 9,
+   "validas": 4
+  },
+  "patinando": {
+   "rpm": 6552,
+   "rms": 0.1572,
+   "bandas": {
+    "baixo": -54,
+    "medio": -56.8,
+    "presenca": -57.4,
+    "ar": -64.2
+   },
+   "canto": 1,
+   "torcida": 0.13,
+   "nivel": 0.288,
+   "perdidos": 1078411,
+   "fila": 10,
+   "validas": 6
+  },
+  "parado": {
+   "rpm": 6552,
+   "rms": 0.1594,
+   "bandas": {
+    "baixo": -82.1,
+    "medio": -83.8,
+    "presenca": -83.4,
+    "ar": -83.4
+   },
+   "canto": 0.927,
+   "torcida": 0.13,
+   "nivel": 0.341,
+   "perdidos": 1100588,
+   "fila": 2,
+   "validas": 4
+  },
+  "verde": {
+   "rpm": 6552,
+   "rms": 0.128,
+   "bandas": {
+    "baixo": -49.5,
+    "medio": -51.6,
+    "presenca": -73.1,
+    "ar": -74.5
+   },
+   "canto": 0.001,
+   "torcida": 0.348,
+   "nivel": 0.328,
+   "perdidos": 1109710,
+   "fila": 1,
+   "validas": 4
+  },
+  "soMotor": {
+   "rpm": 2520,
+   "rms": 0.1448,
+   "bandas": {
+    "baixo": -120,
+    "medio": -120,
+    "presenca": -120,
+    "ar": -120
+   },
+   "canto": 0,
+   "torcida": 0.329,
+   "nivel": 0.31,
+   "perdidos": 1140235,
+   "fila": 2,
+   "validas": 4
+  },
+  "soPneu": {
+   "rpm": 6720,
+   "rms": 0.0693,
+   "bandas": {
+    "baixo": -58.3,
+    "medio": -60.2,
+    "presenca": -60.3,
+    "ar": -67.1
+   },
+   "canto": 0.703,
+   "torcida": 0.131,
+   "nivel": 0.246,
+   "perdidos": 1168473,
+   "fila": 2,
+   "validas": 5
+  },
+  "soTorcida": {
+   "rpm": 6720,
+   "rms": 0.064,
+   "bandas": {
+    "baixo": -74.8,
+    "medio": -74.8,
+    "presenca": -74.2,
+    "ar": -74.6
+   },
+   "canto": 0.703,
+   "torcida": 0.349,
+   "nivel": 0.312,
+   "perdidos": 1181538,
+   "fila": 2,
+   "validas": 2
+  },
+  "soAmbiente": {
+   "rpm": 6720,
+   "rms": 0.0014,
+   "bandas": {
+    "baixo": -79.9,
+    "medio": -90.9,
+    "presenca": -115,
+    "ar": -119.9
+   },
+   "canto": 0,
+   "torcida": 0.158,
+   "nivel": 0.29,
+   "perdidos": 1211014,
+   "fila": 8,
+   "validas": 1
+  },
+  "arvoreNivel": 0,
+  "verdeNivel": 0.0074
+ }
+]

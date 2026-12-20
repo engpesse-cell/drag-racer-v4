@@ -1,0 +1,146 @@
+SESSOES DONO NA JANELA: 14
+
+LINHAS [globais] COM THREE DEFINIDO: 0 []
+
+### smwkzzk6mtsai2 | iPhone 390x844 jan=390x844 | abriu 15:00:12 BRT | ultima batida 15:02:20 | dur 128s | 64 batidas
+   t+126s  +119458ms [TRAVA] tarefa longa de 1035ms
+   t+126s  +121445ms [TRAVA] tarefa longa de 669ms
+   t+126s  +121445ms [TRAVA] tarefa longa de 1280ms
+   t+126s  +122261ms [TRAVA] tarefa longa de 456ms
+   t+126s  +122261ms [TRAVA] tarefa longa de 343ms
+   t+126s  +123029ms [click] (195,420) alvo=body.corrida-on "14.010s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL195 km/hREA
+   t+126s  +123576ms [TRAVA] tarefa longa de 375ms
+   t+126s  +123578ms [TRAVA] tarefa longa de 356ms
+   t+126s  +123578ms [TRAVA] tarefa longa de 520ms
+   t+126s  +123934ms [TRAVA] tarefa longa de 344ms
+   t+126s  +124482ms [TRAVA] tarefa longa de 542ms
+   t+126s  +124895ms [TRAVA] tarefa longa de 405ms
+
+### smwl01yusaj03o | Mac 1440x900 jan=1440x810 | abriu 15:02:07 BRT | ultima batida 15:02:39 | dur 32s | 17 batidas
+   t+32s  +4372ms [pointerdown] (687,545) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centr
+   t+32s  +4388ms [click] (686,545) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRA
+   t+32s  +4388ms [tela] abre(menu)
+   t+32s  +4389ms [tela] abre(menu)
+   t+32s  +7936ms [pointerdown] (844,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo 
+   t+32s  +7961ms [click] (843,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatálogo e " > 
+   t+32s  +7961ms [tela] abre(loja)
+   t+32s  +7963ms [tela] abre(loja)
+   t+32s  +20081ms [pointerdown] (826,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Cor
+   t+32s  +20084ms [click] (825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette 
+   t+32s  +20084ms [tela] fecha()
+   t+32s  +20085ms [tela] fecha()
+
+### smwl02oeehiafe | Mac 1440x900 jan=1440x900 | abriu 15:02:38 BRT | ultima batida 15:05:04 | dur 146s | 28 batidas
+   buracos: 12s @ t+28s→t+40s; 12s @ t+40s→t+52s; 10s @ t+52s→t+62s; 8s @ t+62s→t+70s; 12s @ t+70s→t+82s; 12s @ t+82s→t+94s; 6s @ t+94s→t+100s; 12s @ t+110s→t+122s; 10s @ t+122s→t+131s; 11s @ t+131s→t+142s
+   t+144s  +5791ms [erro] erro @ ?:0
+   t+144s  +5791ms [erro] erro @ ?:0
+   t+144s  +5791ms [erro] erro @ ?:0
+   t+144s  +5791ms [erro] erro @ ?:0
+   t+144s  +5791ms [erro] erro @ ?:0
+   t+144s  +6023ms [erro] erro @ ?:0
+   t+144s  +6023ms [erro] erro @ ?:0
+   t+144s  +6288ms [erro] erro @ ?:0
+   t+144s  +6664ms [erro] erro @ ?:0
+   t+144s  +6675ms [erro] erro @ ?:0
+   t+144s  +8932ms [pointerdown] (320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-gra
+   t+144s  +8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4C
+
+### smwl05sac1ht0z | Mac 1440x900 jan=1440x900 | abriu 15:05:04 BRT | ultima batida 15:09:33 | dur 269s | 88 batidas
+   buracos: 12s @ t+16s→t+28s; 12s @ t+28s→t+40s; 12s @ t+40s→t+52s; 10s @ t+52s→t+62s; 4s @ t+67s→t+71s; 12s @ t+71s→t+83s; 10s @ t+83s→t+93s; 6s @ t+93s→t+98s; 12s @ t+230s→t+242s; 11s @ t+242s→t+253s; 12s @ t+253s→t+265s
+   t+268s  +157492ms [pointerdown] (680,600) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+268s  +157520ms [click] (679,600) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+268s  +157785ms [promise] Can't find variable: falhou
+   t+268s  +177853ms [pointerdown] (653,603) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+268s  +177870ms [click] (653,602) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+268s  +178133ms [promise] Can't find variable: falhou
+   t+268s  +197363ms [pointerdown] (606,607) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+268s  +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+268s  +197665ms [promise] Can't find variable: falhou
+   t+268s  +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+268s  +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+268s  +200636ms [promise] Can't find variable: falhou
+
+### smwl0bkk9hh8sv | Mac 1440x900 jan=1440x900 | abriu 15:09:35 BRT | ultima batida 15:11:14 | dur 100s | 50 batidas
+   t+100s  +96778ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +96788ms [erro] erro @ ?:0
+   t+100s  +97002ms [erro] erro @ ?:0
+   t+100s  +97002ms [erro] erro @ ?:0
+   t+100s  +97293ms [erro] erro @ ?:0
+   t+100s  +97822ms [erro] erro @ ?:0
+   t+100s  +97823ms [erro] erro @ ?:0
+
+### smwl0dq8j9m6vo | Mac 1440x900 jan=1440x900 | abriu 15:11:14 BRT | ultima batida 15:27:07 | dur 953s | 174 batidas
+   buracos: 4s @ t+12s→t+14s; 12s @ t+82s→t+94s; 4s @ t+99s→t+103s; 6s @ t+103s→t+109s; 5s @ t+122s→t+127s; 8s @ t+129s→t+137s; 9s @ t+137s→t+147s; 12s @ t+147s→t+159s; 12s @ t+159s→t+171s; 7s @ t+171s→t+177s; 12s @ t+186s→t+198s; 8s @ t+200s→t+208s; 12s @ t+208s→t+220s; 12s @ t+220s→t+232s; 6s @ t+232s→t+238s; 12s @ t+246s→t+258s; 8s @ t+260s→t+269s; 12s @ t+269s→t+281s; 4s @ t+283s→t+287s; 12s @ t+363s→t+375s; 11s @ t+375s→t+386s; 12s @ t+386s→t+398s; 12s @ t+398s→t+410s; 6s @ t+410s→t+416s; 12s @ t+425s→t+437s; 10s @ t+437s→t+447s; 12s @ t+447s→t+459s; 12s @ t+459s→t+471s; 6s @ t+471s→t+477s; 12s @ t+486s→t+498s; 8s @ t+500s→t+508s; 12s @ t+508s→t+520s; 12s @ t+520s→t+532s; 6s @ t+532s→t+538s; 12s @ t+547s→t+559s; 10s @ t+559s→t+569s; 12s @ t+569s→t+581s; 12s @ t+581s→t+593s; 12s @ t+607s→t+619s; 42s @ t+619s→t+661s; 4s @ t+661s→t+665s; 12s @ t+669s→t+681s; 41s @ t+681s→t+722s; 10s @ t+729s→t+739s; 43s @ t+739s→t+783s; 10s @ t+790s→t+800s; 43s @ t+800s→t+843s; 4s @ t+847s→t+852s; 10s @ t+852s→t+861s; 41s @ t+863s→t+904s; 8s @ t+911s→t+919s; 29s @ t+921s→t+950s
+   t+952s  +42234ms [pointerdown] (281,649) alvo=button.hb-bt "Lateral baixacâmera ladoBaix" | topo=button.hb-bt "Lateral baixacâmera ladoBai
+   t+952s  +42242ms [click] (281,648) alvo=button.hb-bt "Lateral baixacâmera ladoBaix" | topo=button.hb-bt "Lateral baixacâmera ladoBaix" > d
+   t+952s  +45684ms [pointerdown] (253,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > d
+   t+952s  +45701ms [click] (252,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-
+   t+952s  +49018ms [pointerdown] (1178,818) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on 
+   t+952s  +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-C
+   t+952s  +49034ms [tela] fecha()
+   t+952s  +71444ms [promise] Can't find variable: falhou
+   t+952s  +300718ms [promise] Can't find variable: falhou
+   t+952s  +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+952s  +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+952s  +326470ms [promise] Can't find variable: falhou
+
+### smwl0fpmj3hh2p | iPhone 390x844 jan=390x844 | abriu 15:12:45 BRT | ultima batida 15:14:13 | dur 88s | 44 batidas
+   t+86s  +81271ms [TRAVA] tarefa longa de 269ms
+   t+86s  +81271ms [TRAVA] tarefa longa de 264ms
+   t+86s  +81715ms [click] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "17.088s402 / 402 mreação 0.9" > html "DRAG
+   t+86s  +81977ms [TRAVA] tarefa longa de 435ms
+   t+86s  +81977ms [TRAVA] tarefa longa de 257ms
+   t+86s  +82282ms [TRAVA] tarefa longa de 284ms
+   t+86s  +82604ms [TRAVA] tarefa longa de 317ms
+   t+86s  +83733ms [TRAVA] tarefa longa de 310ms
+   t+86s  +83734ms [TRAVA] tarefa longa de 788ms
+   t+86s  +84626ms [TRAVA] tarefa longa de 451ms
+   t+86s  +84626ms [TRAVA] tarefa longa de 350ms
+   t+86s  +85190ms [TRAVA] tarefa longa de 470ms
+
+### smwl2yo8wqua5f | Mac 1440x900 jan=1440x900 | abriu 16:23:32 BRT | ultima batida 16:23:32 | dur 0s | 1 batidas
+
+### smwl331qkpxtm0 | Mac 1440x900 jan=1440x900 | abriu 16:26:53 BRT | ultima batida 16:32:37 | dur 344s | 167 batidas
+   buracos: 10s @ t+317s→t+327s
+   t+342s  +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+342s  +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO
+   t+342s  +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > di
+   t+342s  +197294ms [promise] Can't find variable: falhou
+   t+342s  +200597ms [promise] Can't find variable: falhou
+   t+342s  +218957ms [promise] Can't find variable: falhou
+   t+342s  +241083ms [promise] Can't find variable: falhou
+   t+342s  +264388ms [promise] Can't find variable: falhou
+   t+342s  +270313ms [promise] Can't find variable: falhou
+   t+342s  +292612ms [promise] Can't find variable: falhou
+   t+342s  +302892ms [log] gerado: 20014 bytes
+   t+342s  +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE 
+
+### smwl3aden1c3ik | Mac 1440x900 jan=1440x900 | abriu 16:32:36 BRT | ultima batida 16:32:49 | dur 13s | 7 batidas
+   t+10s  +58ms [tela] abre(login)
+   t+12s  +58ms [tela] abre(login)
+
+### smwl3afvyyd4dl | Mac 1440x900 jan=1440x900 | abriu 16:32:40 BRT | ultima batida 16:32:40 | dur 0s | 1 batidas
+
+### smwl3b1awgb391 | Mac 390x844 jan=390x844 | abriu 16:33:06 BRT | ultima batida 16:33:40 | dur 34s | 16 batidas
+   buracos: 7s @ t+2s→t+4s; 5s @ t+10s→t+12s
+   t+30s  +105ms [tela] abre(login)
+   t+30s  +2052ms [click] (0,0) alvo=button.hb-bt "ENTRARir para o menu" | topo=div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" > div#hub.on "
+   t+30s  +2053ms [tela] abre(menu)
+   t+30s  +2054ms [tela] abre(menu)
+   t+30s  +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#
+   t+30s  +2679ms [tela] abre(pre)
+   t+30s  +2691ms [tela] abre(pre)
+   t+30s  +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#
+   t+30s  +4663ms [tela] fecha()
+   t+30s  +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html
+
+### smwl49k6cg6vht | Mac 1440x900 jan=1440x900 | abriu 16:59:57 BRT | ultima batida 17:00:01 | dur 4s | 2 batidas
+   t+2s  +99ms [tela] abre(login)
+
+### smwl49w4tph9d0 | Mac 1440x900 jan=1440x900 | abriu 17:00:14 BRT | ultima batida 17:00:14 | dur 0s | 1 batidas
+

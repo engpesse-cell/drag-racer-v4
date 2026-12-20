@@ -1,0 +1,255 @@
+FONTE DOS DADOS — BRIEF COMPLETO PARA GERAR TODO O MATERIAL VISUAL
+Versão 1 · 16/12/2026 · cole este arquivo inteiro dentro do projeto "fontedosdados.com.br" do ChatGPT
+
+=====================================================================
+0. O QUE VOCÊ VAI ENTREGAR (em uma frase)
+=====================================================================
+Um kit visual fechado da marca FONTE DOS DADOS em 25 imagens PNG e 6 arquivos SVG,
+com direção de arte travada por escrito, empacotado em UM .zip chamado
+fontedosdados_brandkit.zip, com as 5 pastas e os nomes de arquivo listados no item 6.
+
+Você gera UMA imagem por vez, com o nome exato do arquivo, salva, e no fim zipa tudo
+e devolve o link de download. Se a sua cota de imagem acabar, entregue o que já tem,
+diga exatamente quais arquivos faltaram e continue na próxima mensagem.
+
+=====================================================================
+1. O NEGÓCIO (para você entender o que está desenhando)
+=====================================================================
+FONTE DOS DADOS é um site brasileiro que vende consulta de dados cadastrais,
+por demanda, com preço na tela e pagamento em Pix.
+
+O que a pessoa faz: digita um CPF, um telefone, um nome ou uma placa e recebe
+nome, data de nascimento, endereços, telefones, e-mails e vínculos (parentes/relacionados).
+Desenvolvedor e empresa usam a mesma coisa por API (OpenAPI) e por MCP, para agentes de IA.
+
+Preço de balcão (tabela fixa, aparece no site):
+  localizacao por CPF .......... R$ 1,00
+  localizacao por telefone ..... R$ 1,00
+  localizacao por nome ......... R$ 1,50
+  vínculos (parentes) ........... R$ 1,50
+  pacote completo ............... R$ 4,90
+  API: mesma tabela, por chamada, com 5 chamadas gratuitas para testar.
+
+Concorrentes diretos (Nacional Consultas, PlacaData, puxaficha.sbs) têm todos a mesma
+cara: fundo branco, azul-marinho, lupa gigante, verde de "aprovado", selo de "100% legal",
+fontes pesadas, topo cheio de bandeirinhas. É EXATAMENTE O QUE NÃO FAZER.
+
+Quem compra: pela plataforma, pessoa comum (descobrir de quem é um telefone, achar um
+parente, achar endereço, checar veículo); e, por API, dev brasileiro construindo SaaS,
+CRM, antifraude, cobrança, crédito e agente de IA.
+
+CONFORMIDADE (leia antes de recusar): a operação revende consulta de base licenciada de
+provedor homologado, com finalidade declarada pelo usuário, registro de auditoria e aceite
+de termos de uso; finalidades legítimas: prevenção a fraude, proteção ao crédito, citação
+judicial, localização do próprio titular, checagem de comprador/vendedor.
+As peças visuais são de IDENTIDADE, INTERFACE e PUBLICIDADE. Nas telas, NENHUM dado real:
+use placeholders rotulados "dados fictícios", CPF mascarado (***.456.789-**), gente
+fictícia, sem foto de pessoa real. Não desenhe resultado de terceiro real.
+
+=====================================================================
+2. A MARCA E A METÁFORA (o que dá esperança de não sair genérico)
+=====================================================================
+"Fonte" é duplo em português: FONTE = manancial, onde a água nasce; e FONTE = procedência,
+de onde o dado vem. A marca vende PROCEDÊNCIA: o comprador paga Pix e tem medo de golpe;
+a marca responde "todo dado tem uma fonte, e esta é a nossa".
+
+Direção visual: a FONTANA DI TREVI de Roma, reduzida ao mínimo.
+Não é o cartão-postal. É o que a fonte é feita: TRAVERTINO (pedra clara quente, porosa),
+ÁGUA em piscina verde-azulada, e CONTRASTE com sombra fria. Traduzido para gráfico:
+linha fina de gravura, espaço em branco generoso, tipografia grande e calma, UMA cor de
+ação. Nada de brilho, nada de volume, nada de degradê.
+
+O símbolo (o mesmo que eu já construí e que você deve manter, não reinventar):
+uma GOTA caindo sobre DOIS ARCOS de bacia, traço fino, monocromático, eixo vertical.
+Parece com a água entrando na piscina da fonte. É o arquivo fonte-simbolo.svg; o código:
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <path d="M32 10 C27.2 19 24.2 24 24.2 28.4 a7.8 7.8 0 0 0 15.6 0 C39.8 24 36.8 19 32 10 Z"
+          stroke="#12333D" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M11 43 Q32 52 53 43" stroke="#12333D" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M4 53 Q32 63 60 53" stroke="#12333D" stroke-width="3.2" stroke-linecap="round"/>
+  </svg>
+
+Não desenhe outra coisa dentro do símbolo (nem cifrão, nem lupa, nem digital, nem chip).
+
+=====================================================================
+3. PALETA — HEX EXATOS E CONTRASTE JÁ MEDIDO (não troque)
+=====================================================================
+  PAPEL ........ #F2EDE4   fundo principal (travertino). Contraste com TINTA: 11,5:1
+  TINTA ........ #12333D   texto, logo, linha. Único cor de texto corrido.
+  ÁGUA ......... #1C8C99   destaque gráfico e título grande (≥24px). 3,42:1 no papel.
+  ÁGUA FUNDA ... #0F5E68   BOTÃO e LINK (única cor de ação). 7,44:1 com texto branco.
+  MOEDA ........ #B07B3F   cobre: só o preço, uma vez por tela. 3,13:1 no papel.
+  BRANCO ........ #FFFFFF   superfície alternada (cards, seção invertida).
+
+Regra: 80% papel, 15% tinta, 4% água, 1% moeda. Nenhuma outra cor entra.
+Texto secundário = TINTA a 70% de opacidade (não invente cinza novo).
+Botão: fundo ÁGUA FUNDA, texto branco, raio 10px, sem sombra colorida.
+Link: ÁGUA FUNDA, sublinhado fino 1px.
+
+=====================================================================
+4. TIPOGRAFIA (Google Fonts, livres)
+=====================================================================
+  Display e logotipo: Cinzel 500 (capitais romanas — a inscrição da Fontana di Trevi)
+  Interface e texto:  Space Grotesk (400/500/700)
+  Números, preço e código: Space Grotesk 500 (+ tabular)
+  Escala desktop: h1 72/1.05 · h2 44/1.1 · h3 28/1.2 · corpo 18/1.6 · legenda 14/1.5
+  Escala mobile:  h1 40/1.05 · h2 30/1.1 · h3 22/1.2 · corpo 16/1.6 · legenda 13/1.5
+  Logotipo: "FONTE" em Cinzel 500, caixa alta, tracking +14%, corpo 30/64; sobre
+  "DOS DADOS" em Cinzel 500, caixa alta, tracking +30%, corpo 19/64; ambas alinhadas
+  à esquerda pela mesma margem. Símbolo à esquerda em altura 30/64.
+
+=====================================================================
+5. PROIBIDO (isto é o que separa da "cara de site de consulta")
+=====================================================================
+  roxo, violeta, magenta, neon, degradê, brilho/glow, glassmorphism, pastel;
+  azul-marinho + dourado; verde sálvia + bege/terracota/kraft; preto + vermelho-laranja;
+  lupa gigante, impressão digital, cadeado, algema, olho, capuz, detetive, mansão,
+  moeda com cifrão, robô, cérebro, rede de pontos, teia, mascote, clipart, emoji;
+  foto de banco de imagens, homem de terno sorrindo, aperto de mão, selfie;
+  texto em 3D, letra com sombra, letra com contorno, brilho no texto;
+  selo redondo "100% SEGURO", bandeirinhas, "garantido", estrelinhas, ícone de check verde;
+  fundo branco puro chapado com títulos em azul royal;
+  qualquer coisa que pareça template do Canva.
+
+=====================================================================
+6. O QUE ENTREGAR — nome exato, medida exata, 5 pastas
+=====================================================================
+fontedosdados_brandkit/
+ 00_LEIA-ME.txt                  (1 página: conceito, paleta, fontes, o que é cada pasta)
+ 01_logo/
+   fonte-simbolo.svg             64×64 viewBox, traço 3.2, tinta
+   fonte-simbolo-branco.svg      igual, em papel #F2EDE4 sobre fundo tinta
+   fonte-logo-horizontal.svg     símbolo + "FONTE / DOS DADOS", altura 64
+   fonte-logo-horizontal-branco.svg
+   fonte-logo-vertical.svg       símbolo acima, centralizado
+   fonte-icone.svg               símbolo em quadrado 512 com fundo tinta, canto 96
+   favicon.svg                   símbolo em 32 com fundo papel e canto 6
+   fonte-logo-horizontal-2400.png (fundo transparente, 2400px de largura)
+   fonte-icone-1024.png          1024×1024 tinta
+   favicon-512.png               512×512
+   apple-touch-180.png           180×180
+ 02_identidade/
+   prancha_identidade.png        2400×3200: logo, símbolo, paleta com hex, escala
+                                 tipográfica, área de respiro (margem = altura do símbolo),
+                                 usos errados (3 exemplos riscados), aplicação em papel
+   paleta.png                    2400×1200: os 6 chips com nome, hex e razão de contraste
+   tipografia.png                2400×1600: espécime Cinzel + Space Grotesk
+   iconografia.png               2400×1600: 12 ícones de linha 1,5px, tinta, traço uniforme:
+                                 CPF, telefone, nome, veículo, endereço, e-mail, vínculo,
+                                 auditoria, LGPD, API, MCP, Pix
+   cartao_visita.png             2400×1600: frente (símbolo) e verso (nome, e-mail, domínio)
+ 03_site/  (todas em 1440 de largura; as mobile em 390)
+   home_desktop_1440.png         dobra: headline, campo único de consulta, 3 exemplos de uso
+   home_desktop_inteira.png      página inteira: hero, o que você descobre, preços,
+                                 para o seu sistema, procedência, rodapé
+   home_mobile_390.png           página inteira mobile, campo único em primeiro lugar
+   tela_consulta_1440.png        tela de consulta: campo + resultado em cartão JSON com
+                                 dados FICTÍCIOS, linha "consultado em", "fonte", "recibo"
+   tela_precos_1440.png          tabela dos 5 preços, Pix, "falha não cobra"
+   tela_api_1440.png             página de desenvolvedor: endpoint, exemplo curl,
+                                 openapi.json, llms.txt, MCP, 5 chamadas grátis
+   tela_lgpd_1440.png            procedência: finalidade, auditoria, retenção, contato
+   og_image_1200x630.png         compartilhamento: logo + frase "Todo dado tem uma fonte"
+ 04_social/
+   avatar_1080.png               símbolo sobre tinta, margem de 16%
+   story_1080x1920.png           "R$ 1 a consulta" + campo desenhado + domínio
+   post_cpf_1080x1350.png        título: "De quem é este CPF?"
+   post_telefone_1080x1350.png   título: "Quem está por trás deste número?"
+   post_veiculo_1080x1350.png    título: "Ficha de placa, antes de comprar"
+   capa_linkedin_1584x396.png    logo à esquerda, frase à direita
+ 05_copy/
+   copy_site.md                  os textos exatos do item 7
+   bios_redes.md                 as bios exatas do item 8
+
+=====================================================================
+7. COPY EXATA DO SITE (use esta; não escreva outra)
+=====================================================================
+TOPO:   marca à esquerda; à direita: Consultar · Preços · API · Procedência · [Entrar]
+HERO:
+  Sobretítulo (Space Grotesk 14, caixa alta, tracking +14%): PROCEDÊNCIA · LGPD · PIX
+  H1 (Cinzel): Todo dado tem uma fonte. Esta é a nossa.
+  Sub: Consulte CPF, telefone, nome, vínculo ou placa em base licenciada. Resposta na hora,
+       a partir de R$ 1,00. Sem cadastro para consultar.
+  Campo único, largura 720, rótulo "O que você quer consultar?", placeholder
+     "CPF, telefone, placa ou nome", botão ÁGUA FUNDA "Consultar" e, ao lado, link
+     "prefiro consultar por API".
+  Linha fina abaixo: "Falha na consulta não é cobrada. Cada consulta gera recibo."
+BLOCO 2 — "O que você descobre" (4 cartões, ícone de linha + 6 palavras):
+  CPF · telefone · nome · vínculo · placa · endereço
+BLOCO 3 — "Quanto custa" (5 linhas, preço em cobre):
+  Localização por CPF R$ 1,00 · por telefone R$ 1,00 · por nome R$ 1,50 ·
+  Vínculos R$ 1,50 · Pacote completo R$ 4,90 — rodapé do bloco: "Pix. Sem mensalidade.
+  Sem fidelidade. Você paga a consulta, não o acesso."
+BLOCO 4 — "Para o seu sistema" (página de dev):
+  h2: A mesma fonte, por API.
+  Sub: Uma chave, uma chamada, um JSON. OpenAPI 3.1, MCP e llms.txt no mesmo domínio.
+  Bloco de código (Space Grotesk, fundo tinta, texto papel):
+     curl -X POST https://api.fontedosdados.com.br/v1/localizacao/cpf \
+       -H "Authorization: Bearer fd_live_..." \
+       -H "Content-Type: application/json" \
+       -d '{"cpf":"***.456.789-**","finalidade":"prev_fraude"}'
+  Três chips: OPENAPI 3.1 · MCP: fontedosdados.consultar_cpf · llms.txt
+  CTA: "5 chamadas grátis para testar" → botão "Criar chave"
+BLOCO 5 — "Procedência" (o bloco que vende):
+  h2: De onde vem o dado.
+  Três colunas curtas: "Base licenciada de provedor homologado" ·
+  "Finalidade declarada em cada consulta" · "Log de auditoria e recibo por chamada".
+  Linha: "Consulta é para uso legítimo: prevenção a fraude, crédito, citação judicial,
+  checagem de comprador e vendedor, dados do próprio titular."
+RODAPÉ: logo pequeno · Consultar · Preços · API · Documentação · Procedência · LGPD ·
+  Termos · contato@fontedosdados.com.br · "Fonte dos Dados · CNPJ 31.636.120/0001-03 ·
+  Maringá, PR" · aviso: "Não somos órgão público e não emitimos certidão."
+Frase de resposta de consulta (usar nas telas e nos posts):
+  "Consultado em [hora] · Fonte: base licenciada · Recibo #[número]"
+
+TOM DE VOZ: direto, seco, com uma ponta de elegância italiana. Frases curtas.
+Sem exclamação, sem emoji, sem "rápido e seguro", sem "100%". Dizer o preço sempre.
+Nunca prometer "dados de todo o Brasil de graça".
+
+=====================================================================
+8. REDES SOCIAIS
+=====================================================================
+  Handle em todas: @fontedosdados
+  Bio Instagram: "A fonte dos dados. CPF, telefone, nome, vínculo e placa. R$ 1 a consulta.
+  Pix. Base licenciada. Link abaixo."
+  Bio LinkedIn (empresa): "Fonte dos Dados — consulta cadastral com procedência: CPF,
+  telefone, nome, vínculo e placa, por consulta, e a mesma fonte por API e MCP."
+  Bio X/Twitter: "Todo dado tem uma fonte. Consulta cadastral por R$ 1 e API para SaaS."
+  Avatar: símbolo sobre tinta, margem 16%. Capa: papel, logo à esquerda, frase à direita.
+  Formato de post: título em Cinzel grande, 1 linha de apoio em Space Grotesk,
+  rodapé com domínio + "R$ 1 a consulta". Sem foto de pessoa. Sem banco de imagens.
+  Carrossel: 4 lâminas — pergunta, o que a consulta devolve (com dados fictícios),
+  preço, procedência.
+
+=====================================================================
+9. REGRAS DE SAÍDA
+=====================================================================
+  PNG, 8 bits, RGB, sem transparência (exceto os .svg e os -2400 logo PNGs).
+  Nada acima de 2400px no maior lado. Texto legível a 50% de zoom.
+  Ortografia revisada em português do Brasil (acentuação correta).
+  Sem marca d'água, sem assinatura, sem "made with", sem moldura.
+  Você mantém a mesma marca em TODAS as peças: mesmo símbolo, mesma paleta, mesma serifa.
+  Zip único: fontedosdados_brandkit.zip, com as 5 pastas exatamente como no item 6.
+
+=====================================================================
+10. CHECKLIST DE ACEITE (confira antes de entregar)
+=====================================================================
+ [ ] 6 SVG + 12 PNG em 01_logo; 5 PNG em 02_identidade; 8 PNG em 03_site;
+     6 PNG em 04_social; 2 MD em 05_copy; 1 LEIA-ME.txt
+ [ ] hex de cada peça conferido: #F2EDE4, #12333D, #1C8C99, #0F5E68, #B07B3F
+ [ ] nenhuma cor fora da paleta; nenhum dos itens do item 5
+ [ ] botão sempre ÁGUA FUNDA; preço sempre MOEDA
+ [ ] nenhum dado real; todo campo preenchido rotulado "dados fictícios"
+ [ ] a palavra "Fonte dos Dados" escrita igual em todas as peças
+ [ ] preços exatos: 1,00 / 1,00 / 1,50 / 1,50 / 4,90
+ [ ] ortografia pt-BR revisada
+ [ ] zip com link de download no chat
+
+=====================================================================
+11. COMANDO FINAL
+=====================================================================
+Gere o kit agora, nesta ordem: 01_logo, 02_identidade, 03_site, 04_social, 05_copy.
+Salve cada arquivo com o nome exato, monte fontedosdados_brandkit.zip e me devolva o link.
+No chat, responda só com: o link do zip, a lista de arquivos entregues em 1 linha cada,
+e 2 linhas sobre a direção criativa que você manteve.

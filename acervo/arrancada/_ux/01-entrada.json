@@ -1,0 +1,115 @@
+{
+ "title": "DRAG RACER V4 — THE NEXT GENERATION OF DRAG RACING",
+ "bodyBg": "rgb(9, 11, 15)",
+ "canvases": [
+  {
+   "w": 300,
+   "h": 150,
+   "cw": 678,
+   "ch": 322,
+   "id": "pista3d",
+   "cls": ""
+  }
+ ],
+ "buttons": [
+  {
+   "t": "LOG",
+   "x": 595,
+   "y": 260,
+   "w": 69,
+   "h": 48,
+   "fs": "13px",
+   "disp": "block",
+   "vis": "visible"
+  },
+  {
+   "t": "← VOLTAR",
+   "x": 561,
+   "y": 16,
+   "w": 101,
+   "h": 44,
+   "fs": "12px",
+   "disp": "block",
+   "vis": "visible"
+  },
+  {
+   "t": "ENTRARir para o menu",
+   "x": 209,
+   "y": 309,
+   "w": 260,
+   "h": 74,
+   "fs": "13.3333px",
+   "disp": "block",
+   "vis": "visible"
+  }
+ ],
+ "texts": [
+  {
+   "t": "LOG",
+   "x": 595,
+   "y": 260,
+   "w": 69,
+   "h": 48,
+   "fs": 13,
+   "col": "rgb(241, 242, 244)"
+  },
+  {
+   "t": "DRAG RACER V4",
+   "x": 16,
+   "y": 31,
+   "w": 123,
+   "h": 15,
+   "fs": 12,
+   "col": "rgba(150, 159, 168, 0.95)"
+  },
+  {
+   "t": "← VOLTAR",
+   "x": 561,
+   "y": 16,
+   "w": 101,
+   "h": 44,
+   "fs": 12,
+   "col": "rgba(232, 228, 218, 0.9)"
+  },
+  {
+   "t": "THE NEXT GENERATION OF DRAG RACING",
+   "x": 184,
+   "y": 207,
+   "w": 310,
+   "h": 15,
+   "fs": 12,
+   "col": "rgb(241, 242, 244)"
+  },
+  {
+   "t": "Arrancada em primeira pessoa · THE NEXT GENERATION",
+   "x": 178,
+   "y": 242,
+   "w": 322,
+   "h": 59,
+   "fs": 13,
+   "col": "rgba(232, 228, 218, 0.78)"
+  },
+  {
+   "t": "ENTRAR",
+   "x": 224,
+   "y": 324,
+   "w": 230,
+   "h": 23,
+   "fs": 18,
+   "col": "rgb(232, 228, 218)"
+  },
+  {
+   "t": "ir para o menu",
+   "x": 224,
+   "y": 353,
+   "w": 230,
+   "h": 15,
+   "fs": 12,
+   "col": "rgba(150, 159, 168, 0.95)"
+  }
+ ],
+ "scroll": {
+  "sw": 678,
+  "sh": 322
+ }
+}

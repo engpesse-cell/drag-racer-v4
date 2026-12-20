@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>lab camera — mede enquadramento</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}#saida{position:fixed;left:8px;top:8px;color:#7f7;font:11px/1.35 monospace;white-space:pre;text-shadow:0 0 3px #000;pointer-events:none}</style>
+</head><body>
+<div id="saida"></div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/pista.js"></script>
+<script src="/cameras.js"></script>
+<script>
+// =====================================================================
+// LAB DE ENQUADRAMENTO — mede a camera de verdade (three), nao no olho.
+// Carrega a pista e os carros reais, aplica uma pose e projeta as caixas
+// 3D pela matriz de projecao do proprio camera do jogo.
+// =====================================================================
+var W = window.innerWidth, H = window.innerHeight;
+var T = THREE;
+
+// CORPO POR QUERYSTRING (?carro=/models/impreza/scene.gltf&rival=...) — sem query,
+// os GLB do kit (comportamento antigo da bancada, nao muda nada para os outros).
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.has('carro')) window.__CARRO = q.get('carro');
+  if (q.has('rival')) window.__RIVAL = q.get('rival');
+  if (q.has('comp')) window.__COMP = parseFloat(q.get('comp'));
+})();
+
+var renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+document.body.appendChild(renderer.domElement);
+if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+var scene = new T.Scene();
+var camera = new T.PerspectiveCamera(24, W / H, 0.08, 900);
+
+scene.add(new T.HemisphereLight(0x9fb4c8, 0x14100c, 0.42));
+var luzDir = new T.DirectionalLight(0xdfe8f2, 0.95);
+luzDir.position.set(-16, 22, 14); luzDir.castShadow = true;
+luzDir.shadow.mapSize.set(2048, 2048);
+scene.add(luzDir);
+var quente = new T.DirectionalLight(0xffbf7a, 0.5);
+quente.position.set(20, 10, -8); scene.add(quente);
+
+var P = Pista.monta(scene);
+
+// set alternativo por querystring (?zj=0&za=-9&larg=4.6) — le antes do cameras.js
+// guardar o set em cache, entao a camera enxerga o set novo.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.has('zj')) P.ZJOG = parseFloat(q.get('zj'));
+  if (q.has('za')) P.ZADV = parseFloat(q.get('za'));
+  if (q.has('larg')) P.LARG = parseFloat(q.get('larg'));
+  window.__setLab = { zj: P.ZJOG, za: P.ZADV, larg: P.LARG };
+})();
+
+// LAB: asfalto extra por baixo, para testar um set com faixas mais afastadas
+// (o set de verdade e' do Diretor de Arte; aqui e' so para a camera ter chao).
+var asfaltoLab = new T.Mesh(new T.PlaneGeometry(900, 60),
+  new T.MeshStandardMaterial({ color: 0x1a1e23, roughness: 0.95 }));
+asfaltoLab.rotation.x = -Math.PI / 2;
+asfaltoLab.position.set(0, -0.004, -6);
+scene.add(asfaltoLab);
+
+var carX = 0;
+window.JOGO = { carro: { x: carX }, rival: { x: carX } };
+
+var carroJog = Pista.montaCarro(scene, window.__CARRO || '/models/sedan-sports.glb', { comprimento: window.__COMP || 4.5 });
+var carroAdv = Pista.montaCarro(scene, window.__RIVAL || '/models/race.glb', { comprimento: window.__COMP || 4.5 });
+
+// ---------------------------------------------------------------- projecao
+function retanguloTela(box3) {
+  // 8 cantos da caixa -> NDC -> pixels. Retorna retangulo e se algum canto ficou atras.
+  var pts = [], atras = false;
+  for (var i = 0; i < 8; i++) {
+    var p = new T.Vector3(
+      (i & 1) ? box3.max.x : box3.min.x,
+      (i & 2) ? box3.max.y : box3.min.y,
+      (i & 4) ? box3.max.z : box3.min.z
+    );
+    var q = p.clone().project(camera);
+    if (q.z > 1) atras = true;
+    pts.push(q);
+  }
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  pts.forEach(function (q) {
+    x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x);
+    y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y);
+  });
+  return {
+    px: [Math.round((x0 + 1) / 2 * W), Math.round((1 - y1) / 2 * H),
+         Math.round((x1 + 1) / 2 * W), Math.round((1 - y0) / 2 * H)],
+    ndc: [x0, y0, x1, y1],
+    larguraPct: (x1 - x0) / 2 * 100,
+    alturaPct: (y1 - y0) / 2 * 100,
+    dentro: x0 >= -1 && x1 <= 1 && y0 >= -1 && y1 <= 1 && !atras,
+    atras: atras
+  };
+}
+
+function faixaVisivel(x0, x1) {
+  // area de asfalto das duas faixas: z de fora-a-fora, y=0
+  var zmax = Math.max(ZJ, ZA) + LARGFAIXA / 2 + 0.55;
+  var zmin = Math.min(ZJ, ZA) - LARGFAIXA / 2 - 0.55;
+  var caixa = new T.Box3(new T.Vector3(x0, 0, zmin), new T.Vector3(x1, 0.001, zmax));
+  return retanguloTela(caixa);
+}
+
+var ZJ = 0, ZA = -4.0, LARGFAIXA = 3.7;
+// area util da tela (medida no HUD real em 16/11: hud-topo vai a 12,4% da altura
+// e hud-base comeca em 70%). O carro tem de caber ENTRE esses dois.
+var HUD_TOPO = 0.124, HUD_BASE = 0.68;
+
+// ---------------------------------------------------------------- medir
+function mede() {
+  scene.updateMatrixWorld(true);
+  var bj = new T.Box3().setFromObject(carroJog.grupo);
+  var ba = new T.Box3().setFromObject(carroAdv.grupo);
+  var rj = retanguloTela(bj), ra = retanguloTela(ba);
+  var fx = faixaVisivel(carX - 2.5, carX + 2.5);
+  var cxJ = (rj.px[0] + rj.px[2]) / 2 / W, cxA = (ra.px[0] + ra.px[2]) / 2 / W;
+  var cyJ = (rj.px[1] + rj.px[3]) / 2 / H, cyA = (ra.px[1] + ra.px[3]) / 2 / H;
+  // sobreposicao dos dois retangulos em area
+  var ox = Math.max(0, Math.min(rj.px[2], ra.px[2]) - Math.max(rj.px[0], ra.px[0]));
+  var oy = Math.max(0, Math.min(rj.px[3], ra.px[3]) - Math.max(rj.px[1], ra.px[1]));
+  var areaJ = Math.max(1, (rj.px[2] - rj.px[0]) * (rj.px[3] - rj.px[1]));
+  return {
+    aspecto: +(W / H).toFixed(3),
+    fov: +camera.fov.toFixed(2),
+    carroJogadorPct: +rj.larguraPct.toFixed(1),
+    carroRivalPct: +ra.larguraPct.toFixed(1),
+    caixaJog: rj.px, caixaAdv: ra.px,
+    jogDentroDoQuadro: rj.dentro, advDentroDoQuadro: ra.dentro,
+    faixasDentroDoQuadro: fx.dentro, faixasCaixa: fx.px,
+    centroJogPct: [+(cxJ * 100).toFixed(1), +(cyJ * 100).toFixed(1)],
+    centroAdvPct: [+(cxA * 100).toFixed(1), +(cyA * 100).toFixed(1)],
+    separacaoVerticalPct: +((cyJ - cyA) * 100).toFixed(1),
+    sobreposicaoPct: +(ox * oy / areaJ * 100).toFixed(1),
+    rivalVisivelPct: +(100 - ox * oy / Math.max(1, (ra.px[2] - ra.px[0]) * (ra.px[3] - ra.px[1])) * 100).toFixed(1),
+    gapTetoPx: rj.px[1] - ra.px[3],
+    // dentro da area util (entre o hud-topo e o hud-base), nao do quadro inteiro
+    jogNaAreaUtil: rj.px[1] >= HUD_TOPO * H && rj.px[3] <= HUD_BASE * H && rj.px[0] >= 0 && rj.px[2] <= W,
+    advNaAreaUtil: ra.px[1] >= HUD_TOPO * H && ra.px[3] <= HUD_BASE * H && ra.px[0] >= 0 && ra.px[2] <= W,
+    // quanto de cada franja de HUD os carros invadem (px, 0 = livre)
+    invasaoHudPx: Math.max(0, rj.px[3] - HUD_BASE * H) + Math.max(0, ra.px[3] - HUD_BASE * H),
+    vazioDireitaPct: +((1 - rj.px[2] / W) * 100).toFixed(1)
+  };
+}
+
+// ---------------------------------------------------------------- aplicar pose
+function aplica(pose, semRender) {
+  camera.position.set(pose.pos[0], pose.pos[1], pose.pos[2]);
+  camera.lookAt(pose.alvo[0], pose.alvo[1], pose.alvo[2]);
+  if (pose.roll) camera.rotateZ(pose.roll * Math.PI / 180);
+  camera.fov = pose.fov; camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+  if (!semRender) renderer.render(scene, camera);
+  return mede();
+}
+
+// varredura rapida: so projecao, sem desenhar
+// assinatura: (poses, x, dxRival, zjog, zadv, larguraFaixa)
+window.__medeRapido = function (lista, x, dxRival, zjog, zadv, larg) {
+  carX = x || 0;
+  ZJ = (zjog === undefined || zjog === null) ? P.ZJOG : zjog;
+  ZA = (zadv === undefined || zadv === null) ? P.ZADV : zadv;
+  LARGFAIXA = larg || P.LARG;
+  window.JOGO.carro.x = carX;
+  window.JOGO.rival.x = carX + (dxRival || 0);
+  carroJog.grupo.position.set(carX, 0, ZJ);
+  carroAdv.grupo.position.set(window.JOGO.rival.x, 0, ZA);
+  carroJog.grupo.updateMatrixWorld(true);
+  carroAdv.grupo.updateMatrixWorld(true);
+  return lista.map(function (p) { return aplica(p, true); });
+};
+
+// pose do cameras.js real (passa pelo mesmo codigo do jogo)
+window.__plano = function (nome, x, t) {
+  carX = x || 0; window.JOGO.carro.x = carX; window.JOGO.rival.x = carX + (arguments[3] || 0);
+  carroJog.grupo.position.set(carX, 0, P.ZJOG);
+  carroAdv.grupo.position.set(window.JOGO.rival.x, 0, P.ZADV);
+  if (!carroJog.pronto || !carroAdv.pronto) return { erro: 'carro ainda carregando' };
+  Cameras.usa(nome, true);
+  var q = Cameras.passo(0, t === undefined ? 0 : t);
+  // passo(0) nao move; aplica direto
+  return aplica({ pos: q.pos, alvo: q.alvo, fov: q.fov, roll: q.roll });
+};
+
+window.__pose = function (pose) { return aplica(pose); };
+
+// troca o formato da tela sem recarregar a pagina (varredura de 16:9 / 4:3 / 4:5
+// na mesma cena): a projecao usa W,H e camera.aspect.
+window.__aspectoLab = function (w, h) {
+  W = w; H = h;
+  renderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  return { w: W, h: H, aspecto: +(W / H).toFixed(3) };
+};
+
+// linha do horizonte no quadro (px): projeta um ponto distante na altura da camera
+window.__horizonte = function (pose) {
+  var p = new T.Vector3(pose.pos[0] + 4000, pose.pos[1], pose.pos[2]);
+  p.project(camera);
+  return Math.round((1 - p.y) / 2 * H);
+};
+
+// pose com set alternativo: (pose, zjog, zadv, largura)
+window.__poseSet = function (pose, zjog, zadv, larg) {
+  carX = pose.carX || 0;
+  ZJ = (zjog === undefined || zjog === null) ? P.ZJOG : zjog;
+  ZA = (zadv === undefined || zadv === null) ? P.ZADV : zadv;
+  LARGFAIXA = larg || P.LARG;
+  window.JOGO.carro.x = carX; window.JOGO.rival.x = carX;
+  carroJog.grupo.position.set(carX, 0, ZJ);
+  carroAdv.grupo.position.set(carX, 0, ZA);
+  carroJog.grupo.updateMatrixWorld(true); carroAdv.grupo.updateMatrixWorld(true);
+  // a pose e' relativa ao carro (como no cameras.js): soma o x do carro
+  var p2 = { pos: [pose.pos[0] + carX, pose.pos[1], pose.pos[2]],
+             alvo: [pose.alvo[0] + carX, pose.alvo[1], pose.alvo[2]], fov: pose.fov };
+  return aplica(p2);
+};
+
+// varre uma lista de poses e devolve as metricas (sem screenshot)
+window.__varre = function (lista, x, dxRival) {
+  carX = x || 0;
+  window.JOGO.carro.x = carX;
+  window.JOGO.rival.x = carX + (dxRival || 0);
+  carroJog.grupo.position.set(carX, 0, P.ZJOG);
+  carroAdv.grupo.position.set(window.JOGO.rival.x, 0, P.ZADV);
+  return lista.map(function (p) {
+    return { nome: p.nome, m: aplica(p) };
+  });
+};
+
+window.__todos = function () {
+  var r = {};
+  Object.keys(Cameras.PLANOS).forEach(function (n) { r[n] = window.__plano(n); });
+  return r;
+};
+
+// ajusta o mundo ao redor do carro para o teste (a pista e' longa)
+// lista as malhas do carro do jogador com caixa em mundo (para ancorar camera)
+window.__malhas = function () {
+  var out = [];
+  carroJog.grupo.traverse(function (n) {
+    if (!n.isMesh) return;
+    var b = new T.Box3().setFromObject(n);
+    out.push({ no: n.name, min: [+b.min.x.toFixed(2), +b.min.y.toFixed(2), +b.min.z.toFixed(2)],
+               max: [+b.max.x.toFixed(2), +b.max.y.toFixed(2), +b.max.z.toFixed(2)] });
+  });
+  return out;
+};
+
+window.__pronto = false;
+var tenta = setInterval(function () {
+  if (carroJog.pronto && carroAdv.pronto) { window.__pronto = true; clearInterval(tenta); window.__plano('lado'); }
+}, 120);
+</script>
+</body></html>

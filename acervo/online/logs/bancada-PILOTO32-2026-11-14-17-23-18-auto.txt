@@ -1,0 +1,45 @@
+ON-LOG v1 build=202611141730 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.02 inicio | tutorial=1 env=dyno carro=Honda Civic Si dpr=1.00 nivel=LEVE cap=30 tela=1440x810 gpu=ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+20.59 | loading | fechou em 20587 ms
+23.70 | net | ABRIU wss://bancada.listerfy.com.br/rt
+23.70 | net_envia | hello {"type":"hello","nick":"PILOTO32","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+23.72 | net_envia | presence_get {"type":"presence_get"}
+24.68 | net_envia | lobby {"type":"lobby","color":"#c1251c","nick":""}
+25.62 | net_envia | presence_get {"type":"presence_get"}
+27.63 | modelo | impreza/scene OK tri=80038 nos=282
+32.75 | net_envia | presence_get {"type":"presence_get"}
+32.76 | loading | fechou em 32756 ms
+41.47 | net_envia | presence_get {"type":"presence_get"}
+47.16 | net_envia | presence_get {"type":"presence_get"}
+47.16 | net_envia | ping {"type":"ping","t":1794676934583}
+51.16 | net_envia | presence_get {"type":"presence_get"}
+57.19 | net_envia | presence_get {"type":"presence_get"}
+63.36 | net_envia | presence_get {"type":"presence_get"}
+67.24 | net_envia | ping {"type":"ping","t":1794676954665}
+69.25 | net_envia | presence_get {"type":"presence_get"}
+73.93 | net_envia | presence_get {"type":"presence_get"}
+86.93 | net_envia | ping {"type":"ping","t":1794676974358}
+90.31 | tecla | ArrowDown DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+90.66 | tecla | ArrowDown UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+91.06 | tecla | ArrowUp DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+91.06 | tecla | ArrowUp UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+99.20 | motor | es_load(engines/atg-video-1/05_honda_vtec.mr)=1 fs=ok(12402b) nome=
+99.20 | motor | vmax 240 km/h -> relacao final 7.89
+99.20 | motor | limite de giro = 8400 (mr dizia 8400)
+104.06 | net_envia | ping {"type":"ping","t":1794676991487}
+106.54 | motor | es_load(engines/atg-video-1/05_honda_vtec.mr)=1 fs=ja-tinha nome=Honda B18C5 [VTEC, I4]
+106.54 | motor | vmax 240 km/h -> relacao final 7.89
+106.54 | motor | limite de giro = 8400 (mr dizia 8400)
+110.50 | tecla | Escape DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+110.82 | tecla | Escape UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+111.51 | loading | abriu: Ferrari 458 Italia
+111.51 | modelo | pedindo ferrari_lod1.glb
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.01;3;100;153;80656;0;0;0.00;1.00;0;0.0;0;0;6117;3;dyno;livre;0.00;0;0;0.00;800;8400;-;ferrari
+--- resumo ---
+fps_min=3 pior_quadro_ms=100 fps_medio=3 dc_medio=153

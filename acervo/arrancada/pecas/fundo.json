@@ -1,0 +1,129 @@
+{
+ "caixa": [
+  600,
+  60,
+  720,
+  200
+ ],
+ "prints": [
+  {
+   "rotulo": "A baseline",
+   "png": "/tmp/fundo_n1_6lym6/A_base.png",
+   "preto_px": 0,
+   "magenta_px": 0,
+   "caixa_px": 16800,
+   "preto_pct": 0.0,
+   "magenta_pct": 0.0
+  },
+  {
+   "rotulo": "B body magenta",
+   "png": "/tmp/fundo_n1_6lym6/B_body_magenta.png",
+   "preto_px": 0,
+   "magenta_px": 0,
+   "caixa_px": 16800,
+   "preto_pct": 0.0,
+   "magenta_pct": 0.0
+  },
+  {
+   "rotulo": "C cena magenta",
+   "png": "/tmp/fundo_n1_6lym6/C_cena_magenta.png",
+   "preto_px": 0,
+   "magenta_px": 16618,
+   "caixa_px": 16800,
+   "preto_pct": 0.0,
+   "magenta_pct": 98.92
+  }
+ ],
+ "estado": null,
+ "etapas": [
+  [
+   747,
+   "imports carros/index ok"
+  ],
+  [
+   750,
+   "antes carregaSave"
+  ],
+  [
+   751,
+   "depois carregaSave"
+  ],
+  [
+   751,
+   "antes fichas"
+  ],
+  [
+   752,
+   "depois fichas"
+  ],
+  [
+   752,
+   "antes HUD.monta"
+  ],
+  [
+   756,
+   "depois HUD.monta"
+  ],
+  [
+   756,
+   "antes pintaGaragem"
+  ],
+  [
+   788,
+   "depois pintaGaragem"
+  ],
+  [
+   789,
+   "antes api()"
+  ],
+  [
+   790,
+   "depois api()"
+  ],
+  [
+   790,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   790,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   790,
+   "montaCena inicio"
+  ],
+  [
+   863,
+   "Pista.monta inicio"
+  ],
+  [
+   977,
+   "Pista.monta fim"
+  ],
+  [
+   977,
+   "montaCena fim"
+  ],
+  [
+   979,
+   "particulas inicio"
+  ],
+  [
+   1165,
+   "loop inicio"
+  ],
+  [
+   1171,
+   "glb jogador pedido /models/audi-sem-rodas.glb"
+  ],
+  [
+   11557,
+   "glb jogador chegou"
+  ],
+  [
+   11557,
+   "glb jogador pintado"
+  ]
+ ],
+ "erros": []
+}

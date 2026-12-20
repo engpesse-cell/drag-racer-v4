@@ -1,0 +1,54 @@
+ON-LOG v1 build=202611142015 amostras=10 eventos=4
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=rua carro=- dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+1.04 camera | livre
+1.04 ambiente | rua
+2.52 carro | Ferrari 458 Italia | cam=livre env=rua marcha=0 rpm=0
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+0.34 | visibilidade | aba visivel
+0.34 | visibilidade | aba visivel
+0.95 | modelo | impreza/scene OK tri=80038 nos=282
+1.08 | loading | fechou em 1083 ms
+1.20 | visibilidade | aba escondida
+16.19 | visibilidade | aba visivel
+16.98 | foco | RECUPEROU FOCO
+19.23 | net | ABRIU wss://bancada.listerfy.com.br/rt
+19.23 | net_envia | hello {"type":"hello","nick":"CLEITON PESSE","car":"audi","profile":{"xp":144,"invested":0,"races":0,"power":0,"torque":0}}
+21.70 | loading | abriu: Ferrari 458 Italia
+21.70 | modelo | pedindo ferrari.glb
+23.08 | foco | PERDEU FOCO
+23.09 | visibilidade | aba escondida
+29.70 | loading | fechou em 8001 ms
+30.21 | modelo | ferrari OK tri=358788 nos=59
+30.34 | loading | fechou em 8638 ms
+39.23 | net_envia | ping {"type":"ping","t":1794607709561}
+42.41 | motor | es_load(engines/atg-video-2/08_ferrari_f136_v8.mr)=1 fs=ok(15273b) nome=
+42.41 | motor | vmax 325 km/h -> relacao final 6.25
+42.41 | motor | limite de giro = 9000 (mr dizia 9000)
+42.43 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+42.44 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+42.45 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+42.46 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+42.47 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+42.48 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+43.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+44.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+45.11 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+45.13 | ERRO_JS | TypeError: st.ES is not a function. (In 'st.ES('es_set_soft_cut', null, ['number'], [0])', 'st.ES' is undefined) @ https://bancada.listerfy.com.br/app.js?v=202611141525:2240
+45.13 | visibilidade | aba visivel
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.04;24;100;225;125936;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.20;24;155;16;45166;28;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.32;24;118;20;45294;28;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.41;24;100;19;45292;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.52;24;100;20;45324;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.61;24;100;20;45324;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+0.82;17;207;20;45324;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+1.10;17;276;20;45324;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+1.37;17;271;20;45324;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+23.46;0;22087;20;45324;27;0;0.00;1.00;0;0.0;0;0;7067;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+--- resumo ---
+fps_min=0 pior_quadro_ms=22087 fps_medio=19 dc_medio=40

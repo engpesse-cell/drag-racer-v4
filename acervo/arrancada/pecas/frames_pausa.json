@@ -1,0 +1,8 @@
+{
+ "modo": "pausa",
+ "carro_chegou_ms": 5381,
+ "frames_total": 3,
+ "etapa_pedido_ms": 1759,
+ "etapa_chegou_ms": 5419,
+ "janela_pedido_ate_chegou_ms": 3660
+}

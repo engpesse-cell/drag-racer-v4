@@ -1,0 +1,120 @@
+ON-LOG v1 build=202611141325 amostras=52 eventos=5
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=dyno carro=- dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+2.55 carro | Ferrari 458 Italia | cam=livre env=dyno marcha=0 rpm=0
+2.81 camera | livre
+2.81 ambiente | rua
+25.18 camera | livre
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+0.41 | visibilidade | aba visivel
+3.06 | tecla | KeyP DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+3.13 | tecla | KeyP UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+3.15 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+3.20 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+3.34 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+3.41 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+3.48 | tecla | KeyS DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+3.97 | tecla | KeyS UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+4.43 | tecla | KeyE DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+4.54 | tecla | KeyE UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+4.83 | tecla | Enter DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+4.91 | tecla | Enter UP   rpm=0 marcha=0 clt=0.00 pedal=0.00
+6.21 | net | ABRIU wss://bancada.listerfy.com.br/rt
+6.21 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+8.00 | loading | fechou em 8001 ms
+9.60 | loading | abriu: Ferrari 458 Italia
+9.60 | modelo | pedindo ferrari.glb
+10.52 | estado | trem de forca zerado (troca de ambiente dyno -> rua)
+12.67 | tecla | MetaLeft DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+13.20 | modelo | descartado (pedido velho) impreza/scene
+15.34 | foco | PERDEU FOCO
+15.36 | visibilidade | aba escondida
+17.83 | loading | fechou em 8234 ms
+26.21 | net_envia | ping {"type":"ping","t":1794602635083}
+29.35 | foco | RECUPEROU FOCO
+29.35 | visibilidade | aba visivel
+32.71 | motor | es_load(engines/atg-video-2/08_ferrari_f136_v8.mr)=1 fs=ok(15273b) nome=Ferrari F136
+32.71 | motor | vmax 325 km/h -> relacao final 6.25
+32.71 | motor | limite de giro = 9000 (mr dizia 9000)
+32.74 | foco | PERDEU FOCO
+32.74 | foco | RECUPEROU FOCO
+33.19 | visibilidade | aba escondida
+33.39 | modelo | ferrari OK tri=358788 nos=59
+33.52 | loading | fechou em 23921 ms
+35.59 | foco | PERDEU FOCO
+46.21 | net_envia | ping {"type":"ping","t":1794602655083}
+66.21 | net_envia | ping {"type":"ping","t":1794602675084}
+86.21 | net_envia | ping {"type":"ping","t":1794602695084}
+106.21 | net_envia | ping {"type":"ping","t":1794602715085}
+126.21 | net_envia | ping {"type":"ping","t":1794602735085}
+146.58 | net_envia | ping {"type":"ping","t":1794602755451}
+167.58 | net_envia | ping {"type":"ping","t":1794602776451}
+188.58 | net_envia | ping {"type":"ping","t":1794602797452}
+209.58 | net_envia | ping {"type":"ping","t":1794602818452}
+230.58 | net_envia | ping {"type":"ping","t":1794602839453}
+251.58 | net_envia | ping {"type":"ping","t":1794602860453}
+272.58 | net_envia | ping {"type":"ping","t":1794602881448}
+293.58 | net_envia | ping {"type":"ping","t":1794602902436}
+314.58 | net_envia | ping {"type":"ping","t":1794602923433}
+377.30 | net_envia | ping {"type":"ping","t":1794602986158}
+615.66 | net | ABRIU wss://bancada.listerfy.com.br/rt
+615.66 | net_envia | hello {"type":"hello","nick":"PESSE","car":"ferrari","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+628.46 | foco | RECUPEROU FOCO
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00;14;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.13;14;127;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.24;14;115;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.34;14;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.45;22;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.55;22;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.65;22;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.75;22;101;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+0.88;22;133;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.18;22;304;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.31;22;128;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.43;22;118;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.53;22;100;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.63;22;101;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.81;22;181;61;1056;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+2.19;22;374;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+2.53;9;349;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+2.65;9;111;67;1882;0;0;0.00;1.00;0;0.0;0;0;0;3;dyno;livre;0.00;0;0;0.00;0;0;-;ferrari
+2.82;9;172;67;1882;28;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.00;9;187;22;45270;28;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.13;9;125;23;45302;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.23;9;102;23;45302;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.35;9;120;23;45302;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.52;9;174;23;45302;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+3.97;10;443;23;45302;27;0;0.00;1.00;0;0.0;0;0;0;3;rua;livre;0.00;0;0;0.00;0;0;-;ferrari
+4.13;10;166;88;45752;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+4.27;10;137;126;46328;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+4.38;10;108;127;46340;21;0;0.00;1.00;0;0.0;0;0;75;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+4.48;10;100;127;46340;21;0;0.00;1.00;0;0.0;0;0;113;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+4.60;10;122;127;46340;21;0;0.00;1.00;0;0.0;0;0;151;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+4.71;10;109;127;46340;21;0;0.00;1.00;0;0.0;0;0;189;3;rua;frente;0.00;0;0;0.00;0;0;-;ferrari
+5.38;10;667;127;46340;21;0;0.00;1.00;0;0.0;0;0;265;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.51;10;136;129;46354;21;0;0.00;1.00;0;0.0;0;0;493;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.64;10;126;129;46354;21;0;0.00;1.00;0;0.0;0;0;531;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.77;10;131;129;46354;21;0;0.00;1.00;0;0.0;0;0;607;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+5.93;10;162;129;46354;21;0;0.00;1.00;0;0.0;0;0;645;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+6.97;8;1037;130;46356;21;0;0.00;1.00;0;0.0;0;0;835;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.18;8;210;130;46356;21;0;0.00;1.00;0;0.0;0;0;1139;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+7.31;8;132;130;46356;21;0;0.00;1.00;0;0.0;0;0;1177;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.52;0;14212;130;46356;21;0;0.00;1.00;0;0.0;0;0;6497;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.85;0;323;130;46356;21;0;0.00;1.00;0;0.0;0;0;6611;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+21.98;0;131;131;46368;21;0;0.00;1.00;0;0.0;0;0;6687;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.09;0;116;131;46368;21;0;0.00;1.00;0;0.0;0;0;6725;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.19;0;100;131;46368;21;0;0.00;1.00;0;0.0;0;0;6763;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.29;0;100;131;46368;21;0;0.00;1.00;0;0.0;0;0;6801;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.39;0;101;131;46368;21;0;0.00;1.00;0;0.0;0;0;6839;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.49;0;100;131;46368;21;0;0.00;1.00;0;0.0;0;0;6877;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.66;18;163;131;46368;21;0;0.00;1.00;0;0.0;0;0;6877;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.76;18;103;131;46368;21;0;0.00;1.00;0;0.0;0;0;6953;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+22.86;18;100;131;46368;21;0;0.00;1.00;0;0.0;0;0;6991;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+25.11;3;2252;131;46368;21;0;0.00;1.00;0;0.0;0;0;7029;3;rua;frente;0.00;0;0;0.00;0;0;MetaLeft;ferrari
+620.65;0;595542;131;46368;21;0;0.00;1.00;0;0.0;0;0;114759;3;rua;frente;0.00;0;0;0.00;800;9000;MetaLeft;ferrari
+--- resumo ---
+fps_min=0 pior_quadro_ms=595542 fps_medio=11 dc_medio=92

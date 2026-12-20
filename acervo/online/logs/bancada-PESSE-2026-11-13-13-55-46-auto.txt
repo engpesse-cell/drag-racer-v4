@@ -1,0 +1,8 @@
+ON-LOG v1 build=202611131545 amostras=1 eventos=1
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+0.00 inicio | tutorial=0 env=dyno carro=Chevrolet Opala 3.8 dpr=2.00 nivel=LEVE cap=30 tela=1440x848 gpu=Apple GPU
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+0.00;25;100;66;1888;32;5284;0.00;0.00;0;0.0;8.1;0;10120;3;dyno;livre;0.00;0;0
+--- resumo ---
+fps_min=25 pior_quadro_ms=100 fps_medio=25 dc_medio=66

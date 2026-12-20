@@ -1,0 +1,25 @@
+/* --- bloco base reposto: garagem (showroom) e história ---
+   Perdido na rodada 6; aqui ficam as regras de layout de tela larga. */
+.dividida{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:stretch;height:100%;min-height:0}
+.showroom .vitrine{position:relative;overflow:hidden;display:grid;place-items:end center;min-height:0}
+.showroom .foto-carro{position:relative;width:100%;max-width:100%;max-height:100%;height:auto;object-fit:contain;justify-self:center;align-self:center;filter:contrast(1.06) brightness(.97) drop-shadow(0 26px 42px #000000b8)}
+.showroom .vitrine-rodape{position:absolute;left:var(--margem);bottom:6px;z-index:2}
+.dividida .painel{display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.15vh,14px);padding:clamp(8px,2vw,38px) var(--margem);min-height:0}
+.painel .seletor{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center}
+.painel .seletor select{min-height:clamp(32px,5.5vh,52px)}
+.painel .dados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,26px);border-top:1px solid var(--aco);padding-top:6px}
+.painel .dados strong{font:700 clamp(21px,3vw,44px)/.9 var(--mono)}
+.painel .dados small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--aco)}
+.painel .acoes{display:flex;gap:6px;flex-wrap:wrap}
+
+.historia{position:relative;overflow:hidden;height:100%;min-height:0;display:grid}
+.historia>img,.historia .retrato{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;z-index:0}
+.historia::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#090b0ff2 0%,#090b0fd9 34%,#090b0f66 62%,#090b0f14 100%),
+             linear-gradient(0deg,#090b0fdd 0%,#090b0f00 46%)}
+.historia .fala{position:relative;z-index:2;align-self:end;max-width:min(760px,62%);margin:0 0 clamp(10px,3vh,44px) var(--margem);display:flex;flex-direction:column;gap:clamp(4px,1vh,12px)}
+.historia .progresso-fala{display:flex;gap:5px;height:3px;margin-top:2px}
+.historia .progresso-fala i{flex:1 1 0;height:3px;background:#3a424c}
+.historia .progresso-fala i.visto{background:var(--vermelho)}
+.historia .personagem{font:700 clamp(15px,1.6vw,21px)/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--vermelho)}
+.historia .fala p{max-width:52ch}

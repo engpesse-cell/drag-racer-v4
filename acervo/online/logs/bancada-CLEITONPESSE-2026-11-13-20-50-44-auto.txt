@@ -1,0 +1,25 @@
+ON-LOG v1 build=202611141325 amostras=10 eventos=2
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=0 env=rua carro=- dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+2.83 carro | - | cam=auto env=rua marcha=0 rpm=0
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+1.97 | modelo | impreza/scene OK tri=80038 nos=282
+3.18 | loading | fechou em 3180 ms
+14.40 | net | ABRIU wss://bancada.listerfy.com.br/rt
+14.40 | net_envia | hello {"type":"hello","nick":"CLEITON PESSE","car":"audi","profile":{"xp":132,"invested":0,"races":0,"power":0,"torque":0}}
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+1.35;1;100;226;125948;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+1.88;1;525;226;125948;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+2.91;2;1038;226;125948;21;0;0.00;1.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+7.04;0;4122;226;125948;21;0;0.00;1.00;0;0.0;0;0;569;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+7.39;0;351;192;49074;21;0;0.00;1.00;0;0.0;0;0;607;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+7.92;0;538;192;49074;21;0;0.00;1.00;0;0.0;0;0;873;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+8.06;4;138;192;49074;21;0;0.00;1.00;0;0.0;0;0;911;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+8.21;4;149;192;49074;21;0;0.00;1.00;0;0.0;0;0;949;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+8.31;4;100;192;49074;21;0;0.00;1.00;0;0.0;0;0;949;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+9.28;5;965;192;49074;21;0;0.00;1.00;0;0.0;0;0;987;3;rua;auto;0.00;0;0;0.00;0;0;-;sem_modelo
+--- resumo ---
+fps_min=0 pior_quadro_ms=4122 fps_medio=2 dc_medio=206

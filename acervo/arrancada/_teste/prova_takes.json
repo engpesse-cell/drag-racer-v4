@@ -1,0 +1,599 @@
+{
+ "hud": {
+  "topo": 93,
+  "base": 504,
+  "vw": 1280,
+  "vh": 720,
+  "hudPainel": "14rem"
+ },
+ "trava": {
+  "pos": [
+   1,
+   9.2,
+   22
+  ],
+  "alvo": [
+   1.4,
+   -0.4985,
+   -2.9
+  ],
+  "fov": 15.03,
+  "m": {
+   "aspecto": 1.778,
+   "fov": 15.03,
+   "carroJogadorPct": 43.6,
+   "carroRivalPct": 31.3,
+   "caixaJog": [
+    189,
+    176,
+    748,
+    485
+   ],
+   "caixaAdv": [
+    308,
+    3,
+    708,
+    163
+   ],
+   "jogDentroDoQuadro": true,
+   "advDentroDoQuadro": true,
+   "faixasDentroDoQuadro": true,
+   "faixasCaixa": [
+    157,
+    201,
+    790,
+    548
+   ],
+   "centroJogPct": [
+    36.6,
+    45.9
+   ],
+   "centroAdvPct": [
+    39.7,
+    11.5
+   ],
+   "separacaoVerticalPct": 34.4,
+   "sobreposicaoPct": 0,
+   "rivalVisivelPct": 100,
+   "gapTetoPx": 13,
+   "jogNaAreaUtil": true,
+   "advNaAreaUtil": false,
+   "invasaoHudPx": 0,
+   "vazioDireitaPct": 41.6
+  }
+ },
+ "painel": {
+  "entrada": "ladoBaixo",
+  "blocos": [
+   {
+    "plano": "ladoBaixo",
+    "t0": 0.017,
+    "passos": 20,
+    "largMax": 52.8,
+    "largMin": 41.8,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 27.97,
+     "carroJogadorPct": 52.8,
+     "carroRivalPct": 27.5,
+     "caixaJog": [
+      183,
+      250,
+      859,
+      580
+     ],
+     "caixaAdv": [
+      295,
+      242,
+      647,
+      361
+     ],
+     "jogDentroDoQuadro": true,
+     "advDentroDoQuadro": true,
+     "faixasDentroDoQuadro": true,
+     "faixasCaixa": [
+      132,
+      371,
+      955,
+      645
+     ],
+     "centroJogPct": [
+      40.7,
+      57.6
+     ],
+     "centroAdvPct": [
+      36.8,
+      41.9
+     ],
+     "separacaoVerticalPct": 15.8,
+     "sobreposicaoPct": 17.5,
+     "rivalVisivelPct": 6.7,
+     "gapTetoPx": -111,
+     "jogNaAreaUtil": false,
+     "advNaAreaUtil": true,
+     "invasaoHudPx": 90.39999999999998,
+     "vazioDireitaPct": 32.9
+    },
+    "invMax": 76,
+    "invHeroi": 76,
+    "dentroSempre": true,
+    "rivalVisMin": 6.7,
+    "gapMin": -111,
+    "heroiT": 0.33,
+    "heroiX": 0
+   },
+   {
+    "plano": "painel",
+    "t0": 0.35,
+    "passos": 35,
+    "largMax": 98.4,
+    "largMin": 58.1,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 27.99,
+     "carroJogadorPct": 98.4,
+     "carroRivalPct": 41.8,
+     "caixaJog": [
+      -262,
+      27,
+      998,
+      777
+     ],
+     "caixaAdv": [
+      714,
+      289,
+      1249,
+      450
+     ],
+     "jogDentroDoQuadro": false,
+     "advDentroDoQuadro": true,
+     "faixasDentroDoQuadro": false,
+     "faixasCaixa": [
+      -644,
+      435,
+      1227,
+      1003
+     ],
+     "centroJogPct": [
+      28.7,
+      55.8
+     ],
+     "centroAdvPct": [
+      76.7,
+      51.3
+     ],
+     "separacaoVerticalPct": 4.5,
+     "sobreposicaoPct": 4.8,
+     "rivalVisivelPct": 46.9,
+     "gapTetoPx": -423,
+     "jogNaAreaUtil": false,
+     "advNaAreaUtil": true,
+     "invasaoHudPx": 287.4,
+     "vazioDireitaPct": 22
+    },
+    "invMax": 341,
+    "invHeroi": 273,
+    "dentroSempre": false,
+    "rivalVisMin": 0,
+    "gapMin": -655,
+    "heroiT": 0.57,
+    "heroiX": 0
+   },
+   {
+    "plano": "lado",
+    "t0": 0.933,
+    "passos": 29,
+    "largMax": 41.6,
+    "largMin": 24.2,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 15.74,
+     "carroJogadorPct": 41.6,
+     "carroRivalPct": 29.9,
+     "caixaJog": [
+      211,
+      184,
+      744,
+      477
+     ],
+     "caixaAdv": [
+      326,
+      18,
+      708,
+      171
+     ],
+     "jogDentroDoQuadro": true,
+     "advDentroDoQuadro": true,
+     "faixasDentroDoQuadro": true,
+     "faixasCaixa": [
+      177,
+      207,
+      781,
+      536
+     ],
+     "centroJogPct": [
+      37.3,
+      45.9
+     ],
+     "centroAdvPct": [
+      40.4,
+      13.1
+     ],
+     "separacaoVerticalPct": 32.8,
+     "sobreposicaoPct": 0,
+     "rivalVisivelPct": 100,
+     "gapTetoPx": 13,
+     "jogNaAreaUtil": true,
+     "advNaAreaUtil": false,
+     "invasaoHudPx": 0,
+     "vazioDireitaPct": 41.9
+    },
+    "invMax": 0,
+    "invHeroi": 0,
+    "dentroSempre": true,
+    "rivalVisMin": 100,
+    "gapMin": 8,
+    "heroiT": 1.4,
+    "heroiX": 0
+   }
+  ],
+  "final": {
+   "t": 1.4,
+   "x": 0,
+   "pos": [
+    1.0018,
+    9.2017,
+    22
+   ],
+   "alvo": [
+    1.4,
+    -0.4976,
+    -2.9
+   ],
+   "fov": 15.03,
+   "plano": "lado",
+   "m": {
+    "aspecto": 1.778,
+    "fov": 15.03,
+    "carroJogadorPct": 43.6,
+    "carroRivalPct": 31.3,
+    "caixaJog": [
+     190,
+     175,
+     749,
+     483
+    ],
+    "caixaAdv": [
+     311,
+     1,
+     712,
+     162
+    ],
+    "jogDentroDoQuadro": true,
+    "advDentroDoQuadro": true,
+    "faixasDentroDoQuadro": true,
+    "faixasCaixa": [
+     155,
+     199,
+     788,
+     545
+    ],
+    "centroJogPct": [
+     36.7,
+     45.7
+    ],
+    "centroAdvPct": [
+     40,
+     11.3
+    ],
+    "separacaoVerticalPct": 34.4,
+    "sobreposicaoPct": 0,
+    "rivalVisivelPct": 100,
+    "gapTetoPx": 13,
+    "jogNaAreaUtil": true,
+    "advNaAreaUtil": false,
+    "invasaoHudPx": 0,
+    "vazioDireitaPct": 41.5
+   }
+  }
+ },
+ "rasante": {
+  "entrada": "rasante",
+  "blocos": [
+   {
+    "plano": "rasante",
+    "t0": 0.017,
+    "passos": 192,
+    "largMax": 40.8,
+    "largMin": 10.9,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 17.5,
+     "carroJogadorPct": 40.8,
+     "carroRivalPct": 28.7,
+     "caixaJog": [
+      230,
+      178,
+      753,
+      475
+     ],
+     "caixaAdv": [
+      386,
+      36,
+      753,
+      187
+     ],
+     "jogDentroDoQuadro": true,
+     "advDentroDoQuadro": true,
+     "faixasDentroDoQuadro": true,
+     "faixasCaixa": [
+      136,
+      208,
+      758,
+      531
+     ],
+     "centroJogPct": [
+      38.4,
+      45.3
+     ],
+     "centroAdvPct": [
+      44.5,
+      15.5
+     ],
+     "separacaoVerticalPct": 29.9,
+     "sobreposicaoPct": 2.1,
+     "rivalVisivelPct": 94,
+     "gapTetoPx": -9,
+     "jogNaAreaUtil": true,
+     "advNaAreaUtil": false,
+     "invasaoHudPx": 0,
+     "vazioDireitaPct": 41.2
+    },
+    "invMax": 0,
+    "invHeroi": 0,
+    "dentroSempre": true,
+    "rivalVisMin": 0,
+    "gapMin": -84,
+    "heroiT": 0.02,
+    "heroiX": 0.4
+   },
+   {
+    "plano": "lado",
+    "t0": 3.217,
+    "passos": 15,
+    "largMax": 31.3,
+    "largMin": 16.5,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 20.82,
+     "carroJogadorPct": 31.3,
+     "carroRivalPct": 60.4,
+     "caixaJog": [
+      317,
+      228,
+      718,
+      448
+     ],
+     "caixaAdv": [
+      -5367,
+      88,
+      -4593,
+      207
+     ],
+     "jogDentroDoQuadro": true,
+     "advDentroDoQuadro": false,
+     "faixasDentroDoQuadro": false,
+     "faixasCaixa": [
+      -8076,
+      236,
+      -5212,
+      494
+     ],
+     "centroJogPct": [
+      40.4,
+      46.9
+     ],
+     "centroAdvPct": [
+      -389.1,
+      20.5
+     ],
+     "separacaoVerticalPct": 26.5,
+     "sobreposicaoPct": 0,
+     "rivalVisivelPct": 100,
+     "gapTetoPx": 21,
+     "jogNaAreaUtil": true,
+     "advNaAreaUtil": false,
+     "invasaoHudPx": 0,
+     "vazioDireitaPct": 43.9
+    },
+    "invMax": 0,
+    "invHeroi": 0,
+    "dentroSempre": true,
+    "rivalVisMin": 100,
+    "gapMin": 14,
+    "heroiT": 3.45,
+    "heroiX": 86.3
+   }
+  ],
+  "final": {
+   "t": 3.45,
+   "x": 86.3,
+   "pos": [
+    87.2461,
+    9.1998,
+    22
+   ],
+   "alvo": [
+    87.65,
+    -0.4987,
+    -2.9
+   ],
+   "fov": 15.03,
+   "plano": "lado",
+   "m": {
+    "aspecto": 1.778,
+    "fov": 15.03,
+    "carroJogadorPct": 43.6,
+    "carroRivalPct": 84.1,
+    "caixaJog": [
+     190,
+     176,
+     749,
+     483
+    ],
+    "caixaAdv": [
+     -7727,
+     -12,
+     -6650,
+     153
+    ],
+    "jogDentroDoQuadro": true,
+    "advDentroDoQuadro": false,
+    "faixasDentroDoQuadro": false,
+    "faixasCaixa": [
+     -11501,
+     193,
+     -7512,
+     556
+    ],
+    "centroJogPct": [
+     36.7,
+     45.8
+    ],
+    "centroAdvPct": [
+     -561.6,
+     9.8
+    ],
+    "separacaoVerticalPct": 36,
+    "sobreposicaoPct": 0,
+    "rivalVisivelPct": 100,
+    "gapTetoPx": 23,
+    "jogNaAreaUtil": true,
+    "advNaAreaUtil": false,
+    "invasaoHudPx": 0,
+    "vazioDireitaPct": 41.5
+   }
+  }
+ },
+ "chegada": {
+  "entrada": "chegada",
+  "blocos": [
+   {
+    "plano": "chegada",
+    "t0": 0.017,
+    "passos": 84,
+    "largMax": 75.8,
+    "largMin": 25.2,
+    "heroi": {
+     "aspecto": 1.778,
+     "fov": 21,
+     "carroJogadorPct": 75.8,
+     "carroRivalPct": 13.7,
+     "caixaJog": [
+      226,
+      103,
+      1196,
+      581
+     ],
+     "caixaAdv": [
+      -1037,
+      357,
+      -862,
+      411
+     ],
+     "jogDentroDoQuadro": true,
+     "advDentroDoQuadro": false,
+     "faixasDentroDoQuadro": false,
+     "faixasCaixa": [
+      -1655,
+      407,
+      -1050,
+      410
+     ],
+     "centroJogPct": [
+      55.5,
+      47.5
+     ],
+     "centroAdvPct": [
+      -74.2,
+      53.3
+     ],
+     "separacaoVerticalPct": -5.8,
+     "sobreposicaoPct": 0,
+     "rivalVisivelPct": 100,
+     "gapTetoPx": -308,
+     "jogNaAreaUtil": false,
+     "advNaAreaUtil": false,
+     "invasaoHudPx": 91.39999999999998,
+     "vazioDireitaPct": 6.6
+    },
+    "invMax": 77,
+    "invHeroi": 77,
+    "dentroSempre": false,
+    "rivalVisMin": 0,
+    "gapMin": -308,
+    "heroiT": 1.4,
+    "heroiX": 56
+   }
+  ],
+  "final": {
+   "t": 1.4,
+   "x": 56,
+   "pos": [
+    57.0018,
+    9.2017,
+    22
+   ],
+   "alvo": [
+    57.4,
+    -0.4976,
+    -2.9
+   ],
+   "fov": 15.03,
+   "plano": "lado",
+   "m": {
+    "aspecto": 1.778,
+    "fov": 15.03,
+    "carroJogadorPct": 43.6,
+    "carroRivalPct": 64.3,
+    "caixaJog": [
+     190,
+     175,
+     749,
+     483
+    ],
+    "caixaAdv": [
+     -4825,
+     -28,
+     -4002,
+     136
+    ],
+    "jogDentroDoQuadro": true,
+    "advDentroDoQuadro": false,
+    "faixasDentroDoQuadro": false,
+    "faixasCaixa": [
+     -7241,
+     173,
+     -4531,
+     522
+    ],
+    "centroJogPct": [
+     36.7,
+     45.7
+    ],
+    "centroAdvPct": [
+     -344.8,
+     7.5
+    ],
+    "separacaoVerticalPct": 38.2,
+    "sobreposicaoPct": 0,
+    "rivalVisivelPct": 100,
+    "gapTetoPx": 39,
+    "jogNaAreaUtil": true,
+    "advNaAreaUtil": false,
+    "invasaoHudPx": 0,
+    "vazioDireitaPct": 41.5
+   }
+  }
+ }
+}

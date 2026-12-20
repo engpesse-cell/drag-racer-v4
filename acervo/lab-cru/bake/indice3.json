@@ -1,0 +1,1047 @@
+{
+ "carro": "ferrari",
+ "dinamica": 4500,
+ "janela": 1.0,
+ "cellas": [
+  {
+   "arquivo": "ferrari_t030_r03852.wav",
+   "thr": 0.3,
+   "rpm": 3852.3,
+   "deriva": 4721.1,
+   "alvo": 1500,
+   "rms": 0.2691,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r04293.wav",
+   "thr": 0.3,
+   "rpm": 4293.4,
+   "deriva": 4660.2,
+   "alvo": 1800,
+   "rms": 0.265,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r04618.wav",
+   "thr": 0.3,
+   "rpm": 4618.8,
+   "deriva": 4579.4,
+   "alvo": 2100,
+   "rms": 0.2608,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r04936.wav",
+   "thr": 0.3,
+   "rpm": 4936.4,
+   "deriva": 4428.9,
+   "alvo": 2400,
+   "rms": 0.256,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r05191.wav",
+   "thr": 0.3,
+   "rpm": 5191.4,
+   "deriva": 4250.1,
+   "alvo": 2700,
+   "rms": 0.252,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r05387.wav",
+   "thr": 0.3,
+   "rpm": 5387.2,
+   "deriva": 4080.9,
+   "alvo": 3000,
+   "rms": 0.2482,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r05574.wav",
+   "thr": 0.3,
+   "rpm": 5575.0,
+   "deriva": 3900.6,
+   "alvo": 3300,
+   "rms": 0.2458,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r05797.wav",
+   "thr": 0.3,
+   "rpm": 5797.9,
+   "deriva": 3670.1,
+   "alvo": 3600,
+   "rms": 0.2435,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r05966.wav",
+   "thr": 0.3,
+   "rpm": 5966.2,
+   "deriva": 3473.3,
+   "alvo": 3900,
+   "rms": 0.2426,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06125.wav",
+   "thr": 0.3,
+   "rpm": 6125.2,
+   "deriva": 3271.7,
+   "alvo": 4200,
+   "rms": 0.2405,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06274.wav",
+   "thr": 0.3,
+   "rpm": 6274.7,
+   "deriva": 3075.3,
+   "alvo": 4500,
+   "rms": 0.2391,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06449.wav",
+   "thr": 0.3,
+   "rpm": 6449.3,
+   "deriva": 2848.8,
+   "alvo": 4800,
+   "rms": 0.2362,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06611.wav",
+   "thr": 0.3,
+   "rpm": 6611.1,
+   "deriva": 2644.0,
+   "alvo": 5100,
+   "rms": 0.235,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06761.wav",
+   "thr": 0.3,
+   "rpm": 6761.3,
+   "deriva": 2456.6,
+   "alvo": 5400,
+   "rms": 0.234,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r06927.wav",
+   "thr": 0.3,
+   "rpm": 6927.5,
+   "deriva": 2246.9,
+   "alvo": 5700,
+   "rms": 0.2336,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07104.wav",
+   "thr": 0.3,
+   "rpm": 7104.2,
+   "deriva": 2038.6,
+   "alvo": 6000,
+   "rms": 0.2342,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07286.wav",
+   "thr": 0.3,
+   "rpm": 7286.2,
+   "deriva": 1828.4,
+   "alvo": 6300,
+   "rms": 0.2338,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07449.wav",
+   "thr": 0.3,
+   "rpm": 7449.5,
+   "deriva": 1639.9,
+   "alvo": 6600,
+   "rms": 0.2325,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07630.wav",
+   "thr": 0.3,
+   "rpm": 7630.5,
+   "deriva": 1440.8,
+   "alvo": 6900,
+   "rms": 0.2293,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07804.wav",
+   "thr": 0.3,
+   "rpm": 7804.6,
+   "deriva": 1254.0,
+   "alvo": 7200,
+   "rms": 0.2262,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r07982.wav",
+   "thr": 0.3,
+   "rpm": 7982.2,
+   "deriva": 1069.0,
+   "alvo": 7500,
+   "rms": 0.2264,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r08164.wav",
+   "thr": 0.3,
+   "rpm": 8164.5,
+   "deriva": 879.4,
+   "alvo": 7800,
+   "rms": 0.2301,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r08348.wav",
+   "thr": 0.3,
+   "rpm": 8349.0,
+   "deriva": 695.7,
+   "alvo": 8100,
+   "rms": 0.2281,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r08534.wav",
+   "thr": 0.3,
+   "rpm": 8534.1,
+   "deriva": 521.9,
+   "alvo": 8400,
+   "rms": 0.2238,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r08729.wav",
+   "thr": 0.3,
+   "rpm": 8729.6,
+   "deriva": 343.7,
+   "alvo": 8700,
+   "rms": 0.2235,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t030_r08917.wav",
+   "thr": 0.3,
+   "rpm": 8917.7,
+   "deriva": 169.0,
+   "alvo": 9000,
+   "rms": 0.2195,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r04939.wav",
+   "thr": 0.5,
+   "rpm": 4939.6,
+   "deriva": 7129.6,
+   "alvo": 1500,
+   "rms": 0.259,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r05444.wav",
+   "thr": 0.5,
+   "rpm": 5444.0,
+   "deriva": 7212.4,
+   "alvo": 1800,
+   "rms": 0.254,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r05953.wav",
+   "thr": 0.5,
+   "rpm": 5953.5,
+   "deriva": 7253.4,
+   "alvo": 2100,
+   "rms": 0.2476,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r06292.wav",
+   "thr": 0.5,
+   "rpm": 6293.0,
+   "deriva": 7205.6,
+   "alvo": 2400,
+   "rms": 0.2435,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r06628.wav",
+   "thr": 0.5,
+   "rpm": 6628.9,
+   "deriva": 7102.1,
+   "alvo": 2700,
+   "rms": 0.2392,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r06959.wav",
+   "thr": 0.5,
+   "rpm": 6959.5,
+   "deriva": 6960.1,
+   "alvo": 3000,
+   "rms": 0.2352,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r07203.wav",
+   "thr": 0.5,
+   "rpm": 7203.6,
+   "deriva": 6865.6,
+   "alvo": 3300,
+   "rms": 0.2326,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r07442.wav",
+   "thr": 0.5,
+   "rpm": 7442.7,
+   "deriva": 6685.8,
+   "alvo": 3600,
+   "rms": 0.2305,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r07675.wav",
+   "thr": 0.5,
+   "rpm": 7675.3,
+   "deriva": 6485.9,
+   "alvo": 3900,
+   "rms": 0.2311,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r07826.wav",
+   "thr": 0.5,
+   "rpm": 7826.4,
+   "deriva": 6344.2,
+   "alvo": 4200,
+   "rms": 0.2307,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08046.wav",
+   "thr": 0.5,
+   "rpm": 8046.8,
+   "deriva": 6140.0,
+   "alvo": 4500,
+   "rms": 0.2296,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08189.wav",
+   "thr": 0.5,
+   "rpm": 8189.8,
+   "deriva": 6008.5,
+   "alvo": 4800,
+   "rms": 0.2297,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08398.wav",
+   "thr": 0.5,
+   "rpm": 8398.6,
+   "deriva": 5807.7,
+   "alvo": 5100,
+   "rms": 0.2275,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08600.wav",
+   "thr": 0.5,
+   "rpm": 8600.3,
+   "deriva": 5617.6,
+   "alvo": 5400,
+   "rms": 0.2263,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08795.wav",
+   "thr": 0.5,
+   "rpm": 8795.4,
+   "deriva": 5432.0,
+   "alvo": 5700,
+   "rms": 0.2256,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r08983.wav",
+   "thr": 0.5,
+   "rpm": 8983.9,
+   "deriva": 5244.9,
+   "alvo": 6000,
+   "rms": 0.2265,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r09165.wav",
+   "thr": 0.5,
+   "rpm": 9165.8,
+   "deriva": 5056.4,
+   "alvo": 6300,
+   "rms": 0.2269,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r09341.wav",
+   "thr": 0.5,
+   "rpm": 9341.2,
+   "deriva": 4880.6,
+   "alvo": 6600,
+   "rms": 0.2261,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r09510.wav",
+   "thr": 0.5,
+   "rpm": 9510.5,
+   "deriva": 4707.3,
+   "alvo": 6900,
+   "rms": 0.2267,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r09726.wav",
+   "thr": 0.5,
+   "rpm": 9726.8,
+   "deriva": 4482.9,
+   "alvo": 7200,
+   "rms": 0.2271,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r09882.wav",
+   "thr": 0.5,
+   "rpm": 9882.3,
+   "deriva": 4322.5,
+   "alvo": 7500,
+   "rms": 0.2275,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r10080.wav",
+   "thr": 0.5,
+   "rpm": 10080.8,
+   "deriva": 4111.8,
+   "alvo": 7800,
+   "rms": 0.2292,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r10269.wav",
+   "thr": 0.5,
+   "rpm": 10269.6,
+   "deriva": 3910.8,
+   "alvo": 8100,
+   "rms": 0.2292,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r10448.wav",
+   "thr": 0.5,
+   "rpm": 10449.0,
+   "deriva": 3710.7,
+   "alvo": 8400,
+   "rms": 0.2298,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r10660.wav",
+   "thr": 0.5,
+   "rpm": 10660.3,
+   "deriva": 3471.8,
+   "alvo": 8700,
+   "rms": 0.2292,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t050_r10819.wav",
+   "thr": 0.5,
+   "rpm": 10819.6,
+   "deriva": 3287.1,
+   "alvo": 9000,
+   "rms": 0.2288,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r05309.wav",
+   "thr": 0.7,
+   "rpm": 5309.0,
+   "deriva": 7963.6,
+   "alvo": 1500,
+   "rms": 0.2597,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r05779.wav",
+   "thr": 0.7,
+   "rpm": 5779.5,
+   "deriva": 8090.3,
+   "alvo": 1800,
+   "rms": 0.2545,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r06353.wav",
+   "thr": 0.7,
+   "rpm": 6353.7,
+   "deriva": 8214.5,
+   "alvo": 2100,
+   "rms": 0.2472,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r06739.wav",
+   "thr": 0.7,
+   "rpm": 6739.2,
+   "deriva": 8211.9,
+   "alvo": 2400,
+   "rms": 0.2422,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r07123.wav",
+   "thr": 0.7,
+   "rpm": 7123.2,
+   "deriva": 8145.5,
+   "alvo": 2700,
+   "rms": 0.238,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r07408.wav",
+   "thr": 0.7,
+   "rpm": 7408.4,
+   "deriva": 8049.9,
+   "alvo": 3000,
+   "rms": 0.2344,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r07689.wav",
+   "thr": 0.7,
+   "rpm": 7689.8,
+   "deriva": 7911.9,
+   "alvo": 3300,
+   "rms": 0.232,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r07965.wav",
+   "thr": 0.7,
+   "rpm": 7965.7,
+   "deriva": 7737.4,
+   "alvo": 3600,
+   "rms": 0.2308,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r08146.wav",
+   "thr": 0.7,
+   "rpm": 8146.1,
+   "deriva": 7598.7,
+   "alvo": 3900,
+   "rms": 0.2306,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r08410.wav",
+   "thr": 0.7,
+   "rpm": 8410.4,
+   "deriva": 7374.7,
+   "alvo": 4200,
+   "rms": 0.2291,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r08582.wav",
+   "thr": 0.7,
+   "rpm": 8582.2,
+   "deriva": 7229.0,
+   "alvo": 4500,
+   "rms": 0.2279,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r08750.wav",
+   "thr": 0.7,
+   "rpm": 8750.5,
+   "deriva": 7082.4,
+   "alvo": 4800,
+   "rms": 0.2266,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r08996.wav",
+   "thr": 0.7,
+   "rpm": 8996.7,
+   "deriva": 6867.9,
+   "alvo": 5100,
+   "rms": 0.2239,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r09156.wav",
+   "thr": 0.7,
+   "rpm": 9156.5,
+   "deriva": 6715.3,
+   "alvo": 5400,
+   "rms": 0.2231,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r09389.wav",
+   "thr": 0.7,
+   "rpm": 9389.6,
+   "deriva": 6497.8,
+   "alvo": 5700,
+   "rms": 0.2206,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r09615.wav",
+   "thr": 0.7,
+   "rpm": 9615.1,
+   "deriva": 6282.0,
+   "alvo": 6000,
+   "rms": 0.2195,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r09761.wav",
+   "thr": 0.7,
+   "rpm": 9761.2,
+   "deriva": 6138.2,
+   "alvo": 6300,
+   "rms": 0.2189,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r09974.wav",
+   "thr": 0.7,
+   "rpm": 9974.1,
+   "deriva": 5928.4,
+   "alvo": 6600,
+   "rms": 0.2178,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r10179.wav",
+   "thr": 0.7,
+   "rpm": 10179.7,
+   "deriva": 5719.3,
+   "alvo": 6900,
+   "rms": 0.217,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r10377.wav",
+   "thr": 0.7,
+   "rpm": 10377.9,
+   "deriva": 5511.6,
+   "alvo": 7200,
+   "rms": 0.2166,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r10568.wav",
+   "thr": 0.7,
+   "rpm": 10568.7,
+   "deriva": 5301.8,
+   "alvo": 7500,
+   "rms": 0.2157,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r10752.wav",
+   "thr": 0.7,
+   "rpm": 10752.3,
+   "deriva": 5097.6,
+   "alvo": 7800,
+   "rms": 0.2151,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r10928.wav",
+   "thr": 0.7,
+   "rpm": 10928.8,
+   "deriva": 4894.9,
+   "alvo": 8100,
+   "rms": 0.2144,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r11098.wav",
+   "thr": 0.7,
+   "rpm": 11098.2,
+   "deriva": 4700.6,
+   "alvo": 8400,
+   "rms": 0.2146,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r11313.wav",
+   "thr": 0.7,
+   "rpm": 11313.5,
+   "deriva": 4448.3,
+   "alvo": 8700,
+   "rms": 0.2147,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t070_r11467.wav",
+   "thr": 0.7,
+   "rpm": 11467.3,
+   "deriva": 4255.3,
+   "alvo": 9000,
+   "rms": 0.2155,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r05301.wav",
+   "thr": 1.0,
+   "rpm": 5301.7,
+   "deriva": 8155.4,
+   "alvo": 1500,
+   "rms": 0.2567,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r05881.wav",
+   "thr": 1.0,
+   "rpm": 5882.0,
+   "deriva": 8346.0,
+   "alvo": 1800,
+   "rms": 0.2533,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r06473.wav",
+   "thr": 1.0,
+   "rpm": 6473.9,
+   "deriva": 8466.4,
+   "alvo": 2100,
+   "rms": 0.2468,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r06870.wav",
+   "thr": 1.0,
+   "rpm": 6871.0,
+   "deriva": 8454.2,
+   "alvo": 2400,
+   "rms": 0.2423,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r07266.wav",
+   "thr": 1.0,
+   "rpm": 7266.0,
+   "deriva": 8376.3,
+   "alvo": 2700,
+   "rms": 0.2375,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r07559.wav",
+   "thr": 1.0,
+   "rpm": 7559.4,
+   "deriva": 8271.8,
+   "alvo": 3000,
+   "rms": 0.2341,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r07848.wav",
+   "thr": 1.0,
+   "rpm": 7848.4,
+   "deriva": 8132.3,
+   "alvo": 3300,
+   "rms": 0.2316,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r08038.wav",
+   "thr": 1.0,
+   "rpm": 8038.1,
+   "deriva": 8008.8,
+   "alvo": 3600,
+   "rms": 0.2308,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r08317.wav",
+   "thr": 1.0,
+   "rpm": 8317.6,
+   "deriva": 7852.3,
+   "alvo": 3900,
+   "rms": 0.2298,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r08500.wav",
+   "thr": 1.0,
+   "rpm": 8500.5,
+   "deriva": 7693.1,
+   "alvo": 4200,
+   "rms": 0.2297,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r08767.wav",
+   "thr": 1.0,
+   "rpm": 8767.7,
+   "deriva": 7456.4,
+   "alvo": 4500,
+   "rms": 0.228,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r08941.wav",
+   "thr": 1.0,
+   "rpm": 8941.4,
+   "deriva": 7306.8,
+   "alvo": 4800,
+   "rms": 0.2274,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r09195.wav",
+   "thr": 1.0,
+   "rpm": 9195.1,
+   "deriva": 7075.8,
+   "alvo": 5100,
+   "rms": 0.2254,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r09359.wav",
+   "thr": 1.0,
+   "rpm": 9359.8,
+   "deriva": 6923.9,
+   "alvo": 5400,
+   "rms": 0.2231,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r09600.wav",
+   "thr": 1.0,
+   "rpm": 9600.1,
+   "deriva": 6694.2,
+   "alvo": 5700,
+   "rms": 0.221,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r09755.wav",
+   "thr": 1.0,
+   "rpm": 9755.8,
+   "deriva": 6541.1,
+   "alvo": 6000,
+   "rms": 0.2196,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r09982.wav",
+   "thr": 1.0,
+   "rpm": 9982.7,
+   "deriva": 6315.2,
+   "alvo": 6300,
+   "rms": 0.2181,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r10129.wav",
+   "thr": 1.0,
+   "rpm": 10129.5,
+   "deriva": 6164.1,
+   "alvo": 6600,
+   "rms": 0.2176,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r10343.wav",
+   "thr": 1.0,
+   "rpm": 10343.0,
+   "deriva": 5932.2,
+   "alvo": 6900,
+   "rms": 0.2162,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r10548.wav",
+   "thr": 1.0,
+   "rpm": 10548.5,
+   "deriva": 5710.6,
+   "alvo": 7200,
+   "rms": 0.215,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r10746.wav",
+   "thr": 1.0,
+   "rpm": 10746.1,
+   "deriva": 5485.4,
+   "alvo": 7500,
+   "rms": 0.2144,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r10873.wav",
+   "thr": 1.0,
+   "rpm": 10873.5,
+   "deriva": 5341.9,
+   "alvo": 7800,
+   "rms": 0.2141,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r11058.wav",
+   "thr": 1.0,
+   "rpm": 11058.2,
+   "deriva": 5123.4,
+   "alvo": 8100,
+   "rms": 0.2136,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r11235.wav",
+   "thr": 1.0,
+   "rpm": 11235.4,
+   "deriva": 4909.4,
+   "alvo": 8400,
+   "rms": 0.2138,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r11405.wav",
+   "thr": 1.0,
+   "rpm": 11405.1,
+   "deriva": 4694.0,
+   "alvo": 8700,
+   "rms": 0.213,
+   "n": 44032,
+   "taxa": 44100
+  },
+  {
+   "arquivo": "ferrari_t100_r11619.wav",
+   "thr": 1.0,
+   "rpm": 11619.6,
+   "deriva": 4418.4,
+   "alvo": 9000,
+   "rms": 0.2121,
+   "n": 44032,
+   "taxa": 44100
+  }
+ ]
+}

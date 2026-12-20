@@ -1,0 +1,53 @@
+
+######## /var/www/bancada/models/impreza/scene.gltf
+nos 93 | tris 80038 | bbox (m) [0.019, 0.014, 0.044] | centro [0.0, 0.007, 0.0]
+--- 8 no(s) com nome/material de roda ---
+  Object_211                                   tris=  2552 ext=[0.002, 0.005, 0.005] centro=[-0.007, 0.003, -0.012] mat=wheel,texture
+  Object_202                                   tris=  2552 ext=[0.002, 0.005, 0.005] centro=[-0.007, 0.003, 0.013] mat=wheel,texture
+  Object_193                                   tris=  2552 ext=[0.002, 0.005, 0.005] centro=[0.007, 0.003, 0.013] mat=wheel,texture
+  Object_184                                   tris=  2552 ext=[0.002, 0.005, 0.005] centro=[0.007, 0.003, -0.012] mat=wheel,texture
+  Object_208                                   tris=   504 ext=[0.002, 0.006, 0.006] centro=[-0.007, 0.003, -0.012] mat=tire,texture
+  Object_196                                   tris=   504 ext=[0.002, 0.006, 0.006] centro=[-0.008, 0.003, 0.013] mat=tire,texture
+  Object_187                                   tris=   504 ext=[0.002, 0.006, 0.006] centro=[0.008, 0.003, 0.013] mat=tire,texture
+  Object_181                                   tris=   504 ext=[0.002, 0.006, 0.006] centro=[0.007, 0.003, -0.012] mat=tire,texture
+--- eixos distintos entre os nos de roda (candidatos a frente/tras) ---
+
+######## /var/www/bancada/models/supra/scene.gltf
+nos 142 | tris 225690 | bbox (m) [2.013, 1.283, 4.547] | centro [0.0, 0.651, 0.011]
+--- 19 no(s) com nome/material de roda ---
+  3_Wheel.001_Scene_-_Root.004_0               tris= 25176 ext=[1.835, 0.721, 0.724] centro=[0.0, 0.37, -1.243] mat=Scene_-_Root.004,texture
+  3_Wheel_Scene_-_Root.004_0                   tris= 25176 ext=[1.835, 0.721, 0.724] centro=[0.0, 0.37, 1.302] mat=Scene_-_Root.004,texture
+  esta80_wheel_chargespeed.001_��������������� tris= 11520 ext=[1.487, 0.531, 0.533] centro=[0.0, 0.364, -1.242] mat=.002,texture
+  esta80_wheel_chargespeed_����������������.00 tris= 11520 ext=[1.487, 0.531, 0.533] centro=[-0.0, 0.364, 1.303] mat=.002,texture
+  wheel pl.002_tormoz1.001_0                   tris=  2200 ext=[1.465, 0.391, 0.39] centro=[-0.0, 0.37, -1.235] mat=tormoz1.001,texture
+  wheel pl.001_tormoz1.001_0                   tris=  2200 ext=[1.465, 0.391, 0.39] centro=[-0.0, 0.37, 1.31] mat=tormoz1.001,texture
+  esta80_wheel_chargespeed.001_esta80_chargesp tris=  2080 ext=[1.84, 0.623, 0.607] centro=[0.0, 0.375, -1.241] mat=esta80_chargespeed_wheel,texture
+  esta80_wheel_chargespeed_esta80_chargespeed_ tris=  2080 ext=[1.84, 0.623, 0.607] centro=[-0.0, 0.375, 1.304] mat=esta80_chargespeed_wheel,texture
+  wheel pl.002_����������������.023_0          tris=  1144 ext=[1.494, 0.368, 0.096] centro=[-0.0, 0.375, -1.395] mat=.023,texture
+  wheel pl.001_����������������.023_0          tris=  1144 ext=[1.494, 0.368, 0.096] centro=[-0.0, 0.375, 1.15] mat=.023,texture
+  wheel pl.002_1disk.001_0                     tris=   696 ext=[1.595, 0.228, 0.226] centro=[0.0, 0.372, -1.235] mat=1disk.001,texture
+  wheel pl.001_1disk.001_0                     tris=   696 ext=[1.595, 0.228, 0.226] centro=[0.0, 0.372, 1.31] mat=1disk.001,texture
+  wheel pl.002_glossBlack.001_0                tris=   600 ext=[1.502, 0.348, 0.103] centro=[0.0, 0.381, -1.403] mat=glossBlack.001,texture
+  wheel pl.001_glossBlack.001_0                tris=   600 ext=[1.502, 0.348, 0.103] centro=[0.0, 0.381, 1.142] mat=glossBlack.001,texture
+--- eixos distintos entre os nos de roda (candidatos a frente/tras) ---
+
+######## /var/www/bancada/models/c10/scene.gltf
+nos 14 | tris 43924 | bbox (m) [1049.255, 885.937, 1100.726] | centro [-266.477, 330.044, 393.781]
+--- nenhum nome casou; os 12 maiores nos ---
+  BodyC10_Material_0                           tris= 10814 ext=[312.18, 174.74, 633.717] centro=[0.0, 208.144, 160.277] mat=Material,texture
+  BodyC10.007_Material_0                       tris=  7702 ext=[312.18, 174.74, 633.717] centro=[-595.672, 208.144, 627.285] mat=Material,texture
+  Cube.013_Material_0                          tris=  4840 ext=[516.301, 321.9, 626.965] centro=[0.0, 48.025, 180.842] mat=Material,texture
+  BodyC10.008_Material_0                       tris=  3112 ext=[71.877, 50.906, 198.788] centro=[-109.369, 121.156, 735.035] mat=Material,texture
+  Cube.007_Material_0                          tris=  3076 ext=[124.914, 122.877, 124.465] centro=[-420.099, 388.938, 360.478] mat=Material,texture
+  Cube.006_Material_0                          tris=  3076 ext=[110.208, 122.877, 101.859] centro=[0.0, 207.698, 399.363] mat=Material,texture
+  BezierCurve.001__0                           tris=  3072 ext=[179.533, 192.405, 408.978] centro=[-595.672, 197.458, 535.035] mat=BezierCurve__0,texture
+  BezierCurve__0                               tris=  3072 ext=[179.533, 192.404, 408.978] centro=[0.0, 197.458, 252.528] mat=BezierCurve__0,texture
+  BodyC10.006_Material_0                       tris=   862 ext=[58.204, 161.289, 129.126] centro=[-702.556, 692.368, 446.548] mat=Material,texture
+  BodyC10.005_Material_0                       tris=   862 ext=[58.204, 161.289, 129.126] centro=[-533.495, 450.634, 501.569] mat=Material,texture
+  BodyC10.001_Material_0                       tris=   862 ext=[58.204, 161.289, 129.126] centro=[106.884, 206.664, 211.192] mat=Material,texture
+  BodyC10.002_Material_0                       tris=   862 ext=[58.204, 161.289, 129.126] centro=[-106.884, 206.664, 211.192] mat=Material,texture
+
+######## /var/www/bancada/models/opala_ss/scene.gltf
+nos 1 | tris 20418 | bbox (m) [0.889, 0.272, 0.346] | centro [-0.003, -0.004, -0.004]
+--- nenhum nome casou; os 12 maiores nos ---
+  Mesh                                         tris= 20418 ext=[0.889, 0.272, 0.346] centro=[-0.003, -0.004, -0.004] mat=pxrUsdPreviewSurface1SG,texture

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teste de voz — Rosie</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; padding:18px 16px 40px; background:#101114; color:#f2f2f0;
+         font:17px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; letter-spacing:.2px; }
+  .sub { color:#8d9099; font-size:14px; margin:0 0 18px; }
+  button { display:block; width:100%; border:0; border-radius:14px; padding:20px 16px;
+           font-size:19px; font-weight:600; color:#fff; background:#b3261e; margin:0 0 12px; }
+  button:active { transform:scale(.99); }
+  button.alt { background:#2a2d34; }
+  button:disabled { background:#2a2d34; color:#6d717a; }
+  #nivel { height:16px; border-radius:8px; background:#1c1f24; overflow:hidden; margin:6px 0 18px; }
+  #nivel > i { display:block; height:100%; width:0%; background:#4ade80; transition:width .08s linear; }
+  .box { background:#181b20; border:1px solid #262a31; border-radius:12px; padding:12px 14px;
+         font:13px/1.5 ui-monospace,Menlo,monospace; color:#a9adb6; white-space:pre-wrap; word-break:break-word; }
+  .ok { color:#4ade80; } .bad { color:#f87171; }
+  audio { width:100%; margin:0 0 14px; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:.6px; color:#8d9099; margin:22px 0 8px; }
+</style>
+</head>
+<body>
+<h1>Teste de voz — Rosie</h1>
+<p class="sub">Fale alguma coisa, o telefone grava 5 segundos e devolve. Se tocar, tem ouvido e boca.</p>
+
+<button id="rec">GRAVAR 5 SEGUNDOS</button>
+<button id="live" class="alt">Ouvir nível ao vivo</button>
+<div id="nivel"><i></i></div>
+<audio id="play" controls playsinline></audio>
+<div id="status" class="box">—</div>
+
+<h2>O que este aparelho diz que sabe</h2>
+<div id="caps" class="box">—</div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var st = $('status'), caps = $('caps');
+var bar = $('nivel').firstElementChild;
+var stream = null, ms = null, chunks = [], timer = null, live = false, ac = null;
+
+function say(t) { st.textContent = t; }
+
+var caps_ = [];
+caps_.push('UA: ' + navigator.userAgent);
+caps_.push('mediaDevices: ' + (navigator.mediaDevices ? 'sim' : 'NAO'));
+caps_.push('getUserMedia: ' + (navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? 'sim' : 'NAO'));
+caps_.push('MediaRecorder: ' + (window.MediaRecorder ? 'sim' : 'NAO'));
+if (window.MediaRecorder && MediaRecorder.isTypeSupported) {
+  ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm', 'audio/webm;codecs=opus', 'audio/aac'].forEach(function (t) {
+    caps_.push('  ' + t + ' -> ' + (MediaRecorder.isTypeSupported(t) ? 'SIM' : 'nao'));
+  });
+}
+caps_.push('AudioContext: ' + (window.AudioContext || window.webkitAudioContext ? 'sim' : 'NAO'));
+caps_.push('tela: ' + screen.width + 'x' + screen.height + ' dpr ' + (window.devicePixelRatio || 1));
+caps.textContent = caps_.join('\n');
+
+function pickMime() {
+  var cands = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm', 'audio/aac'];
+  for (var i = 0; i < cands.length; i++) {
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(cands[i])) return cands[i];
+  }
+  return '';
+}
+
+function abrirMic() {
+  return new Promise(function (res, rej) {
+    if (stream) return res(stream);
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+      .then(function (s) { stream = s; res(s); })
+      .catch(rej);
+  });
+}
+
+function medirNivel(s) {
+  var Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  if (!ac) ac = new Ctx();
+  if (ac.state === 'suspended') ac.resume();
+  var src = ac.createMediaStreamSource(s);
+  var an = ac.createAnalyser();
+  an.fftSize = 1024;
+  src.connect(an);
+  var buf = new Uint8Array(an.frequencyBinCount);
+  var t0 = Date.now();
+  function loop() {
+    an.getByteTimeDomainData(buf);
+    var soma = 0;
+    for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; soma += v * v; }
+    var rms = Math.sqrt(soma / buf.length);
+    var pct = Math.min(100, Math.round(rms * 700));
+    bar.style.width = pct + '%';
+    if (live && Date.now() - t0 < 15000) requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+$('rec').addEventListener('click', function () {
+  var btn = this;
+  abrirMic().then(function (s) {
+    var mime = pickMime();
+    try { ms = mime ? new MediaRecorder(s, { mimeType: mime }) : new MediaRecorder(s); }
+    catch (e) { say('ERRO ao criar MediaRecorder: ' + e.message); return; }
+    chunks = [];
+    ms.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    ms.onstop = function () {
+      var b = new Blob(chunks, { type: ms.mimeType || 'audio/mp4' });
+      var url = URL.createObjectURL(b);
+      var a = $('play');
+      a.src = url;
+      say('GRAVOU — ' + chunks.length + ' pedaco(s), ' + Math.round(b.size / 1024) + ' KB, tipo ' + (ms.mimeType || '?') + '\nToque no play pra ouvir.');
+      a.play().catch(function () {});
+      btn.disabled = false;
+      btn.textContent = 'GRAVAR 5 SEGUNDOS';
+    };
+    ms.start();
+    btn.disabled = true;
+    var resta = 5;
+    btn.textContent = 'GRAVANDO... ' + resta;
+    timer = setInterval(function () {
+      resta--;
+      btn.textContent = 'GRAVANDO... ' + Math.max(0, resta);
+      if (resta <= 0) {
+        clearInterval(timer);
+        try { ms.stop(); } catch (e) {}
+      }
+    }, 1000);
+    say('gravando com ' + (ms.mimeType || mime || 'padrao') + ' ...');
+  }).catch(function (e) {
+    say('MIC NEGADO/ERRO: ' + (e && e.name ? e.name + ': ' : '') + (e && e.message ? e.message : e) +
+        '\nSe for NotAllowedError, o Safari exige https e um toque — ja estamos em https.');
+  });
+});
+
+$('live').addEventListener('click', function () {
+  var btn = this;
+  abrirMic().then(function (s) {
+    live = !live;
+    btn.textContent = live ? 'PARAR NÍVEL AO VIVO' : 'OUVIR NÍVEL AO VIVO';
+    if (live) { medirNivel(s); say('medindo nível — fale e veja a barra se mexer'); }
+    else { bar.style.width = '0%'; say('nivel parado'); }
+  }).catch(function (e) { say('MIC NEGADO/ERRO: ' + e.name + ': ' + e.message); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "recursos": [
+  {
+   "nome": "DRACOLoader.js",
+   "inicio": 1806,
+   "dur": 5,
+   "bytes": 4849,
+   "tipo": "script"
+  },
+  {
+   "nome": "audi-opt.glb",
+   "inicio": 6122,
+   "dur": 23,
+   "bytes": 1245800,
+   "tipo": "xmlhttprequest"
+  },
+  {
+   "nome": "draco_wasm_wrapper.js",
+   "inicio": 8451,
+   "dur": 5,
+   "bytes": 12526,
+   "tipo": "xmlhttprequest"
+  },
+  {
+   "nome": "draco_decoder.wasm",
+   "inicio": 8453,
+   "dur": 11,
+   "bytes": 195283,
+   "tipo": "xmlhttprequest"
+  }
+ ],
+ "etapas": [
+  [
+   1467,
+   "Pista.monta inicio"
+  ],
+  [
+   1594,
+   "Pista.monta fim"
+  ],
+  [
+   1798,
+   "loop inicio"
+  ],
+  [
+   1804,
+   "glb jogador pedido /models/audi-opt.glb"
+  ],
+  [
+   13552,
+   "glb jogador chegou"
+  ],
+  [
+   13552,
+   "glb jogador pintado"
+  ]
+ ],
+ "carregaFila": {
+  "inicio": 1795291964775,
+  "versao": "22",
+  "total": 12,
+  "prontos": [
+   {
+    "src": "/three.min.js",
+    "ms": 78
+   },
+   {
+    "src": "/models/GLTFLoader.js",
+    "ms": 79
+   },
+   {
+    "src": "rodas.js",
+    "ms": 79
+   },
+   {
+    "src": "pista.js",
+    "ms": 80
+   },
+   {
+    "src": "transito.js",
+    "ms": 80
+   },
+   {
+    "src": "fisica.js",
+    "ms": 80
+   },
+   {
+    "src": "cameras.js",
+    "ms": 80
+   },
+   {
+    "src": "hud.js",
+    "ms": 81
+   },
+   {
+    "src": "sfx.js",
+    "ms": 81
+   },
+   {
+    "src": "som.js",
+    "ms": 81
+   },
+   {
+    "src": "exposicao.js",
+    "ms": 81
+   },
+   {
+    "src": "jogo.js",
+    "ms": 88
+   }
+  ],
+  "erro": null,
+  "fim": 88
+ },
+ "carro_chegou_s": 13.43,
+ "espera_s": 70.0
+}

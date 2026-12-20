@@ -1,0 +1,8 @@
+{
+ "modo": "conta",
+ "carro_chegou_ms": 13900,
+ "frames_total": 85,
+ "etapa_pedido_ms": 1556,
+ "etapa_chegou_ms": 13998,
+ "janela_pedido_ate_chegou_ms": 12442
+}

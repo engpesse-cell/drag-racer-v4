@@ -1,0 +1,12 @@
+{
+ "modo": "conta",
+ "carro_chegou_ms": 12949,
+ "frames_total": 86,
+ "etapa_pedido_ms": 1816,
+ "etapa_chegou_ms": 13176,
+ "janela_pedido_ate_chegou_ms": 11360,
+ "desenho_garagem": 0,
+ "desenho_corrida": 13,
+ "saltos_carga": 0,
+ "estado_final": null
+}

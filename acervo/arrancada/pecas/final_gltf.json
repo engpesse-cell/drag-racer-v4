@@ -1,0 +1,467 @@
+{
+ "url": "https://bancada.listerfy.com.br/antigo.html?carro=audi&pista=rota66&modo=livre&auto=1&dirigir=1",
+ "prints": [
+  {
+   "i": 0,
+   "png": "/root/arrancada/pecas/final_00.png",
+   "estado": {
+    "t": 28932,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 4850,
+   "pct": 28.87,
+   "perfil": {
+    "76": [
+     716,
+     719,
+     4
+    ],
+    "84": [
+     710,
+     719,
+     10
+    ],
+    "92": [
+     704,
+     719,
+     16
+    ],
+    "100": [
+     698,
+     719,
+     22
+    ],
+    "108": [
+     692,
+     719,
+     28
+    ],
+    "116": [
+     686,
+     719,
+     34
+    ],
+    "124": [
+     679,
+     719,
+     41
+    ],
+    "132": [
+     673,
+     719,
+     47
+    ],
+    "140": [
+     667,
+     719,
+     53
+    ],
+    "148": [
+     661,
+     719,
+     59
+    ],
+    "156": [
+     655,
+     719,
+     65
+    ],
+    "164": [
+     649,
+     719,
+     71
+    ],
+    "172": [
+     643,
+     719,
+     77
+    ],
+    "180": [
+     637,
+     719,
+     83
+    ]
+   }
+  },
+  {
+   "i": 1,
+   "png": "/root/arrancada/pecas/final_01.png",
+   "estado": {
+    "t": 38934,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 945,
+   "pct": 5.62,
+   "perfil": {
+    "132": [
+     719,
+     719,
+     1
+    ],
+    "140": [
+     713,
+     719,
+     7
+    ],
+    "148": [
+     707,
+     719,
+     13
+    ],
+    "156": [
+     701,
+     719,
+     19
+    ],
+    "164": [
+     695,
+     719,
+     25
+    ],
+    "172": [
+     689,
+     719,
+     31
+    ],
+    "180": [
+     683,
+     719,
+     37
+    ]
+   }
+  },
+  {
+   "i": 2,
+   "png": "/root/arrancada/pecas/final_02.png",
+   "estado": {
+    "t": 48643,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 81,
+   "pct": 0.48,
+   "perfil": {}
+  },
+  {
+   "i": 3,
+   "png": "/root/arrancada/pecas/final_03.png",
+   "estado": {
+    "t": 57737,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  },
+  {
+   "i": 4,
+   "png": "/root/arrancada/pecas/final_04.png",
+   "estado": {
+    "t": 66721,
+    "estado": "corrida",
+    "km": null,
+    "vel": null,
+    "marcha": null,
+    "canvasAttr": [
+     720,
+     405
+    ],
+    "canvasCss": [
+     720,
+     405
+    ],
+    "renderer": {
+     "size": [
+      720,
+      405
+     ],
+     "dpr": 1,
+     "buffer": [
+      720,
+      405
+     ]
+    }
+   },
+   "preto_px": 0,
+   "pct": 0.0,
+   "perfil": {}
+  }
+ ],
+ "estado_no_arranque": {
+  "t": 17342,
+  "estado": "corrida",
+  "km": null,
+  "vel": null,
+  "marcha": null,
+  "canvasAttr": [
+   720,
+   405
+  ],
+  "canvasCss": [
+   720,
+   405
+  ],
+  "renderer": {
+   "size": [
+    720,
+    405
+   ],
+   "dpr": 1,
+   "buffer": [
+    720,
+    405
+   ]
+  }
+ },
+ "etapas": [
+  [
+   742,
+   "imports carros/index ok"
+  ],
+  [
+   745,
+   "antes carregaSave"
+  ],
+  [
+   746,
+   "depois carregaSave"
+  ],
+  [
+   747,
+   "antes fichas"
+  ],
+  [
+   748,
+   "depois fichas"
+  ],
+  [
+   750,
+   "antes HUD.monta"
+  ],
+  [
+   753,
+   "depois HUD.monta"
+  ],
+  [
+   754,
+   "antes pintaGaragem"
+  ],
+  [
+   784,
+   "depois pintaGaragem"
+  ],
+  [
+   785,
+   "antes api()"
+  ],
+  [
+   786,
+   "depois api()"
+  ],
+  [
+   786,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   786,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   786,
+   "montaCena inicio"
+  ],
+  [
+   840,
+   "Pista.monta inicio"
+  ],
+  [
+   985,
+   "Pista.monta fim"
+  ],
+  [
+   985,
+   "montaCena fim"
+  ],
+  [
+   987,
+   "particulas inicio"
+  ],
+  [
+   1188,
+   "loop inicio"
+  ],
+  [
+   1467,
+   "glb jogador pedido /models/audi/scene.gltf"
+  ],
+  [
+   13981,
+   "glb jogador chegou"
+  ],
+  [
+   13981,
+   "glb jogador pintado"
+  ]
+ ],
+ "rede": [
+  {
+   "url": "/models/audi-opt.glb",
+   "entrada": null,
+   "modelos": [
+    {
+     "n": "GLTFLoader.js?v=13",
+     "dur": 25,
+     "transfer": 27859
+    },
+    {
+     "n": "DRACOLoader.js",
+     "dur": 6,
+     "transfer": 4849
+    },
+    {
+     "n": "scene.gltf",
+     "dur": 15,
+     "transfer": 117608
+    },
+    {
+     "n": "scene.bin",
+     "dur": 592,
+     "transfer": 2100368
+    },
+    {
+     "n": "Vehicle_Exterior_mm_rotor_baseColor.png",
+     "dur": 63,
+     "transfer": 31156
+    },
+    {
+     "n": "Vehicle_Exterior_mm_wheel_baseColor.png",
+     "dur": 68,
+     "transfer": 49468
+    },
+    {
+     "n": "Vehicle_Exterior_mm_tyre_baseColor.png",
+     "dur": 74,
+     "transfer": 61642
+    },
+    {
+     "n": "Vehicle_Exterior_mm_misc_baseColor.png",
+     "dur": 82,
+     "transfer": 158192
+    },
+    {
+     "n": "Vehicle_Exterior_mm_lights_baseColor.png",
+     "dur": 86,
+     "transfer": 177805
+    },
+    {
+     "n": "Vehicle_Exterior_mm_ext_baseColor.png",
+     "dur": 95,
+     "transfer": 288806
+    },
+    {
+     "n": "Vehicle_Exterior_mm_chassis_baseColor.png",
+     "dur": 98,
+     "transfer": 93084
+    },
+    {
+     "n": "Vehicle_Exterior_mm_cab_baseColor.png",
+     "dur": 116,
+     "transfer": 138925
+    },
+    {
+     "n": "Vehicle_Exterior_mm_badges_baseColor.png",
+     "dur": 109,
+     "transfer": 16678
+    }
+   ]
+  }
+ ],
+ "erros": []
+}

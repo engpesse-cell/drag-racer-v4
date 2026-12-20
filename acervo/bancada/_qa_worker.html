@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>QA worker motor</title>
+<pre id="o">bootando...</pre>
+<script>
+window.R = { msgs: [], erros: [], t0: Date.now() };
+var o = document.getElementById('o');
+function pinta() {
+  o.textContent = JSON.stringify(window.R, null, 1);
+}
+window.addEventListener('error', function (e) { R.erros.push('window.error ' + e.message); pinta(); });
+var w = new Worker('/motor_worker.js');
+w.onmessage = function (e) {
+  var d = e.data || {};
+  R.msgs.push({ t: Date.now() - R.t0, tipo: d.type, erro: d.erro || null, info: d.info ? { nome: d.info.nome, ncil: d.info.ncil, tempos: d.info.tempos } : null, blocos: d.info && d.info.blocos });
+  if (d.type === 'block' && R.blocos1 == null) { R.blocos1 = d.info.blocos; R.pcm0 = d.pcm ? d.pcm.length : 0; }
+  if (R.msgs.length > 12) R.msgs = R.msgs.slice(-12);
+  pinta();
+};
+w.onerror = function (e) { R.erros.push('worker.onerror ' + (e.message || 'sem msg')); pinta(); };
+w.postMessage({ cmd: 'boot', mr: 'engines/atg-video-1/04_hayabusa.mr', node: 'hayabusa_i4', lim: 11000 });
+setTimeout(function () { try { w.postMessage({ cmd: 'start' }); } catch (x) { R.erros.push('start ' + x.message); } }, 9000);
+setInterval(pinta, 1000);
+</script>

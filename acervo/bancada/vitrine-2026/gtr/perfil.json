@@ -1,0 +1,14 @@
+{
+ "ckpt": "flux1-dev-fp8.safetensors",
+ "perfil": "flux",
+ "seed": 20261118,
+ "n": 1,
+ "w": 1536,
+ "h": 768,
+ "prompt": "clean studio product shot of a 2015 Nissan GT-R R35, perfect side profile facing left, orthographic side view, camera at wheel height, light silver-white body paint, visible wheels with dark rims, centered, whole car inside the frame, isolated on a pure solid black background, no floor, no shadow, no reflection, no text, no logos, no watermark, no people, sharp edges, high detail",
+ "neg": "",
+ "segundos": 25.8,
+ "arquivos": [
+  "/root/arrancada/proto-2026/vitrine-2026/gtr/perfil_1.png"
+ ]
+}

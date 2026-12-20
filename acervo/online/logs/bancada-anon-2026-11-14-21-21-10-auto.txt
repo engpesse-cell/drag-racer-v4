@@ -1,0 +1,24 @@
+ON-LOG v1 build=202611141818 amostras=12 eventos=6
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+5.21 inicio | tutorial=1 env=dyno carro=- dpr=1.00 nivel=LEVE cap=30 tela=1366x768 gpu=ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0
+21.45 camera | auto
+21.46 ambiente | rua
+67.26 carro | Ferrari 458 Italia | cam=auto env=rua marcha=0 rpm=0
+78.40 painel | on
+85.78 partida | rpm=756
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+0.39;0;100;121;3476;0;0;0.00;0.00;0;0.0;0;0;0;3;dyno;livre;0.00;0;0
+10.12;0;9733;161;9050;29;0;0.00;0.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0
+70.44;0;60314;140;4070;21;0;0.00;0.00;0;0.0;0;0;37;3;rua;auto;0.00;0;0
+78.47;0;8033;179;4658;21;0;0.00;0.00;0;0.0;0;0;4103;3;rua;auto;0.00;0;0
+79.65;1;1183;180;4670;21;0;0.00;0.00;0;0.0;0;0;4217;3;rua;auto;0.00;0;0
+86.98;0;7333;180;4670;21;800;0.00;0.00;0;0.0;29.5;0;6410;3;rua;auto;0.00;0;0
+90.55;0;3567;174;357458;21;800;0.00;0.00;0;0.0;40.4;0;6410;3;rua;auto;0.00;0;0
+91.53;0;983;174;357458;21;800;0.00;0.00;0;0.0;51.2;0;6416;3;rua;auto;0.00;0;0
+94.97;0;3433;175;357470;21;800;0.00;0.00;0;0.0;24.3;0;6436;3;rua;auto;0.00;0;0
+100.57;0;5600;175;357470;21;800;0.00;0.00;0;0.0;39.1;0;6464;3;rua;auto;0.00;0;0
+101.52;0;950;176;357472;21;800;0.00;0.00;0;0.0;26.9;0;6472;3;rua;auto;0.00;0;0
+104.25;1;2733;176;357472;21;800;0.00;0.00;0;0.0;27.7;0;6490;3;rua;auto;0.00;0;0
+--- resumo ---
+fps_min=0 pior_quadro_ms=60314 fps_medio=0 dc_medio=168

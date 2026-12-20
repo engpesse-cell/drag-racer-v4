@@ -1,0 +1,39 @@
+{
+ "pronto": true,
+ "res": {
+  "cam": [
+   78.6,
+   0.9,
+   4
+  ],
+  "pontos": 28,
+  "batidas": 1,
+  "lista": [
+   {
+    "nome": "(sem-nome)",
+    "pai": "",
+    "cor": "#2b3138",
+    "mat": "MeshStandardMaterial",
+    "temMapa": false,
+    "n": 7,
+    "ndc": [
+     0.5,
+     0.55
+    ],
+    "dist": 1.9,
+    "pos": [
+     127,
+     1,
+     3.4
+    ],
+    "bbox": [
+     1,
+     1.1,
+     3.3,
+     3.5
+    ]
+   }
+  ],
+  "fps": 4
+ }
+}

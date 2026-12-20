@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rosie</title>
+<style>
+  :root{ --tinta:#0e1116; --papel:#f7f5f0; --vermelho:#b3261e; --verde:#2f6f4e; --cinza:#6b7280; }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; height:100%; background:var(--tinta); color:var(--papel);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; overscroll-behavior:none;}
+  #app{min-height:100%; display:flex; flex-direction:column; padding:16px 14px 18px; gap:12px;}
+  #topo{display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#9aa3af;}
+  #estado{display:flex; align-items:center; gap:7px;}
+  #luz{width:9px; height:9px; border-radius:50%; background:#4b5563; transition:background .25s;}
+  #orbita{position:relative; display:flex; align-items:center; justify-content:center; margin:4px 0;}
+  #aura{position:absolute; width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(179,38,30,.55) 0%, rgba(179,38,30,.18) 45%, rgba(179,38,30,0) 70%);
+    transform:scale(.82); opacity:.25;}
+  #boca{position:relative; width:128px; height:128px; border-radius:50%; border:0;
+    background:linear-gradient(160deg,#c9382f,#8e1d17); color:#fff; font-size:15px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.15;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); transition:transform .1s;}
+  #boca:active{transform:scale(.96);}
+  #boca.espera{background:linear-gradient(160deg,#374151,#1f2937);}
+  #boca.pensando{background:linear-gradient(160deg,#4b5563,#374151);}
+  #boca.falando{background:linear-gradient(160deg,#3f7d5c,#2f6f4e);}
+  .bola{flex:1; min-height:0;}
+  #ouvi,#disse{font-size:18px; line-height:1.4; margin:0;}
+  #rotOuvi,#rotDisse{font-size:10px; letter-spacing:.09em; text-transform:uppercase; color:var(--cinza); margin-bottom:3px;}
+  #disse{font-size:20px; font-weight:600;}
+  #ouvi{color:#cbd5e1;}
+  .vazio{color:#4b5563; font-style:italic;}
+  #rodape{display:flex; align-items:center; justify-content:space-between; font-size:11px; color:#5b6472; gap:8px;}
+  #numeros{font-variant-numeric:tabular-nums;}
+  .botaoP{border:1px solid #374151; background:transparent; color:#9aa3af; padding:8px 12px; border-radius:999px; font-size:12px;}
+  #aviso{font-size:12px; color:#f0b4ae; min-height:15px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topo">
+    <div id="estado"><span id="luz"></span><span id="txtEstado">parada</span></div>
+    <div id="numeros">—</div>
+  </div>
+  <div id="orbita">
+    <div id="aura"></div>
+    <button id="boca">toque<br>para começar</button>
+  </div>
+  <div class="bola">
+    <div id="rotOuvi">ela ouviu</div>
+    <p id="ouvi" class="vazio">—</p>
+  </div>
+  <div class="bola">
+    <div id="rotDisse">rosie</div>
+    <p id="disse" class="vazio">—</p>
+  </div>
+  <div id="aviso"></div>
+  <div id="rodape">
+    <button id="som" class="botaoP">testar som</button>
+    <button id="parar" class="botaoP">parar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "/_voz/api/fala";
+  var el = {
+    boca:document.getElementById("boca"), aura:document.getElementById("aura"), luz:document.getElementById("luz"),
+    txtEstado:document.getElementById("txtEstado"), ouvi:document.getElementById("ouvi"),
+    disse:document.getElementById("disse"), numeros:document.getElementById("numeros"),
+    aviso:document.getElementById("aviso"), parar:document.getElementById("parar"), som:document.getElementById("som")
+  };
+
+  var ctx=null, analisador=null, buf=null, fluxo=null;
+  var gravador=null, pedacos=[], rodando=false, ocupado=false, desbloqueado=false;
+  var limiarRuido=0.018, SILENCIO_MS=900, MIN_FALA_MS=650, MAX_GRAVACAO_MS=9000;
+  var inicioFala=0, ultimoSom=0, inicioGravacao=0, timerLimite=null, fonteSom=null;
+
+  function estado(t,c,k){ el.txtEstado.textContent=t; el.luz.style.background=c; el.boca.className=k||""; }
+  function aviso(t){ el.aviso.textContent=t||""; }
+
+  function nivel(){
+    if(!analisador) return 0;
+    analisador.getByteTimeDomainData(buf);
+    var s=0,n=buf.length;
+    for(var i=0;i<n;i++){ var v=(buf[i]-128)/128; s+=v*v; }
+    return Math.sqrt(s/n);
+  }
+  function pintarNivel(r){
+    if(el.boca.classList.contains("falando")||el.boca.classList.contains("pensando")) return;
+    var k=Math.min(1,r/0.14);
+    el.aura.style.transform="scale("+(0.82+k*0.30).toFixed(3)+")";
+    el.aura.style.opacity=(0.22+k*0.55).toFixed(3);
+  }
+
+  // ---- som: WebAudio desbloqueado dentro do gesto (o caminho que o iOS aceita)
+  function criarContexto(){
+    if(ctx) return ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    ctx = new AC();
+    return ctx;
+  }
+  function desbloquear(){
+    if(!ctx || desbloqueado) return;
+    try{
+      var b = ctx.createBuffer(1,1,ctx.sampleRate);
+      var f = ctx.createBufferSource(); f.buffer=b; f.connect(ctx.destination); f.start(0);
+      desbloqueado = true;
+    }catch(e){}
+    if(ctx.state === "suspended"){ try{ ctx.resume(); }catch(e){} }
+  }
+  function bip(){
+    if(!ctx) return;
+    [0,0.16,0.34].forEach(function(t){
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type="sine"; o.frequency.value = t===0?520:780;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime+t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+t+0.13);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.15);
+    });
+  }
+  function b64buf(b64){
+    var bin=atob(b64), n=bin.length, u=new Uint8Array(n);
+    for(var i=0;i<n;i++) u[i]=bin.charCodeAt(i);
+    return u.buffer;
+  }
+  function tocar(b64){
+    return new Promise(function(res){
+      if(!ctx){ res("sem_audio_context"); return; }
+      var arr = b64buf(b64);
+      var done=false, fim=function(m){ if(!done){ done=true; res(m||null); } };
+      var s = ctx.createBufferSource();
+      var p = s.buffer && null;
+      try{
+        ctx.decodeAudioData(arr, function(audio){
+          try{
+            s.buffer = audio;
+            s.connect(ctx.destination);
+            s.onended = function(){ fim(null); };
+            fonteSom = s;
+            s.start(0);
+            setTimeout(function(){ fim(null); }, Math.max(1500, audio.duration*1000+600));
+          }catch(e){ fim("erro_play: "+e.message); }
+        }, function(e){ fim("erro_decode"); });
+      }catch(e){ fim("erro_decode_sync: "+e.message); }
+    });
+  }
+
+  function pararGravador(){
+    return new Promise(function(res){
+      if(!gravador || gravador.state==="inactive"){ res(null); return; }
+      gravador.onstop=function(){
+        var t=(pedacos[0]&&pedacos[0].type)||"audio/mp4";
+        var b=new Blob(pedacos,{type:t}); pedacos=[];
+        res(b);
+      };
+      try{ gravador.stop(); }catch(e){ res(null); }
+    });
+  }
+  function comecarGravador(){
+    if(!fluxo) return;
+    pedacos=[];
+    try{ gravador=new MediaRecorder(fluxo,{audioBitsPerSecond:64000}); }
+    catch(e){ try{ gravador=new MediaRecorder(fluxo); }catch(e2){ aviso("gravação não suportada"); return; } }
+    gravador.ondataavailable=function(ev){ if(ev.data&&ev.data.size) pedacos.push(ev.data); };
+    gravador.start(600);
+    inicioGravacao=Date.now(); inicioFala=0; ultimoSom=Date.now();
+    clearTimeout(timerLimite);
+    timerLimite=setTimeout(function(){ fecharTurno(); }, MAX_GRAVACAO_MS+400);
+  }
+
+  function fecharTurno(){
+    if(ocupado||!rodando) return;
+    ocupado=true;
+    clearTimeout(timerLimite);
+    var durou=Date.now()-inicioGravacao;
+    pararGravador().then(function(blob){
+      if(!blob||blob.size<2500||durou<MIN_FALA_MS){ ocupado=false; comecarGravador(); return; }
+      estado("pensando","#f59e0b","pensando"); aviso("");
+      var t0=performance.now();
+      fetch(API,{method:"POST",headers:{"Content-Type":blob.type||"audio/mp4"},body:blob})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+        .then(function(d){
+          var total=Math.round(performance.now()-t0);
+          el.ouvi.textContent=d.ouvi||"—"; el.ouvi.className="";
+          el.disse.textContent=d.disse||"—"; el.disse.className="";
+          var m=d.ms||{};
+          el.numeros.textContent=(m.stt||0)+"/"+(m.llm||0)+"/"+(m.tts||0)+" ms";
+          if(!d.audio_b64) throw new Error("resposta sem áudio");
+          estado("falando","#2f6f4e","falando");
+          el.aura.style.transform="scale(1.12)"; el.aura.style.opacity="0.65";
+          return tocar(d.audio_b64).then(function(erro){
+            if(erro){ aviso("som não tocou ("+erro+") — confira a chavinha do mudo no lado do iPhone"); }
+            estado("ouvindo","#22c55e",""); el.aura.style.transform="scale(.9)"; el.aura.style.opacity="0.3";
+            ocupado=false; comecarGravador();
+          });
+        })
+        .catch(function(err){
+          aviso("falhou: "+err.message);
+          estado("ouvindo","#22c55e",""); ocupado=false; comecarGravador();
+        });
+    });
+  }
+
+  function laco(){
+    if(!rodando) return;
+    var r=nivel(); pintarNivel(r);
+    var agora=Date.now();
+    if(r>limiarRuido){
+      ultimoSom=agora; if(!inicioFala) inicioFala=agora;
+    }else if(inicioFala && (agora-ultimoSom)>SILENCIO_MS && !ocupado){
+      var falou=ultimoSom-inicioFala; inicioFala=0;
+      if(falou>=MIN_FALA_MS) fecharTurno();
+    }else if(!inicioFala && (agora-inicioGravacao)>11000 && !ocupado){
+      fecharTurno();
+    }
+    requestAnimationFrame(laco);
+  }
+
+  function calibrar(){
+    return new Promise(function(res){
+      var a=[],n=0;
+      var id=setInterval(function(){
+        a.push(nivel()); n++;
+        if(n>=12){ clearInterval(id); a.sort(function(x,y){return x-y;});
+          var med=a[Math.floor(a.length/2)]||0.01;
+          limiarRuido=Math.max(0.016,Math.min(0.06,med*3.2)); res(limiarRuido); }
+      },60);
+    });
+  }
+
+  function iniciar(){   // chamada de dentro do gesto
+    criarContexto(); desbloquear(); bip();
+    estado("pedindo microfone","#f59e0b","espera");
+    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false})
+      .then(function(s){
+        fluxo=s;
+        if(!ctx) criarContexto();
+        if(ctx.state==="suspended") ctx.resume();
+        var fonte=ctx.createMediaStreamSource(fluxo);
+        analisador=ctx.createAnalyser(); analisador.fftSize=512;
+        buf=new Uint8Array(analisador.fftSize); fonte.connect(analisador);
+        return calibrar();
+      })
+      .then(function(thr){
+        aviso("limiar de ruído "+thr.toFixed(3)+" · estado do som: "+(ctx?ctx.state:"sem contexto"));
+        rodando=true; estado("ouvindo","#22c55e","");
+        comecarGravador(); laco();
+      });
+  }
+
+  function parar(){
+    rodando=false; ocupado=false; clearTimeout(timerLimite);
+    if(gravador&&gravador.state!=="inactive"){ try{gravador.stop();}catch(e){} }
+    if(fonteSom){ try{fonteSom.stop();}catch(e){} fonteSom=null; }
+    if(fluxo){ fluxo.getTracks().forEach(function(t){t.stop();}); fluxo=null; }
+    estado("parada","#4b5563","espera");
+    el.aura.style.transform="scale(.82)"; el.aura.style.opacity="0.22";
+  }
+
+  el.som.addEventListener("click", function(){
+    criarContexto(); if(ctx.state==="suspended") ctx.resume();
+    desbloquear(); bip();
+    aviso("se você não ouviu o bip, o problema é o aparelho: chavinha do mudo ou volume");
+  });
+
+  el.boca.addEventListener("click", function(){
+    if(rodando){ aviso("já está ouvindo"); return; }
+    el.boca.innerHTML="ouvindo";
+    var p = iniciar();
+    if(p) p.catch(function(err){
+      estado("erro","#b3261e","espera");
+      aviso("não abriu o microfone: "+err.message);
+      el.boca.innerHTML="toque<br>para começar";
+    });
+  });
+
+  el.parar.addEventListener("click", function(){ parar(); el.boca.innerHTML="toque<br>para começar"; });
+  window.addEventListener("pagehide", parar);
+})();
+</script>
+</body>
+</html>

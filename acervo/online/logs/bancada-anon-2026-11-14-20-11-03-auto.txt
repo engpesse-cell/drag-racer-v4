@@ -1,0 +1,12 @@
+ON-LOG v1 build=202611141655 amostras=3 eventos=3
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+5.81 inicio | tutorial=1 env=dyno carro=- dpr=1.00 nivel=MEDIO cap=30 tela=1366x768 gpu=ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0
+69.68 camera | auto
+69.68 ambiente | rua
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor
+-0.02;0;100;121;3476;0;0;0.00;0.00;0;0.0;0;0;0;2;dyno;livre;0.00;0;0
+16.02;0;16049;126;4254;0;0;0.00;0.00;0;0.0;0;0;0;3;dyno;frente;0.00;0;0
+37.07;0;21049;152;8218;30;0;0.00;0.00;0;0.0;0;0;0;3;rua;auto;0.00;0;0
+--- resumo ---
+fps_min=0 pior_quadro_ms=21049 fps_medio=0 dc_medio=133

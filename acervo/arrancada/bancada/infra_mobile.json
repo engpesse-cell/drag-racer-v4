@@ -1,0 +1,386 @@
+{
+ "url": "https://bancada.listerfy.com.br/?nc=1794831614",
+ "viewport": "390x844",
+ "medidas": {
+  "antes": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": false,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "largada",
+   "fps": 0,
+   "carro": 850
+  },
+  "antes_do_gesto": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": false,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "largada",
+   "fps": 0,
+   "carro": 850
+  },
+  "rodando": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 4,
+   "carro": 850
+  },
+  "rodando_6s": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 4,
+   "carro": 850
+  },
+  "pausa": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 4,
+   "carro": 850
+  },
+  "pos_pausa": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 9.3,
+   "carro": 850
+  },
+  "pos_bg": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 4,
+   "carro": 850
+  },
+  "pos_segundo_plano": {
+   "ctx": "sem ctx",
+   "base": null,
+   "saida": null,
+   "taxa": null,
+   "rodando": null,
+   "som": {
+    "pronto": true,
+    "rodando": false,
+    "ctx": "none",
+    "falha": "motor não ficou pronto em 12s",
+    "fila": 0,
+    "rpm": 0,
+    "blocos": 0,
+    "ms": 0,
+    "pela": "som-worklet",
+    "modo": "caixa",
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "perdidos": 0,
+    "entrada": {
+     "patinando": 0,
+     "slip": 0,
+     "v": 0,
+     "fase": "pre"
+    }
+   },
+   "stats": {
+    "custoMs": null,
+    "custoMax": null,
+    "nivel": 0,
+    "perdidos": 0,
+    "canto": 0,
+    "modo": null,
+    "queued": 0
+   },
+   "rms": 0,
+   "estadoJogo": "corrida",
+   "fps": 4,
+   "carro": 850
+  }
+ },
+ "latencia_gesto_ms": -1,
+ "latencia_detalhe": {
+  "ms": -1,
+  "rms": 0,
+  "timeout": true,
+  "ctx": "?"
+ },
+ "toque_wall_s": 224.98,
+ "erros_pagina": [],
+ "falha_de_som": {
+  "msgClasse": "hud-msg",
+  "msgTexto": "",
+  "bannerCentral": false,
+  "somFalha": "worker nao subiu",
+  "diag": [
+   {
+    "onde": "som:worker.onerror",
+    "motivo": "worker nao subiu",
+    "quando": 1794831998903
+   },
+   {
+    "onde": "som:carrega",
+    "motivo": "worker nao subiu",
+    "quando": 1794831998903
+   }
+  ],
+  "somPronto": false
+ }
+}

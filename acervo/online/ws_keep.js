@@ -1,0 +1,10 @@
+const WebSocket = require('ws');
+const url = process.argv[2] || 'ws://127.0.0.1:8787';
+const t0 = Date.now();
+const ws = new WebSocket(url);
+ws.on('open', () => { console.log(((Date.now()-t0)/1000).toFixed(0)+'s OPEN'); ws.send(JSON.stringify({type:'hello',nick:'KEEP',car:'ls'})); });
+ws.on('ping', () => console.log(((Date.now()-t0)/1000).toFixed(0)+'s PING do servidor'));
+ws.on('pong', () => console.log(((Date.now()-t0)/1000).toFixed(0)+'s PONG'));
+ws.on('close', (c,r) => { console.log(((Date.now()-t0)/1000).toFixed(0)+'s CLOSE '+c+' '+(r||'')); process.exit(0); });
+ws.on('error', e => console.log('ERR '+e.message));
+setTimeout(()=>{ console.log('90s vivo'); process.exit(0); }, 90000);

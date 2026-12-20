@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roda matriz — Forget Light Alloy</title>
+<style>
+  html,body { margin:0; height:100%; background:#0b0d10; color:#e7ecf2; overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  #cena { position:fixed; inset:0; }
+  #painel { position:fixed; left:22px; top:22px; width:276px; background:rgba(12,15,19,.82);
+    border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:18px; }
+  h1 { font-size:12.5px; letter-spacing:.15em; text-transform:uppercase; margin:0 0 3px; }
+  .sub { font-size:10.5px; color:#8fa0b2; margin-bottom:16px; line-height:1.5; }
+  .linha { margin-bottom:13px; }
+  .rot { display:flex; justify-content:space-between; font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:#8fa0b2; margin-bottom:6px; }
+  .rot b { color:#d8e2ec; letter-spacing:0; text-transform:none; font-size:11.5px; }
+  input[type=range] { width:100%; accent-color:#c8a25a; }
+  .cores { display:flex; gap:7px; margin-top:2px; }
+  .cor { width:24px; height:24px; border-radius:50%; cursor:pointer; border:2px solid transparent; }
+  .cor[data-on="1"] { border-color:#fff; }
+  #info { margin-top:14px; padding:11px 12px; border-radius:10px; background:#0e1318;
+    border:1px solid rgba(255,255,255,.09); font-size:11px; color:#a9bccd; line-height:1.55; }
+  #voltar { display:inline-block; margin-top:12px; font-size:11.5px; color:#8fa0b2; text-decoration:none; }
+</style>
+</head>
+<body>
+<div id="cena"></div>
+<div id="painel">
+  <h1>Roda matriz</h1>
+  <div class="sub">Forget Light Alloy dissecada em 4 peças por material.<br>Um arquivo, todas as medidas.</div>
+
+  <div class="linha">
+    <div class="rot">Diâmetro do pneu <b id="vDiam">664 mm</b></div>
+    <input id="diam" type="range" min="560" max="780" value="664" step="1">
+  </div>
+  <div class="linha">
+    <div class="rot">Largura <b id="vLarg">295 mm</b></div>
+    <input id="larg" type="range" min="185" max="355" value="295" step="5">
+  </div>
+  <div class="linha">
+    <div class="rot">Aro <b id="vAro">18"</b></div>
+    <input id="aro" type="range" min="15" max="22" value="18" step="1">
+  </div>
+  <div class="linha">
+    <div class="rot">Acabamento</div>
+    <div class="cores" id="cores"></div>
+  </div>
+  <div id="info">—</div>
+  <a id="voltar" href="/loja/">← loja</a>
+</div>
+
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/roda.js"></script>
+<script>
+var cena = new THREE.Scene();
+cena.background = new THREE.Color(0x0e1116);
+var cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.01, 50);
+var R = new THREE.WebGLRenderer({ antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+R.setSize(innerWidth, innerHeight);
+document.getElementById('cena').appendChild(R.domElement);
+
+cena.add(new THREE.HemisphereLight(0xdfe9f5, 0x2a2118, 1.1));
+var d1 = new THREE.DirectionalLight(0xffffff, 1.15); d1.position.set(-2, 3, 2.4); cena.add(d1);
+var d2 = new THREE.DirectionalLight(0xbcd4ea, 0.6); d2.position.set(2.5, 1.2, -2); cena.add(d2);
+
+var suporte = new THREE.Group(); cena.add(suporte);
+var atual = null, giro = true, acab = 'prata', MATRIZ = null;
+
+function aplicar() {
+  if (!MATRIZ) return;
+  var diam = +document.getElementById('diam').value / 1000;
+  var larg = +document.getElementById('larg').value / 1000;
+  var aroIn = +document.getElementById('aro').value;
+  document.getElementById('vDiam').textContent = Math.round(diam * 1000) + ' mm';
+  document.getElementById('vLarg').textContent = Math.round(larg * 1000) + ' mm';
+  document.getElementById('vAro').textContent = aroIn + '"';
+  if (atual) suporte.remove(atual);
+  atual = RODA.gerarDaMatriz(MATRIZ, { raio: diam / 2, largura: larg, aro: aroIn, acabamento: acab });
+  suporte.add(atual);
+  var m = MATRIZ.medidas;
+  var tri = Math.round(m.tri);
+  var razao = ((aroIn * 0.0254) / diam * 100).toFixed(1).replace('.', ',');
+  document.getElementById('info').innerHTML =
+    'Aro / pneu: <b>' + razao + '%</b> do diâmetro<br>' +
+    'Peças separadas: <b>' + MATRIZ.pecas.aro.length + ' de aro · ' + MATRIZ.pecas.pneu.length + ' de pneu</b><br>' +
+    'Triângulos do conjunto: <b>' + tri.toLocaleString('pt-BR') + '</b>';
+}
+
+var PALETA = [['prata', '#a7aeb5'], ['cromado', '#bcc4cb'], ['preto', '#1a1c1f'], ['grafite', '#4a4f55'], ['ouro', '#9a7b3f']];
+PALETA.forEach(function (p) {
+  var d = document.createElement('div');
+  d.className = 'cor'; d.style.background = p[1]; d.dataset.on = p[0] === acab ? '1' : '0';
+  d.onclick = function () {
+    acab = p[0];
+    [].forEach.call(document.getElementById('cores').children, function (x) { x.dataset.on = '0'; });
+    d.dataset.on = '1'; aplicar();
+  };
+  document.getElementById('cores').appendChild(d);
+});
+['diam', 'larg', 'aro'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', aplicar);
+});
+
+RODA.carregarMatriz('/models/rodas/alloy_wheels.glb', function (erro, matriz) {
+  if (erro || !matriz) { document.getElementById('info').textContent = 'falhou ao carregar a matriz'; return; }
+  MATRIZ = matriz;
+  aplicar();
+  document.title = 'Roda matriz — ' + Math.round(matriz.medidas.tri) + ' tri';
+});
+
+cam.position.set(1.15, 0.55, 0.95);
+cam.lookAt(0, 0, 0);
+var arrastando = false, px = 0, py = 0, yaw = 0.7, pitch = 0.32, dist = 1.55;
+R.domElement.addEventListener('pointerdown', function (e) { arrastando = true; px = e.clientX; py = e.clientY; });
+addEventListener('pointerup', function () { arrastando = false; });
+addEventListener('pointermove', function (e) {
+  if (!arrastando) return;
+  yaw -= (e.clientX - px) * 0.01; pitch = Math.max(-0.2, Math.min(1.2, pitch + (e.clientY - py) * 0.008));
+  px = e.clientX; py = e.clientY;
+});
+addEventListener('wheel', function (e) { dist = Math.max(0.75, Math.min(3.2, dist + e.deltaY * 0.0012)); }, { passive: true });
+addEventListener('keydown', function (e) { if (e.key === 'r' || e.key === 'R') giro = !giro; });
+addEventListener('resize', function () {
+  cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight);
+});
+
+var t0 = performance.now();
+(function laco() {
+  requestAnimationFrame(laco);
+  var t = (performance.now() - t0) / 1000;
+  if (giro && atual) atual.rotation.x = t * 0.9;
+  cam.position.set(Math.cos(yaw) * dist, pitch * dist + 0.15, Math.sin(yaw) * dist);
+  cam.lookAt(0, 0, 0);
+  R.render(cena, cam);
+})();
+</script>
+</body>
+</html>

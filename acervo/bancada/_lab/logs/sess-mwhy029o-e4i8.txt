@@ -1,0 +1,96 @@
+14:41:19.740 motor: Corvette C6 Z06 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:41:19.782 auto: em D, 1ª engatada · 0 km/h
+14:41:19.784 t · 800 rpm · movido 2 · escorreg 798 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:19.997 t · 800 rpm · movido 83 · escorreg 717 · embreagem 23% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:20.210 t · 800 rpm · movido 186 · escorreg 614 · embreagem 20% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:20.428 t · 800 rpm · movido 290 · escorreg 510 · embreagem 15% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:20.644 t · 820 rpm · movido 386 · escorreg 434 · embreagem 10% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:20.859 t · 822 rpm · movido 424 · escorreg 398 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:21.059 t · 812 rpm · movido 431 · escorreg 381 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:21.277 t · 828 rpm · movido 479 · escorreg 348 · embreagem 5% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:21.493 t · 809 rpm · movido 490 · escorreg 319 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:21.710 t · 816 rpm · movido 525 · escorreg 291 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:21.927 t · 816 rpm · movido 558 · escorreg 259 · embreagem 33% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:22.143 t · 816 rpm · movido 585 · escorreg 231 · embreagem 35% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:22.359 t · 816 rpm · movido 609 · escorreg 207 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:22.376 motor: Corvette C6 Z06 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:41:22.377 auto: em D, 1ª engatada · 0 km/h
+14:41:22.559 t · 800 rpm · movido 65 · escorreg 735 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:22.777 t · 800 rpm · movido 168 · escorreg 632 · embreagem 20% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:22.995 t · 800 rpm · movido 272 · escorreg 528 · embreagem 15% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:23.210 t · 815 rpm · movido 372 · escorreg 443 · embreagem 10% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:23.427 t · 825 rpm · movido 423 · escorreg 402 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:23.645 t · 812 rpm · movido 427 · escorreg 385 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:23.843 t · 815 rpm · movido 470 · escorreg 345 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:24.060 t · 809 rpm · movido 484 · escorreg 325 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:24.282 t · 816 rpm · movido 518 · escorreg 298 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:24.476 t · 816 rpm · movido 548 · escorreg 269 · embreagem 33% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:24.693 t · 816 rpm · movido 574 · escorreg 242 · embreagem 35% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 2% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:24.913 t · 816 rpm · movido 596 · escorreg 221 · embreagem 35% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:25.126 t · 816 rpm · movido 611 · escorreg 205 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:25.343 t · 816 rpm · movido 621 · escorreg 195 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:25.560 t · 816 rpm · movido 626 · escorreg 191 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:25.779 t · 816 rpm · movido 625 · escorreg 192 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:25.997 t · 816 rpm · movido 618 · escorreg 197 · embreagem 38% (ESCORREGANDO) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:26.092 motor: Ferrari 458 Italia · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:41:26.094 auto: em D, 1ª engatada · 0 km/h
+14:41:26.210 t · 850 rpm · movido 90 · escorreg 760 · embreagem 25% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 4% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:26.426 t · 850 rpm · movido 352 · escorreg 498 · embreagem 18% (ESCORREGANDO) · pedal 0.00 · velocidade 3 km/h · slip 4% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:26.643 t · 850 rpm · movido 614 · escorreg 236 · embreagem 13% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 4% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:26.860 t · 859 rpm · movido 705 · escorreg 154 · embreagem 8% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 2% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:27.077 t · 894 rpm · movido 806 · escorreg 88 · embreagem 3% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 2% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:27.295 t · 868 rpm · movido 868 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 3% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:27.510 t · 860 rpm · movido 860 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:27.710 t · 868 rpm · movido 868 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 0% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:27.929 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:28.144 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:28.360 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:28.576 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:28.793 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:29.010 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:29.227 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:29.443 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:29.659 t · 867 rpm · movido 867 · escorreg 0 · embreagem 33% (TRAVADA) · pedal 0.00 · velocidade 8 km/h · slip 1% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:29.807 motor: Corvette C6 Z06 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:41:29.810 auto: em D, 1ª engatada · 0 km/h
+14:41:29.876 t · 815 rpm · movido 740 · escorreg 75 · embreagem 40% (ESCORREGANDO) · pedal 1.00 · velocidade 2 km/h · slip 100% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:30.076 t · 1072 rpm · movido 859 · escorreg 213 · embreagem 40% (ESCORREGANDO) · pedal 1.00 · velocidade 6 km/h · slip 97% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:30.292 t · 1396 rpm · movido 880 · escorreg 516 · embreagem 57% (ESCORREGANDO) · pedal 1.00 · velocidade 11 km/h · slip 14% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:30.510 t · 1424 rpm · movido 1316 · escorreg 108 · embreagem 60% (ESCORREGANDO) · pedal 1.00 · velocidade 15 km/h · slip 19% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:30.709 t · 1491 rpm · movido 1491 · escorreg 0 · embreagem 57% (TRAVADA) · pedal 1.00 · velocidade 20 km/h · slip 5% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:30.926 t · 1876 rpm · movido 1876 · escorreg 0 · embreagem 57% (TRAVADA) · pedal 1.00 · velocidade 25 km/h · slip 6% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:31.143 t · 2282 rpm · movido 2282 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 30 km/h · slip 6% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:31.365 t · 2701 rpm · movido 2701 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 36 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:31.576 t · 3135 rpm · movido 3135 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 41 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:31.793 t · 3585 rpm · movido 3585 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 47 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:32.009 t · 4035 rpm · movido 4035 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 53 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:32.225 t · 4489 rpm · movido 4489 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 59 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:32.442 t · 4940 rpm · movido 4940 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 65 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:32.660 t · 5348 rpm · movido 5348 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 70 km/h · slip 7% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:32.876 t · 5735 rpm · movido 5735 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 76 km/h · slip 6% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:33.093 t · 6100 rpm · movido 6100 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 81 km/h · slip 6% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:33.309 t · 6433 rpm · movido 6433 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 86 km/h · slip 5% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:33.526 t · 6742 rpm · movido 6742 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 90 km/h · slip 5% · carga 0Nm · marcha 1 · Corvette C6 Z06
+14:41:33.659 auto: sobe para 2ª · 6898 rpm · 93 km/h
+14:41:33.743 t · 5779 rpm · movido 5625 · escorreg 154 · embreagem 78% (ESCORREGANDO) · pedal 1.00 · velocidade 95 km/h · slip 24% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:41:33.959 t · 4961 rpm · movido 4961 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 100 km/h · slip 5% · carga 0Nm · marcha 2 · Corvette C6 Z06
+14:41:34.024 motor: Ferrari 458 Italia · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+14:41:34.032 auto: em D, 1ª engatada · 0 km/h
+14:41:34.159 t · 1597 rpm · movido 711 · escorreg 886 · embreagem 40% (ESCORREGANDO) · pedal 1.00 · velocidade 3 km/h · slip 80% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:34.376 t · 3074 rpm · movido 1047 · escorreg 2027 · embreagem 43% (ESCORREGANDO) · pedal 1.00 · velocidade 8 km/h · slip 14% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:34.592 t · 4306 rpm · movido 1517 · escorreg 2789 · embreagem 40% (ESCORREGANDO) · pedal 1.00 · velocidade 13 km/h · slip 5% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:34.810 t · 5356 rpm · movido 2450 · escorreg 2906 · embreagem 43% (ESCORREGANDO) · pedal 1.00 · velocidade 18 km/h · slip 17% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:35.027 t · 6026 rpm · movido 2790 · escorreg 3236 · embreagem 35% (ESCORREGANDO) · pedal 1.00 · velocidade 24 km/h · slip 5% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:35.243 t · 6555 rpm · movido 5452 · escorreg 1104 · embreagem 25% (ESCORREGANDO) · pedal 1.00 · velocidade 31 km/h · slip 56% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:35.459 t · 7227 rpm · movido 4438 · escorreg 2789 · embreagem 90% (ESCORREGANDO) · pedal 1.00 · velocidade 36 km/h · slip 6% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:35.677 t · 7639 rpm · movido 5421 · escorreg 2219 · embreagem 100% (ESCORREGANDO) · pedal 1.00 · velocidade 43 km/h · slip 11% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:35.893 t · 7787 rpm · movido 7787 · escorreg 0 · embreagem 40% (TRAVADA) · pedal 1.00 · velocidade 49 km/h · slip 39% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:36.093 t · 7947 rpm · movido 7947 · escorreg 0 · embreagem 70% (TRAVADA) · pedal 1.00 · velocidade 55 km/h · slip 26% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:36.309 t · 7351 rpm · movido 7351 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 61 km/h · slip 6% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:36.525 t · 8002 rpm · movido 8002 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 66 km/h · slip 5% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:36.744 t · 8554 rpm · movido 8554 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 71 km/h · slip 5% · carga 0Nm · marcha 1 · Ferrari 458 Italia
+14:41:36.949 auto: sobe para 2ª · 8976 rpm · 75 km/h
+14:41:36.965 t · 8629 rpm · movido 8629 · escorreg 0 · embreagem 48% (TRAVADA) · pedal 1.00 · velocidade 76 km/h · slip 34% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:41:37.180 t · 7195 rpm · movido 7195 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 82 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:41:37.394 t · 7604 rpm · movido 7604 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 86 km/h · slip 5% · carga 0Nm · marcha 2 · Ferrari 458 Italia
+14:41:37.609 t · 7968 rpm · movido 7968 · escorreg 0 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 91 km/h · slip 4% · carga 0Nm · marcha 2 · Ferrari 458 Italia

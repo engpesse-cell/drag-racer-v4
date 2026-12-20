@@ -1,0 +1,17 @@
+{
+ "estado": "corrida",
+ "versao": "128",
+ "api": {
+  "setColorAt": "function",
+  "getColorAt": "function",
+  "instanceColor": "sn",
+  "matrixCount": 8,
+  "count": 12
+ },
+ "arrayPrimeiros9": [],
+ "aposEscrever": "#000000",
+ "arrayApos": [],
+ "carros": 12,
+ "carrosDetalhe": "nao exposto",
+ "erros": []
+}

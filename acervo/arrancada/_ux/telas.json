@@ -1,0 +1,3414 @@
+{
+ "login": {
+  "telasOn": [
+   "login"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 7,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "DRAG RACER V4",
+    "x": 16,
+    "y": 31,
+    "w": 123,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 16,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "THE NEXT GENERATION OF DRAG RACING",
+    "x": 184,
+    "y": 207,
+    "w": 310,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "Arrancada em primeira pessoa · THE NEXT GENER",
+    "x": 178,
+    "y": 242,
+    "w": 322,
+    "h": 59,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "ENTRAR",
+    "x": 224,
+    "y": 324,
+    "w": 230,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "ir para o menu",
+    "x": 224,
+    "y": 353,
+    "w": 230,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 16,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   },
+   {
+    "t": "ENTRARir para o menu",
+    "x": 209,
+    "y": 309,
+    "w": 260,
+    "h": 74,
+    "fs": 13.3333
+   }
+  ],
+  "corte": [
+   {
+    "t": "hb-centro:DRAG RACER V4THE NEXT GEN",
+    "y": 71,
+    "h": 312,
+    "bottom": 383,
+    "right": 662
+   },
+   {
+    "t": "hb-bt:ENTRARir para o menu",
+    "y": 309,
+    "h": 74,
+    "bottom": 383,
+    "right": 469
+   },
+   {
+    "t": "B:ENTRAR",
+    "y": 324,
+    "h": 23,
+    "bottom": 347,
+    "right": 454
+   },
+   {
+    "t": "SPAN:ir para o menu",
+    "y": 353,
+    "h": 15,
+    "bottom": 368,
+    "right": 454
+   }
+  ],
+  "sobrepostos": []
+ },
+ "menu": {
+  "telasOn": [
+   "menu"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 17,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "HUB · AMBIENTES",
+    "x": 16,
+    "y": 16,
+    "w": 136,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "MENU",
+    "x": 16,
+    "y": 41,
+    "w": 136,
+    "h": 47,
+    "fs": 35.256,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "Garagem",
+    "x": 31,
+    "y": 134,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "os 21 modelos · 8 com carro",
+    "x": 31,
+    "y": 163,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Dinamômetro",
+    "x": 31,
+    "y": 220,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "curva, trocas e corte do carro",
+    "x": 31,
+    "y": 249,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Loja & Preparação",
+    "x": 31,
+    "y": 306,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "catálogo e estado das peças",
+    "x": 31,
+    "y": 335,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Pista",
+    "x": 31,
+    "y": 392,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "pré-corrida: pista, carro e regulagem",
+    "x": 31,
+    "y": 421,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Ranking",
+    "x": 31,
+    "y": 478,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "recordes deste aparelho",
+    "x": 31,
+    "y": 507,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Perfil",
+    "x": 31,
+    "y": 564,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "corridas, vitórias e carteira",
+    "x": 31,
+    "y": 593,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Garagem e Pista saem do hub e voltam pelo bot",
+    "x": 16,
+    "y": 641,
+    "w": 646,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   },
+   {
+    "t": "Garagemos 21 modelos · 8 com",
+    "x": 16,
+    "y": 119,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Dinamômetrocurva, trocas e c",
+    "x": 16,
+    "y": 205,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Loja & Preparaçãocatálogo e ",
+    "x": 16,
+    "y": 291,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Pistapré-corrida: pista, car",
+    "x": 16,
+    "y": 377,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Rankingrecordes deste aparel",
+    "x": 16,
+    "y": 463,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Perfilcorridas, vitórias e c",
+    "x": 16,
+    "y": 549,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   }
+  ],
+  "corte": [
+   {
+    "t": "hb-grade:Garagemos 21 modelos · 8 ",
+    "y": 119,
+    "h": 504,
+    "bottom": 623,
+    "right": 662
+   },
+   {
+    "t": "hb-bt:Loja & Preparaçãocatálogo",
+    "y": 291,
+    "h": 74,
+    "bottom": 365,
+    "right": 662
+   },
+   {
+    "t": "B:Loja & Preparação",
+    "y": 306,
+    "h": 23,
+    "bottom": 329,
+    "right": 647
+   },
+   {
+    "t": "SPAN:catálogo e estado das peç",
+    "y": 335,
+    "h": 15,
+    "bottom": 350,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Pistapré-corrida: pista, ",
+    "y": 377,
+    "h": 74,
+    "bottom": 451,
+    "right": 662
+   },
+   {
+    "t": "B:Pista",
+    "y": 392,
+    "h": 23,
+    "bottom": 415,
+    "right": 647
+   },
+   {
+    "t": "SPAN:pré-corrida: pista, carro",
+    "y": 421,
+    "h": 15,
+    "bottom": 436,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Rankingrecordes deste apa",
+    "y": 463,
+    "h": 74,
+    "bottom": 537,
+    "right": 662
+   },
+   {
+    "t": "B:Ranking",
+    "y": 478,
+    "h": 23,
+    "bottom": 501,
+    "right": 647
+   },
+   {
+    "t": "SPAN:recordes deste aparelho",
+    "y": 507,
+    "h": 15,
+    "bottom": 522,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Perfilcorridas, vitórias ",
+    "y": 549,
+    "h": 74,
+    "bottom": 623,
+    "right": 662
+   },
+   {
+    "t": "B:Perfil",
+    "y": 564,
+    "h": 23,
+    "bottom": 587,
+    "right": 647
+   },
+   {
+    "t": "SPAN:corridas, vitórias e cart",
+    "y": 593,
+    "h": 15,
+    "bottom": 608,
+    "right": 647
+   },
+   {
+    "t": "hb-nota:Garagem e Pista saem do h",
+    "y": 641,
+    "h": 40,
+    "bottom": 681,
+    "right": 662
+   }
+  ],
+  "sobrepostos": [
+   [
+    "LOG",
+    "Dinamômetrocurva, trocas e c",
+    67,
+    19
+   ],
+   [
+    "LOG",
+    "Loja & Preparaçãocatálogo e ",
+    67,
+    17
+   ]
+  ]
+ },
+ "dino": {
+  "telasOn": [
+   "dino"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   },
+   {
+    "w": 820,
+    "h": 260,
+    "cw": 644,
+    "ch": 204,
+    "id": ""
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 27,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "DINAMÔMETRO",
+    "x": 16,
+    "y": 16,
+    "w": 282,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "O MOTOR NO PAPEL",
+    "x": 16,
+    "y": 41,
+    "w": 282,
+    "h": 47,
+    "fs": 35.256,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "CARRO",
+    "x": 16,
+    "y": 117,
+    "w": 42,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "Subaru Impreza WRX STi GC8",
+    "x": 428,
+    "y": 112,
+    "w": 234,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "MOTOR",
+    "x": 16,
+    "y": 162,
+    "w": 43,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "ej25 · 4 cil",
+    "x": 554,
+    "y": 157,
+    "w": 108,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "POTÊNCIA",
+    "x": 16,
+    "y": 207,
+    "w": 60,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "276 hp",
+    "x": 608,
+    "y": 202,
+    "w": 54,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "TORQUE",
+    "x": 16,
+    "y": 252,
+    "w": 49,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "363 Nm",
+    "x": 608,
+    "y": 247,
+    "w": 54,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "CORTE",
+    "x": 16,
+    "y": 297,
+    "w": 39,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "6500 rpm",
+    "x": 590,
+    "y": 292,
+    "w": 72,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "MASSA",
+    "x": 16,
+    "y": 342,
+    "w": 45,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "1400 kg",
+    "x": 599,
+    "y": 337,
+    "w": 63,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "TROCAS",
+    "x": 16,
+    "y": 387,
+    "w": 49,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "caixa não informada",
+    "x": 491,
+    "y": 382,
+    "w": 171,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "MARCHAS",
+    "x": 16,
+    "y": 432,
+    "w": 62,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "—",
+    "x": 653,
+    "y": 427,
+    "w": 9,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "A tela desenha a RPM de troca e o corte vindo",
+    "x": 16,
+    "y": 701,
+    "w": 646,
+    "h": 59,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   },
+   {
+    "t": "0",
+    "x": 47,
+    "y": 1018,
+    "w": 7,
+    "h": 13,
+    "fs": 11,
+    "peso": "400",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(11, 15, 20)",
+    "cr": 17.16
+   },
+   {
+    "t": "7000 rpm",
+    "x": 591,
+    "y": 1018,
+    "w": 54,
+    "h": 13,
+    "fs": 11,
+    "peso": "400",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(11, 15, 20)",
+    "cr": 17.16
+   },
+   {
+    "t": "TORQUE (prata)",
+    "x": 16,
+    "y": 1061,
+    "w": 106,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "363 Nm",
+    "x": 608,
+    "y": 1056,
+    "w": 54,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "POTÊNCIA (vermelho)",
+    "x": 16,
+    "y": 1106,
+    "w": 143,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "276 hp",
+    "x": 608,
+    "y": 1101,
+    "w": 54,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   }
+  ],
+  "corte": [
+   {
+    "t": "DIV:CARROSubaru Impreza WRX S",
+    "y": 99,
+    "h": 360,
+    "bottom": 459,
+    "right": 662
+   },
+   {
+    "t": "hb-linha:CORTE6500 rpm",
+    "y": 279,
+    "h": 45,
+    "bottom": 324,
+    "right": 662
+   },
+   {
+    "t": "hb-linha:MASSA1400 kg",
+    "y": 324,
+    "h": 45,
+    "bottom": 369,
+    "right": 662
+   },
+   {
+    "t": "SPAN:MASSA",
+    "y": 342,
+    "h": 15,
+    "bottom": 357,
+    "right": 61
+   },
+   {
+    "t": "B:1400 kg",
+    "y": 337,
+    "h": 20,
+    "bottom": 357,
+    "right": 662
+   },
+   {
+    "t": "hb-linha:TROCAScaixa não informada",
+    "y": 369,
+    "h": 45,
+    "bottom": 414,
+    "right": 662
+   },
+   {
+    "t": "SPAN:TROCAS",
+    "y": 387,
+    "h": 15,
+    "bottom": 402,
+    "right": 65
+   },
+   {
+    "t": "B:caixa não informada",
+    "y": 382,
+    "h": 20,
+    "bottom": 402,
+    "right": 662
+   },
+   {
+    "t": "hb-linha:MARCHAS—",
+    "y": 414,
+    "h": 45,
+    "bottom": 459,
+    "right": 662
+   },
+   {
+    "t": "SPAN:MARCHAS",
+    "y": 432,
+    "h": 15,
+    "bottom": 447,
+    "right": 78
+   },
+   {
+    "t": "B:—",
+    "y": 427,
+    "h": 20,
+    "bottom": 447,
+    "right": 662
+   },
+   {
+    "t": "CANVAS:",
+    "y": 477,
+    "h": 206,
+    "bottom": 683,
+    "right": 662
+   },
+   {
+    "t": "hb-nota:A tela desenha a RPM de t",
+    "y": 701,
+    "h": 59,
+    "bottom": 760,
+    "right": 662
+   },
+   {
+    "t": "hb-painel:07000 rpm",
+    "y": 773,
+    "h": 270,
+    "bottom": 1043,
+    "right": 662
+   },
+   {
+    "t": "[object SVGAnimatedString]:07000 rpm",
+    "y": 773,
+    "h": 264,
+    "bottom": 1037,
+    "right": 662
+   },
+   {
+    "t": "[object SVGAnimatedString]:",
+    "y": 807,
+    "h": 118,
+    "bottom": 925,
+    "right": 651
+   },
+   {
+    "t": "[object SVGAnimatedString]:",
+    "y": 807,
+    "h": 181,
+    "bottom": 988,
+    "right": 651
+   },
+   {
+    "t": "[object SVGAnimatedString]:0",
+    "y": 1018,
+    "h": 13,
+    "bottom": 1031,
+    "right": 54
+   },
+   {
+    "t": "[object SVGAnimatedString]:7000 rpm",
+    "y": 1018,
+    "h": 13,
+    "bottom": 1031,
+    "right": 644
+   },
+   {
+    "t": "hb-linha:TORQUE (prata)363 Nm",
+    "y": 1043,
+    "h": 45,
+    "bottom": 1088,
+    "right": 662
+   },
+   {
+    "t": "SPAN:TORQUE (prata)",
+    "y": 1061,
+    "h": 15,
+    "bottom": 1076,
+    "right": 122
+   },
+   {
+    "t": "B:363 Nm",
+    "y": 1056,
+    "h": 20,
+    "bottom": 1076,
+    "right": 662
+   },
+   {
+    "t": "hb-linha:POTÊNCIA (vermelho)276 hp",
+    "y": 1088,
+    "h": 45,
+    "bottom": 1133,
+    "right": 662
+   },
+   {
+    "t": "SPAN:POTÊNCIA (vermelho)",
+    "y": 1106,
+    "h": 15,
+    "bottom": 1121,
+    "right": 159
+   },
+   {
+    "t": "B:276 hp",
+    "y": 1101,
+    "h": 20,
+    "bottom": 1121,
+    "right": 662
+   }
+  ],
+  "sobrepostos": []
+ },
+ "loja": {
+  "telasOn": [
+   "loja"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 24,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "LOJA & PREPARAÇÃO",
+    "x": 16,
+    "y": 16,
+    "w": 283,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "O QUE EXISTE HOJE",
+    "x": 16,
+    "y": 41,
+    "w": 283,
+    "h": 47,
+    "fs": 35.256,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "Subaru Impreza WRX STi GC8",
+    "x": 31,
+    "y": 134,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "276 hp · 363 Nm · 1400 kg",
+    "x": 31,
+    "y": 163,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "BMW E36 M52B28",
+    "x": 31,
+    "y": 220,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1320 kg",
+    "x": 31,
+    "y": 249,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Audi Quattro B2",
+    "x": 31,
+    "y": 306,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1290 kg",
+    "x": 31,
+    "y": 335,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Corvette C5 LS1",
+    "x": 31,
+    "y": 392,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1450 kg",
+    "x": 31,
+    "y": 421,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Toyota Supra 2JZ-GTE",
+    "x": 31,
+    "y": 478,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1500 kg",
+    "x": 31,
+    "y": 507,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Impreza 22B STi",
+    "x": 31,
+    "y": 564,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "276 hp · 363 Nm · 1270 kg",
+    "x": 31,
+    "y": 593,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Ferrari 458 Italia",
+    "x": 31,
+    "y": 650,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "561 hp · 540 Nm · 1485 kg",
+    "x": 31,
+    "y": 679,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Lexus LFA",
+    "x": 31,
+    "y": 736,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1580 kg",
+    "x": 31,
+    "y": 765,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Chevrolet Corvette Z06",
+    "x": 31,
+    "y": 822,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm · 1450 kg",
+    "x": 31,
+    "y": 851,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Preparação (motor, pneu, câmbio) ainda não te",
+    "x": 16,
+    "y": 899,
+    "w": 646,
+    "h": 59,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   },
+   {
+    "t": "Toque num carro para vê-lo no palco 3D.",
+    "x": 16,
+    "y": 989,
+    "w": 646,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   },
+   {
+    "t": "Subaru Impreza WRX STi GC827",
+    "x": 16,
+    "y": 119,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "BMW E36 M52B28null hp · null",
+    "x": 16,
+    "y": 205,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Audi Quattro B2null hp · nul",
+    "x": 16,
+    "y": 291,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Corvette C5 LS1null hp · nul",
+    "x": 16,
+    "y": 377,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Toyota Supra 2JZ-GTEnull hp ",
+    "x": 16,
+    "y": 463,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Impreza 22B STi276 hp · 363 ",
+    "x": 16,
+    "y": 549,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Ferrari 458 Italia561 hp · 5",
+    "x": 16,
+    "y": 635,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Lexus LFAnull hp · null Nm ·",
+    "x": 16,
+    "y": 721,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Chevrolet Corvette Z06null h",
+    "x": 16,
+    "y": 807,
+    "w": 646,
+    "h": 74,
+    "fs": 13.3333
+   }
+  ],
+  "corte": [
+   {
+    "t": "hb-grade:Subaru Impreza WRX STi GC",
+    "y": 119,
+    "h": 762,
+    "bottom": 881,
+    "right": 662
+   },
+   {
+    "t": "hb-bt:Audi Quattro B2null hp · ",
+    "y": 291,
+    "h": 74,
+    "bottom": 365,
+    "right": 662
+   },
+   {
+    "t": "B:Audi Quattro B2",
+    "y": 306,
+    "h": 23,
+    "bottom": 329,
+    "right": 647
+   },
+   {
+    "t": "SPAN:null hp · null Nm · 1290 ",
+    "y": 335,
+    "h": 15,
+    "bottom": 350,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Corvette C5 LS1null hp · ",
+    "y": 377,
+    "h": 74,
+    "bottom": 451,
+    "right": 662
+   },
+   {
+    "t": "B:Corvette C5 LS1",
+    "y": 392,
+    "h": 23,
+    "bottom": 415,
+    "right": 647
+   },
+   {
+    "t": "SPAN:null hp · null Nm · 1450 ",
+    "y": 421,
+    "h": 15,
+    "bottom": 436,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Toyota Supra 2JZ-GTEnull ",
+    "y": 463,
+    "h": 74,
+    "bottom": 537,
+    "right": 662
+   },
+   {
+    "t": "B:Toyota Supra 2JZ-GTE",
+    "y": 478,
+    "h": 23,
+    "bottom": 501,
+    "right": 647
+   },
+   {
+    "t": "SPAN:null hp · null Nm · 1500 ",
+    "y": 507,
+    "h": 15,
+    "bottom": 522,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Impreza 22B STi276 hp · 3",
+    "y": 549,
+    "h": 74,
+    "bottom": 623,
+    "right": 662
+   },
+   {
+    "t": "B:Impreza 22B STi",
+    "y": 564,
+    "h": 23,
+    "bottom": 587,
+    "right": 647
+   },
+   {
+    "t": "SPAN:276 hp · 363 Nm · 1270 kg",
+    "y": 593,
+    "h": 15,
+    "bottom": 608,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Ferrari 458 Italia561 hp ",
+    "y": 635,
+    "h": 74,
+    "bottom": 709,
+    "right": 662
+   },
+   {
+    "t": "B:Ferrari 458 Italia",
+    "y": 650,
+    "h": 23,
+    "bottom": 673,
+    "right": 647
+   },
+   {
+    "t": "SPAN:561 hp · 540 Nm · 1485 kg",
+    "y": 679,
+    "h": 15,
+    "bottom": 694,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Lexus LFAnull hp · null N",
+    "y": 721,
+    "h": 74,
+    "bottom": 795,
+    "right": 662
+   },
+   {
+    "t": "B:Lexus LFA",
+    "y": 736,
+    "h": 23,
+    "bottom": 759,
+    "right": 647
+   },
+   {
+    "t": "SPAN:null hp · null Nm · 1580 ",
+    "y": 765,
+    "h": 15,
+    "bottom": 780,
+    "right": 647
+   },
+   {
+    "t": "hb-bt:Chevrolet Corvette Z06nul",
+    "y": 807,
+    "h": 74,
+    "bottom": 881,
+    "right": 662
+   },
+   {
+    "t": "B:Chevrolet Corvette Z06",
+    "y": 822,
+    "h": 23,
+    "bottom": 845,
+    "right": 647
+   },
+   {
+    "t": "SPAN:null hp · null Nm · 1450 ",
+    "y": 851,
+    "h": 15,
+    "bottom": 866,
+    "right": 647
+   },
+   {
+    "t": "hb-nota:Preparação (motor, pneu, ",
+    "y": 899,
+    "h": 59,
+    "bottom": 958,
+    "right": 662
+   },
+   {
+    "t": "hb-nota:Toque num carro para vê-l",
+    "y": 989,
+    "h": 40,
+    "bottom": 1029,
+    "right": 662
+   }
+  ],
+  "sobrepostos": [
+   [
+    "LOG",
+    "BMW E36 M52B28null hp · null",
+    67,
+    19
+   ],
+   [
+    "LOG",
+    "Audi Quattro B2null hp · nul",
+    67,
+    17
+   ]
+  ]
+ },
+ "pre": {
+  "telasOn": [
+   "pre"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 61,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "PRÉ-CORRIDA",
+    "x": 16,
+    "y": 19,
+    "w": 152,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "ANTES DE LARGAR",
+    "x": 16,
+    "y": 38,
+    "w": 152,
+    "h": 19,
+    "fs": 20,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 16,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "PNEU · TEMPERATURA",
+    "x": 16,
+    "y": 91,
+    "w": 646,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "DIANTEIRO · não aquece",
+    "x": 27,
+    "y": 144,
+    "w": 570,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(191, 196, 203)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "--",
+    "x": 607,
+    "y": 141,
+    "w": 44,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "SEM LEITURA",
+    "x": 27,
+    "y": 179,
+    "w": 624,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(191, 196, 203)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "TRASEIRO · não aquece",
+    "x": 27,
+    "y": 223,
+    "w": 570,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(191, 196, 203)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "--",
+    "x": 607,
+    "y": 220,
+    "w": 44,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "SEM LEITURA",
+    "x": 27,
+    "y": 258,
+    "w": 624,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(191, 196, 203)",
+    "fundo": "rgba(23, 27, 34, 0.86)",
+    "cr": null
+   },
+   {
+    "t": "O modelo térmico do motor ainda não publica t",
+    "x": 16,
+    "y": 294,
+    "w": 646,
+    "h": 59,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   },
+   {
+    "t": "Segure o FREIO e acelere para esquentar o pne",
+    "x": 16,
+    "y": 378,
+    "w": 646,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   },
+   {
+    "t": "PISTA",
+    "x": 16,
+    "y": 443,
+    "w": 640,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "201 m",
+    "x": 31,
+    "y": 493,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "oitavo de milha",
+    "x": 31,
+    "y": 522,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "402 m",
+    "x": 31,
+    "y": 579,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "quarto de milha",
+    "x": 31,
+    "y": 608,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "804 m",
+    "x": 31,
+    "y": 665,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "meia milha",
+    "x": 31,
+    "y": 694,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "CARRO",
+    "x": 16,
+    "y": 736,
+    "w": 640,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "Subaru Impreza WRX STi GC8",
+    "x": 31,
+    "y": 786,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "276 hp · 363 Nm",
+    "x": 31,
+    "y": 815,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "BMW E36 M52B28",
+    "x": 31,
+    "y": 872,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 901,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Audi Quattro B2",
+    "x": 31,
+    "y": 958,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 987,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Corvette C5 LS1",
+    "x": 31,
+    "y": 1044,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 1073,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Toyota Supra 2JZ-GTE",
+    "x": 31,
+    "y": 1130,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 1159,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Impreza 22B STi",
+    "x": 31,
+    "y": 1216,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "276 hp · 363 Nm",
+    "x": 31,
+    "y": 1245,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Ferrari 458 Italia",
+    "x": 31,
+    "y": 1302,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "561 hp · 540 Nm",
+    "x": 31,
+    "y": 1331,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Lexus LFA",
+    "x": 31,
+    "y": 1388,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 1417,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Chevrolet Corvette Z06",
+    "x": 31,
+    "y": 1474,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "null hp · null Nm",
+    "x": 31,
+    "y": 1503,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "CONDIÇÕES",
+    "x": 16,
+    "y": 1545,
+    "w": 640,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "Seco",
+    "x": 31,
+    "y": 1595,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "padrão do motor",
+    "x": 31,
+    "y": 1624,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Chuva",
+    "x": 31,
+    "y": 1681,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "não implementado nesta build",
+    "x": 31,
+    "y": 1710,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Noite",
+    "x": 31,
+    "y": 1767,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "não implementado nesta build",
+    "x": 31,
+    "y": 1796,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "ADVERSÁRIO",
+    "x": 16,
+    "y": 1838,
+    "w": 640,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "Automático",
+    "x": 31,
+    "y": 1889,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "o mais próximo do seu hp/kg",
+    "x": 31,
+    "y": 1918,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "O rival é escolhido pelo jogo comparando potê",
+    "x": 16,
+    "y": 1966,
+    "w": 640,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   },
+   {
+    "t": "REGULAGENS",
+    "x": 16,
+    "y": 2018,
+    "w": 640,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "Nitro ON",
+    "x": 31,
+    "y": 2069,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "N no volante durante a corrida",
+    "x": 31,
+    "y": 2098,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Lateral",
+    "x": 31,
+    "y": 2155,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "câmera lado",
+    "x": 31,
+    "y": 2184,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Lateral baixa",
+    "x": 31,
+    "y": 2241,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "câmera ladoBaixo",
+    "x": 31,
+    "y": 2270,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "Lateral longe",
+    "x": 31,
+    "y": 2327,
+    "w": 610,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(232, 228, 218)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "câmera ladoLonge",
+    "x": 31,
+    "y": 2356,
+    "w": 610,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgba(12, 15, 20, 0.82)",
+    "cr": null
+   },
+   {
+    "t": "LARGAR",
+    "x": 31,
+    "y": 2418,
+    "w": 616,
+    "h": 23,
+    "fs": 18,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "402 m · ej25",
+    "x": 31,
+    "y": 2447,
+    "w": 616,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 16,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   },
+   {
+    "t": "201 moitavo de milha",
+    "x": 16,
+    "y": 478,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "402 mquarto de milha",
+    "x": 16,
+    "y": 564,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "804 mmeia milha",
+    "x": 16,
+    "y": 650,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Subaru Impreza WRX STi GC827",
+    "x": 16,
+    "y": 771,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "BMW E36 M52B28null hp · null",
+    "x": 16,
+    "y": 857,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Audi Quattro B2null hp · nul",
+    "x": 16,
+    "y": 943,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Corvette C5 LS1null hp · nul",
+    "x": 16,
+    "y": 1029,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Toyota Supra 2JZ-GTEnull hp ",
+    "x": 16,
+    "y": 1115,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Impreza 22B STi276 hp · 363 ",
+    "x": 16,
+    "y": 1201,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Ferrari 458 Italia561 hp · 5",
+    "x": 16,
+    "y": 1287,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Lexus LFAnull hp · null Nm",
+    "x": 16,
+    "y": 1373,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Chevrolet Corvette Z06null h",
+    "x": 16,
+    "y": 1459,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Secopadrão do motor",
+    "x": 16,
+    "y": 1580,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Chuvanão implementado nesta ",
+    "x": 16,
+    "y": 1666,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Noitenão implementado nesta ",
+    "x": 16,
+    "y": 1752,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Automáticoo mais próximo do ",
+    "x": 16,
+    "y": 1874,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Nitro ONN no volante durante",
+    "x": 16,
+    "y": 2054,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Lateralcâmera lado",
+    "x": 16,
+    "y": 2140,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Lateral baixacâmera ladoBaix",
+    "x": 16,
+    "y": 2226,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "Lateral longecâmera ladoLong",
+    "x": 16,
+    "y": 2312,
+    "w": 640,
+    "h": 74,
+    "fs": 13.3333
+   },
+   {
+    "t": "LARGAR402 m · ej25",
+    "x": 16,
+    "y": 2408,
+    "w": 646,
+    "h": 64,
+    "fs": 13.3333
+   }
+  ],
+  "corte": [
+   {
+    "t": "hb-pneu-bloco:PNEU · TEMPERATURADIANTEI",
+    "y": 79,
+    "h": 352,
+    "bottom": 431,
+    "right": 662
+   },
+   {
+    "t": "hb-nota:O modelo térmico do motor",
+    "y": 294,
+    "h": 59,
+    "bottom": 353,
+    "right": 662
+   },
+   {
+    "t": "hb-nota:Segure o FREIO e acelere ",
+    "y": 378,
+    "h": 40,
+    "bottom": 418,
+    "right": 662
+   },
+   {
+    "t": "hb-dados:PISTA201 moitavo de milha",
+    "y": 431,
+    "h": 1955,
+    "bottom": 2386,
+    "right": 662
+   },
+   {
+    "t": "hb-olho:PISTA",
+    "y": 443,
+    "h": 15,
+    "bottom": 458,
+    "right": 656
+   },
+   {
+    "t": "hb-grade:201 moitavo de milha402 m",
+    "y": 478,
+    "h": 246,
+    "bottom": 724,
+    "right": 656
+   },
+   {
+    "t": "hb-bt:201 moitavo de milha",
+    "y": 478,
+    "h": 74,
+    "bottom": 552,
+    "right": 656
+   },
+   {
+    "t": "B:201 m",
+    "y": 493,
+    "h": 23,
+    "bottom": 516,
+    "right": 641
+   },
+   {
+    "t": "SPAN:oitavo de milha",
+    "y": 522,
+    "h": 15,
+    "bottom": 537,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:402 mquarto de milha",
+    "y": 564,
+    "h": 74,
+    "bottom": 638,
+    "right": 656
+   },
+   {
+    "t": "B:402 m",
+    "y": 579,
+    "h": 23,
+    "bottom": 602,
+    "right": 641
+   },
+   {
+    "t": "SPAN:quarto de milha",
+    "y": 608,
+    "h": 15,
+    "bottom": 623,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:804 mmeia milha",
+    "y": 650,
+    "h": 74,
+    "bottom": 724,
+    "right": 656
+   },
+   {
+    "t": "B:804 m",
+    "y": 665,
+    "h": 23,
+    "bottom": 688,
+    "right": 641
+   },
+   {
+    "t": "SPAN:meia milha",
+    "y": 694,
+    "h": 15,
+    "bottom": 709,
+    "right": 641
+   },
+   {
+    "t": "hb-olho:CARRO",
+    "y": 736,
+    "h": 15,
+    "bottom": 751,
+    "right": 656
+   },
+   {
+    "t": "hb-grade:Subaru Impreza WRX STi GC",
+    "y": 771,
+    "h": 762,
+    "bottom": 1533,
+    "right": 656
+   },
+   {
+    "t": "hb-bt:Subaru Impreza WRX STi GC",
+    "y": 771,
+    "h": 74,
+    "bottom": 845,
+    "right": 656
+   },
+   {
+    "t": "B:Subaru Impreza WRX STi GC",
+    "y": 786,
+    "h": 23,
+    "bottom": 809,
+    "right": 641
+   },
+   {
+    "t": "SPAN:276 hp · 363 Nm",
+    "y": 815,
+    "h": 15,
+    "bottom": 830,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:BMW E36 M52B28null hp · n",
+    "y": 857,
+    "h": 74,
+    "bottom": 931,
+    "right": 656
+   },
+   {
+    "t": "B:BMW E36 M52B28",
+    "y": 872,
+    "h": 23,
+    "bottom": 895,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 901,
+    "h": 15,
+    "bottom": 916,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Audi Quattro B2null hp · ",
+    "y": 943,
+    "h": 74,
+    "bottom": 1017,
+    "right": 656
+   },
+   {
+    "t": "B:Audi Quattro B2",
+    "y": 958,
+    "h": 23,
+    "bottom": 981,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 987,
+    "h": 15,
+    "bottom": 1002,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Corvette C5 LS1null hp · ",
+    "y": 1029,
+    "h": 74,
+    "bottom": 1103,
+    "right": 656
+   },
+   {
+    "t": "B:Corvette C5 LS1",
+    "y": 1044,
+    "h": 23,
+    "bottom": 1067,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 1073,
+    "h": 15,
+    "bottom": 1088,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Toyota Supra 2JZ-GTEnull ",
+    "y": 1115,
+    "h": 74,
+    "bottom": 1189,
+    "right": 656
+   },
+   {
+    "t": "B:Toyota Supra 2JZ-GTE",
+    "y": 1130,
+    "h": 23,
+    "bottom": 1153,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 1159,
+    "h": 15,
+    "bottom": 1174,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Impreza 22B STi276 hp · 3",
+    "y": 1201,
+    "h": 74,
+    "bottom": 1275,
+    "right": 656
+   },
+   {
+    "t": "B:Impreza 22B STi",
+    "y": 1216,
+    "h": 23,
+    "bottom": 1239,
+    "right": 641
+   },
+   {
+    "t": "SPAN:276 hp · 363 Nm",
+    "y": 1245,
+    "h": 15,
+    "bottom": 1260,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Ferrari 458 Italia561 hp ",
+    "y": 1287,
+    "h": 74,
+    "bottom": 1361,
+    "right": 656
+   },
+   {
+    "t": "B:Ferrari 458 Italia",
+    "y": 1302,
+    "h": 23,
+    "bottom": 1325,
+    "right": 641
+   },
+   {
+    "t": "SPAN:561 hp · 540 Nm",
+    "y": 1331,
+    "h": 15,
+    "bottom": 1346,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Lexus LFAnull hp · null N",
+    "y": 1373,
+    "h": 74,
+    "bottom": 1447,
+    "right": 656
+   },
+   {
+    "t": "B:Lexus LFA",
+    "y": 1388,
+    "h": 23,
+    "bottom": 1411,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 1417,
+    "h": 15,
+    "bottom": 1432,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Chevrolet Corvette Z06nul",
+    "y": 1459,
+    "h": 74,
+    "bottom": 1533,
+    "right": 656
+   },
+   {
+    "t": "B:Chevrolet Corvette Z06",
+    "y": 1474,
+    "h": 23,
+    "bottom": 1497,
+    "right": 641
+   },
+   {
+    "t": "SPAN:null hp · null Nm",
+    "y": 1503,
+    "h": 15,
+    "bottom": 1518,
+    "right": 641
+   },
+   {
+    "t": "hb-olho:CONDIÇÕES",
+    "y": 1545,
+    "h": 15,
+    "bottom": 1560,
+    "right": 656
+   },
+   {
+    "t": "hb-grade:Secopadrão do motorChuvan",
+    "y": 1580,
+    "h": 246,
+    "bottom": 1826,
+    "right": 656
+   },
+   {
+    "t": "hb-bt:Secopadrão do motor",
+    "y": 1580,
+    "h": 74,
+    "bottom": 1654,
+    "right": 656
+   },
+   {
+    "t": "B:Seco",
+    "y": 1595,
+    "h": 23,
+    "bottom": 1618,
+    "right": 641
+   },
+   {
+    "t": "SPAN:padrão do motor",
+    "y": 1624,
+    "h": 15,
+    "bottom": 1639,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Chuvanão implementado nes",
+    "y": 1666,
+    "h": 74,
+    "bottom": 1740,
+    "right": 656
+   },
+   {
+    "t": "B:Chuva",
+    "y": 1681,
+    "h": 23,
+    "bottom": 1704,
+    "right": 641
+   },
+   {
+    "t": "SPAN:não implementado nesta bu",
+    "y": 1710,
+    "h": 15,
+    "bottom": 1725,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Noitenão implementado nes",
+    "y": 1752,
+    "h": 74,
+    "bottom": 1826,
+    "right": 656
+   },
+   {
+    "t": "B:Noite",
+    "y": 1767,
+    "h": 23,
+    "bottom": 1790,
+    "right": 641
+   },
+   {
+    "t": "SPAN:não implementado nesta bu",
+    "y": 1796,
+    "h": 15,
+    "bottom": 1811,
+    "right": 641
+   },
+   {
+    "t": "hb-olho:ADVERSÁRIO",
+    "y": 1838,
+    "h": 15,
+    "bottom": 1853,
+    "right": 656
+   },
+   {
+    "t": "hb-grade:Automáticoo mais próximo ",
+    "y": 1874,
+    "h": 74,
+    "bottom": 1948,
+    "right": 656
+   },
+   {
+    "t": "hb-bt:Automáticoo mais próximo ",
+    "y": 1874,
+    "h": 74,
+    "bottom": 1948,
+    "right": 656
+   },
+   {
+    "t": "B:Automático",
+    "y": 1889,
+    "h": 23,
+    "bottom": 1912,
+    "right": 641
+   },
+   {
+    "t": "SPAN:o mais próximo do seu hp/",
+    "y": 1918,
+    "h": 15,
+    "bottom": 1933,
+    "right": 641
+   },
+   {
+    "t": "hb-nota:O rival é escolhido pelo ",
+    "y": 1966,
+    "h": 40,
+    "bottom": 2005,
+    "right": 656
+   },
+   {
+    "t": "hb-olho:REGULAGENS",
+    "y": 2018,
+    "h": 15,
+    "bottom": 2033,
+    "right": 656
+   },
+   {
+    "t": "hb-grade:Nitro ONN no volante dura",
+    "y": 2054,
+    "h": 332,
+    "bottom": 2386,
+    "right": 656
+   },
+   {
+    "t": "hb-bt:Nitro ONN no volante dura",
+    "y": 2054,
+    "h": 74,
+    "bottom": 2128,
+    "right": 656
+   },
+   {
+    "t": "B:Nitro ON",
+    "y": 2069,
+    "h": 23,
+    "bottom": 2092,
+    "right": 641
+   },
+   {
+    "t": "SPAN:N no volante durante a co",
+    "y": 2098,
+    "h": 15,
+    "bottom": 2113,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Lateralcâmera lado",
+    "y": 2140,
+    "h": 74,
+    "bottom": 2214,
+    "right": 656
+   },
+   {
+    "t": "B:Lateral",
+    "y": 2155,
+    "h": 23,
+    "bottom": 2178,
+    "right": 641
+   },
+   {
+    "t": "SPAN:câmera lado",
+    "y": 2184,
+    "h": 15,
+    "bottom": 2199,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Lateral baixacâmera ladoB",
+    "y": 2226,
+    "h": 74,
+    "bottom": 2300,
+    "right": 656
+   },
+   {
+    "t": "B:Lateral baixa",
+    "y": 2241,
+    "h": 23,
+    "bottom": 2264,
+    "right": 641
+   },
+   {
+    "t": "SPAN:câmera ladoBaixo",
+    "y": 2270,
+    "h": 15,
+    "bottom": 2285,
+    "right": 641
+   },
+   {
+    "t": "hb-bt:Lateral longecâmera ladoL",
+    "y": 2312,
+    "h": 74,
+    "bottom": 2386,
+    "right": 656
+   },
+   {
+    "t": "B:Lateral longe",
+    "y": 2327,
+    "h": 23,
+    "bottom": 2350,
+    "right": 641
+   },
+   {
+    "t": "SPAN:câmera ladoLonge",
+    "y": 2356,
+    "h": 15,
+    "bottom": 2371,
+    "right": 641
+   },
+   {
+    "t": "hb-bt hb-largar:LARGAR402 m · ej25",
+    "y": 2408,
+    "h": 64,
+    "bottom": 2472,
+    "right": 662
+   },
+   {
+    "t": "B:LARGAR",
+    "y": 2418,
+    "h": 23,
+    "bottom": 2441,
+    "right": 647
+   },
+   {
+    "t": "SPAN:402 m · ej25",
+    "y": 2447,
+    "h": 15,
+    "bottom": 2462,
+    "right": 647
+   }
+  ],
+  "sobrepostos": []
+ },
+ "ranking": {
+  "telasOn": [
+   "ranking"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 5,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "RANKING",
+    "x": 16,
+    "y": 16,
+    "w": 269,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "RECORDES LOCAIS",
+    "x": 16,
+    "y": 41,
+    "w": 269,
+    "h": 47,
+    "fs": 35.256,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "Sem dados de corrida ainda.",
+    "x": 16,
+    "y": 117,
+    "w": 646,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   }
+  ],
+  "corte": [],
+  "sobrepostos": []
+ },
+ "perfil": {
+  "telasOn": [
+   "perfil"
+  ],
+  "canvas": [
+   {
+    "w": 300,
+    "h": 150,
+    "cw": 678,
+    "ch": 322,
+    "id": "pista3d"
+   }
+  ],
+  "scroll": {
+   "w": 678,
+   "h": 322
+  },
+  "nTexto": 7,
+  "textos": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(201, 31, 44)",
+    "cr": 5.05
+   },
+   {
+    "t": "PERFIL",
+    "x": 16,
+    "y": 16,
+    "w": 169,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "SEU PILOTO",
+    "x": 16,
+    "y": 41,
+    "w": 169,
+    "h": 47,
+    "fs": 35.256,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12,
+    "peso": "600",
+    "col": "rgba(232, 228, 218, 0.9)",
+    "fundo": "rgba(8, 10, 13, 0.72)",
+    "cr": null
+   },
+   {
+    "t": "CARTEIRA",
+    "x": 16,
+    "y": 117,
+    "w": 61,
+    "h": 15,
+    "fs": 12,
+    "peso": "400",
+    "col": "rgba(150, 159, 168, 0.95)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": null
+   },
+   {
+    "t": "sem dados",
+    "x": 581,
+    "y": 112,
+    "w": 81,
+    "h": 20,
+    "fs": 15,
+    "peso": "700",
+    "col": "rgb(241, 242, 244)",
+    "fundo": "rgb(9, 11, 15)",
+    "cr": 17.58
+   },
+   {
+    "t": "Perfil local: nada sai deste aparelho. Sem co",
+    "x": 16,
+    "y": 162,
+    "w": 646,
+    "h": 40,
+    "fs": 13,
+    "peso": "400",
+    "col": "rgba(232, 228, 218, 0.78)",
+    "fundo": "rgba(6, 8, 11, 0.78)",
+    "cr": null
+   }
+  ],
+  "botoes": [
+   {
+    "t": "LOG",
+    "x": 595,
+    "y": 260,
+    "w": 69,
+    "h": 48,
+    "fs": 13
+   },
+   {
+    "t": "← VOLTAR",
+    "x": 561,
+    "y": 30,
+    "w": 101,
+    "h": 44,
+    "fs": 12
+   }
+  ],
+  "corte": [],
+  "sobrepostos": []
+ }
+}

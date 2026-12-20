@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8">
+<title>render motor -> wav</title>
+<style>body{background:#111;color:#eee;font:14px monospace;padding:16px}</style>
+<h1>RENDER OFFLINE DO MOTOR</h1>
+<pre id="out">iniciando…</pre>
+<script src="/engine_sim.js"></script>
+<script>
+// Renderiza o motor REAL (engine_sim, mesmo .mr do jogo) numa ESCADA de rotações e
+// manda cada faixa como WAV para _render_wav.php. Roda uma vez; o jogo depois só toca
+// os arquivos prontos (playbackRate), sem wasm, sem worklet, sem boot de 12 s.
+var LADDER = [1150, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500, 6000,
+              6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000, 10500, 11000];
+var TAXA = 48000, SEG = 1.2, AQUECE = 2.0;
+var BLOCK = 1024;
+var log = function (s) { document.getElementById('out').textContent += '\n' + s; };
+window.RENDER = { feito: 0, total: LADDER.length, estado: 'carregando', erros: [] };
+
+function floatParaWav(f32, taxa) {
+  var n = f32.length, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+  var str = function (o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); str(8, 'WAVE'); str(12, 'fmt ');
+  dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, taxa, true); dv.setUint32(28, taxa * 2, true); dv.setUint16(32, 2, true);
+  dv.setUint16(34, 16, true); str(36, 'data'); dv.setUint32(40, n * 2, true);
+  for (var k = 0; k < n; k++) {
+    var v = Math.max(-1, Math.min(1, f32[k]));
+    dv.setInt16(44 + k * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+  }
+  return buf;
+}
+
+
+// nginx da bancada nao roda PHP: o unico caminho que grava arquivo em disco e o
+// beacon do lab (/_lab/beacon, servico em 127.0.0.1:8799 -> /var/www/bancada/_lab/logs).
+// Ele corta em 60 kB e sobrescreve por id, entao o WAV vai em PEDACOS de base64,
+// um arquivo por pedaco, e eu remonto no servidor.
+async function enviaWav(nome, buf) {
+  var bytes = new Uint8Array(buf), s = '';
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  var b64 = btoa(s), P = 55000, n = Math.ceil(b64.length / P), total = 0;
+  for (var i = 0; i < n; i++) {
+    var r = await fetch('/_lab/beacon', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({id: nome + '_' + String(i).padStart(2, '0'), log: b64.slice(i * P, (i + 1) * P)})
+    });
+    var j = await r.json();
+    if (!j.ok) throw new Error('beacon: ' + j.erro);
+    total += j.bytes;
+  }
+  return {pedacos: n, bytes: total};
+}
+
+(async function () {
+  try {
+    var mod = await createEngineSim({ locateFile: function (f) { return '/' + f; },
+                                      print: function () {}, printErr: function () {} });
+    if (mod && mod.then) mod = await mod;
+    var ptr = mod._malloc(BLOCK * 4);
+    var mr = 'engines/atg-video-1/04_hayabusa.mr';
+    var txt = await (await fetch('/' + mr, { cache: 'no-store' })).text();
+    mod.FS.mkdirTree('/assets/engines/atg-video-1');
+    mod.FS.writeFile('/assets/' + mr, txt);
+    mod.FS.writeFile('/assets/web_main.mr',
+      'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + mr +
+      '"\nuse_default_theme()\nset_engine(hayabusa_i4())\n');
+    var ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + mr, '/assets/web_main.mr']);
+    if (!ok) throw new Error('es_load: ' + mod.ccall('es_error', 'string', [], []));
+    mod.ccall('es_set_sim_freq', 'number', ['number'], [4500]);
+    mod.ccall('es_ignition', 'number', ['number'], [1]);
+    mod.ccall('es_set_soft_cut', 'number', ['number'], [0]);
+    mod.ccall('es_set_rev_limit', 'number', ['number'], [10910]);
+    mod.ccall('es_set_misfire', 'number', ['number'], [0]);
+    window.RENDER.nome = mod.ccall('es_name', 'string', [], []);
+    window.RENDER.ncil = mod.ccall('es_cylinders', 'number', [], []);
+    window.RENDER.estado = 'renderizando';
+    log('motor: ' + window.RENDER.nome + ' | cil ' + window.RENDER.ncil);
+
+    var heap = mod.HEAPF32, base = ptr >> 2;
+    for (var idx = 0; idx < LADDER.length; idx++) {
+      var rpm = LADDER[idx];
+      mod.ccall('es_set_dyno', 'number', ['number', 'number'], [1, rpm]);
+      mod.ccall('es_set_throttle', 'number', ['number'], [0.98]);
+      var aquecer = Math.ceil(AQUECE * TAXA / BLOCK);
+      for (var i = 0; i < aquecer; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+      var n = Math.ceil(SEG * TAXA), f = new Float32Array(n), p = 0;
+      while (p < n) {
+        mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+        for (var k = 0; k < BLOCK && p < n; k++) f[p++] = heap[base + k];
+      }
+      var rpmReal = mod.ccall('es_rpm', 'number', [], []);
+      var j = await enviaWav('moto_' + rpm, floatParaWav(f, TAXA));
+      window.RENDER.feito++;
+      log(rpm + ' rpm (real ' + rpmReal + ') -> ' + JSON.stringify(j));
+    }
+    window.RENDER.estado = 'pronto';
+    log('FIM');
+  } catch (e) {
+    window.RENDER.estado = 'erro';
+    window.RENDER.erros.push(String(e));
+    log('ERRO: ' + e);
+  }
+})();
+</script>

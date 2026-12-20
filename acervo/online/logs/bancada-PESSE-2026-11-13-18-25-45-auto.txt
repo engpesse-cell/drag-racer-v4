@@ -1,0 +1,82 @@
+ON-LOG v1 build=202611140645 amostras=11 eventos=3
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=dyno carro=Chevrolet Opala 3.8 dpr=2.00 nivel=LEVE cap=30 tela=1440x848 gpu=Apple GPU
+0.96 camera | cockpit
+0.96 ambiente | rua
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+4.15 | net | ABRIU wss://bancada.listerfy.com.br/rt
+4.15 | net_envia | hello {"type":"hello","nick":"PESSE","car":"audi","profile":{"xp":0,"invested":0,"races":0,"power":0,"torque":0}}
+5.03 | modelo | descartado (pedido velho) impreza/scene
+6.20 | loading | abriu: Kart Kohler CH750
+6.20 | modelo | pedindo sketchfab/kart.glb
+6.21 | modelo | sketchfab/kart OK tri=3310 nos=51
+6.34 | loading | fechou em 135 ms
+9.63 | motor | limite de giro = 5500 (mr dizia 5500)
+14.37 | tecla | MetaLeft DOWN rpm=900 marcha=0 clt=0.00 pedal=0.00 ign=1
+14.50 | tecla | MetaLeft UP   rpm=900 marcha=0 clt=0.00 pedal=0.00
+14.85 | foco | PERDEU FOCO
+14.85 | visibilidade | aba escondida
+15.86 | foco | RECUPEROU FOCO
+15.92 | visibilidade | aba visivel
+17.55 | tecla | Space DOWN rpm=900 marcha=0 clt=0.00 pedal=0.00 ign=1
+17.65 | tecla | Space UP   rpm=900 marcha=0 clt=0.00 pedal=1.00
+17.74 | tecla | Space DOWN rpm=1520 marcha=0 clt=0.00 pedal=0.61 ign=1
+17.80 | tecla | Space UP   rpm=2630 marcha=0 clt=0.00 pedal=1.00
+17.90 | tecla | Space DOWN rpm=3561 marcha=0 clt=0.00 pedal=0.73 ign=1
+17.97 | tecla | Space UP   rpm=4013 marcha=0 clt=0.00 pedal=1.00
+18.05 | tecla | Space DOWN rpm=4267 marcha=0 clt=0.00 pedal=0.72 ign=1
+18.29 | tecla | Space UP   rpm=4349 marcha=0 clt=0.00 pedal=1.00
+18.38 | tecla | Space DOWN rpm=4890 marcha=0 clt=0.00 pedal=0.62 ign=1
+18.46 | tecla | Space UP   rpm=5321 marcha=0 clt=0.00 pedal=1.00
+18.55 | tecla | Space DOWN rpm=5269 marcha=0 clt=0.00 pedal=0.77 ign=1
+18.62 | tecla | Space UP   rpm=5374 marcha=0 clt=0.00 pedal=1.00
+18.72 | tecla | Space DOWN rpm=5400 marcha=0 clt=0.00 pedal=0.75 ign=1
+18.80 | tecla | Space UP   rpm=5358 marcha=0 clt=0.00 pedal=1.00
+18.88 | tecla | Space DOWN rpm=5300 marcha=0 clt=0.00 pedal=0.77 ign=1
+18.97 | tecla | Space UP   rpm=5476 marcha=0 clt=0.00 pedal=1.00
+19.05 | tecla | Space DOWN rpm=5459 marcha=0 clt=0.00 pedal=0.66 ign=1
+19.13 | tecla | Space UP   rpm=5397 marcha=0 clt=0.00 pedal=1.00
+19.19 | tecla | Space DOWN rpm=5366 marcha=0 clt=0.00 pedal=0.89 ign=1
+19.68 | tecla | Space DOWN rpm=5435 marcha=0 clt=0.00 pedal=1.00 ign=1
+19.77 | tecla | Space DOWN rpm=5397 marcha=0 clt=0.00 pedal=1.00 ign=1
+19.85 | tecla | Space DOWN rpm=5372 marcha=0 clt=0.00 pedal=1.00 ign=1
+19.93 | tecla | Space DOWN rpm=5319 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.02 | tecla | Space DOWN rpm=5263 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.10 | tecla | Space DOWN rpm=5461 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.18 | tecla | Space DOWN rpm=5401 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.27 | tecla | Space DOWN rpm=5359 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.34 | tecla | Space DOWN rpm=5322 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.48 | tecla | Space DOWN rpm=5302 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.52 | tecla | Space DOWN rpm=5444 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.61 | tecla | Space DOWN rpm=5373 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.68 | tecla | Space DOWN rpm=5314 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.77 | tecla | Space DOWN rpm=5363 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.85 | tecla | Space DOWN rpm=5444 marcha=0 clt=0.00 pedal=1.00 ign=1
+20.94 | tecla | Space DOWN rpm=5395 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.02 | tecla | Space DOWN rpm=5333 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.16 | tecla | Space DOWN rpm=5448 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.18 | tecla | Space DOWN rpm=5452 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.26 | tecla | Space DOWN rpm=5388 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.34 | tecla | Space DOWN rpm=5383 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.43 | tecla | Space DOWN rpm=5338 marcha=0 clt=0.00 pedal=1.00 ign=1
+21.48 | tecla | Space UP   rpm=5293 marcha=0 clt=0.00 pedal=1.00
+23.74 | loading | abriu: Ferrari 458 Italia
+23.74 | modelo | pedindo ferrari.glb
+24.15 | net_envia | ping {"type":"ping","t":1794594344399}
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.03;23;100;70;1936;0;900;0.00;1.00;0;0.0;7;0;1110;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.17;23;149;26;1458;0;900;0.00;1.00;0;0.0;7;0;1110;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.28;23;111;26;1458;0;900;0.00;1.00;0;0.0;7;0;1176;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.42;23;133;26;1458;0;900;0.00;1.00;0;0.0;7;0;1252;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.54;23;117;26;1458;0;900;0.00;1.00;0;0.0;7;0;1290;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.64;23;100;26;1458;0;900;0.00;1.00;0;0.0;7;0;1328;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.73;23;100;26;1458;0;900;0.00;1.00;0;0.0;7;0;1366;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.83;25;100;26;1458;0;900;0.00;1.00;0;0.0;7;0;1404;3;dyno;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+0.96;25;127;26;1458;20;900;0.00;1.00;0;0.0;7;0;1404;3;rua;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+1.10;25;142;135;19254;20;900;0.00;1.00;0;0.0;7;0;1480;3;rua;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+1.32;25;213;135;19254;20;900;0.00;1.00;0;0.0;7;0;1518;3;rua;cockpit;0.00;0;0;0.00;900;5500;-;ferrari
+--- resumo ---
+fps_min=23 pior_quadro_ms=213 fps_medio=23 dc_medio=50

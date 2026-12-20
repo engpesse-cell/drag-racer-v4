@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>assenta</title>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/_ferramenta/GLTFExporter.js"></script>
+<script>
+window.__r = { erro: null };
+var loader = new THREE.GLTFLoader();
+var d = new THREE.DRACOLoader(); d.setDecoderPath('/models/draco/');
+loader.setDRACOLoader(d);
+loader.load('/models/ferrari-sem-rodas.glb', function (g) {
+  var o = g.scene;
+  // nova = (y, z, x): largura, altura, comprimento
+  var M = new THREE.Matrix4().set(0,0,1,0, 1,0,0,0, 0,1,0,0, 0,0,0,1);
+  o.updateMatrixWorld(true);
+  var G = new THREE.Group();
+  o.traverse(function (n) {
+    if (!n.isMesh) return;
+    var geo = n.geometry.clone();
+    geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(M, n.matrixWorld));
+    G.add(new THREE.Mesh(geo, n.material));
+  });
+  var b = new THREE.Box3().setFromObject(G);
+  G.position.set(-(b.min.x + b.max.x) / 2, 0.10 - b.min.y, -(b.min.z + b.max.z) / 2);
+  G.updateMatrixWorld(true);
+  var b2 = new THREE.Box3().setFromObject(G);
+  var d2 = b2.getSize(new THREE.Vector3());
+  window.__r.dim = [ +d2.x.toFixed(3), +d2.y.toFixed(3), +d2.z.toFixed(3) ];
+  new THREE.GLTFExporter().parse(G, function (buf) {
+    var bytes = new Uint8Array(buf);
+    var fr = new FileReader();
+    fr.onload = function () { window.__r.base64 = fr.result.split(',')[1]; window.__r.bytes = bytes.length; };
+    fr.readAsDataURL(new Blob([buf], { type: 'application/octet-stream' }));
+  }, function (e) { window.__r.erro = String(e); }, { binary: true });
+}, undefined, function (e) { window.__r.erro = 'load ' + e; });
+</script>

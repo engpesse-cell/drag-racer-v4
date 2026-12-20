@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>OFICINA · laboratório de montagem</title>
+<style>
+  :root{--tinta:#111315;--osso:#e8e4da;--acento:#e9a63e}
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:var(--tinta);color:var(--osso);
+    font-family:"Barlow Condensed",Impact,system-ui,sans-serif;overflow:hidden}
+  #c{display:block;width:100%;height:100%}
+  #painel{position:fixed;left:0;top:0;right:0;padding:10px 14px;display:flex;gap:18px;
+    align-items:baseline;background:linear-gradient(180deg,rgba(17,19,21,.92),transparent);
+    text-transform:uppercase;letter-spacing:.06em;font-size:15px;pointer-events:none}
+  #painel b{font-size:22px;letter-spacing:0}
+  #painel .n{color:var(--acento)}
+  #log{position:fixed;left:14px;bottom:12px;max-width:60ch;font-size:12px;line-height:1.5;
+    color:#8f98a2;font-family:ui-monospace,monospace;text-transform:none;letter-spacing:0;
+    white-space:pre-wrap;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="painel">
+  <b>OFICINA</b>
+  <span id="pCarro">—</span>
+  <span id="pCorpo">corpo —</span>
+  <span id="pAros">aros —</span>
+  <span id="pFit" class="n">—</span>
+</div>
+<div id="log"></div>
+
+<script src="../three.min.js"></script>
+<script src="../models/DRACOLoader.js"></script>
+<script src="../models/GLTFLoader.js"></script>
+<script>
+/* Laboratório de montagem: carroceria (GLB produzido na GPU, sem rodas) +
+   aro (GLB recortado do mesmo modelo) + pneu paramétrico. Mede o encaixe.
+   ?carro=audi&modo=heuristica|ilha */
+
+const Q = new URLSearchParams(location.search);
+const CARRO = Q.get('carro') || 'audi';
+const MODO  = Q.get('modo') || 'heuristica';
+const R = { carro: CARRO, modo: MODO, etapas: [], erro: null };
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x111315);
+scene.fog = new THREE.Fog(0x111315, 14, 40);
+
+scene.add(new THREE.HemisphereLight(0xc9d8ff, 0x1b1f24, 0.9));
+const sol = new THREE.DirectionalLight(0xffffff, 2.3); sol.position.set(4,7,5); scene.add(sol);
+const sol2 = new THREE.DirectionalLight(0x9ec3ff, 0.5); sol2.position.set(-5,3,-4); scene.add(sol2);
+
+const camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, 0.05, 200);
+
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(60,60),
+  new THREE.MeshStandardMaterial({color:0x15181c, roughness:0.95, metalness:0}));
+piso.rotation.x = -Math.PI/2; scene.add(piso);
+const grade = new THREE.GridHelper(40, 40, 0x2a3138, 0x1e2429);
+grade.position.y = 0.002; scene.add(grade);
+
+function log(s){ document.getElementById('log').textContent += s + "\n"; }
+
+const loader = new THREE.GLTFLoader();
+if (THREE.DRACOLoader){ const dl = new THREE.DRACOLoader(); dl.setDecoderPath('/models/draco/'); loader.setDRACOLoader(dl); }
+
+function medir(obj){
+  const b = new THREE.Box3().setFromObject(obj);
+  const s = new THREE.Vector3(); b.getSize(s);
+  const c = new THREE.Vector3(); b.getCenter(c);
+  return {min:b.min.clone(), max:b.max.clone(), size:s, center:c};
+}
+const AX = ['x','y','z'];
+
+/* pneu: revolução de perfil, eixo inicial em Y; quem monta gira pro eixo da roda */
+function pneu(larg, raio){
+  const rAro = raio * 0.68;
+  const pts = []; const n = 14;
+  for (let i=0;i<=n;i++){
+    const t = i/n;
+    const y = -larg/2 + larg*t;
+    const k = Math.max(0, 1 - Math.pow((t-0.5)*2, 2));
+    pts.push(new THREE.Vector2(rAro + (raio - rAro) * Math.sqrt(k), y));
+  }
+  const g = new THREE.LatheGeometry(pts, 44);
+  return new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:0x191c21, roughness:0.9, metalness:0.03}));
+}
+
+/* gira um objeto que tem eixo "de" para o eixo "para" (x/y/z) */
+function alinharEixo(obj, de, para){
+  if (de === para) return;
+  if ((de==='y' && para==='x') || (de==='x' && para==='y')) obj.rotateZ(Math.PI/2);
+  else if ((de==='y' && para==='z') || (de==='z' && para==='y')) obj.rotateX(Math.PI/2);
+  else if ((de==='x' && para==='z') || (de==='z' && para==='x')) obj.rotateY(Math.PI/2);
+}
+
+async function principal(){
+  try{
+    const enc = await fetch('../models/aros/encaixe.json').then(r=>r.json());
+    const dados = enc[CARRO] || {};
+    R.enc = dados;
+    document.getElementById('pCarro').textContent = CARRO.toUpperCase();
+
+    // ---------- 0. aros (o json traz a escala de normalizacao do carro) ----------
+    const aros = await fetch('../models/aros/' + CARRO + '_aros.json').then(r=>r.json());
+    const escCarro = (aros[0] && aros[0].escala_de_normalizacao) || 1;
+
+    // ---------- 1. carroceria ----------
+    const corpo = await loader.loadAsync('../' + (dados.corpo || `models/${CARRO}-sem-rodas.glb`));
+    const corpoObj = corpo.scene;
+    // unidade: o pipeline gravou carroceria e aro em escalas diferentes.
+    // a escala de normalizacao do *_aros.json e' o fator que traz o corpo pra metros.
+    corpoObj.scale.setScalar(escCarro);
+    let b = medir(corpoObj);
+    R.etapas.push(`corpo ×${escCarro} (escala de normalizacao do pipeline)`);
+    R.corpo = {size:b.size.toArray().map(v=>+v.toFixed(3)),
+               center:b.center.toArray().map(v=>+v.toFixed(3)),
+               bytes: dados.corpo_bytes || null};
+    document.getElementById('pCorpo').textContent =
+      `corpo ${b.size.x.toFixed(2)}×${b.size.y.toFixed(2)}×${b.size.z.toFixed(2)} m`;
+    R.etapas.push('corpo carregado: ' + b.size.x.toFixed(2) + ' × ' + b.size.y.toFixed(2) + ' × ' + b.size.z.toFixed(2) + ' m');
+
+    // base no piso, centro em 0
+    corpoObj.position.x -= b.center.x;
+    corpoObj.position.z -= b.center.z;
+    corpoObj.position.y -= b.min.y;
+    // mesmo deslocamento aplicado as rodas: elas estao em coords do modelo
+    const off = {x:-b.center.x, y:-b.min.y, z:-b.center.z};
+    scene.add(corpoObj);
+
+    // ---------- eixos do corpo ----------
+    // comprimento = maior horizontal; bitola = o outro horizontal; vertical = y
+    const horiz = ['x','z'];
+    const long = (b.size.x >= b.size.z) ? 'x' : 'z';
+    const lat  = (long === 'x') ? 'z' : 'x';
+    const len  = b.size[long], wid = b.size[lat];
+    R.eixos = {comprimento: long, bitola: lat, comprimento_m:+len.toFixed(3), bitola_m:+wid.toFixed(3)};
+
+    // ---------- 2. aros ----------
+    const pn = (aros[0] && aros[0].pneu) || {};
+    const raioPneu = (pn.raio_externo_m || 0.33);
+    const largPneu = (pn.largura_mm || 225)/1000;
+    R.pneu = {raio_m:+raioPneu.toFixed(4), largura_m:+largPneu.toFixed(3)};
+
+    // POSICAO DAS RODAS: vem das ilhas removidas no pipeline (onde a roda ESTAVA no
+    // modelo de origem). Isso e' medida, nao chute. Se o arquivo faltar, cai no bbox.
+    let centros = [];
+    try{
+      const sd = await fetch('../models/aros/' + CARRO + '_sem_rodas.json').then(r=>r.json());
+      const ilhas = (sd.ilhas_removidas || []);
+      const grp = {};
+      for (const il of ilhas){
+        const c = il.centro; const k = (c[0] >= 0 ? 'E' : 'D') + (c[2] >= 0 ? 'F' : 'T');
+        (grp[k] = grp[k] || []).push({c, t: il.tris || 1});
+      }
+      for (const k in grp){
+        const v = grp[k]; const tot = v.reduce((a,b)=>a+b.t,0);
+        centros.push({nome:k, c:[0,1,2].map(i => v.reduce((a,b)=>a+b.c[i]*b.t,0)/tot), ilhas:v.length});
+      }
+      R.etapas.push('ilhas removidas: ' + ilhas.length + ' → ' + centros.length + ' cantos medidos');
+    }catch(e){ R.etapas.push('sem ilhas removidas: ' + e.message); }
+
+    if (!centros.length){
+      const halfLong = len * 0.315, halfLat = wid * 0.40;
+      centros = [{nome:'EF', c:[ halfLat, raioPneu,  halfLong]}, {nome:'ET', c:[ halfLat, raioPneu, -halfLong]},
+                 {nome:'DF', c:[-halfLat, raioPneu,  halfLong]}, {nome:'DT', c:[-halfLat, raioPneu, -halfLong]}];
+    }
+    const halfLong = Math.max(...centros.map(c=>Math.abs(c.c[2])));
+    const halfLat  = Math.max(...centros.map(c=>Math.abs(c.c[0])));
+    const cantos = [
+      {nome:'DE', sinalL:+1, sinalB:+1}, {nome:'DD', sinalL:+1, sinalB:-1},
+      {nome:'TE', sinalL:-1, sinalB:+1}, {nome:'TD', sinalL:-1, sinalB:-1}
+    ];
+    const grupoAros = new THREE.Group();
+    const rel = [];   // relatório de cada roda
+
+    for (const a of aros){
+      try{
+        const g = await loader.loadAsync('../models/aros/' + a.arquivo);
+        const molde = g.scene;
+        const ba = medir(molde);
+        // eixo fino = eixo da roda
+        const tam = [ba.size.x, ba.size.y, ba.size.z];
+        const fino = AX[tam.indexOf(Math.min(...tam))];
+        const escala = a.escala_de_normalizacao || 1;
+        const raioAro = Math.max(ba.size.x, ba.size.y, ba.size.z) / 2 * escala;
+        // posicao do cubo: medida no modelo de origem (cubo_no_modelo_m)
+        const cubo = a.cubo_no_modelo_m;
+        for (const lado of [1, -1]){
+          const cl = molde.clone(true);
+          cl.scale.setScalar(escala);
+          alinharEixo(cl, fino, lat);
+          if (lado < 0) cl.rotateY(Math.PI);
+          if (cubo){
+            cl.position.set(lado*cubo[0] + off.x, cubo[1] + off.y, cubo[2] + off.z);
+          } else {
+            const pos = {}; pos[long] = lado*halfLong; pos[lat] = lado*halfLat;
+            cl.position.set(pos.x || 0, raioPneu, pos.z || 0);
+          }
+          grupoAros.add(cl);
+
+          const p = pneu(largPneu, raioPneu);
+          alinharEixo(p, 'y', lat);
+          p.position.copy(cl.position);
+          grupoAros.add(p);
+
+          rel.push({aro:a.arquivo, pos:cl.position.toArray().map(v=>+v.toFixed(3))});
+        }
+        R.etapas.push(`aro ${a.arquivo}: ${(raioAro*2000).toFixed(0)} mm de diâmetro, eixo fino=${fino}, esc ${escala}`);
+      }catch(e){ R.etapas.push('falha aro ' + a.arquivo + ': ' + e.message); }
+    }
+    scene.add(grupoAros);
+    R.rodas = rel;
+    R.montados = rel.length;
+    R.cantos_usados = {halfLong:+halfLong.toFixed(3), halfLat:+halfLat.toFixed(3)};
+    document.getElementById('pAros').textContent = `aros ${rel.length} rodas`;
+    document.getElementById('pFit').textContent = MODO.toUpperCase();
+
+    // ---------- 3. câmera ----------
+    const alt = b.size.y;
+    const d = Math.max(len, wid) * 1.25;
+    camera.position.set(d*0.55, alt*1.05 + 0.5, d*0.78);
+    camera.lookAt(new THREE.Vector3(0, alt*0.45, 0));
+
+    R.ok = rel.length === 4 && Math.abs(raioPneu - halfLat) < 5;
+    R.etapas.push(rel.length === 4 ? 'montagem: 4 rodas' : 'montagem incompleta: ' + rel.length);
+    log(R.etapas.join('\n'));
+  }catch(e){
+    R.erro = e.message; log('ERRO: ' + e.message);
+    document.getElementById('pFit').textContent = 'ERRO';
+  }
+  R.pronto = true;
+  window.OFICINA = R;
+}
+principal();
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+(function laco(){ requestAnimationFrame(laco); renderer.render(scene, camera); })();
+window.OFICINA = R;
+</script>
+</body>
+</html>

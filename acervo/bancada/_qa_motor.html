@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>QA motor /es</title>
+<pre id="o">...</pre>
+<script>
+window.R = { t0: Date.now(), log: [] };
+var o = document.getElementById('o');
+function pinta() { o.textContent = JSON.stringify(R.log, null, 1); }
+function add(s) { R.log.push((Date.now() - R.t0) + 'ms ' + s); if (R.log.length > 60) R.log.shift(); pinta(); }
+var O = location.origin;
+
+var src = [
+  'var O = ' + JSON.stringify(location.origin) + ';',
+  'function p(s){self.postMessage(s)}',
+  'importScripts(O+"/diag.js");',
+  'importScripts(O+"/engine_sim.js?v=qa4");',
+  'async function go(){',
+  '  try{',
+  '    var mod = await createEngineSim({locateFile:function(f){return O+"/"+f},print:function(){},printErr:function(){}});',
+  '    if(mod&&mod.then)mod=await mod;',
+  '    p("modulo ok");',
+  '    mod.FS.chdir("/es");',
+  '    p("es = "+mod.FS.readdir("/es").join(" "));',
+  '    try{p("main.mr = "+mod.FS.readFile("/assets/main.mr",{encoding:"utf8"}).replace(/\\n/g," | ").slice(0,400))}catch(e){p("main.mr ilegivel "+e.message)}',
+  '    var r = await fetch(O+"/engines/atg-video-1/04_hayabusa.mr?v=qa4");',
+  '    var txt = await r.text();',
+  '    try{mod.FS.mkdirTree("/es/engines/atg-video-1")}catch(e){}',
+  '    mod.FS.writeFile("/es/engines/atg-video-1/04_hayabusa.mr", txt);',
+  '    mod.FS.writeFile("/es/web_moto.mr", \'import "engine_sim.mr"\\nimport "themes/default.mr"\\nimport "engines/atg-video-1/04_hayabusa.mr"\\nuse_default_theme()\\nset_engine(hayabusa_i4())\\n\');',
+  '    p("escreveu /es/web_moto.mr, chamando es_load");',
+  '    var ok = mod.ccall("es_load","number",["string","string"],["/es/engines/atg-video-1/04_hayabusa.mr","/es/web_moto.mr"]);',
+  '    p("es_load="+ok+(ok?"":" erro="+mod.ccall("es_error","string",[],[])));',
+  '    if(ok){',
+  '      mod.ccall("es_set_sim_freq","number",["number"],[4500]);',
+  '      p("freq ok, ignicao");',
+  '      mod.ccall("es_ignition",null,["number"],[1]);',
+  '      mod.ccall("es_set_dyno",null,["number","number"],[1,1150]);',
+  '      mod.ccall("es_set_throttle",null,["number"],[0.1]);',
+  '      var ptr = mod._malloc(4096);',
+  '      var soma=0, max=0;',
+  '      for(var i=0;i<90;i++){mod.ccall("es_render","number",["number","number"],[ptr,1024]);}',
+  '      var h=mod.HEAPF32,b=ptr>>2;',
+  '      for(var k=0;k<1024;k++){var a=Math.abs(h[b+k]); if(a>max)max=a; soma+=a;}',
+  '      p("90 blocos renderizados. pico="+max.toFixed(3)+" media="+(soma/1024).toFixed(4)+" rpm="+mod.ccall("es_rpm","number",[],[]));',
+  '    }',
+  '  }catch(e){p("EXCECAO "+(e&&e.message))}',
+  '}',
+  'self.onmessage=function(){p("boot pedido");go()}'
+].join('\n');
+var w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+w.onmessage = function (e) { add('motor: ' + e.data); };
+w.onerror = function (e) { add('motor.onerror: ' + (e.message || 'sem msg')); };
+w.postMessage(1);
+
+// plano B: mesmo boot, mas com o main script na raiz /es e imports relativos ao CWD
+</script>

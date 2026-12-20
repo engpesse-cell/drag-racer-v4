@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>QA — corpo sem rodas + aro extraído (1 carro, 1 prova)</title>
+<style>html,body{margin:0;height:100%;background:#0d0f13;overflow:hidden}
+#h{position:fixed;left:12px;top:10px;color:#d7dbe0;font:12px/1.5 monospace;white-space:pre;z-index:9}
+#h b{color:#fff}#h i{color:#8fa3b8;font-style:normal}</style>
+</head>
+<body>
+<div id="h">carregando…</div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script>
+/* PROVA DE UMA ENTREGA (ordem do regente 21/11 16:0x): 1 carro, 1 variável, provado.
+   Cena ÚNICA em escala real: o corpo do carro (já sem as rodas) + os aros extraídos do
+   próprio GLB, assentados no vão do eixo dianteiro — se o aro encaixa no vão, a extração
+   e a remoção falam do MESMO carro. Nada é gerado: as duas malhas saem do bmw-opt.glb.
+   Uso: _qa_bmw_prova.html?corpo=models/bmw-sem-rodas.glb&aro=models/aros/bmw_aro_17_dianteiro.glb */
+const q = new URLSearchParams(location.search);
+const ARQ_CORPO = q.get('corpo') || 'models/bmw-sem-rodas.glb';
+const ARQ_ARO   = q.get('aro')   || 'models/aros/bmw_aro_17_dianteiro.glb';
+
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+r.setPixelRatio(1);
+r.setSize(1280, 720, false);
+r.domElement.style.width = '100%';
+if (THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
+document.body.appendChild(r.domElement);
+
+const sc = new THREE.Scene();
+sc.background = new THREE.Color(0x0d0f13);
+const cam = new THREE.PerspectiveCamera(34, 1280/720, 0.01, 200);
+
+sc.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a3346, 2.4));
+const k1 = new THREE.DirectionalLight(0xffffff, 3.4); k1.position.set(2.4, 3.2, 2.0); sc.add(k1);
+const k2 = new THREE.DirectionalLight(0x9fc0e8, 2.0); k2.position.set(-3.0, 1.4, -2.2); sc.add(k2);
+const k3 = new THREE.DirectionalLight(0xffffff, 1.4); k3.position.set(-2.0, 0.9, 3.4); sc.add(k3);
+
+// chão: xadrez discreto de 5 cm — dá escala em metro no print
+(function chao(){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#14181e'; g.fillRect(0,0,128,128);
+  g.fillStyle = '#181d24'; g.fillRect(0,0,64,64); g.fillRect(64,64,64,64);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(120,120);   // 12 m / 120 / 2 = 5 cm por quadrado
+  if (THREE.sRGBEncoding !== undefined) t.encoding = THREE.sRGBEncoding;
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(12,12),
+    new THREE.MeshStandardMaterial({map:t, roughness:0.95}));
+  piso.rotation.x = -Math.PI/2; piso.position.y = 0; sc.add(piso);
+})();
+
+const H = document.getElementById('h');
+const dl = new THREE.DRACOLoader(); dl.setDecoderPath('/models/draco/');
+const loader = new THREE.GLTFLoader(); loader.setDRACOLoader(dl);
+const carrega = (u) => new Promise((ok, no) => loader.load(u, ok, undefined, no));
+
+function mede(obj){
+  let tris = 0, malhas = 0;
+  obj.traverse(o => { if (o.isMesh) {
+    malhas++;
+    const i = o.geometry.index;
+    tris += (i ? i.count : o.geometry.attributes.position.count) / 3;
+  }});
+  const bb = new THREE.Box3().setFromObject(obj);
+  return {tris, malhas, bbox: bb.getSize(new THREE.Vector3()), bb3: bb};
+}
+const f2 = v => v.toFixed(2);
+
+(async () => {
+  try {
+    const [gc, ga] = await Promise.all([carrega(ARQ_CORPO), carrega(ARQ_ARO)]);
+    const corpo = gc.scene, aro = ga.scene;
+    const mc = mede(corpo), ma = mede(aro);
+
+    // corpo apoiado no chão, centralizado em X/Z (o eixo do modelo é X)
+    const bbc = new THREE.Box3().setFromObject(corpo);
+    corpo.position.y -= bbc.min.y;
+    corpo.position.x -= (bbc.min.x + bbc.max.x) / 2;
+    corpo.position.z -= (bbc.min.z + bbc.max.z) / 2;
+    sc.add(corpo);
+
+    // aro em escala real, de pé, à frente da roda dianteira do lado do motorista
+    const bba = new THREE.Box3().setFromObject(aro);
+    const sa = bba.getSize(new THREE.Vector3());
+    const maior = Math.max(sa.x, sa.y, sa.z);
+    aro.rotation.z = Math.PI/2;                 // aro de pé (giro em Z no manifesto)
+    aro.position.set(-1.18, 0.0, 1.30);         // fora da silhueta: não esconde o vão
+    aro.position.y -= new THREE.Box3().setFromObject(aro).min.y;
+    sc.add(aro);
+
+    // duas vistas no mesmo arquivo: 3/4 (vão vazio + aro) e LADO (prova dos 4 vãos)
+    const VISTA = q.get('vista') || 'tres4';
+    if (VISTA === 'lado') {
+      cam.position.set(-3.35, 0.60, 0.02);      // perfil puro, altura do eixo
+      cam.lookAt(0, 0.26, 0);
+      aro.visible = false;
+      const fl = new THREE.DirectionalLight(0xffffff, 2.6);
+      fl.position.set(-3.2, 1.1, 0.4); sc.add(fl);   // fill lateral: pintura escura lê
+      const fl2 = new THREE.DirectionalLight(0xffffff, 1.2);
+      fl2.position.set(-2.0, 0.25, -1.6); sc.add(fl2);
+    } else {
+      cam.position.set(-2.55, 1.22, 2.62);
+      cam.lookAt(0.02, 0.19, 0.16);
+    }
+
+    // medição do que a extração entregou
+    const dia = Math.max(sa.x, sa.y, sa.z);
+    H.innerHTML =
+      '<b>BMW — 1 carro, 1 variável, provado</b>\n' +
+      '<i>corpo</i>  ' + ARQ_CORPO + '   (29.891 tris do original − 16.024 das 5 peças de roda)\n' +
+      '        ' + ma0(mc) + '\n' +
+      '        bbox ' + f2(mc.bbox.x) + ' x ' + f2(mc.bbox.y) + ' x ' + f2(mc.bbox.z) + ' m\n' +
+      '<i>aro</i>    ' + ARQ_ARO + '\n' +
+      '        ' + ma0(ma) + ' · Ø ' + (dia*1000).toFixed(1) + ' mm (aro 17" = 431,8 mm de talão)\n' +
+      '\nescala real dos dois, mesmo quadro — 1 quadrado do piso = 5 cm';
+
+    window.__qa = {
+      corpo: {arq: ARQ_CORPO, tris: Math.round(mc.tris), malhas: mc.malhas,
+              bbox: mc.bbox.toArray().map(v => +v.toFixed(3))},
+      aro:   {arq: ARQ_ARO, tris: Math.round(ma.tris), malhas: ma.malhas,
+              diametro_mm: +(dia*1000).toFixed(1), pol: 17},
+      pronto: true
+    };
+    window.__pronto = true;
+  } catch (e) {
+    H.textContent = 'ERRO: ' + e;
+    window.__erro = String(e);
+  }
+  function ma0(m){ return m.malhas + ' malhas · ' + Math.round(m.tris) + ' tris'; }
+})();
+
+(function loop(){ requestAnimationFrame(loop); r.render(sc, cam); })();
+</script>
+</body>
+</html>

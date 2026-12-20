@@ -1,0 +1,269 @@
+### sem-id: 67 batidas, UA=Mozilla/5.0 (Macinto, de 22:50:37 ate 12:44:58
+    ms_desde_abertura: min=0 max=6297 | motivos={'abertura': 52, 'batida': 15}
+
+================================================================================================
+smwkprz3k9scly | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 393
+  ABRIU 10:14:25 BRT | ULTIMA BATIDA 10:27:31 BRT | 1a batida t=+2.0s  ultima t=787.3s  => 785s (13.1 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=101 | interacoes=81 | TRAVA=0 | erros/console=13
+  ULTIMOS 5 EVENTOS:
+     +286274ms [click] (696,565) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+     +289568ms [pointerdown] (587,510) alvo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." | topo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." > div#res.tela.on "CHEGADA · 804 MNA
+     +289701ms [click] (586,509) alvo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." | topo=div.res-card "CHEGADA · 804 MNA METAVOCÊ0." > div#res.tela.on "CHEGADA · 804 MNA METAV
+     +290043ms [pointerdown] (594,526) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" >
+     +290143ms [click] (593,525) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+  ERROS:
+     +152658ms [promise] Can't find variable: falhou
+     +174483ms [promise] Can't find variable: falhou
+     +255967ms [promise] Can't find variable: falhou
+     +286358ms [promise] Can't find variable: falhou
+     +290442ms [promise] Can't find variable: falhou
+
+================================================================================================
+smwkq7kmrm64y8 | iPhone | https://bancada.listerfy.com.br/ | tela 390x844 dpr 3 | janela 390x844 | batidas 49
+  ABRIU 10:26:31 BRT | ULTIMA BATIDA 10:28:09 BRT | 1a batida t=+2.0s  ultima t=98.0s  => 96s (1.6 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=126 | interacoes=13 | TRAVA=107 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +1960ms [tela] fecha()
+     +2856ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I"
+     +2857ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div
+     +34469ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 804 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=S
+     +96109ms [click] (195,420) alvo=body.corrida-on "20.272s804 / 804 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL248 km/hREAÇ" > div.res-card "CHEGADA · 804 MVITÓRIA
+  TRAVA (ultimas 3): tarefa longa de 207ms ; tarefa longa de 273ms ; tarefa longa de 239ms
+
+================================================================================================
+smwkq8w6pr1tv2 | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x810 | batidas 101
+  ABRIU 10:27:36 BRT | ULTIMA BATIDA 10:39:08 BRT | 1a batida t=+4.0s  ultima t=694.3s  => 690s (11.5 min)
+  BURACOS>4s: 38 | maior 51.6s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+    primeiros: em 80.3s (80.3->92.3); em 92.3s (92.3->100.8); em 100.8s (100.8->112.8)
+    maiores: 328.2s->379.7s (51.6s); 643.5s->684.6s (41.1s); 460.8s->501.9s (41.1s)
+  LINHAS unicas=59 | interacoes=46 | TRAVA=0 | erros/console=6
+  ULTIMOS 5 EVENTOS:
+     +64699ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.re
+     +64782ms [pointerdown] (527,622) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > 
+     +64848ms [click] (527,621) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.re
+     +66797ms [pointerdown] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civi
+     +66801ms [click] (248,769) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si17
+  ERROS:
+     +28250ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +41474ms [promise] Can't find variable: falhou
+     +51464ms [promise] Can't find variable: falhou
+     +57961ms [promise] Can't find variable: falhou
+     +66987ms [promise] Can't find variable: falhou
+
+================================================================================================
+smwkq9xny1lsgp | iPhone | https://bancada.listerfy.com.br/ | tela 390x844 dpr 3 | janela 390x844 | batidas 45
+  ABRIU 10:28:21 BRT | ULTIMA BATIDA 10:29:52 BRT | 1a batida t=+2.0s  ultima t=90.0s  => 88s (1.5 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=128 | interacoes=13 | TRAVA=109 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +1519ms [tela] fecha()
+     +2279ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I"
+     +2282ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div
+     +27720ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 804 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=S
+     +88075ms [click] (195,420) alvo=body.corrida-on "20.272s804 / 804 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL248 km/hREAÇ" > div.res-card "CHEGADA · 804 MVITÓRIA
+  TRAVA (ultimas 3): tarefa longa de 355ms ; tarefa longa de 271ms ; tarefa longa de 291ms
+
+================================================================================================
+smwkqjeorbh9ns | iPhone | https://bancada.listerfy.com.br/ | tela 390x844 dpr 3 | janela 390x844 | batidas 50
+  ABRIU 10:35:44 BRT | ULTIMA BATIDA 10:37:24 BRT | 1a batida t=+2.0s  ultima t=100.0s  => 98s (1.6 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=105 | interacoes=13 | TRAVA=86 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +1849ms [tela] fecha()
+     +2613ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I"
+     +2613ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div
+     +38521ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=S
+     +95875ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIA
+  TRAVA (ultimas 3): tarefa longa de 663ms ; tarefa longa de 586ms ; tarefa longa de 484ms
+
+================================================================================================
+smwkqnt6251i13 | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 21
+  ABRIU 10:39:13 BRT | ULTIMA BATIDA 10:39:54 BRT | 1a batida t=+4.0s  ultima t=44.1s  => 40s (0.7 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=27 | interacoes=20 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +15952ms [tela] abre(loja)
+     +18841ms [pointerdown] (570,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "Ferrari 458 Italia561
+     +18843ms [click] (569,228) alvo=button.hb-bt "Ferrari 458 Italia561 hp · 5" | topo=button.hb-bt "Ferrari 458 Italia561 hp · 5" > div.hb-grade "Ferrari 458 Italia561 hp · 
+     +18843ms [tela] fecha()
+     +18844ms [tela] fecha()
+
+================================================================================================
+smwkqorps7dmww | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 260
+  ABRIU 10:39:56 BRT | ULTIMA BATIDA 10:51:12 BRT | 1a batida t=+4.0s  ultima t=678.1s  => 674s (11.2 min)
+  BURACOS>4s: 17 | maior 12.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+    primeiros: em 452.8s (452.8->460.6); em 463.1s (463.1->473.9); em 473.9s (473.9->485.9)
+    maiores: 473.9s->485.9s (12.0s); 513.2s->525.2s (12.0s); 539.2s->551.2s (12.0s)
+  LINHAS unicas=12 | interacoes=5 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +2646ms [tela] abre(login)
+     +190238ms [pointerdown] (745,617) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div
+     +190325ms [click] (745,616) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-te
+     +190325ms [tela] abre(menu)
+     +190326ms [tela] abre(menu)
+
+================================================================================================
+smwkr3cinn8yfm | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 37
+  ABRIU 10:51:21 BRT | ULTIMA BATIDA 10:53:13 BRT | 1a batida t=+8.4s  ultima t=118.9s  => 110s (1.8 min)
+  BURACOS>4s: 4 | maior 12.0s | final: ultima batida veio 7.0s depois da anterior -> MORREU
+    primeiros: em 14.6s (14.6->26.6); em 26.6s (26.6->38.4); em 38.4s (38.4->50.4)
+    maiores: 14.6s->26.6s (12.0s); 38.4s->50.4s (12.0s); 26.6s->38.4s (11.8s)
+  LINHAS unicas=35 | interacoes=28 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +75155ms [click] (1006,439) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > div.gp-ficha "495 hp · 637 Nm · 
+     +97779ms [pointerdown] (369,728) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDI
+     +97830ms [click] (369,727) alvo=button.bt.bt-g "CONFIGURAÇÕES" | topo=button.bt.bt-g "CONFIGURAÇÕES" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO
+     +99196ms [pointerdown] (942,636) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#menu.tela.on "MOTORES
+     +99197ms [click] (941,635) alvo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" | topo=div#pausa.tela.on "DRAG RACER V4CONFIGURAÇÕESCO" > div#menu.tela.on "MOTORES MEDID
+
+================================================================================================
+smwkr5ohkrffe1 | iPhone | https://bancada.listerfy.com.br/ | tela 390x844 dpr 3 | janela 390x844 | batidas 35
+  ABRIU 10:53:03 BRT | ULTIMA BATIDA 10:54:13 BRT | 1a batida t=+2.1s  ultima t=70.1s  => 68s (1.1 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=108 | interacoes=13 | TRAVA=89 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +2049ms [tela] fecha()
+     +2783ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I"
+     +2784ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div
+     +29644ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=S
+     +68682ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIA
+  TRAVA (ultimas 3): tarefa longa de 295ms ; tarefa longa de 299ms ; tarefa longa de 399ms
+
+================================================================================================
+smwkr5xzd1uwek | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 543
+  ABRIU 10:53:18 BRT | ULTIMA BATIDA 13:08:22 BRT | 1a batida t=+4.0s  ultima t=8106.7s  => 8103s (135.0 min)
+  BURACOS>4s: 202 | maior 280.1s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+    primeiros: em 26.4s (26.4->38.4); em 38.4s (38.4->50.4); em 59.7s (59.7->63.8)
+    maiores: 2990.7s->3270.8s (280.1s); 2805.0s->2988.6s (183.6s); 3321.8s->3501.7s (179.9s)
+  LINHAS unicas=16 | interacoes=9 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +4165ms [tela] abre(menu)
+     +8227ms [pointerdown] (769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-g
+     +8252ms [click] (768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "
+     +8252ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+
+================================================================================================
+smwkr7lobmstbu | iPhone | https://bancada.listerfy.com.br/ | tela 390x844 dpr 3 | janela 390x844 | batidas 32
+  ABRIU 10:54:32 BRT | ULTIMA BATIDA 10:55:36 BRT | 1a batida t=+2.0s  ultima t=64.0s  => 62s (1.0 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=102 | interacoes=12 | TRAVA=84 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +1284ms [tela] fecha()
+     +2043ms [pointerdown] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I"
+     +2049ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subaru I" > div
+     +25135ms [pointerdown] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.598s0 / 402 mCONTA-GIROKM/" > html "DRAG RACER V4 — THE NEXT GEN" | acao=S
+     +61462ms [click] (195,420) alvo=body.corrida-on "15.476s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL174 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIA
+  TRAVA (ultimas 3): tarefa longa de 407ms ; tarefa longa de 308ms ; tarefa longa de 751ms
+
+================================================================================================
+smwks7io1hh5p7 | Mac | https://bancada.listerfy.com.br/ | tela 393x852 dpr 3 | janela 393x659 | batidas 1
+  ABRIU 11:22:28 BRT | ULTIMA BATIDA 11:22:30 BRT | 1a batida t=+2.0s  ultima t=2.0s  => 0s (0.0 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=7 | interacoes=1 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +50ms [tela] abre(login)
+
+================================================================================================
+smwku4v7igqfle | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 86
+  ABRIU 12:16:24 BRT | ULTIMA BATIDA 12:27:22 BRT | 1a batida t=+2.0s  ultima t=658.0s  => 656s (10.9 min)
+  BURACOS>4s: 37 | maior 42.6s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+    primeiros: em 22.1s (22.1->29.9); em 29.9s (29.9->40.4); em 40.4s (40.4->45.8)
+    maiores: 553.3s->596.0s (42.6s); 493.6s->535.1s (41.4s); 372.0s->413.3s (41.2s)
+  LINHAS unicas=20 | interacoes=13 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +2889ms [tela] fecha()
+     +7764ms [pointerdown] (407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFe
+     +7778ms [click] (406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFerrari 
+     +10026ms [pointerdown] (160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORE
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDI
+
+================================================================================================
+smwkuj08uj8lhl | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 8
+  ABRIU 12:27:30 BRT | ULTIMA BATIDA 12:27:44 BRT | 1a batida t=+6.0s  ultima t=20.0s  => 14s (0.2 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=28 | interacoes=21 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3
+     +19769ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VE
+     +19819ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3
+     +19903ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VE
+     +19985ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3
+
+================================================================================================
+smwkujhm4esyui | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 6
+  ABRIU 12:27:49 BRT | ULTIMA BATIDA 12:28:00 BRT | 1a batida t=+4.0s  ultima t=14.0s  => 10s (0.2 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=22 | interacoes=15 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +9287ms [click] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176
+     +11310ms [pointerdown] (354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.
+     +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-gr
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES 
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDO
+
+================================================================================================
+smwkujtdooydlf | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 53
+  ABRIU 12:28:05 BRT | ULTIMA BATIDA 12:29:50 BRT | 1a batida t=+4.0s  ultima t=108.2s  => 104s (1.7 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=12 | interacoes=5 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +3134ms [tela] abre(login)
+     +105199ms [pointerdown] (687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-
+     +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "EN
+     +105360ms [tela] abre(menu)
+     +105361ms [tela] abre(menu)
+
+================================================================================================
+smwkum6t7x6k5v | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 11
+  ABRIU 12:29:55 BRT | ULTIMA BATIDA 12:30:17 BRT | 1a batida t=+4.0s  ultima t=24.3s  => 20s (0.3 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=22 | interacoes=15 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +6696ms [click] (530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Impreza EJ25276hp"
+     +8006ms [pointerdown] (288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp28
+     +8019ms [click] (288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp280Nm"
+     +8736ms [pointerdown] (560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176
+
+================================================================================================
+smwkumq5v73zrx | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 10
+  ABRIU 12:30:20 BRT | ULTIMA BATIDA 12:30:39 BRT | 1a batida t=+4.0s  ultima t=22.0s  => 18s (0.3 min)
+  BURACOS>4s: 0 | maior 0.0s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+  LINHAS unicas=16 | interacoes=9 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +4843ms [tela] abre(menu)
+     +7753ms [pointerdown] (481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, vitórias e carteir" > button.hb-bt "Perfilcorridas, vitórias e c" > div.hb
+     +7779ms [click] (481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Garagemos 21 modelos · 8 com
+     +7779ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+
+================================================================================================
+smwkun7tv5lw6l | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 109
+  ABRIU 12:30:43 BRT | ULTIMA BATIDA 12:44:55 BRT | 1a batida t=+4.0s  ultima t=854.7s  => 851s (14.2 min)
+  BURACOS>4s: 35 | maior 63.2s | final: ultima batida no ritmo normal -> FECHOU/parou limpo
+    primeiros: em 10.2s (10.2->20.2); em 20.2s (20.2->32.2); em 32.2s (32.2->37.7)
+    maiores: 694.5s->757.7s (63.2s); 510.5s->572.4s (61.9s); 757.7s->819.0s (61.3s)
+  LINHAS unicas=8 | interacoes=1 | TRAVA=0 | erros/console=0
+  ULTIMOS 5 EVENTOS:
+     +2761ms [tela] abre(login)
+
+================================================================================================
+smwkv5jtjwvbvx | Mac | https://bancada.listerfy.com.br/ | tela 1440x900 dpr 2 | janela 1440x900 | batidas 117
+  ABRIU 12:44:59 BRT | ULTIMA BATIDA 13:08:15 BRT | 1a batida t=+4.0s  ultima t=1398.9s  => 1395s (23.2 min)
+  BURACOS>4s: 39 | maior 121.6s | final: ultima batida veio 61.0s depois da anterior -> MORREU
+    primeiros: em 28.1s (28.1->35.9); em 41.1s (41.1->53.1); em 66.6s (66.6->78.6)
+    maiores: 1093.3s->1215.0s (121.6s); 789.9s->911.2s (121.4s); 911.2s->1032.4s (121.2s)
+  LINHAS unicas=22 | interacoes=13 | TRAVA=0 | erros/console=2
+  ULTIMOS 5 EVENTOS:
+     +6148ms [tela] fecha()
+     +8270ms [pointerdown] (320,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic
+     +8286ms [click] (319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176
+     +11325ms [pointerdown] (722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-gr
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4
+  ERROS:
+     +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +12097ms [console.warn] carro falhou /models/corvette.glb {}
+

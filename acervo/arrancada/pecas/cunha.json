@@ -1,0 +1,262 @@
+{
+ "cam": [
+  77.7,
+  2.6,
+  0.6
+ ],
+ "olhar": [
+  -0.927,
+  -1.472
+ ],
+ "canvas": [
+  720,
+  405
+ ],
+ "pontos": [
+  {
+   "xy": [
+    690,
+    150
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    700,
+    165
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    710,
+    130
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    665,
+    168
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    675,
+    148
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    300,
+    60
+   ],
+   "nada": true,
+   "hits": 0
+  },
+  {
+   "xy": [
+    300,
+    300
+   ],
+   "nome": "Object_88",
+   "pai": "LOD_A_BOOT_mm_badges_36",
+   "cadeia": [
+    "Object_88",
+    "LOD_A_BOOT_mm_badges_36",
+    "GLTF_SceneRootNode",
+    "root",
+    "Sketchfab_model",
+    "Sketchfab_Scene",
+    "Group",
+    "Scene"
+   ],
+   "tipo": "Mesh",
+   "dist": 4.69,
+   "visivel": true,
+   "inst": false,
+   "instancia": null,
+   "ponto": [
+    82.06,
+    1,
+    -0.44
+   ],
+   "mat": {
+    "tipo": "MeshStandardMaterial",
+    "cor": "#ffffff",
+    "emissivo": "#000000",
+    "map": true,
+    "opacity": 1,
+    "transparent": false,
+    "vertexColors": false,
+    "side": 2
+   },
+   "bbox": [
+    [
+     82,
+     0.7,
+     -0.6
+    ],
+    [
+     82.1,
+     1,
+     0.6
+    ]
+   ]
+  },
+  {
+   "xy": [
+    60,
+    120
+   ],
+   "nome": "(sem nome)",
+   "pai": "Group",
+   "cadeia": [
+    "Mesh",
+    "Group",
+    "Group",
+    "Scene"
+   ],
+   "tipo": "Mesh",
+   "dist": 41.85,
+   "visivel": true,
+   "inst": false,
+   "instancia": null,
+   "ponto": [
+    108.45,
+    7.04,
+    -27.53
+   ],
+   "mat": {
+    "tipo": "MeshStandardMaterial",
+    "cor": "#1d2228",
+    "emissivo": "#000000",
+    "map": false,
+    "opacity": 1,
+    "transparent": false,
+    "vertexColors": false,
+    "side": 0
+   },
+   "bbox": [
+    [
+     -45,
+     7,
+     -28.8
+    ],
+    [
+     1100,
+     7.2,
+     -19.3
+    ]
+   ]
+  }
+ ],
+ "filhosCena": [
+  "HemisphereLight",
+  "DirectionalLight",
+  "DirectionalLight",
+  "Group",
+  "Mesh",
+  "Group",
+  "transito"
+ ],
+ "arenaFora": 53,
+ "etapas": [
+  [
+   407,
+   "imports carros/index ok"
+  ],
+  [
+   409,
+   "antes carregaSave"
+  ],
+  [
+   409,
+   "depois carregaSave"
+  ],
+  [
+   409,
+   "antes fichas"
+  ],
+  [
+   410,
+   "depois fichas"
+  ],
+  [
+   410,
+   "antes HUD.monta"
+  ],
+  [
+   413,
+   "depois HUD.monta"
+  ],
+  [
+   413,
+   "antes pintaGaragem"
+  ],
+  [
+   437,
+   "depois pintaGaragem"
+  ],
+  [
+   437,
+   "antes api()"
+  ],
+  [
+   437,
+   "depois api()"
+  ],
+  [
+   437,
+   "cena SINCRONA (teste de causa)"
+  ],
+  [
+   437,
+   "TIMEOUT DISPAROU"
+  ],
+  [
+   437,
+   "montaCena inicio"
+  ],
+  [
+   481,
+   "Pista.monta inicio"
+  ],
+  [
+   568,
+   "Pista.monta fim"
+  ],
+  [
+   569,
+   "montaCena fim"
+  ],
+  [
+   570,
+   "particulas inicio"
+  ],
+  [
+   708,
+   "loop inicio"
+  ],
+  [
+   712,
+   "glb jogador pedido /models/audi/scene.gltf"
+  ],
+  [
+   8882,
+   "glb jogador chegou"
+  ],
+  [
+   8883,
+   "glb jogador pintado"
+  ]
+ ],
+ "jogavel_s": 12.67
+}

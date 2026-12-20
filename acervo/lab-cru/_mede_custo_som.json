@@ -1,0 +1,84 @@
+{
+ "inicial": {
+  "blocos": 0,
+  "msBlock": 0,
+  "blocoMotor": 512,
+  "freqMotor": 44100,
+  "simFreq": 4500,
+  "rpmSim": 0,
+  "queued": 0
+ },
+ "dyn_4500": {
+  "blocos": 150,
+  "ms": 2008,
+  "porSeg": 74.7,
+  "msBloco": 22.61,
+  "precisa": 86.1,
+  "msPorBlocoReal": 13.39,
+  "fator": 0.59
+ },
+ "dyn_3000": {
+  "blocos": 211,
+  "ms": 2057,
+  "porSeg": 102.6,
+  "msBloco": 22.52,
+  "precisa": 86.1,
+  "msPorBlocoReal": 9.75,
+  "fator": 0.43
+ },
+ "dyn_2000": {
+  "blocos": 342,
+  "ms": 2000,
+  "porSeg": 171,
+  "msBloco": 5.29,
+  "precisa": 86.1,
+  "msPorBlocoReal": 5.85,
+  "fator": 1.11
+ },
+ "blk_256": {
+  "blocos": 318,
+  "ms": 2005,
+  "porSeg": 158.6,
+  "msBloco": 5.1,
+  "precisa": 172.3,
+  "msPorBlocoReal": 6.31,
+  "fator": 1.24
+ },
+ "blk_512": {
+  "blocos": 114,
+  "ms": 2003,
+  "porSeg": 56.9,
+  "msBloco": 53.4,
+  "precisa": 86.1,
+  "msPorBlocoReal": 17.57,
+  "fator": 0.33
+ },
+ "blk_1024": {
+  "blocos": 68,
+  "ms": 2031,
+  "porSeg": 33.5,
+  "msBloco": 55.18,
+  "precisa": 43.1,
+  "msPorBlocoReal": 29.87,
+  "fator": 0.54
+ },
+ "ir_minimal_muffling_03": {
+  "blocos": 169,
+  "ms": 2015,
+  "porSeg": 83.9,
+  "msBloco": 15.57,
+  "precisa": 86.1,
+  "msPorBlocoReal": 11.92,
+  "fator": 0.77
+ },
+ "ir_mild_exhaust": {
+  "blocos": 80,
+  "ms": 2016,
+  "porSeg": 39.7,
+  "msBloco": 33.32,
+  "precisa": 86.1,
+  "msPorBlocoReal": 25.2,
+  "fator": 0.76
+ },
+ "erros": "ver log"
+}

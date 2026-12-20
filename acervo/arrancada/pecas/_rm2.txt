@@ -1,0 +1,11 @@
+======================================================================
+bmw: bmw-opt.glb | 30 malhas | 29891 tris | bbox [0.779, 0.513, 1.763]
+  ilhas: 2239 | com forma de disco de roda: 5
+  eixo fino (lateral) = Y | grupos de hub: 3
+  menos de 2 hubs — não removo nada (evita comer carroceria).
+
+======================================================================
+hayabusa: hayabusa/scene.gltf | 16 malhas | 26014 tris | bbox [0.822, 1.179, 2.161]
+  ilhas: 24817 | com forma de disco de roda: 0
+  NADA a remover por forma — reporto sem-rodas impossível (não invento).
+

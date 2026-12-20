@@ -1,0 +1,32 @@
+total linhas na janela 3h: 1658 de 2026-11-18T01:46:05.693994+00:00 a 2026-11-18T04:31:17.159809+00:00
+
+sessao             n      ini      fim      dur_s      ua/plat
+smwlgm82voqwf1     51     01:46:05 01:47:45 99         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlgpl6bs1nik     24     01:48:22 01:49:08 46         outro | plat=Linux x86_64 | gaps>4s=[]
+sem-id             20     01:48:22 04:28:49 9626       outro | plat=- | gaps>4s=[(0.0, 101.8), (101.8, 102.2), (204.0, 208.3), (412.3, 68.0), (480.3, 96.2), (576.5, 89.7)]
+smwlgrrpi9f2ld     31     01:50:04 01:51:04 59         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlgtymo7rxty     72     01:51:46 01:54:08 141        outro | plat=Linux x86_64 | gaps>4s=[]
+smwlgyf7x6s7sq     14     01:55:14 01:55:40 25         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlgzvtmdm5wz     25     01:56:22 01:57:10 48         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlh1y22mu3qp     24     01:57:58 01:58:44 45         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlh3v7t414no     34     01:59:28 02:00:34 65         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlh67uqdogjt     21     02:01:18 02:01:58 40         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlhcy841xxxd     35     02:06:32 02:07:40 67         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlhfgn4a71rb     27     02:08:29 02:09:21 52         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlhhiu57lhqk     27     02:10:06 02:10:57 51         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlhn5cdeomyv     1      02:14:28 02:14:28 0          SAFARI-MAC | plat=MacIntel | gaps>4s=[]
+sem-id             2      02:14:28 03:50:20 5751       SAFARI-MAC | plat=- | gaps>4s=[(0.0, 5751.6)]
+smwlinj3ks9bxr     939    02:42:48 03:15:51 1982       outro | plat=Linux x86_64 | gaps>4s=[(0.0, 7.1), (40.6, 7.2), (51.1, 133.0), (203.0, 5.6)]
+smwlkfr2wirx9j     7      03:32:42 03:32:53 11         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlkoqufz5ch9     9      03:39:41 03:39:57 16         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlkp9sz9goei     9      03:40:06 03:40:22 15         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlkpx0gef6nh     4      03:40:36 03:40:42 6          outro | plat=Linux x86_64 | gaps>4s=[]
+smwll2fj8x4whu     7      03:50:20 03:50:32 12         SAFARI-MAC | plat=Linux x86_64 | gaps>4s=[]
+smwlm9imrb1y6k     19     04:23:50 04:24:26 35         outro | plat=Linux x86_64 | gaps>4s=[]
+smwlmaeh7u89x6     88     04:24:31 04:27:25 173        outro | plat=Linux x86_64 | gaps>4s=[]
+smwlmc0u7ryt2j     93     04:25:47 04:28:51 183        outro | plat=Linux x86_64 | gaps>4s=[]
+smwlmfxargzpgw     75     04:28:49 04:31:17 148        outro | plat=Linux x86_64 | gaps>4s=[]
+
+plataformas: Counter({'Linux x86_64': 1635, 'MacIntel': 1})
+idiomas: Counter({'pt-BR': 940, 'en-US': 696})
+IPs: [('127.0.0.1', 1658)]

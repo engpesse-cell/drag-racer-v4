@@ -1,0 +1,245 @@
+{
+ "base": "https://bancada.listerfy.com.br",
+ "modo": "solo",
+ "modos": {
+  "passo_modo": 1,
+  "passo_carro": 2,
+  "carros_carregados": 10,
+  "passo_oponente": 3,
+  "resumo": "MODO\nArrancada 402 m\nCARRO\nAudi Quattro B2 · 285 cv\nADVERSÁRIO\nSozinho",
+  "url_do_jogo": "/jogo.html?carro=audi&modo=solo&auto=1"
+ },
+ "raiz": {
+  "url": "/",
+  "bytes_recurso_total": 3228,
+  "requisicoes": 1,
+  "dcl_ms": 69,
+  "load_ms": 84,
+  "passo": 0,
+  "carros_no_catalogo": 10
+ },
+ "jogo_no_arranque": {
+  "t": 4998,
+  "estado": "largada",
+  "kmh": null,
+  "km": null,
+  "qualidade": {
+   "nivel": 2,
+   "dpr": 1,
+   "sombra": true,
+   "particulas": true,
+   "ms": 0,
+   "mpixels": 1.3
+  },
+  "inercia": {
+   "jog": {
+    "carro": "audi",
+    "phiGraus": 0,
+    "zs_mm": 0,
+    "cursoF_mm": 0,
+    "cursoR_mm": 0,
+    "yTela_mm": 0
+   },
+   "adv": {
+    "carro": "audi",
+    "phiGraus": 0
+   }
+  },
+  "som": {
+   "pronto": false,
+   "pela": "som-worklet",
+   "cilindros": 0,
+   "master": {
+    "cadeia": "direto",
+    "trim": null,
+    "limiter": false
+   },
+   "stats": {
+    "nivel": 0,
+    "canto": 0,
+    "torcida": 0,
+    "perdidos": 0,
+    "queued": 0
+   }
+  },
+  "pov": {
+   "alt": 0,
+   "avancar": 0,
+   "lado": 0,
+   "fovAdd": 0,
+   "olhar": 0
+  },
+  "dpr": 1,
+  "fluxo": true
+ },
+ "corrida": {
+  "t": 40909,
+  "estado": "corrida",
+  "kmh": null,
+  "km": null,
+  "qualidade": {
+   "nivel": 2,
+   "dpr": 1,
+   "sombra": true,
+   "particulas": true,
+   "ms": 0,
+   "mpixels": 1.3
+  },
+  "inercia": {
+   "jog": {
+    "carro": "audi",
+    "phiGraus": -0.024,
+    "zs_mm": 0,
+    "cursoF_mm": 0.3,
+    "cursoR_mm": -0.3,
+    "yTela_mm": -0.5
+   },
+   "adv": {
+    "carro": "audi",
+    "phiGraus": 0
+   }
+  },
+  "som": {
+   "pronto": true,
+   "pela": "som-worklet",
+   "cilindros": 5,
+   "master": {
+    "cadeia": "hpf+shelf+limiter",
+    "trim": 0.6200000047683716,
+    "limiter": true
+   },
+   "stats": {
+    "type": "stats",
+    "queued": 0,
+    "perdidos": 175852,
+    "nivel": 0.001,
+    "canto": 0,
+    "cantoMs": 0,
+    "cantoRpm": 0,
+    "custoMs": 0,
+    "custoMax": 0,
+    "alvoCanto": 0,
+    "torcida": 0.34,
+    "modo": "caixa",
+    "turboBoost": 0,
+    "turboEixo": 32000,
+    "turboBov": 0,
+    "turboSurge": 0
+   }
+  },
+  "pov": {
+   "alt": 0,
+   "avancar": 0,
+   "lado": 0,
+   "fovAdd": 0,
+   "olhar": 0
+  },
+  "dpr": 1,
+  "fluxo": true
+ },
+ "som_medido": {
+  "ms": 3000,
+  "leituras": 2,
+  "pico": 0.0966,
+  "pico_dbfs": -20.3,
+  "rms": 0.0245,
+  "rms_dbfs": -32.23,
+  "crista_db": 11.93,
+  "clipadas": 0,
+  "clipando": false,
+  "trim": 0.62,
+  "master": "hpf+shelf+limiter",
+  "amostras": 16384
+ },
+ "som_estado": {
+  "pronto": true,
+  "pela": "som-worklet",
+  "master": {
+   "cadeia": "hpf+shelf+limiter",
+   "trim": 0.6200000047683716,
+   "limiter": true
+  },
+  "falha": "",
+  "info": {
+   "rpm": 850,
+   "torque": -3.00058396413494,
+   "angulo": 2.4416948394861127,
+   "ms": 11.84149083717942,
+   "cortando": 0,
+   "nCortes": 0,
+   "blocos": 2265
+  }
+ },
+ "pov_painel_aberto": true,
+ "pov_slider": {
+  "valor": "0.3",
+  "pov": {
+   "alt": 0.3,
+   "avancar": 0,
+   "lado": 0,
+   "fovAdd": 0,
+   "olhar": 0
+  }
+ },
+ "pov_antes": {
+  "pov": {
+   "alt": 0,
+   "avancar": 0,
+   "lado": 0,
+   "fovAdd": 0,
+   "olhar": 0
+  },
+  "cam": {
+   "pos": [
+    7.617221483581231,
+    2.1008290275794628,
+    21.99994490192345
+   ],
+   "alvo": [
+    0.11160418285981732,
+    0.9004974165476777,
+    -2.9
+   ],
+   "fov": 42,
+   "roll": 0.41983226449701255,
+   "plano": "orbita"
+  }
+ },
+ "pov_depois": {
+  "pov": {
+   "alt": 0.3,
+   "avancar": 0,
+   "lado": 0,
+   "fovAdd": 0,
+   "olhar": 0
+  },
+  "cam": {
+   "pos": [
+    7.6124019479410245,
+    2.1028379631795198,
+    21.99994490192345
+   ],
+   "alvo": [
+    0.11160418285981732,
+    0.9017027779077118,
+    -2.9
+   ],
+   "fov": 42,
+   "roll": 0.3699540684588366,
+   "plano": "orbita"
+  }
+ },
+ "qualidade_final": {
+  "nivel": 1,
+  "dpr": 0.96,
+  "sombra": false,
+  "particulas": true,
+  "ms": 238,
+  "mpixels": 1.19
+ },
+ "quadros": {
+  "quadros": 4,
+  "ms": 757
+ },
+ "erros_js": []
+}

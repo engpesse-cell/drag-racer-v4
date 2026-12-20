@@ -1,0 +1,696 @@
+====================================================================================================
+SESS sem-id  Mac  01:50:37 -> 19:33:10 UTC  dur=63753s  n=107
+  url0=None tela=None dpr=None ua=27.2 Safari/
+  tipos: {'batida': 107}  motivos: {'abertura': 86, 'batida': 21}
+  BURACOS>4s: [(0, 101, 'batida', 'abertura'), (101, 39, 'batida', 'abertura'), (140, 74, 'batida', 'abertura'), (214, 21, 'batida', 'abertura'), (235, 761, 'batida', 'abertura'), (996, 123, 'batida', 'abertura'), (1119, 4673, 'batida', 'abertura'), (5792, 2563, 'batida', 'abertura'), (8355, 10078, 'batida', 'abertura'), (18433, 78, 'batida', 'abertura'), (18511, 7916, 'batida', 'abertura'), (26427, 68, 'batida', 'abertura'), (26495, 707, 'batida', 'abertura'), (27202, 10, 'batida', 'abertura'), (27212, 7, 'batida', 'abertura'), (27219, 41, 'batida', 'abertura'), (27260, 74, 'batida', 'abertura'), (27334, 26, 'batida', 'abertura'), (27360, 31, 'batida', 'abertura'), (27390, 19, 'batida', 'abertura'), (27409, 98, 'batida', 'abertura'), (27507, 125, 'batida', 'abertura'), (27632, 80, 'batida', 'abertura'), (27712, 64, 'batida', 'abertura'), (27776, 650, 'batida', 'abertura'), (28426, 78, 'batida', 'abertura'), (28504, 55, 'batida', 'abertura'), (28560, 52, 'batida', 'abertura'), (28612, 24, 'batida', 'abertura'), (28636, 10578, 'batida', 'abertura'), (39215, 67, 'batida', 'abertura'), (39281, 1746, 'batida', 'abertura'), (41027, 727, 'batida', 'abertura'), (41754, 62, 'batida', 'abertura'), (41818, 46, 'batida', 'abertura'), (41865, 442, 'batida', 'abertura'), (42307, 206, 'batida', 'abertura'), (42514, 43, 'batida', 'abertura'), (42559, 678, 'batida', 'abertura'), (43243, 103, 'batida', 'abertura'), (43346, 12, 'batida', 'abertura'), (43360, 75, 'batida', 'abertura'), (43435, 1676, 'batida', 'abertura'), (45111, 3236, 'batida', 'abertura'), (48347, 660, 'batida', 'abertura'), (49011, 18, 'batida', 'abertura'), (49031, 13, 'batida', 'abertura'), (49047, 109, 'batida', 'abertura'), (49157, 23, 'batida', 'abertura'), (49182, 21, 'batida', 'abertura'), (49205, 853, 'batida', 'abertura'), (50061, 3515, 'batida', 'abertura'), (53576, 1521, 'batida', 'abertura'), (55096, 119, 'batida', 'abertura'), (55215, 103, 'batida', 'abertura'), (55318, 95, 'batida', 'abertura'), (55414, 138, 'batida', 'abertura'), (55552, 82, 'batida', 'abertura'), (55634, 111, 'batida', 'abertura'), (55745, 106, 'batida', 'abertura'), (55851, 98, 'batida', 'abertura'), (55949, 103, 'batida', 'abertura'), (56052, 101, 'batida', 'abertura'), (56153, 95, 'batida', 'abertura'), (56248, 83, 'batida', 'abertura'), (56331, 55, 'batida', 'abertura'), (56386, 1433, 'batida', 'abertura'), (57826, 53, 'batida', 'abertura'), (57878, 101, 'batida', 'abertura'), (57979, 109, 'batida', 'abertura'), (58088, 89, 'batida', 'abertura'), (58177, 11, 'batida', 'abertura'), (58190, 97, 'batida', 'abertura'), (58290, 33, 'batida', 'abertura'), (58325, 143, 'batida', 'abertura'), (58470, 268, 'batida', 'abertura'), (58738, 101, 'batida', 'abertura'), (58840, 90, 'batida', 'abertura'), (58930, 4244, 'batida', 'abertura'), (63175, 204, 'batida', 'abertura'), (63378, 342, 'batida', 'abertura'), (63724, 29, 'batida', 'abertura')]
+  [build]: +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1782ms [erro] Script error. @ ?:0
+  EVENTOS n=2; ultimos 5:
+    +58470s +1782ms [erro] Script error. @ ?:0
+    +58470s +2089ms [click] (597,466) alvo=div.boot-t "DRAG RACER V4" | topo=div.boot-t "DRAG RACER V4" > div.boot-in "DRAG RACER V4 medindo as cur" > div#carregando "DRAG 
+  ULTIMA linha (tipo=batida motivo=abertura ms=0):
+====================================================================================================
+SESS smwkx8y0262x9s  iPhone  16:43:33 -> 16:44:49 UTC  dur=76s  n=39
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 38}  motivos: {None: 1, 'batida': 38}
+  BURACOS>4s: nenhum
+  [scripts]: +70ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +70ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +149ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1476ms [erro] erro @ ?:0
+  EVENTOS n=550; ultimos 5:
+    +56s +1491ms [erro] erro @ ?:0
+    +56s +2076ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +58s +2076ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +74s +73672ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +76s +73672ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=76006):
+    | +73965ms [TRAVA] tarefa longa de 274ms
+    | +74385ms [TRAVA] tarefa longa de 410ms
+    | +75417ms [TRAVA] tarefa longa de 497ms
+    | +75417ms [TRAVA] tarefa longa de 416ms
+    | +76064ms [TRAVA] tarefa longa de 330ms
+    | +76064ms [TRAVA] tarefa longa de 298ms
+====================================================================================================
+SESS smwky5jcl6omez  iPhone  17:08:53 -> 17:10:31 UTC  dur=98s  n=50
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 49}  motivos: {None: 1, 'batida': 49}
+  BURACOS>4s: nenhum
+  [scripts]: +41ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +41ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +104ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +2033ms [erro] erro @ ?:0
+  EVENTOS n=594; ultimos 5:
+    +68s +2723ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +92s +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +94s +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +96s +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +98s +91896ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=98001):
+    | +94117ms [TRAVA] tarefa longa de 502ms
+    | +95210ms [TRAVA] tarefa longa de 520ms
+    | +95210ms [TRAVA] tarefa longa de 559ms
+    | +95711ms [TRAVA] tarefa longa de 480ms
+    | +96540ms [TRAVA] tarefa longa de 811ms
+    | +97436ms [TRAVA] tarefa longa de 871ms
+====================================================================================================
+SESS smwky839ds1iqs  iPhone  17:10:52 -> 17:12:20 UTC  dur=88s  n=45
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 44}  motivos: {None: 1, 'batida': 44}
+  BURACOS>4s: nenhum
+  [scripts]: +72ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +73ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +171ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1773ms [erro] erro @ ?:0
+  EVENTOS n=577; ultimos 5:
+    +60s +2502ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +62s +2502ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +84s +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +86s +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +88s +83074ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=88005):
+    | +86588ms [TRAVA] tarefa longa de 242ms
+    | +86798ms [TRAVA] tarefa longa de 207ms
+    | +87406ms [TRAVA] tarefa longa de 248ms
+    | +87406ms [TRAVA] tarefa longa de 356ms
+    | +87997ms [TRAVA] tarefa longa de 260ms
+    | +87997ms [TRAVA] tarefa longa de 321ms
+====================================================================================================
+SESS smwkyaaq41v4q2  iPhone  17:12:35 -> 17:13:55 UTC  dur=80s  n=41
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 40}  motivos: {None: 1, 'batida': 40}
+  BURACOS>4s: nenhum
+  [scripts]: +49ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +49ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +79ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94
+  [erro: +1572ms [erro] erro @ ?:0
+  EVENTOS n=593; ultimos 5:
+    +60s +2421ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +62s +1738ms [erro] erro @ ?:0
+    +62s +2421ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +78s +77349ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +80s +77349ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=80002):
+    | +77954ms [TRAVA] tarefa longa de 570ms
+    | +77954ms [TRAVA] tarefa longa de 580ms
+    | +78554ms [TRAVA] tarefa longa de 585ms
+    | +78896ms [TRAVA] tarefa longa de 333ms
+    | +79586ms [TRAVA] tarefa longa de 387ms
+    | +79586ms [TRAVA] tarefa longa de 298ms
+====================================================================================================
+SESS smwkycc72i7r7t  iPhone  17:14:11 -> 17:15:43 UTC  dur=92s  n=47
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 46}  motivos: {None: 1, 'batida': 46}
+  BURACOS>4s: nenhum
+  [scripts]: +17ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +17ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +155ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1409ms [erro] erro @ ?:0
+  EVENTOS n=561; ultimos 5:
+    +62s +2089ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +64s +2089ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +88s +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +91s +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +92s +86805ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=92006):
+    | +87276ms [TRAVA] tarefa longa de 465ms
+    | +87638ms [TRAVA] tarefa longa de 351ms
+    | +89506ms [TRAVA] tarefa longa de 759ms
+    | +89506ms [TRAVA] tarefa longa de 414ms
+    | +89506ms [TRAVA] tarefa longa de 690ms
+    | +91319ms [TRAVA] tarefa longa de 1799ms
+====================================================================================================
+SESS smwkyfaww7tqsf  iPhone  17:16:29 -> 17:17:31 UTC  dur=62s  n=32
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 31}  motivos: {None: 1, 'batida': 31}
+  BURACOS>4s: nenhum
+  [scripts]: +54ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +55ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +96ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94
+  [erro: +1710ms [erro] erro @ ?:0
+  EVENTOS n=405; ultimos 5:
+    +48s +2593ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +56s +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +58s +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +60s +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +62s +55598ms [click] (195,420) alvo=body.corrida-on "17.222s402 / 402 mreação 1.0" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=62005):
+    | +57159ms [TRAVA] tarefa longa de 757ms
+    | +57769ms [TRAVA] tarefa longa de 595ms
+    | +59522ms [TRAVA] tarefa longa de 857ms
+    | +59522ms [TRAVA] tarefa longa de 853ms
+    | +61015ms [TRAVA] tarefa longa de 899ms
+    | +61015ms [TRAVA] tarefa longa de 540ms
+====================================================================================================
+SESS smwkyh25jo056r  iPhone  17:17:51 -> 17:19:21 UTC  dur=90s  n=46
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 45}  motivos: {None: 1, 'batida': 45}
+  BURACOS>4s: nenhum
+  [scripts]: +28ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +28ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +53ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94
+  [erro: +1619ms [erro] erro @ ?:0
+  EVENTOS n=640; ultimos 5:
+    +66s +2317ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +68s +2317ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +86s +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +88s +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +90s +85654ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=90007):
+    | +87650ms [TRAVA] tarefa longa de 251ms
+    | +87650ms [TRAVA] tarefa longa de 686ms
+    | +88483ms [TRAVA] tarefa longa de 423ms
+    | +88483ms [TRAVA] tarefa longa de 381ms
+    | +89447ms [TRAVA] tarefa longa de 465ms
+    | +89447ms [TRAVA] tarefa longa de 489ms
+====================================================================================================
+SESS smwkyjfoo2n8zl  iPhone  17:19:42 -> 17:21:12 UTC  dur=90s  n=46
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 45}  motivos: {None: 1, 'batida': 45}
+  BURACOS>4s: nenhum
+  [scripts]: +38ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +38ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +85ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94
+  [erro: +1842ms [erro] erro @ ?:0
+  EVENTOS n=648; ultimos 5:
+    +66s +1973ms [erro] erro @ ?:0
+    +66s +1973ms [erro] erro @ ?:0
+    +66s +2550ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +88s +86309ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +90s +86309ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=90002):
+    | +87293ms [TRAVA] tarefa longa de 473ms
+    | +88502ms [TRAVA] tarefa longa de 439ms
+    | +88502ms [TRAVA] tarefa longa de 745ms
+    | +89247ms [TRAVA] tarefa longa de 402ms
+    | +89247ms [TRAVA] tarefa longa de 326ms
+    | +89557ms [TRAVA] tarefa longa de 307ms
+====================================================================================================
+SESS smwkylpv1462xx  iPhone  17:21:28 -> 17:22:46 UTC  dur=78s  n=40
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 39}  motivos: {None: 1, 'batida': 39}
+  BURACOS>4s: nenhum
+  [scripts]: +69ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +70ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +264ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1777ms [erro] erro @ ?:0
+  EVENTOS n=589; ultimos 5:
+    +60s +1840ms [erro] erro @ ?:0
+    +60s +2472ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +62s +2472ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +76s +75692ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +78s +75692ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=78003):
+    | +76177ms [TRAVA] tarefa longa de 224ms
+    | +76499ms [TRAVA] tarefa longa de 318ms
+    | +77251ms [TRAVA] tarefa longa de 277ms
+    | +77251ms [TRAVA] tarefa longa de 459ms
+    | +77837ms [TRAVA] tarefa longa de 317ms
+    | +77837ms [TRAVA] tarefa longa de 250ms
+====================================================================================================
+SESS smwkynt97hvuk6  iPhone  17:23:06 -> 17:24:30 UTC  dur=84s  n=43
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 42}  motivos: {None: 1, 'batida': 42}
+  BURACOS>4s: nenhum
+  [scripts]: +53ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +53ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +129ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1660ms [erro] erro @ ?:0
+  EVENTOS n=615; ultimos 5:
+    +64s +1761ms [erro] erro @ ?:0
+    +64s +1761ms [erro] erro @ ?:0
+    +64s +2510ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +66s +2510ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +84s +82568ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=84004):
+    | +82568ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.
+    | +82848ms [TRAVA] tarefa longa de 325ms
+    | +82848ms [TRAVA] tarefa longa de 591ms
+    | +82848ms [TRAVA] tarefa longa de 279ms
+    | +83132ms [TRAVA] tarefa longa de 269ms
+    | +83505ms [TRAVA] tarefa longa de 338ms
+====================================================================================================
+SESS smwkyq0xhbvsd1  iPhone  17:24:49 -> 17:26:13 UTC  dur=84s  n=43
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 42}  motivos: {None: 1, 'batida': 42}
+  BURACOS>4s: nenhum
+  [scripts]: +19ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +19ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +143ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1447ms [erro] erro @ ?:0
+  EVENTOS n=632; ultimos 5:
+    +64s +1513ms [erro] erro @ ?:0
+    +64s +1513ms [erro] erro @ ?:0
+    +64s +2214ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +66s +2214ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +84s +82320ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=84001):
+    | +82647ms [TRAVA] tarefa longa de 379ms
+    | +82647ms [TRAVA] tarefa longa de 325ms
+    | +82890ms [TRAVA] tarefa longa de 230ms
+    | +83302ms [TRAVA] tarefa longa de 379ms
+    | +83853ms [TRAVA] tarefa longa de 279ms
+    | +83853ms [TRAVA] tarefa longa de 266ms
+====================================================================================================
+SESS smwkys6u14upst  iPhone  17:26:30 -> 17:27:34 UTC  dur=64s  n=33
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 32}  motivos: {None: 1, 'batida': 32}
+  BURACOS>4s: nenhum
+  [scripts]: +81ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +81ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +146ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1776ms [erro] erro @ ?:0
+  EVENTOS n=463; ultimos 5:
+    +48s +1901ms [erro] erro @ ?:0
+    +48s +1901ms [erro] erro @ ?:0
+    +48s +2463ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +50s +2463ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +64s +62750ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=64009):
+    | +62404ms [TRAVA] tarefa longa de 469ms
+    | +62750ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > div#res.tela.ganhou.
+    | +62985ms [TRAVA] tarefa longa de 340ms
+    | +62985ms [TRAVA] tarefa longa de 232ms
+    | +63301ms [TRAVA] tarefa longa de 304ms
+    | +63857ms [TRAVA] tarefa longa de 550ms
+====================================================================================================
+SESS smwkyu83xshld1  iPhone  17:28:05 -> 17:29:09 UTC  dur=64s  n=33
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 32}  motivos: {None: 1, 'batida': 32}
+  BURACOS>4s: nenhum
+  [scripts]: +54ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +54ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +158ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1639ms [erro] erro @ ?:0
+  EVENTOS n=459; ultimos 5:
+    +46s +1705ms [erro] erro @ ?:0
+    +46s +1705ms [erro] erro @ ?:0
+    +46s +2334ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +62s +61367ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +64s +61367ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=64004):
+    | +62037ms [TRAVA] tarefa longa de 245ms
+    | +62325ms [TRAVA] tarefa longa de 277ms
+    | +63015ms [TRAVA] tarefa longa de 330ms
+    | +63015ms [TRAVA] tarefa longa de 353ms
+    | +63565ms [TRAVA] tarefa longa de 274ms
+    | +63565ms [TRAVA] tarefa longa de 255ms
+====================================================================================================
+SESS smwkyw06dsdok5  iPhone  17:29:28 -> 17:30:20 UTC  dur=52s  n=27
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 26}  motivos: {None: 1, 'batida': 26}
+  BURACOS>4s: nenhum
+  [scripts]: +48ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +48ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +114ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1469ms [erro] erro @ ?:0
+  EVENTOS n=468; ultimos 5:
+    +48s +2125ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +48s +46942ms [click] (195,420) alvo=body.corrida-on "16.970s402 / 402 mreação 0.7" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +50s +2125ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +50s +46942ms [click] (195,420) alvo=body.corrida-on "16.970s402 / 402 mreação 0.7" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +52s +46942ms [click] (195,420) alvo=body.corrida-on "16.970s402 / 402 mreação 0.7" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=52008):
+    | +48648ms [TRAVA] tarefa longa de 590ms
+    | +50071ms [TRAVA] tarefa longa de 671ms
+    | +50071ms [TRAVA] tarefa longa de 747ms
+    | +51147ms [TRAVA] tarefa longa de 482ms
+    | +51147ms [TRAVA] tarefa longa de 558ms
+    | +51957ms [TRAVA] tarefa longa de 800ms
+====================================================================================================
+SESS smwkyx6oqf4mqs  iPhone  17:30:23 -> 17:31:21 UTC  dur=58s  n=30
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 29}  motivos: {None: 1, 'batida': 29}
+  BURACOS>4s: nenhum
+  [scripts]: +25ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +25ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +226ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1869ms [erro] erro @ ?:0
+  EVENTOS n=469; ultimos 5:
+    +50s +1893ms [erro] erro @ ?:0
+    +50s +1893ms [erro] erro @ ?:0
+    +50s +2585ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +52s +2585ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +58s +56829ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=58046):
+    | +56489ms [TRAVA] tarefa longa de 593ms
+    | +56829ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ13" > div#res.tela.ganhou.
+    | +57062ms [TRAVA] tarefa longa de 328ms
+    | +57062ms [TRAVA] tarefa longa de 227ms
+    | +57353ms [TRAVA] tarefa longa de 272ms
+    | +57608ms [TRAVA] tarefa longa de 251ms
+====================================================================================================
+SESS smwkzrw7mvfq5r  Mac  17:54:17 -> 17:54:17 UTC  dur=0s  n=1
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1}  motivos: {None: 1}
+  BURACOS>4s: nenhum
+  EVENTOS n=0; ultimos 5:
+  ULTIMA linha (tipo=abertura-principal motivo=None ms=None):
+====================================================================================================
+SESS smwkzrxp18pwr6  Mac  17:54:23 -> 17:55:13 UTC  dur=51s  n=23
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 22}  motivos: {None: 1, 'batida': 22}
+  BURACOS>4s: [(28, 9, 'batida', 'batida')]
+  [build]: +214ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +4253ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +4253ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +8261ms [erro] erro @ ?:0
+  EVENTOS n=422; ultimos 5:
+    +51s +8871ms [erro] erro @ ?:0
+    +51s +8879ms [erro] erro @ ?:0
+    +51s +8879ms [erro] erro @ ?:0
+    +51s +44371ms [click] (153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" |
+    +51s +46341ms [click] (278,136) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda 
+  ULTIMA linha (tipo=batida motivo=batida ms=54930):
+    | +8879ms [erro] erro @ ?:0
+    | +8879ms [erro] erro @ ?:0
+    | +44370ms [pointerdown] (154,420) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "6CILBMW E36
+    | +44371ms [click] (153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "6CILBMW E36 M52B2
+    | +46337ms [pointerdown] (278,137) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.
+    | +46341ms [click] (278,136) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DR
+====================================================================================================
+SESS smwkzt5iv61zy1  Mac  17:55:17 -> 17:56:54 UTC  dur=97s  n=42
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 41}  motivos: {None: 1, 'batida': 41}
+  BURACOS>4s: [(61, 5, 'batida', 'batida'), (65, 12, 'batida', 'batida'), (77, 5, 'batida', 'batida')]
+  [erro: +28ms [erro] Script error. @ ?:0
+  [build]: +299ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +1867ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +1867ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  EVENTOS n=782; ultimos 5:
+    +97s +90163ms [erro] erro @ ?:0
+    +97s +90163ms [erro] erro @ ?:0
+    +97s +90163ms [erro] erro @ ?:0
+    +97s +92016ms [click] (556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.gar-grade "4CILHonda Civic Si176hp174Nm" |
+    +97s +94146ms [erro] erro @ ?:0
+  ULTIMA linha (tipo=batida motivo=batida ms=98473):
+    | +90163ms [erro] erro @ ?:0
+    | +90163ms [erro] erro @ ?:0
+    | +90163ms [erro] erro @ ?:0
+    | +92015ms [pointerdown] (557,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILSubaru 
+    | +92016ms [click] (556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "4CILSubaru Imprez
+    | +94146ms [erro] erro @ ?:0
+====================================================================================================
+SESS smwkzvbfccnl26  Mac  17:56:58 -> 18:00:23 UTC  dur=204s  n=83
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'batida': 82, 'abertura-principal': 1}  motivos: {'batida': 82, None: 1}
+  BURACOS>4s: [(54, 12, 'batida', 'batida'), (80, 4, 'batida', 'batida'), (85, 4, 'batida', 'batida'), (139, 7, 'batida', 'batida'), (172, 12, 'batida', 'batida'), (184, 13, 'batida', 'batida')]
+  [build]: +209ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2023ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2023ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +6833ms [erro] erro @ ?:0
+  EVENTOS n=1888; ultimos 5:
+    +204s +7352ms [erro] erro @ ?:0
+    +204s +11092ms [click] (656,534) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILCorvette C5 LS1380hp475N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" |
+    +204s +15956ms [click] (947,583) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.g
+    +204s +17192ms [click] (232,733) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MO
+    +204s +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8CILCorvette
+  ULTIMA linha (tipo=batida motivo=batida ms=205753):
+    | +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8CILCorvette C5 LS1380hp475N"
+    | +29603ms [promise] Can't find variable: falhou
+    | +37412ms [promise] Can't find variable: falhou
+    | +120857ms [promise] Can't find variable: falhou
+    | +129365ms [promise] Can't find variable: falhou
+    | +157914ms [promise] Can't find variable: falhou
+====================================================================================================
+SESS smwkzxnwf80it9  iPhone  17:58:45 -> 17:59:49 UTC  dur=64s  n=33
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 32}  motivos: {None: 1, 'batida': 32}
+  BURACOS>4s: nenhum
+  [scripts]: +64ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +64ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +155ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1435ms [erro] erro @ ?:0
+  EVENTOS n=510; ultimos 5:
+    +52s +1578ms [erro] erro @ ?:0
+    +52s +2113ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +54s +2113ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +62s +62021ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 40
+    +64s +62021ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 40
+  ULTIMA linha (tipo=batida motivo=batida ms=64009):
+    | +62299ms [TRAVA] tarefa longa de 312ms
+    | +62299ms [TRAVA] tarefa longa de 275ms
+    | +62611ms [TRAVA] tarefa longa de 281ms
+    | +62933ms [TRAVA] tarefa longa de 314ms
+    | +63311ms [TRAVA] tarefa longa de 371ms
+    | +63801ms [TRAVA] tarefa longa de 487ms
+====================================================================================================
+SESS smwkzzk6mtsai2  iPhone  18:00:14 -> 18:02:20 UTC  dur=126s  n=64
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 63}  motivos: {None: 1, 'batida': 63}
+  BURACOS>4s: nenhum
+  [scripts]: +489ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +489ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +539ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +4379ms [erro] erro @ ?:0
+  EVENTOS n=957; ultimos 5:
+    +100s +4672ms [erro] erro @ ?:0
+    +100s +5365ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +102s +5365ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +124s +123029ms [click] (195,420) alvo=body.corrida-on "14.010s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL195 km/hREAÇ" > div.res-card "CHEGADA · 4
+    +126s +123029ms [click] (195,420) alvo=body.corrida-on "14.010s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL195 km/hREAÇ" > div.res-card "CHEGADA · 4
+  ULTIMA linha (tipo=batida motivo=batida ms=126021):
+    | +123576ms [TRAVA] tarefa longa de 375ms
+    | +123578ms [TRAVA] tarefa longa de 356ms
+    | +123578ms [TRAVA] tarefa longa de 520ms
+    | +123934ms [TRAVA] tarefa longa de 344ms
+    | +124482ms [TRAVA] tarefa longa de 542ms
+    | +124895ms [TRAVA] tarefa longa de 405ms
+====================================================================================================
+SESS smwkzzrysywaaz  Mac  18:00:27 -> 18:01:50 UTC  dur=82s  n=42
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 41}  motivos: {None: 1, 'batida': 41}
+  BURACOS>4s: nenhum
+  [build]: +331ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2841ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2841ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +6621ms [erro] erro @ ?:0
+  EVENTOS n=949; ultimos 5:
+    +82s +65766ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div
+    +82s +66357ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div
+    +82s +66507ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div
+    +82s +66711ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div
+    +82s +79670ms [click] (836,547) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" > div.cfg "SOMLIGADOQUALIDADEALTOMÉDIOB" 
+  ULTIMA linha (tipo=batida motivo=batida ms=85242):
+    | +66504ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RACER V4PAUSACON
+    | +66507ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RACER V4PAUSACONTINUAR
+    | +66695ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RACER V4PAUSACON
+    | +66711ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RACER V4PAUSACONTINUAR
+    | +79573ms [pointerdown] (836,548) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" > div.cfg "SOMLIGADOQUALIDADEALTOMÉDIOB" | acao=SEM ACAO
+    | +79670ms [click] (836,547) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" > div.cfg "SOMLIGADOQUALIDADEALTOMÉDIOB" | acao=SEM ACAO
+====================================================================================================
+SESS smwl01wdr3k34u  Mac  18:02:03 -> 18:02:03 UTC  dur=0s  n=1
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1}  motivos: {None: 1}
+  BURACOS>4s: nenhum
+  EVENTOS n=0; ultimos 5:
+  ULTIMA linha (tipo=abertura-principal motivo=None ms=None):
+====================================================================================================
+SESS smwl01yusaj03o  Mac  18:02:09 -> 18:02:39 UTC  dur=30s  n=17
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 16}  motivos: {None: 1, 'batida': 16}
+  BURACOS>4s: nenhum
+  [build]: +310ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2212ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2212ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  EVENTOS n=133; ultimos 5:
+    +30s +7961ms [tela] abre(loja)
+    +30s +7963ms [tela] abre(loja)
+    +30s +20084ms [click] (825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette Z06510 hp · 637 Nm " > div.hb-
+    +30s +20084ms [tela] fecha()
+    +30s +20085ms [tela] fecha()
+  ULTIMA linha (tipo=batida motivo=batida ms=32037):
+    | +7961ms [tela] abre(loja)
+    | +7963ms [tela] abre(loja)
+    | +20081ms [pointerdown] (826,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette Z06510 hp · 637 Nm " > div.hb-grade "Ferrari 458 Italia561 hp · 
+    | +20084ms [click] (825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette Z06510 hp · 637 Nm " > div.hb-grade "Ferrari 458 Italia561 hp · 5" | a
+    | +20084ms [tela] fecha()
+    | +20085ms [tela] fecha()
+====================================================================================================
+SESS smwl02oeehiafe  Mac  18:02:42 -> 18:05:04 UTC  dur=142s  n=28
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 27}  motivos: {None: 1, 'batida': 27}
+  BURACOS>4s: [(26, 12, 'batida', 'batida'), (38, 12, 'batida', 'batida'), (50, 10, 'batida', 'batida'), (60, 8, 'batida', 'batida'), (68, 12, 'batida', 'batida'), (80, 12, 'batida', 'batida'), (92, 6, 'batida', 'batida'), (107, 12, 'batida', 'batida'), (119, 10, 'batida', 'batida'), (129, 11, 'batida', 'batida')]
+  [build]: +212ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2868ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2868ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +5790ms [erro] erro @ ?:0
+  EVENTOS n=545; ultimos 5:
+    +142s +6023ms [erro] erro @ ?:0
+    +142s +6288ms [erro] erro @ ?:0
+    +142s +6664ms [erro] erro @ ?:0
+    +142s +6675ms [erro] erro @ ?:0
+    +142s +8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | 
+  ULTIMA linha (tipo=batida motivo=batida ms=144412):
+    | +6023ms [erro] erro @ ?:0
+    | +6288ms [erro] erro @ ?:0
+    | +6664ms [erro] erro @ ?:0
+    | +6675ms [erro] erro @ ?:0
+    | +8932ms [pointerdown] (320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "6CILBMW E36 
+    | +8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "6CILBMW E36 M52B28
+====================================================================================================
+SESS smwl05sac1ht0z  Mac  18:05:08 -> 18:09:33 UTC  dur=265s  n=88
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 87}  motivos: {None: 1, 'batida': 87}
+  BURACOS>4s: [(13, 12, 'batida', 'batida'), (25, 12, 'batida', 'batida'), (37, 12, 'batida', 'batida'), (49, 10, 'batida', 'batida'), (64, 4, 'batida', 'batida'), (68, 12, 'batida', 'batida'), (80, 10, 'batida', 'batida'), (89, 6, 'batida', 'batida'), (227, 12, 'batida', 'batida'), (239, 11, 'batida', 'batida'), (250, 12, 'batida', 'batida')]
+  [build]: +222ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1782ms [erro] Script error. @ ?:0
+  [scripts]: +2839ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2839ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  EVENTOS n=2301; ultimos 5:
+    +265s +138745ms [click] (594,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +265s +157520ms [click] (679,600) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +265s +177870ms [click] (653,602) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +265s +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +265s +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+  ULTIMA linha (tipo=batida motivo=batida ms=267798):
+    | +197363ms [pointerdown] (606,607) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 402 M
+    | +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 402 MVITÓRI
+    | +197665ms [promise] Can't find variable: falhou
+    | +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 402 M
+    | +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 402 MNA MET
+    | +200636ms [promise] Can't find variable: falhou
+====================================================================================================
+SESS smwl0bkk9hh8sv  Mac  18:09:37 -> 18:11:14 UTC  dur=98s  n=50
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'batida': 49, 'abertura-principal': 1}  motivos: {'batida': 49, None: 1}
+  BURACOS>4s: nenhum
+  [build]: +301ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2092ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2092ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +5191ms [erro] Script error. @ ?:0
+  EVENTOS n=224; ultimos 5:
+    +98s +97002ms [erro] erro @ ?:0
+    +98s +97002ms [erro] erro @ ?:0
+    +98s +97293ms [erro] erro @ ?:0
+    +98s +97822ms [erro] erro @ ?:0
+    +98s +97823ms [erro] erro @ ?:0
+  ULTIMA linha (tipo=batida motivo=batida ms=99697):
+    | +96788ms [erro] erro @ ?:0
+    | +97002ms [erro] erro @ ?:0
+    | +97002ms [erro] erro @ ?:0
+    | +97293ms [erro] erro @ ?:0
+    | +97822ms [erro] erro @ ?:0
+    | +97823ms [erro] erro @ ?:0
+====================================================================================================
+SESS smwl0dq8j9m6vo  Mac  18:11:18 -> 18:27:07 UTC  dur=949s  n=174
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 173}  motivos: {None: 1, 'batida': 173}
+  BURACOS>4s: [(9, 4, 'batida', 'batida'), (80, 12, 'batida', 'batida'), (96, 4, 'batida', 'batida'), (100, 6, 'batida', 'batida'), (119, 5, 'batida', 'batida'), (126, 8, 'batida', 'batida'), (135, 9, 'batida', 'batida'), (144, 12, 'batida', 'batida'), (156, 12, 'batida', 'batida'), (168, 7, 'batida', 'batida'), (183, 12, 'batida', 'batida'), (197, 8, 'batida', 'batida'), (205, 12, 'batida', 'batida'), (217, 12, 'batida', 'batida'), (229, 6, 'batida', 'batida'), (244, 12, 'batida', 'batida'), (258, 8, 'batida', 'batida'), (266, 12, 'batida', 'batida'), (280, 4, 'batida', 'batida'), (361, 12, 'batida', 'batida'), (373, 11, 'batida', 'batida'), (383, 12, 'batida', 'batida'), (395, 12, 'batida', 'batida'), (407, 6, 'batida', 'batida'), (422, 12, 'batida', 'batida'), (434, 10, 'batida', 'batida'), (444, 12, 'batida', 'batida'), (456, 12, 'batida', 'batida'), (468, 6, 'batida', 'batida'), (483, 12, 'batida', 'batida'), (497, 8, 'batida', 'batida'), (505, 12, 'batida', 'batida'), (517, 12, 'batida', 'batida'), (529, 6, 'batida', 'batida'), (545, 12, 'batida', 'batida'), (557, 10, 'batida', 'batida'), (566, 12, 'batida', 'batida'), (578, 12, 'batida', 'batida'), (605, 12, 'batida', 'batida'), (617, 42, 'batida', 'batida'), (658, 4, 'batida', 'batida'), (666, 12, 'batida', 'batida'), (678, 41, 'batida', 'batida'), (726, 10, 'batida', 'batida'), (737, 43, 'batida', 'batida'), (787, 10, 'batida', 'batida'), (798, 43, 'batida', 'batida'), (845, 4, 'batida', 'batida'), (849, 10, 'batida', 'batida'), (861, 41, 'batida', 'batida'), (909, 8, 'batida', 'batida'), (918, 29, 'batida', 'batida')]
+  [build]: +210ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [scripts]: +2400ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +2400ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +9030ms [erro] erro @ ?:0
+  EVENTOS n=6494; ultimos 5:
+    +949s +42242ms [click] (281,648) alvo=button.hb-bt "Lateral baixacâmera ladoBaix" | topo=button.hb-bt "Lateral baixacâmera ladoBaix" > div.hb-grade "Nitro ONN no vola
+    +949s +45701ms [click] (252,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-grade "Nitro ONN no volante du
+    +949s +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " | aca
+    +949s +49034ms [tela] fecha()
+    +949s +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+  ULTIMA linha (tipo=batida motivo=batida ms=951560):
+    | +49034ms [tela] fecha()
+    | +71444ms [promise] Can't find variable: falhou
+    | +300718ms [promise] Can't find variable: falhou
+    | +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 804 M
+    | +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 804 MVITÓRI
+    | +326470ms [promise] Can't find variable: falhou
+====================================================================================================
+SESS smwl0fpmj3hh2p  iPhone  18:12:47 -> 18:14:13 UTC  dur=86s  n=44
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=3 ua=17.0 Mobile/
+  tipos: {'abertura-principal': 1, 'batida': 43}  motivos: {None: 1, 'batida': 43}
+  BURACOS>4s: nenhum
+  [scripts]: +85ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +86ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +168ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  [erro: +1407ms [erro] erro @ ?:0
+  EVENTOS n=610; ultimos 5:
+    +62s +2132ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +64s +2132ms [click] (195,91) alvo=p.gar-sub "Correm Subaru Impreza EJ25 e" | topo=p.gar-sub "Correm Subaru Impreza EJ25 e" > div.gar-topo "DRAG RACER V4Correm Subar
+    +82s +81715ms [click] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "17.088s402 / 402 mreação 0.9" > html "DRAG RACER V4 — THE NEXT GEN" | ac
+    +84s +81715ms [click] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "17.088s402 / 402 mreação 0.9" > html "DRAG RACER V4 — THE NEXT GEN" | ac
+    +86s +81715ms [click] (195,420) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "17.088s402 / 402 mreação 0.9" > html "DRAG RACER V4 — THE NEXT GEN" | ac
+  ULTIMA linha (tipo=batida motivo=batida ms=86004):
+    | +82604ms [TRAVA] tarefa longa de 317ms
+    | +83733ms [TRAVA] tarefa longa de 310ms
+    | +83734ms [TRAVA] tarefa longa de 788ms
+    | +84626ms [TRAVA] tarefa longa de 451ms
+    | +84626ms [TRAVA] tarefa longa de 350ms
+    | +85190ms [TRAVA] tarefa longa de 470ms
+====================================================================================================
+SESS smwl2yo8wqua5f  Mac  19:23:32 -> 19:23:32 UTC  dur=0s  n=1
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1}  motivos: {None: 1}
+  BURACOS>4s: nenhum
+  EVENTOS n=0; ultimos 5:
+  ULTIMA linha (tipo=abertura-principal motivo=None ms=None):
+====================================================================================================
+SESS smwl331qkpxtm0  Mac  19:26:55 -> 19:32:37 UTC  dur=342s  n=167
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 166}  motivos: {None: 1, 'batida': 166}
+  BURACOS>4s: [(317, 10, 'batida', 'batida')]
+  [scripts]: +8ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +8ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [erro: +92ms [erro] Script error. @ ?:0
+  [build]: +195ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  EVENTOS n=5283; ultimos 5:
+    +342s +148171ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACA
+    +342s +148543ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACA
+    +342s +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +342s +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGE
+    +342s +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+  ULTIMA linha (tipo=batida motivo=batida ms=341559):
+    | +241083ms [promise] Can't find variable: falhou
+    | +264388ms [promise] Can't find variable: falhou
+    | +270313ms [promise] Can't find variable: falhou
+    | +292612ms [promise] Can't find variable: falhou
+    | +302892ms [log] gerado: 20014 bytes
+    | +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+====================================================================================================
+SESS smwl3aden1c3ik  Mac  19:32:38 -> 19:32:49 UTC  dur=11s  n=7
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 6}  motivos: {None: 1, 'batida': 6}
+  BURACOS>4s: nenhum
+  [scripts]: +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c9
+  EVENTOS n=6; ultimos 5:
+    +3s +58ms [tela] abre(login)
+    +5s +58ms [tela] abre(login)
+    +7s +58ms [tela] abre(login)
+    +9s +58ms [tela] abre(login)
+    +11s +58ms [tela] abre(login)
+  ULTIMA linha (tipo=batida motivo=batida ms=12020):
+    | +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+    | +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+    | +53ms [tempo] DCL=0ms load=0ms total=0ms
+    | +54ms [init] HUB instrumentado
+    | +58ms [tela] abre(login)
+    | +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"1
+====================================================================================================
+SESS smwl3afvyyd4dl  Mac  19:32:40 -> 19:32:40 UTC  dur=0s  n=1
+  url0=https://bancada.listerfy.com.br/ tela=1440x900 dpr=2 ua=27.2 Safari/
+  tipos: {'abertura-principal': 1}  motivos: {None: 1}
+  BURACOS>4s: nenhum
+  EVENTOS n=0; ultimos 5:
+  ULTIMA linha (tipo=abertura-principal motivo=None ms=None):
+====================================================================================================
+SESS smwl3b1awgb391  Mac  19:33:08 -> 19:33:40 UTC  dur=32s  n=16
+  url0=https://bancada.listerfy.com.br/ tela=390x844 dpr=1 ua=26.6 Safari/
+  tipos: {'abertura-principal': 1, 'batida': 15}  motivos: {None: 1, 'batida': 15}
+  BURACOS>4s: [(4, 7, 'batida', 'batida'), (13, 5, 'batida', 'batida')]
+  [scripts]: +76ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  [globais]: +76ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  [build]: +1905ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c
+  EVENTOS n=134; ultimos 5:
+    +32s +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V4ACESSODRA
+    +32s +2679ms [tela] abre(pre)
+    +32s +2691ms [tela] abre(pre)
+    +32s +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRA
+    +32s +4663ms [tela] fecha()
+  ULTIMA linha (tipo=batida motivo=batida ms=30027):
+    | +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | acao=button.h
+    | +2679ms [tela] abre(pre)
+    | +2691ms [tela] abre(pre)
+    | +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | acao=button.h
+    | +4663ms [tela] fecha()
+    | +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO

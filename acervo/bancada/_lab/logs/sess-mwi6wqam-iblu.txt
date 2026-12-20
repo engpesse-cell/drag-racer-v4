@@ -1,0 +1,64 @@
+18:50:40.799 motor: Corvette LS7 · limite 7000 · Tcap 900 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+18:50:40.864 auto: em D, 1ª engatada · 0 km/h
+18:50:40.868 t · 636 rpm · movido 0 · escorreg 636 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (0.0 L/h) · massa 1474kg · Corvette LS7
+18:50:41.525 t · 666 rpm · movido 5 · escorreg 661 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (0.2 L/h) · massa 1474kg · Corvette LS7
+18:50:41.741 t · 686 rpm · movido 35 · escorreg 651 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (0.7 L/h) · massa 1474kg · Corvette LS7
+18:50:41.953 t · 573 rpm · movido 105 · escorreg 469 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 1 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (1.5 L/h) · massa 1474kg · Corvette LS7
+18:50:42.207 t · 700 rpm · movido 174 · escorreg 525 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (2.2 L/h) · massa 1474kg · Corvette LS7
+18:50:42.476 t · 589 rpm · movido 267 · escorreg 322 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (73.1 L/100km) · massa 1474kg · Corvette LS7
+18:50:42.721 t · 715 rpm · movido 360 · escorreg 356 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 5 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (61.8 L/100km) · massa 1474kg · Corvette LS7
+18:50:42.895 MOTOR NAO CARREGOU () — sem som: aqui nao se toca amostra
+18:50:42.979 t · 654 rpm · movido 406 · escorreg 247 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (57.2 L/100km) · massa 1474kg · Corvette LS7
+18:50:43.235 t · 569 rpm · movido 476 · escorreg 93 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 7 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (51.2 L/100km) · massa 1474kg · Corvette LS7
+18:50:43.490 t · 675 rpm · movido 569 · escorreg 107 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 8 km/h · slip 3% · carga 0Nm · marcha 1 · tanque 68.0L (44.7 L/100km) · massa 1474kg · Corvette LS7
+18:50:43.742 t · 640 rpm · movido 656 · escorreg 16 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 2% · carga 0Nm · marcha 1 · tanque 68.0L (39.5 L/100km) · massa 1474kg · Corvette LS7
+18:50:44.006 t · 657 rpm · movido 658 · escorreg 0 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip -1% · carga 0Nm · marcha 1 · tanque 68.0L (31.0 L/100km) · massa 1474kg · Corvette LS7
+18:50:44.251 t · 661 rpm · movido 643 · escorreg 18 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (25.5 L/100km) · massa 1474kg · Corvette LS7
+18:50:44.491 t · 627 rpm · movido 652 · escorreg 25 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 68.0L (22.6 L/100km) · massa 1474kg · Corvette LS7
+18:50:44.776 t · 648 rpm · movido 649 · escorreg 1 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (18.5 L/100km) · massa 1474kg · Corvette LS7
+18:50:45.041 t · 642 rpm · movido 649 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (16.6 L/100km) · massa 1474kg · Corvette LS7
+18:50:45.290 t · 654 rpm · movido 652 · escorreg 2 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (15.6 L/100km) · massa 1474kg · Corvette LS7
+18:50:45.543 t · 662 rpm · movido 649 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (13.8 L/100km) · massa 1474kg · Corvette LS7
+18:50:45.747 t · 637 rpm · movido 650 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (13.4 L/100km) · massa 1474kg · Corvette LS7
+18:50:46.005 t · 667 rpm · movido 650 · escorreg 18 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (12.6 L/100km) · massa 1474kg · Corvette LS7
+18:50:46.235 t · 628 rpm · movido 650 · escorreg 21 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (12.3 L/100km) · massa 1474kg · Corvette LS7
+18:50:46.518 t · 652 rpm · movido 650 · escorreg 2 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (12.0 L/100km) · massa 1474kg · Corvette LS7
+18:50:46.774 t · 668 rpm · movido 650 · escorreg 18 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 9 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 68.0L (11.8 L/100km) · massa 1474kg · Corvette LS7
+18:50:46.947 motor: Ferrari F136 · limite 9000 · Tcap 950 Nm · 2026-11-15 · nucleo 1 corpo + transferencia de peso
+18:50:47.021 t · 841 rpm · movido 23 · escorreg 818 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 0 km/h · slip 2% · carga 0Nm · marcha 1 · tanque 86.0L (-116653.3 L/h) · massa 1552kg · Ferrari F136
+18:50:47.319 t · 804 rpm · movido 257 · escorreg 547 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 2 km/h · slip 4% · carga 0Nm · marcha 1 · tanque 86.0L (-76534.4 L/h) · massa 1552kg · Ferrari F136
+18:50:47.616 t · 852 rpm · movido 451 · escorreg 401 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 4 km/h · slip 4% · carga 0Nm · marcha 1 · tanque 86.0L (-1509115.6 L/100km) · massa 1552kg · Ferrari F136
+18:50:47.881 t · 887 rpm · movido 711 · escorreg 176 · embreagem 30% (ESCORREGANDO) · pedal 0.00 · velocidade 6 km/h · slip 4% · carga 0Nm · marcha 1 · tanque 86.0L (-628475.6 L/100km) · massa 1552kg · Ferrari F136
+18:50:48.193 t · 884 rpm · movido 881 · escorreg 4 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-332724.1 L/100km) · massa 1552kg · Ferrari F136
+18:50:48.480 t · 852 rpm · movido 841 · escorreg 11 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-254184.6 L/100km) · massa 1552kg · Ferrari F136
+18:50:48.726 t · 850 rpm · movido 851 · escorreg 1 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-164758.5 L/100km) · massa 1552kg · Ferrari F136
+18:50:48.990 t · 837 rpm · movido 851 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-108122.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:49.205 t · 859 rpm · movido 849 · escorreg 10 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-78952.3 L/100km) · massa 1552kg · Ferrari F136
+18:50:49.453 t · 837 rpm · movido 850 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-57492.1 L/100km) · massa 1552kg · Ferrari F136
+18:50:49.676 t · 860 rpm · movido 850 · escorreg 10 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-41924.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:49.924 t · 836 rpm · movido 850 · escorreg 14 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-30550.5 L/100km) · massa 1552kg · Ferrari F136
+18:50:50.115 t · 865 rpm · movido 850 · escorreg 15 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-22267.5 L/100km) · massa 1552kg · Ferrari F136
+18:50:50.433 t · 844 rpm · movido 850 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-14601.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:50.666 t · 848 rpm · movido 850 · escorreg 2 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-9572.7 L/100km) · massa 1552kg · Ferrari F136
+18:50:50.891 t · 860 rpm · movido 850 · escorreg 10 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-6273.1 L/100km) · massa 1552kg · Ferrari F136
+18:50:51.125 t · 844 rpm · movido 850 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-4108.3 L/100km) · massa 1552kg · Ferrari F136
+18:50:51.348 t · 844 rpm · movido 850 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-2687.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:51.589 t · 865 rpm · movido 850 · escorreg 15 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-1756.0 L/100km) · massa 1552kg · Ferrari F136
+18:50:51.805 t · 844 rpm · movido 850 · escorreg 6 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-1144.6 L/100km) · massa 1552kg · Ferrari F136
+18:50:52.059 t · 837 rpm · movido 850 · escorreg 13 · embreagem 30% (TRAVADA) · pedal 0.00 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-666.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:52.286 t · 861 rpm · movido 848 · escorreg 13 · embreagem 30% (TRAVADA) · pedal 0.16 · velocidade 7 km/h · slip 0% · carga 0Nm · marcha 1 · tanque 86.0L (-431.0 L/100km) · massa 1552kg · Ferrari F136
+18:50:52.498 t · 950 rpm · movido 952 · escorreg 2 · embreagem 45% (TRAVADA) · pedal 0.51 · velocidade 8 km/h · slip 5% · carga 0Nm · marcha 1 · tanque 86.0L (-263.4 L/100km) · massa 1552kg · Ferrari F136
+18:50:52.737 t · 1416 rpm · movido 1393 · escorreg 23 · embreagem 70% (TRAVADA) · pedal 0.79 · velocidade 11 km/h · slip 8% · carga 0Nm · marcha 1 · tanque 86.0L (-58.4 L/100km) · massa 1552kg · Ferrari F136
+18:50:52.943 t · 2010 rpm · movido 1953 · escorreg 57 · embreagem 100% (TRAVADA) · pedal 0.90 · velocidade 16 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (31.6 L/100km) · massa 1552kg · Ferrari F136
+18:50:53.160 t · 2588 rpm · movido 2611 · escorreg 23 · embreagem 100% (TRAVADA) · pedal 0.95 · velocidade 21 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (86.5 L/100km) · massa 1552kg · Ferrari F136
+18:50:53.415 t · 3480 rpm · movido 3489 · escorreg 9 · embreagem 100% (TRAVADA) · pedal 0.98 · velocidade 28 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (131.0 L/100km) · massa 1552kg · Ferrari F136
+18:50:53.700 t · 4257 rpm · movido 4217 · escorreg 40 · embreagem 100% (TRAVADA) · pedal 0.99 · velocidade 34 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (157.1 L/100km) · massa 1552kg · Ferrari F136
+18:50:53.958 t · 4997 rpm · movido 4948 · escorreg 49 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 40 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (177.8 L/100km) · massa 1552kg · Ferrari F136
+18:50:54.200 t · 5660 rpm · movido 5675 · escorreg 15 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 46 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (194.8 L/100km) · massa 1552kg · Ferrari F136
+18:50:54.460 t · 6363 rpm · movido 6393 · escorreg 30 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 52 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (208.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:54.705 t · 7099 rpm · movido 7078 · escorreg 21 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 58 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 86.0L (219.5 L/100km) · massa 1552kg · Ferrari F136
+18:50:54.938 t · 7716 rpm · movido 7726 · escorreg 10 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 63 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 85.9L (227.1 L/100km) · massa 1552kg · Ferrari F136
+18:50:55.191 t · 8388 rpm · movido 8405 · escorreg 16 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 68 km/h · slip 1% · carga 0Nm · marcha 1 · tanque 85.9L (231.9 L/100km) · massa 1552kg · Ferrari F136
+18:50:55.445 auto: sobe para 2ª · 8888 rpm · 72 km/h
+18:50:55.446 t · 8490 rpm · movido 8529 · escorreg 39 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 74 km/h · slip 29% · carga 0Nm · marcha 2 · tanque 85.9L (230.4 L/100km) · massa 1552kg · Ferrari F136
+18:50:55.695 t · 7016 rpm · movido 7024 · escorreg 8 · embreagem 100% (TRAVADA) · pedal 1.00 · velocidade 78 km/h · slip 7% · carga 0Nm · marcha 2 · tanque 85.9L (203.6 L/100km) · massa 1552kg · Ferrari F136

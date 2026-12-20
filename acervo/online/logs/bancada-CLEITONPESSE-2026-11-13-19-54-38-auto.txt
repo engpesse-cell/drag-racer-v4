@@ -1,0 +1,57 @@
+ON-LOG v1 build=202611141055 amostras=14 eventos=3
+colunas: t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.00 inicio | tutorial=1 env=dyno carro=Chevrolet Opala 3.8 dpr=2.00 nivel=LEVE cap=30 tela=1440x900 gpu=Apple GPU
+0.91 camera | livre
+0.91 ambiente | rua
+--- trilha (tudo que o piloto fez) ---
+0.00 | loading | abriu: Honda Civic Si
+0.00 | modelo | pedindo impreza/scene.gltf
+0.59 | modelo | impreza/scene OK tri=80038 nos=282
+0.95 | loading | fechou em 946 ms
+3.24 | foco | RECUPEROU FOCO
+3.24 | foco | RECUPEROU FOCO
+4.60 | net | ABRIU wss://bancada.listerfy.com.br/rt
+4.60 | net_envia | hello {"type":"hello","nick":"CLEITON PESSE","car":"audi","profile":{"xp":54,"invested":0,"races":0,"power":0,"torque":0}}
+12.30 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+12.48 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+12.74 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.05 ign=0
+12.86 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.14 | motor | es_load(engines/atg-video-2/05_odd_fire_v6.mr)=1 fs=ok(13160b) nome=Generic Odd-fire V6 (Common Rod Jnl.)
+16.14 | motor | limite de giro = 5500 (mr dizia 5500)
+16.15 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.00 ign=0
+16.27 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.27 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=1.00 ign=0
+16.28 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.30 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=1.00 ign=0
+16.39 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.49 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.58 ign=0
+16.55 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.64 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.79 ign=0
+16.72 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+16.82 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.68 ign=0
+16.90 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+17.04 | tecla | Space DOWN rpm=0 marcha=0 clt=0.00 pedal=0.57 ign=0
+17.12 | tecla | Space UP   rpm=0 marcha=0 clt=0.00 pedal=1.00
+20.81 | estado | trem de forca zerado (troca de ambiente rua -> dyno)
+24.60 | net_envia | ping {"type":"ping","t":1794599675161}
+25.96 | loading | abriu: Ferrari 458 Italia
+25.96 | modelo | pedindo ferrari.glb
+26.87 | estado | trem de forca zerado (troca de ambiente dyno -> rua)
+--- amostras ---
+t;fps;ms_quadro;draw_calls;triangulos;ocultos;rpm;pedal;embreagem;marcha;kmh;ms_audio;fila;underruns;nivel;ambiente;camera;spin;dano_cambio;dano_motor;clt;alvo;limite;teclas;modelo
+0.03;25;100;124;4560;30;0;0.00;1.00;0;0.0;0;0;6573;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.13;25;109;68;1922;29;0;0.00;1.00;0;0.0;0;0;6611;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.23;25;101;68;1922;28;0;0.00;1.00;0;0.0;0;0;6649;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.35;25;116;68;1922;28;0;0.00;1.00;0;0.0;0;0;6687;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.50;24;149;68;1922;28;0;0.00;1.00;0;0.0;0;0;6687;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.63;24;134;68;1922;27;0;0.00;1.00;0;0.0;0;0;6801;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.73;24;101;68;1922;27;0;0.00;1.00;0;0.0;0;0;6839;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.85;24;116;68;1922;27;0;0.00;1.00;0;0.0;0;0;6877;3;dyno;livre;0.00;0;0;0.00;800;5500;-;ferrari
+0.95;24;100;23;18150;27;0;0.00;1.00;0;0.0;0;0;6915;3;rua;livre;0.00;0;0;0.00;800;5500;-;ferrari
+1.08;24;133;23;18150;27;0;0.00;1.00;0;0.0;0;0;6953;3;rua;livre;0.00;0;0;0.00;800;5500;-;ferrari
+1.18;24;100;23;18150;27;0;0.00;1.00;0;0.0;0;0;6991;3;rua;livre;0.00;0;0;0.00;800;5500;-;ferrari
+1.29;24;103;24;18152;24;0;0.00;1.00;0;0.0;0;0;7029;3;rua;frente;0.00;0;0;0.00;800;5500;-;ferrari
+1.42;24;130;133;19180;21;0;0.00;1.00;0;0.0;0;0;7105;3;rua;frente;0.00;0;0;0.00;800;5500;-;ferrari
+1.63;25;212;133;19180;21;0;0.00;1.00;0;0.0;0;0;7143;3;rua;frente;0.00;0;0;0.00;800;5500;-;ferrari
+--- resumo ---
+fps_min=24 pior_quadro_ms=212 fps_medio=24 dc_medio=69
