@@ -1,0 +1,229 @@
+// som.js — o som da ARRANCADA: motor do engine_sim + pneu + torcida + pista.
+//
+// Arquitetura (a mesma que foi medida no lab em 15/11 e que funciona):
+//   .mr real -> engine_sim no Worker (/motor_worker.js) -> blocos de PCM -> AudioWorklet.
+// O PCM que chega no worklet é combustão de verdade: pistão, gases, escape. Nada de WAV,
+// oscilador ou gravação de dínamo no caminho do motor — o dono reconhece na hora.
+//
+// O worklet é o /som-worklet.js (meu, da ARRANCADA): cadeia do motor + canto de pneu +
+// torcida + pista. Se ele não subir, cai no /worklet.js antigo para o jogo não ficar mudo,
+// e a falha aparece na tela (o jogo nunca morre por causa do áudio).
+//
+// Estado do pneu/torcida: o jogo publica tudo em window.__jogo.estado() (API oficial do
+// Produtor). Leio de lá a 30 Hz — não preciso que ninguém mude arquivo para me alimentar.
+//
+// PROVA: bancada/som_prova.py mede a saída real por carro (RMS + assinatura espectral) e
+// bancada/som_mede.py mede o PCM do wasm antes da mixagem.
+
+window.Som = (function () {
+  var w = null, node = null, ctx = null, pronto = false, rodando = false, falha = '';
+  var fila = 0, info = {}, pendente = null;
+  var motor = { pela: 'som-worklet', modo: 'caixa' };
+  var stats = { nivel: 0, canto: 0, torcida: 0, perdidos: 0, queued: 0 };
+  var analisador = null;
+  var ultimoEstado = { patinando: 0, slip: 0, v: 0, fase: 'pre' };
+  var tPoll = 0, somLigado = false;
+
+  // ---------------------------------------------------------------- worker (engine_sim)
+  function cria() {
+    if (w) return w;
+    w = new Worker('motor_worker.js?v=' + Date.now());
+    w.onmessage = function (e) {
+      var d = e.data || {};
+      if (d.type === 'block') {
+        info = d.info || {};
+        if (node && rodando) node.port.postMessage({ type: 'push', pcm: d.pcm, info: d.info }, [d.pcm.buffer]);
+      } else if (d.type === 'ready') {
+        pronto = true;
+        aplicaPerfil(d.info || {});
+        if (pendente) { var f = pendente; pendente = null; f(true, d.info); }
+      } else if (d.type === 'erro') {
+        falha = d.erro || 'erro no worker';
+        if (pendente) { var g = pendente; pendente = null; g(false, { erro: falha }); }
+      }
+    };
+    w.onerror = function (e) { falha = (e && e.message) || 'worker nao subiu'; };
+    return w;
+  }
+
+  // Caráter de mixagem por família de motor. Não inventa som: são poucos dB de EQ em cima
+  // do PCM real, para o número de cilindros continuar legível em falante pequeno.
+  // MEDIDO (16/11): o PCM cru de Kohler (2 cil.) e Harley (V-twin 45°) já difere 5,4 dB RMS
+  // em 1/3 de oitava; o de 4/6/8 cilindros difere mais que isso. A EQ abaixo só compensa o
+  // falante, nunca a identidade do motor.
+  function aplicaPerfil(inf) {
+    var cil = inf.ncil || 4, red = inf.lim || inf.redline || 7000;
+    var p = { cil: cil, redline: red, grave: 0, medio: 0, presenca: 0, ataque: 1 };
+    if (cil <= 2) { p.grave = 2.0; p.medio = 0.5; p.presenca = 0.5; }        // pulso espaçado
+    else if (cil === 3) { p.grave = 1.2; p.presenca = 0.5; }
+    else if (cil === 4) { p.grave = 0; p.presenca = 0; }
+    else if (cil === 5) { p.grave = -0.5; p.presenca = 0.8; }
+    else if (cil === 6) { p.grave = -1.0; p.medio = 0.8; p.presenca = 1.0; }
+    else if (cil === 8) { p.grave = -1.5; p.medio = 0.5; p.presenca = 1.8; }
+    else if (cil >= 10) { p.grave = -2.0; p.presenca = 2.5; p.ataque = 1.05; }
+    if (red >= 12000) { p.presenca += 1.0; p.ataque = 1.05; }               // motor que gira muito
+    if (red <= 4000) { p.grave += 1.0; p.ataque = 0.95; }                   // motor de giro baixo
+    motor.cil = cil; motor.redline = red;
+    if (node) node.port.postMessage({ type: 'perfil', perfil: p });
+  }
+
+  function carrega(mr, node_, lim) {
+    pronto = false; fila = 0;
+    return new Promise(function (res) {
+      pendente = res;
+      cria().postMessage({ cmd: 'boot', mr: mr, node: node_, lim: lim });
+      setTimeout(function () { if (pendente === res) { pendente = null; res(false, { erro: 'timeout no boot do motor' }); } }, 45000);
+    });
+  }
+
+  // ---------------------------------------------------------------- AudioWorklet
+  function montaWorklet(c) {
+    var tipos = [{ arquivo: 'som-worklet.js?v=4', proc: 'som-player' },
+                 { arquivo: '/worklet.js?v=3', proc: 'dyno-player' }];
+    var i = 0;
+    function tenta() {
+      if (i >= tipos.length) return Promise.reject(new Error('nenhum worklet subiu'));
+      var t = tipos[i++];
+      return c.audioWorklet.addModule(t.arquivo).then(function () {
+        var n = new AudioWorkletNode(c, t.proc, { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
+        motor.pela = (t.proc === 'som-player') ? 'som-worklet' : 'worklet-antigo';
+        return n;
+      }).catch(function () { return tenta(); });
+    }
+    return tenta();
+  }
+
+  async function ligaAudio() {
+    if (!pronto) return false;
+    if (!node) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { falha = 'sem AudioContext'; return false; }
+      ctx = window.__ctxAudio || new AC({ latencyHint: 'interactive', sampleRate: 48000 });
+      window.__ctxAudio = ctx;
+      try {
+        node = await montaWorklet(ctx);
+        var mestre = ctx.createGain();
+        mestre.gain.value = 0.85;
+        node.connect(mestre);
+        mestre.connect(ctx.destination);
+        // sonda de QA: analisador em paralelo, não altera o som (é só leitura)
+        try {
+          analisador = ctx.createAnalyser();
+          analisador.fftSize = 8192;
+          analisador.smoothingTimeConstant = 0;
+          mestre.connect(analisador);
+        } catch (e) { analisador = null; }
+        node.port.postMessage({ type: 'modo', modo: motor.modo });
+        if (motor.cil) aplicaPerfil({ ncil: motor.cil, lim: motor.redline });
+        node.port.onmessage = function (ev) {
+          var d = ev.data || {};
+          if (d.type === 'stats') {
+            fila = d.queued || 0; stats = d;
+            if (w && rodando) w.postMessage({ cmd: 'q', n: Math.max(0, 10 - fila) });
+          }
+        };
+      } catch (e) { falha = 'worklet: ' + (e && e.message || e); return false; }
+    }
+    if (ctx.state === 'suspended') await ctx.resume();
+    rodando = true;
+    if (w) w.postMessage({ cmd: 'start' });
+    ligaPolling();
+    return true;
+  }
+
+  // ---------------------------------------------------------------- estado do jogo
+  // Lê a API oficial do jogo (window.__jogo.estado()) a 30 Hz e manda para o worklet.
+  // 30 Hz é o suficiente para canto de pneu (o envelope é suavizado no worklet) e não
+  // pesa no laço de render.
+  function ligaPolling() {
+    if (tPoll) return;
+    tPoll = setInterval(function () {
+      if (!node || !rodando) return;
+      var j = window.__jogo;
+      if (!j || !j.estado) return;
+      var s;
+      try { s = j.estado(); } catch (e) { return; }
+      var c = s && s.carro, arv = s && s.arvore;
+      if (!c) return;
+      ultimoEstado = { patinando: c.patinando ? 1 : 0, slip: c.slip || 0, v: c.v || 0, fase: (arv && arv.fase) || s.estado };
+      node.port.postMessage({ type: 'estado', patinando: c.patinando, slip: c.slip, v: c.v,
+                              rpm: c.rpm, fase: ultimoEstado.fase, quebrado: c.quebrado });
+    }, 33);
+  }
+
+  // empurrão direto (o jogo ou a QA podem chamar sem passar pela API)
+  function entrada(e) {
+    if (!node || !e) return;
+    node.port.postMessage({ type: 'estado', patinando: !!e.patinando, slip: e.slip || 0,
+                            v: e.v || 0, rpm: e.rpm || 0, fase: e.fase || 'corrida', quebrado: !!e.quebrado });
+  }
+
+  // a reação no verde: SFX dispara este evento, o worklet abre a torcida na hora
+  window.addEventListener('arrancada:verde', function () {
+    if (node) node.port.postMessage({ type: 'estado', fase: 'largada' });
+  });
+
+  // ---------------------------------------------------------------- motor: alvo de giro
+  var lead = 0, tAnt = 0, rpmAnt = 0;
+  function tick(rpm, pedal, limite) {
+    if (!pronto || !w) return;
+    var agora = performance.now();
+    if (tAnt) {
+      var dtl = Math.max(0.008, (agora - tAnt) / 1000);
+      lead = Math.max(0, Math.min(260, ((rpm - rpmAnt) / dtl) * 0.075));
+    }
+    tAnt = agora; rpmAnt = rpm;
+    w.postMessage({ cmd: 'tick', rpm: Math.round(rpm), ped: pedal, lead: Math.round(lead), limite: limite });
+  }
+
+  function volume(v) {
+    v = v || {};
+    if (node) node.port.postMessage({ type: 'vol', mestre: v.mestre !== undefined ? v.mestre : 0.85,
+                                      motor: v.motor !== undefined ? v.motor : 1,
+                                      pneu: v.pneu !== undefined ? v.pneu : 1,
+                                      torcida: v.torcida !== undefined ? v.torcida : 1,
+                                      ambiente: v.ambiente !== undefined ? v.ambiente : 1 });
+  }
+
+  // módulo de modo (fone/caixa/celular) — usado pela QA e pelo dono no fone
+  function modo(m) {
+    motor.modo = m || 'caixa';
+    if (node) node.port.postMessage({ type: 'modo', modo: motor.modo });
+    return motor.modo;
+  }
+
+  // ---------------------------------------------------------------- prova
+  // Devolve o espectro atual da SAÍDA REAL (pós-worklet). É o que a QA usa para provar
+  // que trocar de carro muda o som — medido na página, não no palpite.
+  function espectro() {
+    if (!analisador) return null;
+    var n = analisador.frequencyBinCount;
+    var db = new Float32Array(n);
+    analisador.getFloatFrequencyData(db);
+    var hz = ctx.sampleRate / analisador.fftSize;
+    return { hzPorBin: hz, db: Array.prototype.slice.call(db) };
+  }
+
+  function rms() {
+    if (!analisador) return 0;
+    var t = new Float32Array(analisador.fftSize);
+    analisador.getFloatTimeDomainData(t);
+    var s = 0;
+    for (var i = 0; i < t.length; i++) s += t[i] * t[i];
+    return +Math.sqrt(s / t.length).toFixed(4);
+  }
+
+  return {
+    carrega: carrega, ligaAudio: ligaAudio, tick: tick, entrada: entrada,
+    volume: volume, modo: modo, espectro: espectro, rms: rms,
+    get pronto() { return pronto; }, get falha() { return falha; },
+    get info() { return info; }, get stats() { return stats; }, get pela() { return motor.pela; },
+    estado: function () {
+      return { pronto: pronto, rodando: rodando, ctx: (ctx && ctx.state) || 'none',
+               falha: falha, fila: fila, rpm: Math.round(info.rpm || 0), blocos: info.blocos || 0,
+               ms: +(info.ms || 0).toFixed(2), pela: motor.pela, modo: motor.modo,
+               nivel: stats.nivel || 0, canto: stats.canto || 0, torcida: stats.torcida || 0,
+               perdidos: stats.perdidos || 0, entrada: ultimoEstado };
+    }
+  };
+})();

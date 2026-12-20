@@ -1,0 +1,36 @@
+{
+ "quando": "2026-11-17T09:17:10+00:00",
+ "url": "https://bancada.listerfy.com.br/",
+ "rotulo": "leve",
+ "carrega_s": 0.6,
+ "garagem_cards": 21,
+ "boot3d_ms": 1065,
+ "boot_etapa": "loop inicio",
+ "estado_pronto": "scripts-ok",
+ "pronto_s": 80.88,
+ "tri_na_espera": 10158,
+ "cena_ferrari": {
+  "tri": 10158,
+  "calls": 173,
+  "frame": 127,
+  "geo": 173,
+  "tex": 3
+ },
+ "quadros_3s_ferrari": 9,
+ "fps_ferrari": 2.9,
+ "estado": "scripts-ok",
+ "cena_corvette": {
+  "tri": 94904,
+  "calls": 69,
+  "frame": 148,
+  "geo": 51,
+  "tex": 12
+ },
+ "quadros_3s_corvette": 5,
+ "fps_corvette": 1.5,
+ "glbs_baixados": {
+  "corvette.glb": 234872,
+  "ferrari.glb": 355672
+ },
+ "erros_pagina": []
+}

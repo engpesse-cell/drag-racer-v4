@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>PRANCHA — carrocerias do jogo</title>
+<style>
+  html,body{margin:0;padding:0;background:#0B0D10;overflow:hidden}
+  canvas{display:block}
+  #rot{position:fixed;left:32px;bottom:26px;font:600 22px/1.2 system-ui,sans-serif;color:#E8E4DA;letter-spacing:.02em}
+  #rot small{display:block;font:400 14px/1.4 system-ui,sans-serif;color:#9AA0A8;margin-top:6px}
+  #med{position:fixed;right:32px;bottom:26px;font:500 14px/1.4 system-ui,sans-serif;color:#9AA0A8;text-align:right}
+</style>
+</head>
+<body>
+<div id="rot">carregando…</div><div id="med"></div>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script>
+/* PRANCHA-CARROS — foto de estúdio de cada carroceria que está no jogo.
+   Uso: /prancha-carros.html?carro=bmw   (ids: ferrari corvette ej25 ej22b bmw ls 2jz audi)
+   Fundo neutro, luz de 3 pontos, camera 3/4 fixa, sombra de contato.
+   Prova medida: window.__prancha = {carro, tris, pronto}. */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var id = (location.search.match(/carro=([a-z0-9]+)/i) || [])[1] || 'bmw';
+  // ?glb=/models/arquivo.glb  — testa um arquivo especifico sem mexer na tabela
+  // (usado para comparar versao cheia x versao decimada do mesmo carro).
+  var GLB = decodeURIComponent((location.search.match(/glb=([^&]+)/) || [])[1] || '');
+  var URLS = {
+    ferrari:  'ferrari',                    // -> /models/ferrari.glb
+    corvette: 'corvette',
+    bmw:      '/models/bmw/scene.gltf',
+    ls:       '/models/ls/scene.gltf',
+    '2jz':    '/models/supra/scene.gltf',
+    audi:     '/models/audi/scene.gltf',
+    ej22b:    '/models/impreza/scene.gltf',
+    ej25:     'codigo:ej25',
+    lfa:      'codigo:lfa'
+  };
+  var NOMES = {
+    ferrari: 'Ferrari 458 Italia', corvette: 'Chevrolet Corvette Z06',
+    bmw: 'BMW E36 328i', ls: 'Chevrolet Corvette C5', '2jz': 'Toyota Supra A80',
+    audi: 'Audi Quattro B2', ej22b: 'Subaru Impreza 22B STi', ej25: 'Subaru Impreza EJ25',
+    lfa: 'Lexus LFA'
+  };
+
+  var W = window.innerWidth, H = window.innerHeight;
+  var renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.28;
+  document.body.appendChild(renderer.domElement);
+
+  var scene = new T.Scene();
+  scene.background = new T.Color(0x0B0D10);
+  scene.fog = null;
+
+  var camera = new T.PerspectiveCamera(30, W / H, 0.1, 200);
+  camera.position.set(0, 0, 10);
+
+  // luz: key frontal-alta, fill oposto fraco, rim atrás, ambiente de estudio
+  var amb = new T.HemisphereLight(0xffffff, 0x1a1f26, 1.05); scene.add(amb);
+  var key = new T.DirectionalLight(0xffffff, 2.8); key.position.set(-4.2, 5.2, 5.6);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -6; key.shadow.camera.right = 6;
+  key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+  key.shadow.bias = -0.0008; scene.add(key);
+  var fill = new T.DirectionalLight(0xc9d4e2, 0.85); fill.position.set(5, 2.4, 3.2); scene.add(fill);
+  var rim = new T.DirectionalLight(0xffffff, 1.35); rim.position.set(1.5, 3.0, -6.0); scene.add(rim);
+  var frente = new T.DirectionalLight(0xffffff, 0.55); frente.position.set(3.5, 1.6, 6.5); scene.add(frente);
+
+  // piso: disco escuro com sombra (estudio, nada de cenario competindo)
+  var piso = new T.Mesh(new T.CircleGeometry(14, 64),
+    new T.MeshStandardMaterial({ color: 0x14181E, roughness: 0.72, metalness: 0.0 }));
+  piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; scene.add(piso);
+
+  function enquadra(grupo) {
+    var box = new T.Box3().setFromObject(grupo);
+    var tam = box.getSize(new T.Vector3());
+    var centro = box.getCenter(new T.Vector3());
+    // encaixe deterministico pelo FOV (vertical e horizontal): antes o fator fixo deixava
+    // o carro longe demais dependendo do aspecto da janela
+    var fovV = camera.fov * Math.PI / 180;
+    var fovH = 2 * Math.atan(Math.tan(fovV / 2) * camera.aspect);
+    var diag = Math.sqrt(tam.x * tam.x + tam.z * tam.z);
+    var distV = (tam.y * 0.5) / Math.tan(fovV / 2);
+    var distH = (diag * 0.5) / Math.tan(fovH / 2);
+    var dist = Math.max(distV, distH) * 1.70;
+    var yaw = 0.66, pitch = 0.24;         // 3/4 traseira-esquerda → frente à direita
+    camera.position.set(
+      centro.x - dist * Math.sin(yaw) * Math.cos(pitch),
+      centro.y + dist * Math.sin(pitch),
+      centro.z + dist * Math.cos(yaw) * Math.cos(pitch)
+    );
+    camera.lookAt(centro.x, centro.y * 0.95, centro.z);
+    camera.updateProjectionMatrix();
+    window.__dbg = { dist: +dist.toFixed(2), cam: camera.position.toArray().map(function (v) { return +v.toFixed(2); }), centro: centro.toArray().map(function (v) { return +v.toFixed(2); }) };
+    return { comp: +Math.max(tam.x, tam.z).toFixed(2), larg: +Math.min(tam.x, tam.z).toFixed(2), alt: +tam.y.toFixed(2) };
+  }
+
+  // MEDIDO (17/11): os GLBs do Sketchfab NAO estao em metros (o BMW mede 1,76 unidade
+  // de ponta a ponta). Aqui todo corpo e escalado para o comprimento REAL da ficha
+  // (carros.json) e assentado no piso (y minimo = 0) — senao o carro flutua.
+  var COMP = {}, COR = {}, compPromessa = null;
+  function carregaComp(cb) {
+    if (compPromessa) { compPromessa.then(function () { cb(); }); return; }
+    compPromessa = fetch('/carros.json').then(function (r) { return r.json(); }).then(function (d) {
+      (d.vitrine || []).forEach(function (v) {
+        if (v.comprimento) COMP[v.id] = v.comprimento;
+        if (v.cor) COR[v.id] = v.cor;
+      });
+    }).catch(function () {});
+    compPromessa.then(function () { cb(); });
+  }
+  function escalaNoPiso(grupo, comprimentoFicha) {
+    var b = new T.Box3().setFromObject(grupo);
+    var t = b.getSize(new T.Vector3());
+    var atual = Math.max(t.x, t.z);
+    if (comprimentoFicha && atual > 0) {
+      var k = comprimentoFicha / atual;
+      grupo.scale.multiplyScalar(k);
+      grupo.updateMatrixWorld(true);
+    }
+    // orientacao: comprimento sempre no eixo Z (a camera 3/4 e fixa; sem isto o Corvette
+    // C5 e o Supra apareciam de frente, virados para a lente)
+    b.setFromObject(grupo); b.getSize(t);
+    if (t.x > t.z) { grupo.rotation.y -= Math.PI / 2; grupo.updateMatrixWorld(true); }
+    if (FRENTE_INVERTIDA[id]) { grupo.rotation.y += Math.PI; grupo.updateMatrixWorld(true); }
+    var b2 = new T.Box3().setFromObject(grupo);
+    grupo.position.y -= b2.min.y;          // piso = y 0
+    grupo.updateMatrixWorld(true);
+  }
+  // carro cuja frente aponta para o lado oposto (medido na foto, nao adivinhado)
+  var FRENTE_INVERTIDA = { ls: true };   // medido na foto: o Supra ja vem de frente
+
+
+  // MEDIDO (17/11): o Supra do Sketchfab vem PINTADO DE ROSA no proprio texture; o BMW vem
+  // preto. Volume da malha nao serve para achar a carroceria (a 1a tentativa pintou um
+  // pedaco da porta). O criterio certo e AREA DE SUPERFICIE: a chapa de fora e o material
+  // que cobre mais metros quadrados. Esse material recebe a cor da ficha; vidro, farol,
+  // roda e interior ficam como estao.
+  function areaDeTriangulos(geo) {
+    var pos = geo.attributes.position; if (!pos) return 0;
+    var idx = geo.index;
+    var n = idx ? idx.count : pos.count;
+    var a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3();
+    var ab = new T.Vector3(), ac = new T.Vector3(), cr = new T.Vector3();
+    var total = 0, i, i1, i2, i3;
+    for (i = 0; i < n; i += 3) {
+      i1 = idx ? idx.getX(i) : i;
+      i2 = idx ? idx.getX(i + 1) : i + 1;
+      i3 = idx ? idx.getX(i + 2) : i + 2;
+      a.fromBufferAttribute(pos, i1); b.fromBufferAttribute(pos, i2); c.fromBufferAttribute(pos, i3);
+      ab.subVectors(b, a); ac.subVectors(c, a); cr.crossVectors(ab, ac);
+      total += cr.length() * 0.5;
+    }
+    return total;
+  }
+
+  function pintaPorArea(grupo, hex) {
+    if (!hex) return null;
+    var cor = parseInt(hex, 16); if (isNaN(cor)) return null;
+    var area = {}, alvoMat = null, maior = -1, cont = {};
+    grupo.traverse(function (m) {
+      if (!m.isMesh || !m.geometry || !m.material) return;
+      var mats = Array.isArray(m.material) ? m.material : [m.material];
+      var a = areaDeTriangulos(m.geometry);
+      mats.forEach(function (mat) {
+        if (!mat) return;
+        var k = mat.uuid;
+        area[k] = (area[k] || 0) + a;
+        cont[k] = (cont[k] || 0) + 1;
+        if (area[k] > maior) { maior = area[k]; alvoMat = mat; }
+      });
+    });
+    if (!alvoMat) return null;
+    var k2 = alvoMat.uuid, nome = alvoMat.name || 'material';
+    grupo.traverse(function (m) {
+      if (!m.isMesh || !m.material) return;
+      var mats = Array.isArray(m.material) ? m.material : [m.material];
+      var mudou = false;
+      var novos = mats.map(function (mat) {
+        if (!mat || mat.uuid !== k2) return mat;
+        var novo = mat.clone();
+        novo.map = null;
+        novo.color = new T.Color(cor).convertSRGBToLinear();   // hex da ficha e sRGB
+        novo.roughness = 0.34; novo.metalness = 0.28;
+        novo.needsUpdate = true; mudou = true;
+        return novo;
+      });
+      if (mudou) m.material = Array.isArray(m.material) ? novos : novos[0];
+    });
+    window.__pintura = { material: nome, area_m2: +maior.toFixed(2), malhas: cont[k2] };
+    return nome;
+  }
+
+  function contaTris(grupo) {
+    var n = 0;
+    grupo.traverse(function (o) {
+      if (!o.isMesh || !o.geometry) return;
+      var g = o.geometry;
+      n += g.index ? g.index.count / 3 : (g.attributes && g.attributes.position ? g.attributes.position.position : 0);
+    });
+    return Math.round(n);
+  }
+
+  // roda branca: os GLB não têm textura de pneu; pinta pneu de preto e aro de metal claro
+  function roda(grupo) {
+    grupo.traverse(function (m) {
+      if (!m.isMesh || !m.material) return;
+      var mats = Array.isArray(m.material) ? m.material : [m.material];
+      var nome = (m.name || '') + ' ' + (mats[0] && mats[0].name || '');
+      if (!/tire|pneu|wheel|roda|rim|aro|tyre/i.test(nome)) return;
+      mats.forEach(function (mm) {
+        if (!mm || mm.map) return;
+        var aro = /rim|aro/i.test(nome) || (/wheel/i.test(nome) && !/tire|pneu|tyre/i.test(nome));
+        if (aro) { mm.color = new T.Color(0xb9c0c8); mm.metalness = 0.85; mm.roughness = 0.28; }
+        else { mm.color = new T.Color(0x121316); mm.metalness = 0.05; mm.roughness = 0.92; }
+        mm.needsUpdate = true;
+      });
+    });
+  }
+
+  function metalTerra(grupo) {   // mesmo conserto do jogo: metal 1 sem envMap = preto
+    grupo.traverse(function (m) {
+      if (!m.isMesh || !m.material) return;
+      var mats = Array.isArray(m.material) ? m.material : [m.material];
+      mats.forEach(function (mat) {
+        if (!mat || mat.metalness === undefined) return;
+        if (mat.metalness > 0.35) mat.metalness = 0.35;
+        if (mat.roughness !== undefined && mat.roughness < 0.28) mat.roughness = 0.28;
+      });
+    });
+  }
+
+  function mostra(rotulo, grupo, medidas, tris) {
+    document.getElementById('rot').innerHTML = rotulo +
+      '<small>' + (medidas ? 'comprimento ' + medidas.comp + ' m · largura ' + medidas.larg +
+      ' m · altura ' + medidas.alt + ' m' : '') + '</small>';
+    document.getElementById('med').textContent = tris.toLocaleString('pt-BR') + ' triângulos';
+    window.__prancha = { carro: id, tris: tris, medidas: medidas, pronto: true };
+  }
+
+  var url = GLB || URLS[id];
+  if (!url) { mostra('carro desconhecido: ' + id, null, null, 0); return; }
+
+  function montaCodigo() {
+    // corpo em CÓDIGO: um builder por carro — CarroceriasEJ25.ej25, CarroceriasLFA.lfa...
+    var chave = url.split(':')[1];
+    var C = chave === 'lfa' ? window.CarroceriasLFA : window.CarroceriasEJ25;
+    var g = C[chave](id === 'lfa' ? 'b3121a' : '1f4fd8');
+    g.traverse(function (n) { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; } });
+    scene.add(g);
+    escalaNoPiso(g, COMP[id] || 4.505);
+    var med = enquadra(g);
+    var tris = 0;
+    g.traverse(function (o) {
+      if (!o.isMesh || !o.geometry) return;
+      var geo = o.geometry;
+      tris += geo.index ? geo.index.count / 3 :
+              (geo.attributes && geo.attributes.position ? geo.attributes.position.count / 3 : 0);
+    });
+    mostra(NOMES[id] + ' · corpo em código', g, med, Math.round(tris));
+  }
+
+  if (url.indexOf('codigo:') === 0) {
+    var chaveCod = url.split(':')[1];
+    var s = document.createElement('script');
+    s.src = '/carrocerias-' + chaveCod + '.js';
+    s.onload = function () { carregaComp(montaCodigo); };
+    s.onerror = function () { mostra('falhou carrocerias-' + chaveCod + '.js', null, null, 0); };
+    document.head.appendChild(s);
+  } else {
+    var caminho = (url.charAt(0) === '/') ? url : ('/models/' + url + '.glb');
+    carregaComp(function () {
+      var loader = new T.GLTFLoader();
+      if (T.DRACOLoader) {
+        var dl = new T.DRACOLoader();
+        dl.setDecoderPath('/models/draco/');
+        loader.setDRACOLoader(dl);
+      }
+      loader.load(caminho, function (gltf) {
+        var g = gltf.scene;
+        metalTerra(g);
+        roda(g);
+        g.traverse(function (n) { if (n.isMesh) { n.castShadow = true; n.receiveShadow = false; } });
+        scene.add(g);
+        escalaNoPiso(g, COMP[id]);
+        var med = enquadra(g);
+        pintaPorArea(g, COR[id]);
+        // mede triangulos de verdade
+        var tris = 0;
+        g.traverse(function (o) {
+          if (!o.isMesh || !o.geometry) return;
+          var geo = o.geometry;
+          tris += geo.index ? geo.index.count / 3 :
+                  (geo.attributes && geo.attributes.position ? geo.attributes.position.count / 3 : 0);
+        });
+        mostra(NOMES[id], g, med, Math.round(tris));
+      }, undefined, function (e) {
+        mostra('falhou: ' + (e && e.message ? e.message : 'erro'), null, null, 0);
+      });
+    });
+  }
+
+  (function laco() { requestAnimationFrame(laco); renderer.render(scene, camera); })();
+})();
+</script>
+</body>
+</html>

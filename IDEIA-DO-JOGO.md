@@ -240,14 +240,40 @@ models/LEIA.md        índice dos 290 MB de modelos 3D (fora do repo)
 
 ## 11. O que NÃO está neste repositório
 
-O que é pesado fica fora; o resto (o que importa para revisar) entrou:
+O repositório agora é o acervo inteiro do projeto, salvo binário pesado, segredo e dado de gente.
+Tamanho final: 32 MB, 811 arquivos.
+
+### 11.1 O que entrou (além do código do jogo, que já estava)
+
+- `docs/acervo/` — 41 arquivos, 2,2 MB: `historico-do-dono.md` (544 KB, falas literais do dono em
+  ordem cronológica sobre motor, giro, marcha, dinâmica e **sensação**), `laudos-medidos.md`
+  (748 KB), `INDICE.md`, `lab-cru/` (a bancada que o dono validou ao vivo), `jogo-ao-vivo/`
+  (`app.js` de 6.833 linhas, a integração engine_sim ↔ veículo) e os `motores/*.mr`.
+- `codigo/medicoes/` — 133 arquivos: as ferramentas de medição e o log bruto delas — POV, câmera,
+  FOV, inércia, peso/nitro, corte, som, boot e HUD. Ver `codigo/medicoes/LEIA.md`.
+- `codigo/_lab/` — 44 arquivos (os 43 de código e dado da bancada + LEIA); `codigo/_lab-inercia/`
+  — 12. É onde estão os ajustes de laboratório, hora a hora.
+- `codigo/qa/` — 73 arquivos; `codigo/testes/` — 52 (inclui `ACHADOS.md`).
+- `codigo/esim-fonte/` — 41 arquivos: `mudancas-nossas.patch` (35 arquivos, +3554/-151 contra a
+  base `85f7c3b` do engine-sim de Ange Yaghi, licença MIT em `LICENSE`), os 35 arquivos tocados,
+  `esim-ce-README.md` e `include/` + `src/` + `assets/` copiados.
+- `docs/bench/` 23 (bancada de custo e força), `docs/portao/` 5 (JSON dos portões), `docs/ux/` 15
+  (revisões e auditorias de tela), `docs/dispatch/` 10 (as ordens dadas a cada cargo),
+  `docs/mesa/` 2 (`EQUIPE.md`), `docs/PROXIMO-DIA.md`.
+- `codigo/arte/LEIA.md` — manifesto dos 165 arquivos / 89 MB de arte.
+- `docs/ux/`, `docs/estado18/`, `docs/portao15/`: LEIA + `MANIFESTO-em-fora.md` com cada PNG e seu tamanho.
+
+### 11.2 O que ficou fora, e por quê
 
 - `models/` — 252 arquivos, 278 MB (GLB + texturas) em `/var/www/bancada/models/`. Aqui só `models/LEIA.md`.
-- `arte/` — 165 arquivos, 89 MB em `/var/www/bancada/arte/`. A lista completa, arquivo por arquivo, está em `codigo/arte/LEIA.md`.
-- `_lab/` — no servidor são 745 arquivos/45 MB; aqui estão os **43** de código e dado (`.js`, `.html`, `.json`, `.md`) — é onde está o ajuste. Imagens, áudio, logs e prints ficam fora.
-- `_lab-inercia/` — 13 arquivos/7 MB no servidor; aqui os **11** de código e dado (`banco.json` incluído, em `banco/`).
-- `_labtest/` — fora: só tem 2 arquivos `*.bak-1718` (cópia antiga de carros).
-- fonte do simulador (`esim/`) — aqui está o que é nosso: `codigo/esim/mudancas-nossas.patch` (**35 arquivos, +3554 / -151** contra a base `85f7c3b` do engine-sim de Ange Yaghi, MIT) e os 35 arquivos tocados. O build (`dependencies/`, `.wasm`) fica na VPS em `/root/esim-os`; ver `codigo/esim/LEIA.md`.
-- `cam/` — página HLS da câmera da cozinha (projeto Rosie): arquivo privado da casa, fora do repositório público.
-- Prints das 17 telas do V3 e do nosso UX (`conhecimento/ux/shots/`) e os vídeos de referência.
-- `wallets.json` do servidor (carteiras de jogadores — dado de gente, fica fora de propósito).
+- `arte/` — 165 arquivos, 89 MB em `/var/www/bancada/arte/`. Manifesto em `codigo/arte/LEIA.md`.
+- `_lab/` — 745 arquivos / 45 MB no servidor: entram os 43 de código e dado; imagens, áudio e logs ficam.
+- `_lab-inercia/` — 13 arquivos / 7 MB: entram 11.
+- `_labtest/` — só 2 `*.bak-1718` (cópia antiga de carros): fora.
+- Capturas de tela (PNG): `estado18` 28 (16,8 MB), `portao15` 23 (11,4 MB), `ux` 13 (10,1 MB),
+  `testes` 39 (7,7 MB), `qa` 6 — todas com manifesto por nome e tamanho.
+- `cam/` — página HLS da câmera da cozinha (projeto Rosie): arquivo privado da casa, fora de propósito.
+- `logs/` — 242 MB de log operacional: fora.
+- `wallets.json` do servidor (carteira de jogador) e segredos: fora sempre.
+- Redigido antes do commit: 1 token do HuggingFace e 1 conta de serviço que estavam no acervo,
+  e 5 telefones de lead em `docs/dispatch/ti-lead-98839.md`.

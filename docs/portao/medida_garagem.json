@@ -1,0 +1,57 @@
+{
+ "boot3d_s": 0.93,
+ "no_ponto_do_portao": {
+  "estado": "garagem",
+  "expo3d": {
+   "estado": "garagem",
+   "cam": [
+    -68.97,
+    1.92,
+    -20.55
+   ],
+   "carro": [
+    -78,
+    0.16,
+    -27
+   ],
+   "comp": 4.53,
+   "dist": 11.16,
+   "fov": 30,
+   "aspect": 1.6,
+   "areaPct": 13.1,
+   "areaFrac": 9.5
+  },
+  "area_portao": 9.5
+ },
+ "render_5s": {
+  "tri": 362780,
+  "calls": 63,
+  "frame": 15
+ },
+ "carro_pronto_s_apos_5s": 6.0,
+ "garagem": {
+  "estado": "garagem",
+  "expo3d": {
+   "estado": "garagem",
+   "cam": [
+    -68.97,
+    1.92,
+    -20.55
+   ],
+   "carro": [
+    -78,
+    0.16,
+    -27
+   ],
+   "comp": 4.53,
+   "dist": 11.16,
+   "fov": 30,
+   "aspect": 1.6,
+   "areaPct": 13.5,
+   "areaFrac": 9.5
+  },
+  "area_portao": 9.5
+ },
+ "print": "/root/arrancada/conhecimento/portao/carro_garagem_em_quadro.png",
+ "erros": []
+}

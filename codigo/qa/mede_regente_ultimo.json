@@ -1,0 +1,191 @@
+{
+ "quando": "2026-11-17T03:37:33+00:00",
+ "url": "https://bancada.listerfy.com.br/",
+ "metodo": "regente/independente",
+ "carrega_s": 0.19,
+ "entrar_s": 0.2,
+ "jogo_antes": false,
+ "garagem_clique_s": 0.11,
+ "C4_garagem_sem3d": {
+  "existe": true,
+  "on": true,
+  "disp": "flex",
+  "opac": 1,
+  "w": 1280,
+  "h": 800,
+  "cards": 21,
+  "texto": "GARAGEM OS CARROS DISPONIVEIS ← VOLTAR Ferrari 458 Italia 561 HP · 540"
+ },
+ "jogo_apos_garagem": false,
+ "C1_boot3d_s": 0.9,
+ "C1_boot3d_ms": 899,
+ "boot_etapa": "loop inicio",
+ "estado_jogo": {
+  "estado": "garagem",
+  "fps": 5.8,
+  "dist": 402,
+  "carro": null,
+  "rival": null,
+  "reacao": null,
+  "foul": false,
+  "resultado": null,
+  "camera": "lado",
+  "cfg": null,
+  "som": {
+   "pronto": false,
+   "rodando": false,
+   "ctx": "none",
+   "falha": "",
+   "fila": 0,
+   "rpm": 0,
+   "blocos": 0,
+   "ms": 0,
+   "pela": "som-worklet",
+   "modo": "caixa",
+   "nivel": 0,
+   "canto": 0,
+   "torcida": 0,
+   "cantoMs": 0,
+   "cantoRpm": 0,
+   "perdidos": 0,
+   "entrada": {
+    "patinando": 0,
+    "slip": 0,
+    "v": 0,
+    "fase": "pre"
+   }
+  },
+  "erro": "",
+  "arvore": {
+   "t": 0,
+   "fase": "apagada",
+   "km": 0,
+   "log": []
+  },
+  "sfx": 15
+ },
+ "cena": {
+  "tri": 94976,
+  "calls": 75,
+  "frame": 5
+ },
+ "C3_quadros_3s": 5,
+ "C3_raf_fps": 1.6,
+ "C3_frames_renderer": 5,
+ "bench": "erro:Cannot read properties of null (reading 'redline')",
+ "C3_botao": "MORTO TimeoutError",
+ "C3_botao_ms": 11565,
+ "C3_navegou": {
+  "de": "garagem",
+  "para": "garagem"
+ },
+ "C4_loja": {
+  "existe": true,
+  "on": true,
+  "disp": "flex",
+  "opac": 1,
+  "w": 1280,
+  "h": 800,
+  "cards": 0,
+  "texto": "LOJA & PREPARAÇÃO O QUE EXISTE HOJE ← VOLTAR FERRARI 458 ITALIA 585 HP"
+ },
+ "expo_clique": "TimeoutError",
+ "expo3d": null,
+ "estado_expo": {
+  "estado": "garagem",
+  "fps": 4,
+  "dist": 402,
+  "carro": null,
+  "rival": null,
+  "reacao": null,
+  "foul": false,
+  "resultado": null,
+  "camera": "lado",
+  "cfg": null,
+  "som": {
+   "pronto": false,
+   "rodando": false,
+   "ctx": "none",
+   "falha": "",
+   "fila": 0,
+   "rpm": 0,
+   "blocos": 0,
+   "ms": 0,
+   "pela": "som-worklet",
+   "modo": "caixa",
+   "nivel": 0,
+   "canto": 0,
+   "torcida": 0,
+   "cantoMs": 0,
+   "cantoRpm": 0,
+   "perdidos": 0,
+   "entrada": {
+    "patinando": 0,
+    "slip": 0,
+    "v": 0,
+    "fase": "pre"
+   }
+  },
+  "erro": "",
+  "arvore": {
+   "t": 0,
+   "fase": "apagada",
+   "km": 0,
+   "log": []
+  },
+  "sfx": 15
+ },
+ "expo_info": {
+  "aberto": false,
+  "secao": null,
+  "total": 0,
+  "bonus": false,
+  "saldo": 0,
+  "expo": 0
+ },
+ "C2_area_pct": null,
+ "C2_pixels_amarelos_pct": 0.2,
+ "erros_pagina": [],
+ "console_erros": [
+  "error:Failed to load resource: the server responded with a status of 404 ()",
+  "error:Failed to load resource: the server responded with a status of 404 ()"
+ ],
+ "log_batidas_total": 51,
+ "log_primeira_ms": 0,
+ "log_ultima_ms": 72010,
+ "log_maior_gap_ms": 2171,
+ "log_gaps": [
+  1996,
+  1996,
+  2000,
+  2000,
+  2000,
+  2000,
+  2002,
+  1998
+ ],
+ "veredito": {
+  "C1_boot3d": [
+   "PASS",
+   "0.9s (alvo <=8s)"
+  ],
+  "C2_carro_quadro": [
+   "FALHA",
+   "area=None%"
+  ],
+  "C3_aba_viva": [
+   "FALHA",
+   "quadros/3s=5 · botao=MORTO TimeoutError · navegou={'de': 'garagem', 'para': 'garagem'}"
+  ],
+  "C4_telas_conteudo": [
+   "FALHA",
+   "garagem on=True cards=21 · loja cards=0"
+  ],
+  "C5_log_sem_buraco": [
+   "PASS",
+   "51 batidas, maior buraco 2171ms, ultima em 72010ms"
+  ]
+ },
+ "pass": 2,
+ "total": 5
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAB DE INÉRCIA — DRAG RACER V4</title>
+<style>
+  :root{--tinta:#090B0F;--carvao:#171B22;--vermelho:#C91F2C;--prata:#BFC4CB;--papel:#F1F2F4;
+        --verde:#7ee08a;--ambar:#FFD400;--linha:rgba(191,196,203,.22)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--tinta);color:var(--papel);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+  #palco{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%}
+  /* painel de controles à esquerda, leituras à direita — as bordas da referência */
+  #ctrl{position:fixed;left:0;top:0;bottom:0;width:290px;padding:14px 16px;overflow-y:auto;
+    background:linear-gradient(90deg,rgba(9,11,15,.96),rgba(9,11,15,.72) 70%,transparent);
+    z-index:20}
+  #leitura{position:fixed;right:0;top:0;bottom:0;width:250px;padding:14px 16px;
+    background:linear-gradient(270deg,rgba(9,11,15,.96),rgba(9,11,15,.7) 70%,transparent);
+    z-index:20}
+  h1{font-size:12px;letter-spacing:.28em;color:var(--prata);margin:0 0 10px;font-weight:600}
+  .olho{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(191,196,203,.6);
+    margin:14px 0 6px}
+  .linha{display:flex;justify-content:space-between;align-items:center;margin:7px 0;font-size:11px;
+    letter-spacing:.04em;color:var(--prata)}
+  .linha b{font-family:ui-monospace,monospace;color:var(--papel);font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;width:100%;height:18px;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--linha)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5px;
+    border-radius:50%;background:var(--vermelho)}
+  .bt{width:100%;margin-top:8px;padding:10px;border:0;border-radius:4px;cursor:pointer;
+    font:inherit;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .bt-p{background:var(--vermelho);color:var(--papel)}
+  .bt-g{background:rgba(191,196,203,.12);color:var(--papel);border:1px solid var(--linha)}
+  .grande{font-family:ui-monospace,monospace;font-size:34px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums}
+  .unid{font-size:10px;letter-spacing:.18em;color:rgba(191,196,203,.55);display:block;margin-top:2px}
+  #fumaca{position:fixed;inset:0;pointer-events:none;z-index:5}
+  #aviso{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:11px;
+    letter-spacing:.16em;color:rgba(191,196,203,.5);z-index:25;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="palco"></canvas>
+<canvas id="fumaca"></canvas>
+
+<div id="ctrl">
+  <h1>LAB DE INÉRCIA</h1>
+  <div class="olho">carro</div>
+  <div class="linha"><span>massa</span><b id="v_massa">1395 kg</b></div>
+  <input type="range" id="massa" min="800" max="2100" step="5" value="1395">
+  <div class="linha"><span>peso no eixo dianteiro</span><b id="v_dist">51 %</b></div>
+  <input type="range" id="dist" min="30" max="70" step="1" value="51">
+  <div class="linha"><span>altura do CG</span><b id="v_hcg">0.50 m</b></div>
+  <input type="range" id="hcg" min="0.25" max="0.75" step="0.01" value="0.50">
+  <div class="linha"><span>entre-eixos</span><b id="v_eixos">2.70 m</b></div>
+  <input type="range" id="eixos" min="2.2" max="3.4" step="0.01" value="2.70">
+
+  <div class="olho">suspensão</div>
+  <div class="linha"><span>mola (por roda)</span><b id="v_mola">38 N/mm</b></div>
+  <input type="range" id="mola" min="15" max="110" step="1" value="38">
+  <div class="linha"><span>amortecimento</span><b id="v_amort">3.2 kN·s/m</b></div>
+  <input type="range" id="amort" min="0.6" max="9" step="0.1" value="3.2">
+
+  <div class="olho">pneu e motor</div>
+  <div class="linha"><span>atrito (µ)</span><b id="v_mu">1.00</b></div>
+  <input type="range" id="mu" min="0.5" max="1.8" step="0.01" value="1.00">
+  <div class="linha"><span>torque no eixo</span><b id="v_torque">3470 Nm</b></div>
+  <input type="range" id="torque" min="400" max="6000" step="20" value="3470">
+  <div class="linha"><span>freio</span><b id="v_freio">0 %</b></div>
+  <input type="range" id="freio" min="0" max="100" step="1" value="0">
+  <div class="linha"><span>acelerador</span><b id="v_acel">0 %</b></div>
+  <input type="range" id="acel" min="0" max="100" step="1" value="0">
+
+  <button class="bt bt-p" id="bt-burnout">BURNOUT (freio + acelerador)</button>
+  <button class="bt bt-p" id="bt-largar">LARGAR (acelerador 100%)</button>
+  <button class="bt bt-g" id="bt-reset">RESET</button>
+</div>
+
+<div id="leitura">
+  <div class="olho">agora</div>
+  <div class="grande" id="r_v">0<span class="unid">km/h</span></div>
+  <div class="grande" id="r_a" style="margin-top:12px">0.00<span class="unid">m/s²</span></div>
+  <div class="grande" id="r_t" style="margin-top:12px">0.0<span class="unid">graus de arfagem</span></div>
+
+  <div class="olho">carga nas rodas</div>
+  <div class="linha"><span>dianteira</span><b id="r_fz">0 kg</b></div>
+  <div class="linha"><span>traseira</span><b id="r_rz">0 kg</b></div>
+
+  <div class="olho">traseira</div>
+  <div class="linha"><span>escorregamento</span><b id="r_slip">0 %</b></div>
+  <div class="linha"><span>temperatura</span><b id="r_temp">25 °C</b></div>
+  <div class="linha"><span>fumaça ativa</span><b id="r_fum">0</b></div>
+</div>
+
+<div id="aviso">ARRASTE NO PISO PARA ROLAR · space = acelerador · b = burnout · r = reset</div>
+
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('palco'), ctx = cv.getContext('2d');
+  var cf = document.getElementById('fumaca'), fx = cf.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+
+  function medir() {
+    W = window.innerWidth; H = window.innerHeight;
+    [cv, cf].forEach(function (c) {
+      c.width = W * DPR; c.height = H * DPR;
+      c.style.width = W + 'px'; c.style.height = H + 'px';
+    });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    fx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  medir(); addEventListener('resize', medir);
+
+  // ---------------------------------------------------------------- parâmetros
+  var P = { massa: 1395, dist: 51, hcg: 0.50, eixos: 2.70, mola: 38, amort: 3.2, mu: 1.00, torque: 3470, freio: 0, acel: 0 };
+  var mapa = { massa: 'massa', dist: 'dist', hcg: 'hcg', eixos: 'eixos', mola: 'mola', amort: 'amort', mu: 'mu', torque: 'torque', freio: 'freio', acel: 'acel' };
+  Object.keys(mapa).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      P[id] = parseFloat(el.value);
+      pintaRotulos();
+    });
+  });
+  function pintaRotulos() {
+    document.getElementById('v_massa').textContent = Math.round(P.massa) + ' kg';
+    document.getElementById('v_dist').textContent = P.dist + ' %';
+    document.getElementById('v_hcg').textContent = P.hcg.toFixed(2) + ' m';
+    document.getElementById('v_eixos').textContent = P.eixos.toFixed(2) + ' m';
+    document.getElementById('v_mola').textContent = Math.round(P.mola) + ' N/mm';
+    document.getElementById('v_amort').textContent = P.amort.toFixed(1) + ' kN·s/m';
+    document.getElementById('v_mu').textContent = P.mu.toFixed(2);
+    document.getElementById('v_torque').textContent = Math.round(P.torque) + ' Nm';
+    document.getElementById('v_freio').textContent = Math.round(P.freio) + ' %';
+    document.getElementById('v_acel').textContent = Math.round(P.acel) + ' %';
+  }
+  pintaRotulos();
+
+  // ---------------------------------------------------------------- estado físico
+  var S = {
+    v: 0,            // m/s
+    x: 0,            // m
+    a: 0,            // m/s²
+    theta: 0,        // rad (arfagem: positivo = nariz para cima)
+    omega: 0,        // rad/s
+    temp: 25,        // °C do pneu traseiro
+    slip: 0,         // 0..1 escorregamento da roda traseira
+    fumaca: 0,       // partículas ativas
+    arfagemAlvo: 0
+  };
+  function reset() {
+    S.v = 0; S.x = 0; S.a = 0; S.theta = 0; S.omega = 0; S.temp = 25; S.slip = 0; S.arfagemAlvo = 0;
+    particulas.length = 0;
+  }
+
+  var G = 9.81;
+  var W_RODA = 0.317;        // raio do pneu (E36 205/60 R15) em m
+  var CD_A = 0.31 * 1.9;     // Cd × área
+  var particulas = [];
+
+  function passo(dt) {
+    var m = P.massa;
+    var pesoDiant = (P.dist / 100) * m;
+    var pesoTras = m - pesoDiant;
+
+    // força motriz no eixo traseiro (RWD), limitada pelo atrito disponível
+    var Fmotor = (P.torque * (P.acel / 100)) / W_RODA;      // N na roda
+    // transferência de carga: dFz = m·a·h/L  (aprox. estática + dinâmica)
+    var FzTrasEst = pesoTras * G;
+    var dFz = (m * S.a * P.hcg) / P.eixos;
+    var FzTras = Math.max(0, FzTrasEst + dFz);
+    var FzDiant = Math.max(0, pesoDiant * G - dFz);
+
+    // atrito disponível na traseira (µ cai com temperatura alta)
+    var muEf = P.mu * (1 - Math.min(0.35, Math.max(0, (S.temp - 25) / 260)));
+    var Fatrito = muEf * FzTras;
+
+    // freio aplicado (nas 4 rodas) resiste ao movimento
+    var Ffreio = P.freio / 100 * P.mu * m * G * 0.55;
+
+    var Frod = Fmotor - Ffreio;
+    var patina = Fmotor > Fatrito && P.freio > 0 ? (Fmotor - Fatrito) / Math.max(1, Fmotor) : 0;
+    // patinagem também ocorre só no acelerador quando o motor passa do atrito
+    if (Fmotor > Fatrito && P.freio === 0) patina = Math.min(1, (Fmotor - Fatrito) / Math.max(1, Fmotor));
+    // BURNOUT (freio + acelerador com o carro parado): o freio SEGURA a roda e o motor
+    // vence o atrito local — o pneu patina no lugar. Sem esta condição o carro parado
+    // nunca patinava porque o atrito estático (>2.400 N) era maior que o torque na roda.
+    if (P.freio > 2 && P.acel > 5 && S.v < 3) {
+      patina = Math.max(patina, Math.min(1, (P.acel / 100) * (P.freio / 100) * 1.8));
+    }
+    S.slip += (patina - S.slip) * Math.min(1, dt * 12);
+
+    // força efetiva: se patina, o que chega ao solo é o atrito, não o motor
+    var Fefetiva = Math.min(Fmotor, Fatrito) - Ffreio;
+
+    var Farr = 0.5 * 1.225 * CD_A * S.v * S.v;
+    var Frol = 0.015 * m * G;
+    // ACELERAÇÃO LIMITADA POR ADERÊNCIA, em forma fechada (GPT, 17/11):
+    //   a = [µ·Fz_traseira_estática − Frr − Farr] / [m·(1 − µ·h/L)]
+    // O denominador (1 − µh/L) é a transferência de carga aparecendo na própria aceleração —
+    // é isso que dá o número certo em vez do chute anterior.
+    var muEf2 = P.mu;
+    var FzTrasEst = pesoTras * G;
+    var denom = m * (1 - muEf2 * P.hcg / P.eixos);
+    var aGrip = (muEf2 * FzTrasEst - Frol - Farr) / Math.max(1, denom);
+    var aMotor = (Fefetiva - Farr - Frol) / m;
+    S.a = Math.min(aMotor, aGrip);
+    if (S.v <= 0.001 && S.a < 0) { S.a = 0; }
+    S.v = Math.max(0, S.v + S.a * dt);
+    S.x += S.v * dt;
+
+    // temperatura do pneu: sobe com escorregamento, cai com o ar
+    S.temp += (S.slip * 120 - (S.temp - 25) * 0.55) * dt;
+
+    // ---- arfagem: mola + amortecedor de 1 GDL
+    var massaSusp = m * 0.62;                       // massa suspensa
+    var k = (P.mola * 1000) * 2;                    // N/m (2 rodas no eixo)
+    var c = P.amort * 1000;
+    var FzTrasTot = FzTras;                          // N
+    var torqueArfagem = (S.a * massaSusp * P.hcg);    // N·m empinando o nariz
+    var acc = (torqueArfagem - k * (S.theta) * 1.0 - c * S.omega) / (massaSusp * P.hcg * P.hcg + 90);
+    S.omega += acc * dt;
+    S.theta += S.omega * dt;
+    S.theta = Math.max(-0.10, Math.min(0.10, S.theta));   // fim de curso: ±5,7°
+    if (Math.abs(S.theta) > 0.099) S.omega *= 0.3;
+
+    // ---- partículas: taxa amarrada ao ESCORREGAMENTO, não à velocidade
+    var taxa = S.slip * 60;                          // partículas por segundo
+    if (S.v < 0.5 && P.freio > 0) taxa = Math.max(taxa, P.acel / 100 * 55);   // burnout parado
+    var n = Math.floor(taxa * dt + Math.random());
+    for (var i = 0; i < n; i++) {
+      particulas.push({ x: 0, y: 0, r: 6 + Math.random() * 8, a: 0.5 + Math.random() * 0.35,
+                        vx: -0.35 - Math.random() * 0.7, vy: -0.15 - Math.random() * 0.5, vida: 1 });
+    }
+    for (var j = particulas.length - 1; j >= 0; j--) {
+      var p = particulas[j];
+      p.x += p.vx; p.y += p.vy; p.r += 0.9; p.a -= 0.012; p.vida -= dt * 0.55;
+      if (p.a <= 0 || p.vida <= 0) particulas.splice(j, 1);
+    }
+    S.fumaca = particulas.length;
+  }
+
+  // ---------------------------------------------------------------- desenho
+  function desenha() {
+    var chaoY = H * 0.72;
+    var escala = Math.min(W / 14, H / 6);     // px por metro
+    var cx = W * 0.52;
+
+    // céu
+    var g = ctx.createLinearGradient(0, 0, 0, chaoY);
+    g.addColorStop(0, '#0d1118');
+    g.addColorStop(0.62, '#1c2733');
+    g.addColorStop(1, '#2b3946');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, chaoY);
+    // asfalto
+    ctx.fillStyle = '#15181c'; ctx.fillRect(0, chaoY, W, H - chaoY);
+    ctx.strokeStyle = 'rgba(241,242,244,.55)'; ctx.lineWidth = 3;
+    for (var x = -100; x < W + 400; x += 160) {
+      var off = (S.x * escala) % 160;
+      ctx.beginPath(); ctx.moveTo(x - off, chaoY + 26); ctx.lineTo(x - off + 70, chaoY + 26); ctx.stroke();
+    }
+
+    // carro (vista lateral) com arfagem em torno do CG
+    var comp = 4.43 * escala, alt = 1.29 * escala;
+    var cgX = cx, cgY = chaoY - alt * 0.45;
+    ctx.save();
+    ctx.translate(cgX, cgY);
+    ctx.rotate(-S.theta);                       // theta>0 = nariz para cima
+    // sombra
+    ctx.fillStyle = 'rgba(0,0,0,.45)';
+    ctx.beginPath(); ctx.ellipse(0, alt * 0.52 + 6, comp * 0.5, 10, 0, 0, Math.PI * 2); ctx.fill();
+    // carroceria
+    ctx.fillStyle = '#e8e6e0';
+    ctx.beginPath();
+    ctx.moveTo(-comp / 2, alt * 0.30);
+    ctx.lineTo(comp / 2, alt * 0.30);
+    ctx.lineTo(comp / 2 - 0.10 * comp, -alt * 0.02);
+    ctx.lineTo(-comp / 2 + 0.16 * comp, -alt * 0.02);
+    ctx.closePath(); ctx.fill();
+    // cabine
+    ctx.fillStyle = '#c9ccd0';
+    ctx.beginPath();
+    ctx.moveTo(-comp * 0.26, -alt * 0.02);
+    ctx.lineTo(comp * 0.10, -alt * 0.02);
+    ctx.lineTo(comp * 0.02, -alt * 0.42);
+    ctx.lineTo(-comp * 0.18, -alt * 0.42);
+    ctx.closePath(); ctx.fill();
+    // rodas
+    var r = W_RODA * escala;
+    [-comp * 0.32, comp * 0.32].forEach(function (dx) {
+      ctx.beginPath(); ctx.arc(dx, alt * 0.30, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#111214'; ctx.fill();
+      ctx.beginPath(); ctx.arc(dx, alt * 0.30, r * 0.52, 0, Math.PI * 2);
+      ctx.fillStyle = '#b9c0c8'; ctx.fill();
+    });
+    ctx.restore();
+
+    // fumaça atrás do eixo traseiro
+    fx.clearRect(0, 0, W, H);
+    var rx = cgX - comp * 0.32, ry = chaoY - W_RODA * escala + 4;
+    particulas.forEach(function (p) {
+      fx.beginPath();
+      fx.arc(rx + p.x * escala, ry + p.y * escala, p.r, 0, Math.PI * 2);
+      fx.fillStyle = 'rgba(226,226,226,' + Math.max(0, p.a * 0.55) + ')';
+      fx.fill();
+    });
+  }
+
+  // ---------------------------------------------------------------- leituras
+  function leituras() {
+    document.getElementById('r_v').innerHTML = Math.round(S.v * 3.6) + '<span class="unid">km/h</span>';
+    document.getElementById('r_a').innerHTML = S.a.toFixed(2) + '<span class="unid">m/s²</span>';
+    document.getElementById('r_t').innerHTML = (S.theta * 180 / Math.PI).toFixed(1) + '<span class="unid">graus de arfagem</span>';
+    var dFz = (P.massa * S.a * P.hcg) / P.eixos;
+    var fzD = ((P.dist / 100) * P.massa * G - dFz) / G;
+    var fzT = ((1 - P.dist / 100) * P.massa * G + dFz) / G;
+    document.getElementById('r_fz').textContent = Math.round(fzD) + ' kg';
+    document.getElementById('r_rz').textContent = Math.round(fzT) + ' kg';
+    document.getElementById('r_slip').textContent = Math.round(S.slip * 100) + ' %';
+    document.getElementById('r_temp').textContent = Math.round(S.temp) + ' °C';
+    document.getElementById('r_fum').textContent = S.fumaca;
+  }
+
+  // ---------------------------------------------------------------- laço
+  var ultimo = performance.now();
+  function laco(t) {
+    var dt = Math.min(0.05, (t - ultimo) / 1000);
+    ultimo = t;
+    passo(dt);
+    desenha();
+    leituras();
+    requestAnimationFrame(laco);
+  }
+  requestAnimationFrame(laco);
+
+  // ---------------------------------------------------------------- controles
+  function setSlider(id, v) { var el = document.getElementById(id); el.value = v; P[id] = parseFloat(v); pintaRotulos(); }
+  document.getElementById('bt-burnout').onclick = function () {
+    reset(); setSlider('freio', 65); setSlider('acel', 100);
+  };
+  document.getElementById('bt-largar').onclick = function () {
+    reset(); setSlider('freio', 0); setSlider('acel', 100);
+  };
+  document.getElementById('bt-reset').onclick = function () {
+    reset(); setSlider('freio', 0); setSlider('acel', 0);
+  };
+  addEventListener('keydown', function (e) {
+    if (e.key === ' ') { e.preventDefault(); setSlider('acel', 100); }
+    if (e.key === 'b' || e.key === 'B') { document.getElementById('bt-burnout').click(); }
+    if (e.key === 'r' || e.key === 'R') { document.getElementById('bt-reset').click(); }
+  });
+  addEventListener('keyup', function (e) { if (e.key === ' ') setSlider('acel', 0); });
+
+  window.__lab = { P: P, S: S, reset: reset, set: setSlider };
+})();
+</script>
+</body>
+</html>

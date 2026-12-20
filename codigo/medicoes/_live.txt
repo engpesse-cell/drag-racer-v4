@@ -1,0 +1,124 @@
+abertura servidor 19:11:18 | cliente 2026-11-17T18:11:15.091Z | skew 3.33
+batidas 169 19:11:20 -> 19:26:27
+eventos unicos 50
+gaps>4s: 50
+
+BURACO   4.5s 19:11:27->19:11:32
+   antes: +12001ms [click] (656,109) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILCorvette C5 LS1380hp475N" > div.gar-grade "4CILHonda Civic Si176
+   DENTRO: +13479ms [pointerdown] (589,226) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#
+   DENTRO: +13588ms [click] (588,226) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3
+   DENTRO: +13689ms [pointerdown] (589,226) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#
+BURACO  12.0s 19:12:37->19:12:49
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   4.2s 19:12:54->19:12:58
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   6.3s 19:12:58->19:13:05
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   4.7s 19:13:17->19:13:22
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   8.4s 19:13:24->19:13:33
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   9.4s 19:13:33->19:13:42
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:13:42->19:13:54
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:13:54->19:14:06
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   6.6s 19:14:06->19:14:13
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:14:21->19:14:33
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   8.3s 19:14:35->19:14:43
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:14:43->19:14:55
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:14:55->19:15:07
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   6.4s 19:15:07->19:15:14
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:15:22->19:15:34
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   8.3s 19:15:36->19:15:44
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.1s 19:15:44->19:15:56
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO   4.1s 19:15:58->19:16:02
+   antes: +71444ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:17:18->19:17:30
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  10.9s 19:17:30->19:17:41
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  11.9s 19:17:41->19:17:53
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.1s 19:17:53->19:18:05
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   6.0s 19:18:05->19:18:11
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:18:20->19:18:32
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   9.7s 19:18:32->19:18:42
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  11.9s 19:18:42->19:18:54
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:18:54->19:19:06
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   6.5s 19:19:06->19:19:12
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:19:21->19:19:33
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   7.9s 19:19:35->19:19:43
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:19:43->19:19:55
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:19:55->19:20:07
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   6.4s 19:20:07->19:20:13
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:20:22->19:20:34
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   9.6s 19:20:34->19:20:44
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:20:44->19:20:56
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:20:56->19:21:08
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  12.0s 19:21:23->19:21:35
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  41.6s 19:21:35->19:22:16
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   4.2s 19:22:16->19:22:20
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  11.9s 19:22:24->19:22:36
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  40.8s 19:22:36->19:23:17
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  10.2s 19:23:24->19:23:35
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  43.4s 19:23:35->19:24:18
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  10.2s 19:24:25->19:24:36
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  43.3s 19:24:36->19:25:19
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   4.2s 19:25:23->19:25:27
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO   9.9s 19:25:27->19:25:37
+   antes: +326470ms [promise] Can't find variable: falhou
+BURACO  40.8s 19:25:39->19:26:20
+   antes: +326470ms [promise] Can't find variable: falhou
+
+=== FINAL: ultimos 14 eventos
+   +26607ms [click] (271,359) alvo=button.hb-bt "BMW E36 M52B28186 hp · 280 N" | topo=button.hb-bt "BMW E36 M52B28186 hp · 280 N" > div.hb-grade "Subaru Impreza WRX STi GC827" > div.hb-dados "P
+   +37535ms [pointerdown] (401,254) alvo=button.hb-bt "Automáticoo mais próximo do " | topo=button.hb-bt "Automáticoo mais próximo do " > div.hb-grade "Automáticoo mais próximo do " > div.hb-da
+   +37542ms [click] (401,254) alvo=button.hb-bt "Automáticoo mais próximo do " | topo=button.hb-bt "Automáticoo mais próximo do " > div.hb-grade "Automáticoo mais próximo do " > div.hb-dados "P
+   +42234ms [pointerdown] (281,649) alvo=button.hb-bt "Lateral baixacâmera ladoBaix" | topo=button.hb-bt "Lateral baixacâmera ladoBaix" > div.hb-grade "Nitro ONN no volante durante" > div.hb-da
+   +42242ms [click] (281,648) alvo=button.hb-bt "Lateral baixacâmera ladoBaix" | topo=button.hb-bt "Lateral baixacâmera ladoBaix" > div.hb-grade "Nitro ONN no volante durante" > div.hb-dados "P
+   +45684ms [pointerdown] (253,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-grade "Nitro ONN no volante durante" | acao=button.hb-
+   +45701ms [click] (252,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-grade "Nitro ONN no volante durante" | acao=button.hb-bt "La
+   +49018ms [pointerdown] (1178,818) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " | acao=button.hb-bt.hb-largar
+   +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " | acao=button.hb-bt.hb-largar "LARG
+   +71444ms [promise] Can't find variable: falhou
+   +300718ms [promise] Can't find variable: falhou
+   +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGA
+   +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · 8
+   +326470ms [promise] Can't find variable: falhou

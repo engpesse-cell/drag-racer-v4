@@ -1,0 +1,109 @@
+{
+  "_leia": "ARQUIVO DO DESIGNER DE SISTEMAS. Fonte unica da IDENTIDADE de cada carro: caixa, corte, peso, carroceria, cor, preco e desbloqueio. Fisica (curva/torque) continua em curvas.json (Eng. de Fisica). Carro X = linha X daqui; nada e' herdado de outro carro.",
+  "versao": 2,
+  "save": "arrancada.save.v2",
+  "premios": {
+    "201": { "vitoria": 500, "derrota": 100, "bonusMargem": 200 },
+    "402": { "vitoria": 1000, "derrota": 200, "bonusMargem": 400 },
+    "804": { "vitoria": 2000, "derrota": 350, "bonusMargem": 700 }
+  },
+  "_premio_regra": "premio = (vitoria|derrota) x fator(carro) + bonusMargem x min(1, dif/1.0). fator = 1 + 2 x preco/precoMax. MEDIDO na bancada/sist_progressao.js",
+  "carros": [
+    {
+      "id": "kohler",
+      "nome": "Kart Kohler CH750",
+      "motor": "kohler",
+      "kg": 180,
+      "corte": 3600,
+      "marchas": [3.2, 2.05, 1.45, 1.0],
+      "carroceria": { "arquivo": "race-future", "comprimento": 2.4, "cor": "d8b23a", "rotulo": "chassi pequeno do kit" },
+      "preco": 0,
+      "ordem": 1,
+      "ficha": "inicial · 4 marchas curtas"
+    },
+    {
+      "id": "civic",
+      "nome": "Honda Civic Si",
+      "motor": "civic",
+      "kg": 1180,
+      "corte": 8400,
+      "marchas": [3.28, 2.14, 1.62, 1.3, 1.05, 0.86],
+      "carroceria": { "arquivo": "hatchback-sports", "comprimento": 4.3, "cor": "cfd3d6", "rotulo": "hatch do kit" },
+      "preco": 1800,
+      "ordem": 2,
+      "ficha": "VTEC de giro alto · 6 marchas"
+    },
+    {
+      "id": "opala",
+      "nome": "Chevrolet Opala 3.8",
+      "motor": "opala",
+      "kg": 1450,
+      "corte": 5500,
+      "marchas": [2.8, 1.8, 1.28, 1.0],
+      "carroceria": { "arquivo": "suv-luxury", "comprimento": 4.85, "cor": "8a7350", "rotulo": "carroceria grande do kit" },
+      "preco": 4200,
+      "ordem": 3,
+      "ficha": "6 cilindros de torque · 4 marchas longas"
+    },
+    {
+      "id": "vr6",
+      "nome": "Golf VR6 2.8",
+      "motor": "vr6",
+      "kg": 1280,
+      "corte": 5500,
+      "marchas": [3.15, 1.95, 1.38, 1.06, 0.84],
+      "carroceria": { "arquivo": "hatchback-sports", "comprimento": 4.15, "cor": "2f5a34", "rotulo": "hatch do kit" },
+      "preco": 6500,
+      "ordem": 4,
+      "ficha": "VR6 · 5 marchas de rua"
+    },
+    {
+      "id": "shovel",
+      "nome": "Harley Shovelhead",
+      "motor": "shovel",
+      "kg": 260,
+      "corte": 5000,
+      "marchas": [2.6, 1.7, 1.25, 1.0, 0.85],
+      "carroceria": { "arquivo": "drag-racer", "comprimento": 2.5, "cor": "22262c", "rotulo": "drag do kit (moto sem asset)" },
+      "preco": 9000,
+      "ordem": 5,
+      "ficha": "V2 de 76 hp em 260 kg · 5 marchas"
+    },
+    {
+      "id": "ej25",
+      "nome": "Subaru Impreza EJ25",
+      "motor": "ej25",
+      "kg": 1400,
+      "corte": 6500,
+      "marchas": [3.0, 1.88, 1.32, 1.0, 0.78],
+      "carroceria": { "arquivo": "sedan-sports", "comprimento": 4.45, "cor": "1d4a55", "rotulo": "sedan do kit" },
+      "preco": 12000,
+      "ordem": 6,
+      "ficha": "boxer 2.5 aspirado · 5 marchas"
+    },
+    {
+      "id": "busa",
+      "nome": "Suzuki Hayabusa",
+      "motor": "busa",
+      "kg": 220,
+      "corte": 11000,
+      "marchas": [2.75, 1.9, 1.5, 1.24, 1.05, 0.92],
+      "carroceria": { "arquivo": "race", "comprimento": 2.2, "cor": "2a2c44", "rotulo": "race do kit (moto sem asset)" },
+      "preco": 16000,
+      "ordem": 7,
+      "ficha": "284 hp em 220 kg · 6 marchas"
+    },
+    {
+      "id": "ej22b",
+      "nome": "Impreza 22B STi",
+      "motor": "ej25",
+      "kg": 1270,
+      "corte": 6500,
+      "marchas": [3.1, 2.0, 1.45, 1.13, 0.9],
+      "carroceria": { "arquivo": "/models/impreza/scene.gltf", "comprimento": 4.4, "cor": "", "chip": "1a3b8f", "rotulo": "Impreza 22B 3D (modelo proprio)" },
+      "preco": 24000,
+      "ordem": 8,
+      "ficha": "o topo da garagem · 5 marchas fechadas"
+    }
+  ]
+}

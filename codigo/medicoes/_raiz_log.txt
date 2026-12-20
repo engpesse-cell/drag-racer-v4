@@ -1,0 +1,12 @@
+1) raiz: Engine Sound Simulator · passo 0
+2) passo 2 · 1o veiculo: Moto — Hayabusa 1340 · total 11
+3) clicou moto: True
+4) url: https://bancada.listerfy.com.br/jogo.html?moto=1&auto=1
+   t+1s {"aberto": true, "kmh": 0, "rpm": 1774, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+5) MOTO ABERTA em 1 s
+   gas 1s {"aberto": true, "kmh": 7.1, "rpm": 1987, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+   gas 2s {"aberto": true, "kmh": 15, "rpm": 1987, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+   gas 3s {"aberto": true, "kmh": 22.8, "rpm": 1987, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+   gas 4s {"aberto": true, "kmh": 28.8, "rpm": 2599, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+   gas 5s {"aberto": true, "kmh": 35.4, "rpm": 3185, "marcha": 1, "emb": 1, "canvas": "1440x900"}
+6) print salvo

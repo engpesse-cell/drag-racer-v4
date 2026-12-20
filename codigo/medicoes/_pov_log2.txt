@@ -1,0 +1,13 @@
+tela1_botoes [{"t": "LOG", "w": 57, "h": 28, "vis": true}, {"t": "← VOLTAR", "w": 101, "h": 44, "vis": true}, {"t": "ENTRARir para o menu", "w": 260, "h": 84, "vis": true}, {"t": "MODO MOTO", "w": 109, "h": 35, "vis": true}]
+clique_entrar true
+tela2_botoes [{"t": "LOG", "w": 57, "h": 28, "vis": true}, {"t": "← VOLTAR", "w": 101, "h": 44, "vis": true}, {"t": "Jogarcarro ou moto — a escol", "w": 286, "h": 97, "vis": true}, {"t": "Garagemos 22 modelos · 9 com", "w": 286, "h": 97, "vis": true}, {"t": "Dinamômetrocurva, trocas e c", "w": 286, "h": 97, "vis": true}, {"t": "Loja & Preparaçãocatálogo e ", "w": 286, "h": 97, "vis": true}, {"t": "Pistapré-corrida: pista, car", "w": 286, "h": 97, "vis": true}, {"t": "Pista Livrerodovia Rota 66, ", "w": 286, "h": 97, "vis": true}, {"t": "Rankingrecordes deste aparel", "w": 286, "h": 97, "vis": true}, {"t": "Perfilcorridas, vitórias e c", "w": 286, "h": 97, "vis": true}, {"t": "Laboratórioinércia, som e pi", "w": 286, "h": 84, "vis": true}, {"t": "MODO MOTO", "w": 109, "h": 35, "vis": true}]
+clique_jogar true
+telas_visiveis ["jogar"]
+botoes_modo ["Carroarrancada de 201, 402 ou 804 m", "MotoHayabusa 1340 · Rota 66 livre"]
+clique_moto true
+moto_ativa_em_s 1.5
+pov_inicial {"x": 0.46, "y": 1.3, "fov": 0}
+pov_depois {"x": 0.52, "y": 1.4, "fov": 4}
+tip "POV  altura 1.40m  ·  avanco 0.52m  ·  fov 4°"
+ls "{\"x\":0.52,\"y\":1.4,\"fov\":4}"
+pov_apos_reload {"x": 0.52, "y": 1.4, "fov": 4}

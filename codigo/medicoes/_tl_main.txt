@@ -1,0 +1,418 @@
+# smwl331qkpxtm0: 167 registros, de 2026-11-17T19:26:55.898437+00:00 a 2026-11-17T19:32:37.698757+00:00
+
+--- batida +    0.0s tipo=abertura-principal/ ms_abertura=None enviados=None
+
+--- batida +    2.2s tipo=batida/batida ms_abertura=2000 enviados=2
+   +8ms [init] log iniciado
+   +8ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   +8ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   +9ms [tempo] DCL=0ms load=0ms total=0ms
+   +11ms [init] HUB instrumentado
+   +13ms [tela] abre(login)
+   +92ms [erro] Script error. @ ?:0
+   +195ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curva
+   +1680ms [pointerdown] (678,665) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=button.hb-bt "ENTRARir para o menu"
+   +1683ms [click] (678,664) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" > div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" | acao=button.hb-bt "ENTRARir para o menu"
+   +1683ms [tela] abre(menu)
+
+--- batida +    4.1s tipo=batida/batida ms_abertura=4005 enviados=3
+   +2839ms [pointerdown] (196,246) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Garagemos 21 modelos · 8 com"
+   +2865ms [click] (195,246) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Garagemos 21 modelos · 8 com"
+   +2866ms [tela] fecha()
+   +3107ms [erro] erro @ ?:0
+
+--- batida +    6.0s tipo=batida/batida ms_abertura=6005 enviados=4
+
+--- batida +    8.0s tipo=batida/batida ms_abertura=8008 enviados=5
+   +7524ms [pointerdown] (300,430) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "8CILFerrari 458 Italia584hp5"
+   +7525ms [click] (299,429) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card "8CILFerrari 458 Italia584hp5"
+
+--- batida +   10.0s tipo=batida/batida ms_abertura=10012 enviados=6
+
+--- batida +   12.6s tipo=batida/batida ms_abertura=12016 enviados=7
+   +10247ms [pointerdown] (303,500) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=button.gar-card "8C
+   +10395ms [click] (303,499) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=button.gar-card "8CILFerr
+   +10520ms [pointerdown] (303,500) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+   +10561ms [click] (303,499) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+   +10603ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+
+--- batida +   14.1s tipo=batida/batida ms_abertura=14021 enviados=8
+   +12532ms [pointerdown] (220,719) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+   +12546ms [click] (219,718) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+
+--- batida +   16.2s tipo=batida/batida ms_abertura=16025 enviados=9
+   +14777ms [pointerdown] (215,417) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+   +15085ms [click] (214,417) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | acao=SEM ACAO
+   +15847ms [pointerdown] (159,749) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+   +15852ms [click] (159,748) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " | acao=button#bt-entrar.bt.bt-p "ENTRAR"
+   +15972ms [pointerdown] (159,749) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=button.gar-card "8C
+   +16025ms [click] (159,748) alvo=button.gar-card "8CILChevrolet Corvette Z0649" | topo=button.gar-card "8CILChevrolet Corvette Z0649" > div.gar-grade "4CILHonda Civic Si176hp174Nm" > div#garagem.on "DRAG RACER V4Correm Subaru I" | acao=button.gar-card "8CILChev
+
+--- batida +   18.2s tipo=batida/batida ms_abertura=18029 enviados=10
+   +16207ms [pointerdown] (159,749) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +16237ms [click] (159,748) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +   20.1s tipo=batida/batida ms_abertura=20034 enviados=11
+
+--- batida +   22.2s tipo=batida/batida ms_abertura=22037 enviados=12
+   +20574ms [promise] Can't find variable: falhou
+
+--- batida +   24.2s tipo=batida/batida ms_abertura=24040 enviados=13
+
+--- batida +   26.2s tipo=batida/batida ms_abertura=26043 enviados=14
+   +25624ms [pointerdown] (297,776) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +25727ms [click] (297,776) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+
+--- batida +   28.2s tipo=batida/batida ms_abertura=28048 enviados=15
+
+--- batida +   30.1s tipo=batida/batida ms_abertura=30051 enviados=16
+   +29206ms [pointerdown] (233,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +29309ms [click] (233,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+
+--- batida +   32.1s tipo=batida/batida ms_abertura=32053 enviados=17
+
+--- batida +   34.2s tipo=batida/batida ms_abertura=34056 enviados=18
+
+--- batida +   36.2s tipo=batida/batida ms_abertura=36061 enviados=19
+
+--- batida +   38.2s tipo=batida/batida ms_abertura=38064 enviados=20
+
+--- batida +   40.3s tipo=batida/batida ms_abertura=40064 enviados=21
+
+--- batida +   42.2s tipo=batida/batida ms_abertura=42067 enviados=22
+
+--- batida +   44.2s tipo=batida/batida ms_abertura=44067 enviados=23
+
+--- batida +   46.2s tipo=batida/batida ms_abertura=46071 enviados=24
+
+--- batida +   48.2s tipo=batida/batida ms_abertura=48075 enviados=25
+
+--- batida +   50.2s tipo=batida/batida ms_abertura=50079 enviados=26
+
+--- batida +   52.3s tipo=batida/batida ms_abertura=52083 enviados=27
+
+--- batida +   54.3s tipo=batida/batida ms_abertura=54087 enviados=28
+
+--- batida +   56.2s tipo=batida/batida ms_abertura=56092 enviados=29
+
+--- batida +   58.3s tipo=batida/batida ms_abertura=58097 enviados=30
+
+--- batida +   60.2s tipo=batida/batida ms_abertura=60100 enviados=31
+
+--- batida +   62.4s tipo=batida/batida ms_abertura=62104 enviados=32
+   +60997ms [pointerdown] (88,36) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div "← VOLTAR" > h2 "EXPOSIÇÃO" | acao=button.hb-voltar "← VOLTAR"
+   +61001ms [click] (88,35) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div "← VOLTAR" > h2 "EXPOSIÇÃO" | acao=button.hb-voltar "← VOLTAR"
+
+--- batida +   64.5s tipo=batida/batida ms_abertura=64108 enviados=33
+   +63076ms [pointerdown] (513,244) alvo=span "curva, trocas e corte do car" | topo=span "curva, trocas e corte do car" > button.hb-bt "Dinamômetrocurva, trocas e c" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Dinamômetrocurva, trocas e c"
+   +63089ms [click] (512,243) alvo=span "curva, trocas e corte do car" | topo=span "curva, trocas e corte do car" > button.hb-bt "Dinamômetrocurva, trocas e c" > div.hb-grade "Garagemos 21 modelos · 8 com" | acao=button.hb-bt "Dinamômetrocurva, trocas e c"
+   +63089ms [tela] abre(dino)
+
+--- batida +   66.3s tipo=batida/batida ms_abertura=66113 enviados=34
+
+--- batida +   68.3s tipo=batida/batida ms_abertura=68114 enviados=35
+   +68128ms [pointerdown] (1346,91) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO PAPEL←" | acao=button.hb-voltar "← VOLTAR"
+   +68138ms [click] (1345,91) alvo=button.hb-voltar "← VOLTAR" | topo=button.hb-voltar "← VOLTAR" > div.hb-topo "DINAMÔMETROO MOTOR NO PAPEL←" > div.hb-tela.on "DINAMÔMETROO MOTOR NO PAPEL←" | acao=button.hb-voltar "← VOLTAR"
+
+--- batida +   70.3s tipo=batida/batida ms_abertura=70119 enviados=36
+   +69534ms [pointerdown] (808,272) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" | acao=button.hb-bt "Loja & Prepa
+   +69537ms [click] (807,272) alvo=button.hb-bt "Loja & Preparaçãocatálogo e " | topo=button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" | acao=button.hb-bt "Loja & Preparaçãoc
+   +69537ms [tela] abre(loja)
+
+--- batida +   72.3s tipo=batida/batida ms_abertura=72122 enviados=37
+
+--- batida +   74.3s tipo=batida/batida ms_abertura=74123 enviados=38
+   +72343ms [pointerdown] (700,336) alvo=span "585 hp · 540 Nm · 1485 kg" | topo=span "585 hp · 540 Nm · 1485 kg" > button.hb-bt "Ferrari 458 Italia585 hp · 5" > div.hb-grade "Subaru Impreza WRX STi GC827" | acao=button.hb-bt "Ferrari 458 Italia585 hp · 5"
+   +72366ms [click] (699,335) alvo=span "585 hp · 540 Nm · 1485 kg" | topo=span "585 hp · 540 Nm · 1485 kg" > button.hb-bt "Ferrari 458 Italia585 hp · 5" > div.hb-grade "Subaru Impreza WRX STi GC827" | acao=button.hb-bt "Ferrari 458 Italia585 hp · 5"
+
+--- batida +   76.3s tipo=batida/batida ms_abertura=76127 enviados=39
+
+--- batida +   78.3s tipo=batida/batida ms_abertura=78132 enviados=40
+
+--- batida +   80.4s tipo=batida/batida ms_abertura=80136 enviados=41
+
+--- batida +   82.3s tipo=batida/batida ms_abertura=82138 enviados=42
+
+--- batida +   84.3s tipo=batida/batida ms_abertura=84138 enviados=43
+
+--- batida +   86.3s tipo=batida/batida ms_abertura=86139 enviados=44
+
+--- batida +   88.3s tipo=batida/batida ms_abertura=88142 enviados=45
+   +86715ms [pointerdown] (801,635) alvo=button.ex-card.destaque "Luxury Section200 Crcarro de" | topo=button.ex-card.destaque "Luxury Section200 Crcarro de" > div#exGrade.ex-grade "Outskirtsgrátisestacionament" > canvas#pista3d | acao=button.ex-card.destaque "Lu
+   +86722ms [click] (800,634) alvo=button.ex-card.destaque "Luxury Section200 Crcarro de" | topo=button.ex-card.destaque "Luxury Section200 Crcarro de" > div#exGrade.ex-grade "Outskirtsgrátisestacionament" > canvas#pista3d | acao=button.ex-card.destaque "Luxury S
+
+--- batida +   90.3s tipo=batida/batida ms_abertura=90144 enviados=46
+
+--- batida +   92.3s tipo=batida/batida ms_abertura=92147 enviados=47
+   +90782ms [pointerdown] (1291,553) alvo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" | topo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" > div#exAd.ex-ad "PATROCINADO+50% ASSISTIR · +" > div#exDentro.ex-dentro.on "Luxury Section TEMPO0:08 VIS"
+   +90784ms [click] (1291,553) alvo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" | topo=button#exAdBtn.ex-ad-btn "ASSISTIR · +50% DE CRÉDITO" > div#exAd.ex-ad "PATROCINADO+50% ASSISTIR · +" > div#exDentro.ex-dentro.on "Luxury Section TEMPO0:08 VIS" | aca
+
+--- batida +   94.3s tipo=batida/batida ms_abertura=94151 enviados=48
+
+--- batida +   96.3s tipo=batida/batida ms_abertura=96153 enviados=49
+
+--- batida +   98.3s tipo=batida/batida ms_abertura=98155 enviados=50
+
+--- batida +  100.3s tipo=batida/batida ms_abertura=100159 enviados=51
+
+--- batida +  102.2s tipo=batida/batida ms_abertura=102159 enviados=52
+
+--- batida +  104.3s tipo=batida/batida ms_abertura=104161 enviados=53
+
+--- batida +  106.3s tipo=batida/batida ms_abertura=106166 enviados=54
+
+--- batida +  108.3s tipo=batida/batida ms_abertura=108171 enviados=55
+
+--- batida +  110.3s tipo=batida/batida ms_abertura=110171 enviados=56
+
+--- batida +  112.3s tipo=batida/batida ms_abertura=112175 enviados=57
+
+--- batida +  114.4s tipo=batida/batida ms_abertura=114178 enviados=58
+
+--- batida +  116.4s tipo=batida/batida ms_abertura=116184 enviados=59
+
+--- batida +  118.3s tipo=batida/batida ms_abertura=118186 enviados=60
+
+--- batida +  120.4s tipo=batida/batida ms_abertura=120190 enviados=61
+   +118380ms [pointerdown] (265,573) alvo=button#exSair.ex-sair "SAIR E RECEBER" | topo=button#exSair.ex-sair "SAIR E RECEBER" > div.ex-info "Luxury Section TEMPO1:03 VIS" > div#exDentro.ex-dentro.on "Luxury Section TEMPO1:03 VIS" | acao=button#exSair.ex-sair "SA
+   +118388ms [click] (264,573) alvo=button#exSair.ex-sair "SAIR E RECEBER" | topo=button#exSair.ex-sair "SAIR E RECEBER" > div.ex-info "Luxury Section TEMPO1:03 VIS" > div#exDentro.ex-dentro.on "Luxury Section TEMPO1:03 VIS" | acao=button#exSair.ex-sair "SAIR E R
+   +120178ms [pointerdown] (686,526) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +120181ms [click] (686,526) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  122.4s tipo=batida/batida ms_abertura=122194 enviados=62
+   +121988ms [pointerdown] (711,439) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +121995ms [click] (711,439) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  124.5s tipo=batida/batida ms_abertura=124198 enviados=63
+   +123001ms [pointerdown] (758,462) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +123140ms [click] (757,461) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  126.6s tipo=batida/batida ms_abertura=126203 enviados=64
+
+--- batida +  128.5s tipo=batida/batida ms_abertura=128208 enviados=65
+
+--- batida +  130.5s tipo=batida/batida ms_abertura=130213 enviados=66
+
+--- batida +  132.4s tipo=batida/batida ms_abertura=132217 enviados=67
+
+--- batida +  134.6s tipo=batida/batida ms_abertura=134217 enviados=68
+   +132349ms [pointerdown] (755,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +132481ms [click] (754,452) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +132801ms [pointerdown] (646,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +132897ms [click] (645,452) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  136.5s tipo=batida/batida ms_abertura=136218 enviados=69
+   +134367ms [pointerdown] (594,412) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +134486ms [click] (594,412) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +134866ms [pointerdown] (536,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +134950ms [click] (536,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +135201ms [pointerdown] (619,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +135300ms [click] (618,519) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  138.6s tipo=batida/batida ms_abertura=138222 enviados=70
+
+--- batida +  140.6s tipo=batida/batida ms_abertura=140227 enviados=71
+
+--- batida +  142.5s tipo=batida/batida ms_abertura=142232 enviados=72
+
+--- batida +  144.5s tipo=batida/batida ms_abertura=144236 enviados=73
+
+--- batida +  146.5s tipo=batida/batida ms_abertura=146239 enviados=74
+   +145634ms [pointerdown] (873,415) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +145704ms [click] (872,414) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  148.5s tipo=batida/batida ms_abertura=148244 enviados=75
+   +146271ms [pointerdown] (830,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +146397ms [click] (829,453) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +147969ms [pointerdown] (654,621) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+   +148002ms [click] (654,620) alvo=canvas#pista3d | topo=canvas#pista3d > body "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  150.5s tipo=batida/batida ms_abertura=150246 enviados=76
+
+--- batida +  152.6s tipo=batida/batida ms_abertura=152249 enviados=77
+
+--- batida +  154.9s tipo=batida/batida ms_abertura=154252 enviados=78
+
+--- batida +  156.6s tipo=batida/batida ms_abertura=156254 enviados=79
+
+--- batida +  158.3s tipo=batida/batida ms_abertura=158255 enviados=80
+
+--- batida +  160.7s tipo=batida/batida ms_abertura=160258 enviados=81
+
+--- batida +  162.6s tipo=batida/batida ms_abertura=162258 enviados=82
+
+--- batida +  164.6s tipo=batida/batida ms_abertura=164260 enviados=83
+
+--- batida +  166.5s tipo=batida/batida ms_abertura=166263 enviados=84
+
+--- batida +  168.6s tipo=batida/batida ms_abertura=168266 enviados=85
+
+--- batida +  170.6s tipo=batida/batida ms_abertura=170270 enviados=86
+
+--- batida +  172.4s tipo=batida/batida ms_abertura=172274 enviados=87
+
+--- batida +  174.6s tipo=batida/batida ms_abertura=174280 enviados=88
+
+--- batida +  176.5s tipo=batida/batida ms_abertura=176283 enviados=89
+
+--- batida +  178.6s tipo=batida/batida ms_abertura=178288 enviados=90
+
+--- batida +  180.6s tipo=batida/batida ms_abertura=180291 enviados=91
+
+--- batida +  182.5s tipo=batida/batida ms_abertura=182291 enviados=92
+
+--- batida +  184.6s tipo=batida/batida ms_abertura=184294 enviados=93
+
+--- batida +  186.4s tipo=batida/batida ms_abertura=186297 enviados=94
+
+--- batida +  188.5s tipo=batida/batida ms_abertura=188302 enviados=95
+
+--- batida +  190.6s tipo=batida/batida ms_abertura=190304 enviados=96
+
+--- batida +  192.5s tipo=batida/batida ms_abertura=192305 enviados=97
+   +190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+
+--- batida +  194.5s tipo=batida/batida ms_abertura=194308 enviados=98
+   +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+
+--- batida +  196.6s tipo=batida/batida ms_abertura=196312 enviados=99
+
+--- batida +  198.6s tipo=batida/batida ms_abertura=198317 enviados=100
+
+--- batida +  200.9s tipo=batida/batida ms_abertura=200318 enviados=101
+
+--- batida +  202.7s tipo=batida/batida ms_abertura=202322 enviados=102
+
+--- batida +  204.7s tipo=batida/batida ms_abertura=204327 enviados=103
+
+--- batida +  206.6s tipo=batida/batida ms_abertura=206330 enviados=104
+
+--- batida +  208.6s tipo=batida/batida ms_abertura=208334 enviados=105
+
+--- batida +  210.7s tipo=batida/batida ms_abertura=210339 enviados=106
+
+--- batida +  212.7s tipo=batida/batida ms_abertura=212341 enviados=107
+
+--- batida +  214.7s tipo=batida/batida ms_abertura=214346 enviados=108
+
+--- batida +  216.7s tipo=batida/batida ms_abertura=216351 enviados=109
+
+--- batida +  218.6s tipo=batida/batida ms_abertura=218356 enviados=110
+
+--- batida +  220.7s tipo=batida/batida ms_abertura=220359 enviados=111
+
+--- batida +  222.6s tipo=batida/batida ms_abertura=222362 enviados=112
+
+--- batida +  224.7s tipo=batida/batida ms_abertura=224367 enviados=113
+
+--- batida +  226.8s tipo=batida/batida ms_abertura=226368 enviados=114
+
+--- batida +  228.6s tipo=batida/batida ms_abertura=228372 enviados=115
+
+--- batida +  230.7s tipo=batida/batida ms_abertura=230376 enviados=116
+
+--- batida +  232.6s tipo=batida/batida ms_abertura=232381 enviados=117
+
+--- batida +  234.7s tipo=batida/batida ms_abertura=234385 enviados=118
+
+--- batida +  236.6s tipo=batida/batida ms_abertura=236389 enviados=119
+
+--- batida +  238.5s tipo=batida/batida ms_abertura=238392 enviados=120
+
+--- batida +  241.4s tipo=batida/batida ms_abertura=240396 enviados=121
+
+--- batida +  242.7s tipo=batida/batida ms_abertura=242396 enviados=122
+
+--- batida +  245.0s tipo=batida/batida ms_abertura=244398 enviados=123
+
+--- batida +  246.8s tipo=batida/batida ms_abertura=246402 enviados=124
+
+--- batida +  248.7s tipo=batida/batida ms_abertura=248403 enviados=125
+
+--- batida +  250.7s tipo=batida/batida ms_abertura=250406 enviados=126
+
+--- batida +  252.7s tipo=batida/batida ms_abertura=252409 enviados=127
+
+--- batida +  254.8s tipo=batida/batida ms_abertura=254412 enviados=128
+
+--- batida +  256.4s tipo=batida/batida ms_abertura=256415 enviados=129
+
+--- batida +  258.6s tipo=batida/batida ms_abertura=258417 enviados=130
+
+--- batida +  260.7s tipo=batida/batida ms_abertura=260420 enviados=131
+
+--- batida +  262.8s tipo=batida/batida ms_abertura=262423 enviados=132
+
+--- batida +  265.9s tipo=batida/batida ms_abertura=264423 enviados=133
+
+--- batida +  266.5s tipo=batida/batida ms_abertura=266424 enviados=134
+
+--- batida +  268.8s tipo=batida/batida ms_abertura=268426 enviados=135
+
+--- batida +  270.9s tipo=batida/batida ms_abertura=270429 enviados=136
+
+--- batida +  272.8s tipo=batida/batida ms_abertura=272433 enviados=137
+
+--- batida +  274.7s tipo=batida/batida ms_abertura=274437 enviados=138
+
+--- batida +  276.6s tipo=batida/batida ms_abertura=276437 enviados=139
+
+--- batida +  278.7s tipo=batida/batida ms_abertura=278440 enviados=140
+
+--- batida +  280.7s tipo=batida/batida ms_abertura=280445 enviados=141
+
+--- batida +  282.8s tipo=batida/batida ms_abertura=282450 enviados=142
+
+--- batida +  284.6s tipo=batida/batida ms_abertura=284454 enviados=143
+
+--- batida +  286.7s tipo=batida/batida ms_abertura=286457 enviados=144
+
+--- batida +  288.9s tipo=batida/batida ms_abertura=288462 enviados=145
+
+--- batida +  290.6s tipo=batida/batida ms_abertura=290465 enviados=146
+
+--- batida +  292.8s tipo=batida/batida ms_abertura=292465 enviados=147
+
+--- batida +  294.9s tipo=batida/batida ms_abertura=294470 enviados=148
+
+--- batida +  296.7s tipo=batida/batida ms_abertura=296473 enviados=149
+
+--- batida +  298.7s tipo=batida/batida ms_abertura=298476 enviados=150
+
+--- batida +  300.7s tipo=batida/batida ms_abertura=300491 enviados=151
+
+--- batida +  302.8s tipo=batida/batida ms_abertura=302495 enviados=152
+
+--- batida +  304.7s tipo=batida/batida ms_abertura=304499 enviados=153
+   +302892ms [log] gerado: 20014 bytes
+   +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+--- batida +  306.5s tipo=batida/batida ms_abertura=306503 enviados=154
+
+--- batida +  308.7s tipo=batida/batida ms_abertura=308508 enviados=155
+
+--- batida +  310.5s tipo=batida/batida ms_abertura=310511 enviados=156
+
+--- batida +  312.6s tipo=batida/batida ms_abertura=312537 enviados=157
+
+--- batida +  314.9s tipo=batida/batida ms_abertura=314847 enviados=158
+
+--- batida +  317.1s tipo=batida/batida ms_abertura=316847 enviados=159
+
+--- batida +  327.5s tipo=batida/batida ms_abertura=327289 enviados=160
+
+--- batida +  330.0s tipo=batida/batida ms_abertura=329539 enviados=161
+
+--- batida +  331.7s tipo=batida/batida ms_abertura=331539 enviados=162
+
+--- batida +  333.6s tipo=batida/batida ms_abertura=333542 enviados=163
+
+--- batida +  335.7s tipo=batida/batida ms_abertura=335547 enviados=164
+
+--- batida +  337.7s tipo=batida/batida ms_abertura=337552 enviados=165
+
+--- batida +  339.7s tipo=batida/batida ms_abertura=339555 enviados=166
+
+--- batida +  341.8s tipo=batida/batida ms_abertura=341559 enviados=167

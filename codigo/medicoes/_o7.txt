@@ -1,0 +1,170 @@
+################################################################################
+REAL-MAC sessoes: 20
+smwku4v7igqfle 16:24:18->16:27:22 dur=184s beats=25 skew=474.81149 gaps>4s=6
+   gaps (at_s, len_s): [(7, 12.0), (19, 41.5), (69, 10.2), (79, 42.8), (130, 12.0), (142, 22.0)]
+   scripts: +66ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +66ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['fecha()', 'fecha()', '(407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > butt', '(406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > butt', '(160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt', '(159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt']
+smwkr5xzd1uwek 16:24:18->17:08:22 dur=2644s beats=156 skew=5463.411773 gaps>4s=62
+   gaps (at_s, len_s): [(7, 12.0), (19, 41.4), (61, 4.1), (69, 10.2), (79, 42.7), (130, 37.4), (171, 117.6), (297, 32.9), (336, 115.2), (457, 55.6), (521, 33.2), (558, 117.7), (679, 44.8), (728, 118.3)]
+   scripts: +2869ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2869ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['abre(menu)', 'abre(menu)', '(769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e e', '(768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e e', 'abre(loja)', 'abre(loja)']
+smwkuj08uj8lhl 16:27:30->16:27:44 dur=14s beats=8 skew=6.681806 gaps>4s=0
+   scripts: +5730ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +5730ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m', '(1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m', '(1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m', '(1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m', '(1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m', '(1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#m']
+smwkujhm4esyui 16:27:49->16:28:00 dur=11s beats=6 skew=3.276712 gaps>4s=0
+   scripts: +2890ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2890ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button', '(371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button', '(354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFer', '(353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFer', '(420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" >', '(419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" >']
+smwkujtdooydlf 16:28:05->16:29:50 dur=105s beats=53 skew=3.617068 gaps>4s=0
+   scripts: +3131ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +3131ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['abre(login)', '(687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o', '(686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o', 'abre(menu)', 'abre(menu)']
+smwkum6t7x6k5v 16:29:55->16:30:17 dur=21s beats=11 skew=3.548221 gaps>4s=0
+   scripts: +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(531,214) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363N', '(530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363N', '(288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186', '(288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186', '(560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button', '(560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button']
+smwkumq5v73zrx 16:30:20->16:30:39 dur=19s beats=10 skew=3.353603 gaps>4s=0
+   scripts: +2938ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2938ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['abre(menu)', 'abre(menu)', '(481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, v', '(481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb', 'abre(perfil)', 'abre(perfil)']
+smwkun7tv5lw6l 16:30:43->16:44:55 dur=852s beats=109 skew=3.155903 gaps>4s=35
+   gaps (at_s, len_s): [(8, 10.0), (18, 12.0), (30, 5.5), (35, 12.0), (47, 12.0), (59, 6.1), (71, 4.4), (76, 11.9), (88, 8.2), (96, 12.0), (108, 12.0), (120, 6.7), (136, 12.0), (148, 6.7)]
+   scripts: +2758ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2758ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['abre(login)']
+smwkv5jtjwvbvx 16:44:59->17:08:15 dur=1396s beats=117 skew=3.701124 gaps>4s=38
+   gaps (at_s, len_s): [(25, 7.8), (38, 12.0), (64, 12.0), (76, 9.7), (85, 8.0), (93, 12.0), (105, 10.5), (125, 9.4), (135, 11.7), (156, 4.5), (163, 10.5), (225, 5.4), (250, 9.2), (260, 12.0)]
+   scripts: +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(320,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button', '(319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button', '(722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImprez', '(721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImprez', 'WARNING: Multiple instances of Three.js being imported.', 'carro falhou /models/corvette.glb {}']
+smwkzrw7mvfq5r 18:54:17->18:54:17 dur=0s beats=0 skew=1.052381 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: []
+smwkzrxp18pwr6 18:54:23->18:55:13 dur=51s beats=22 skew=4.767775 gaps>4s=1
+   gaps (at_s, len_s): [(28, 8.7)]
+   scripts: +4253ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +4253ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['erro @ ?:0', 'erro @ ?:0', '(154,420) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E3', '(153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E3', '(278,137) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button', '(278,136) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button']
+smwkzt5iv61zy1 18:55:17->18:56:54 dur=97s beats=41 skew=2.397853 gaps>4s=3
+   gaps (at_s, len_s): [(61, 4.6), (65, 12.1), (77, 5.4)]
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', '(557,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru', '(556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru', 'erro @ ?:0']
+smwkzvbfccnl26 18:56:59->19:00:23 dur=204s beats=82 skew=3.143571 gaps>4s=6
+   gaps (at_s, len_s): [(54, 12.0), (80, 4.4), (84, 4.2), (139, 6.7), (172, 12.0), (184, 12.7)]
+   scripts: +2023ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2023ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-', "Can't find variable: falhou", "Can't find variable: falhou", "Can't find variable: falhou", "Can't find variable: falhou", "Can't find variable: falhou"]
+smwkzzrysywaaz 19:00:27->19:01:50 dur=82s beats=41 skew=3.826808 gaps>4s=0
+   scripts: +2841ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2841ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.b', '(798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.b', '(799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.b', '(798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.b', '(836,548) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGAD', '(836,547) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGAD']
+smwl01wdr3k34u 19:02:03->19:02:03 dur=0s beats=0 skew=0.633677 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: []
+smwl01yusaj03o 19:02:09->19:02:39 dur=30s beats=16 skew=2.721303 gaps>4s=0
+   scripts: +2212ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2212ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['abre(loja)', 'abre(loja)', '(826,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 N', '(825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 N', 'fecha()', 'fecha()']
+smwl02oeehiafe 19:02:42->19:05:04 dur=142s beats=27 skew=3.399617 gaps>4s=10
+   gaps (at_s, len_s): [(26, 11.8), (38, 12.0), (50, 10.1), (60, 8.4), (68, 12.1), (80, 11.6), (92, 6.0), (107, 12.0), (119, 9.6), (129, 11.0)]
+   scripts: +2868ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2868ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', '(320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E3', '(320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E3']
+smwl05sac1ht0z 19:05:08->19:09:33 dur=265s beats=87 skew=3.920335 gaps>4s=11
+   gaps (at_s, len_s): [(13, 12.1), (25, 11.5), (37, 11.9), (49, 10.2), (64, 4.0), (68, 11.6), (80, 9.6), (89, 5.5), (227, 12.0), (239, 11.2), (250, 12.0)]
+   scripts: +2839ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2839ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['(606,607) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', '(606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', "Can't find variable: falhou", '(619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', '(619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', "Can't find variable: falhou"]
+smwl0bkk9hh8sv 19:09:45->19:11:14 dur=90s beats=49 skew=11.029672 gaps>4s=0
+   scripts: +2092ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+   globais: +2092ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+   ult_ev: ['erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0', 'erro @ ?:0']
+smwl0dq8j9m6vo 19:11:18->19:25:23 dur=845s beats=163 skew=3.332384 gaps>4s=47
+   gaps (at_s, len_s): [(9, 4.5), (80, 12.0), (96, 4.2), (100, 6.3), (119, 4.7), (126, 8.4), (135, 9.4), (144, 12.0), (156, 12.0), (168, 6.6), (183, 12.0), (197, 8.3), (205, 12.0), (217, 12.0)]
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['fecha()', "Can't find variable: falhou", "Can't find variable: falhou", '(599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', '(599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res', "Can't find variable: falhou"]
+################################################################################
+EMUL-iPhone sessoes: 18
+smwkx8y0262x9s 17:43:33->17:44:49 dur=76s beats=38 skew=0.091289 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 274ms', 'tarefa longa de 410ms', 'tarefa longa de 497ms', 'tarefa longa de 416ms', 'tarefa longa de 330ms', 'tarefa longa de 298ms']
+smwky5jcl6omez 18:08:53->18:10:31 dur=98s beats=49 skew=0.054581 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 502ms', 'tarefa longa de 520ms', 'tarefa longa de 559ms', 'tarefa longa de 480ms', 'tarefa longa de 811ms', 'tarefa longa de 871ms']
+smwky839ds1iqs 18:10:52->18:12:20 dur=88s beats=44 skew=0.090415 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 242ms', 'tarefa longa de 207ms', 'tarefa longa de 248ms', 'tarefa longa de 356ms', 'tarefa longa de 260ms', 'tarefa longa de 321ms']
+smwkyaaq41v4q2 18:12:35->18:13:55 dur=80s beats=40 skew=0.070868 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 570ms', 'tarefa longa de 580ms', 'tarefa longa de 585ms', 'tarefa longa de 333ms', 'tarefa longa de 387ms', 'tarefa longa de 298ms']
+smwkycc72i7r7t 18:14:11->18:15:43 dur=92s beats=46 skew=0.028885 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 465ms', 'tarefa longa de 351ms', 'tarefa longa de 759ms', 'tarefa longa de 414ms', 'tarefa longa de 690ms', 'tarefa longa de 1799ms']
+smwkyfaww7tqsf 18:16:29->18:17:31 dur=62s beats=31 skew=0.066586 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 757ms', 'tarefa longa de 595ms', 'tarefa longa de 857ms', 'tarefa longa de 853ms', 'tarefa longa de 899ms', 'tarefa longa de 540ms']
+smwkyh25jo056r 18:17:51->18:19:21 dur=90s beats=45 skew=0.040501 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 251ms', 'tarefa longa de 686ms', 'tarefa longa de 423ms', 'tarefa longa de 381ms', 'tarefa longa de 465ms', 'tarefa longa de 489ms']
+smwkyjfoo2n8zl 18:19:42->18:21:12 dur=90s beats=45 skew=0.049748 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 473ms', 'tarefa longa de 439ms', 'tarefa longa de 745ms', 'tarefa longa de 402ms', 'tarefa longa de 326ms', 'tarefa longa de 307ms']
+smwkylpv1462xx 18:21:28->18:22:46 dur=78s beats=39 skew=0.301435 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 224ms', 'tarefa longa de 318ms', 'tarefa longa de 277ms', 'tarefa longa de 459ms', 'tarefa longa de 317ms', 'tarefa longa de 250ms']
+smwkynt97hvuk6 18:23:06->18:24:30 dur=84s beats=42 skew=0.088653 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['(195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.re', 'tarefa longa de 325ms', 'tarefa longa de 591ms', 'tarefa longa de 279ms', 'tarefa longa de 269ms', 'tarefa longa de 338ms']
+smwkyq0xhbvsd1 18:24:49->18:26:13 dur=84s beats=42 skew=0.032509 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 379ms', 'tarefa longa de 325ms', 'tarefa longa de 230ms', 'tarefa longa de 379ms', 'tarefa longa de 279ms', 'tarefa longa de 266ms']
+smwkys6u14upst 18:26:30->18:27:34 dur=64s beats=32 skew=0.110797 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 469ms', '(195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.re', 'tarefa longa de 340ms', 'tarefa longa de 232ms', 'tarefa longa de 304ms', 'tarefa longa de 550ms']
+smwkyu83xshld1 18:28:05->18:29:09 dur=64s beats=32 skew=0.073894 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 245ms', 'tarefa longa de 277ms', 'tarefa longa de 330ms', 'tarefa longa de 353ms', 'tarefa longa de 274ms', 'tarefa longa de 255ms']
+smwkyw06dsdok5 18:29:28->18:30:20 dur=52s beats=26 skew=0.0659 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 590ms', 'tarefa longa de 671ms', 'tarefa longa de 747ms', 'tarefa longa de 482ms', 'tarefa longa de 558ms', 'tarefa longa de 800ms']
+smwkyx6oqf4mqs 18:30:23->18:31:21 dur=58s beats=29 skew=0.041126 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 593ms', '(195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.re', 'tarefa longa de 328ms', 'tarefa longa de 227ms', 'tarefa longa de 272ms', 'tarefa longa de 251ms']
+smwkzxnwf80it9 18:58:45->18:59:49 dur=64s beats=32 skew=0.080451 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 312ms', 'tarefa longa de 275ms', 'tarefa longa de 281ms', 'tarefa longa de 314ms', 'tarefa longa de 371ms', 'tarefa longa de 487ms']
+smwkzzk6mtsai2 19:00:14->19:02:20 dur=126s beats=63 skew=0.591282 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 375ms', 'tarefa longa de 356ms', 'tarefa longa de 520ms', 'tarefa longa de 344ms', 'tarefa longa de 542ms', 'tarefa longa de 405ms']
+smwl0fpmj3hh2p 19:12:47->19:14:13 dur=86s beats=43 skew=0.111753 gaps>4s=0
+   scripts: NAO ENVIADO
+   globais: NAO ENVIADO
+   ult_ev: ['tarefa longa de 317ms', 'tarefa longa de 310ms', 'tarefa longa de 788ms', 'tarefa longa de 451ms', 'tarefa longa de 350ms', 'tarefa longa de 470ms']
+
+#### SESSAO MAIS RECENTE POR TIPO
+REAL-MAC smwl0dq8j9m6vo terminou(servidor) 2026-11-17T18:25:23.215797+00:00
+EMUL-iPhone smwl0fpmj3hh2p terminou(servidor) 2026-11-17T18:14:13.653051+00:00

@@ -1,0 +1,210 @@
+----------------------------------------------------------------------------------------------------
+ABRIU 14:53:18  ULTIMA 17:08:22  dur=8104s  batidas=543  tela=1440x900
+  buracos>4s (201): 23s:12.1s 35s:11.9s 57s:4.1s 61s:8.9s 82s:12.0s 98s:4.3s 107s:11.3s 130s:5.2s 141s:7.3s 150s:4.9s ...
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+8253ms  ultimos 5:
+     +4164ms [click] (736,568) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG 
+     +4165ms [tela] abre(menu)
+     +8227ms [pointerdown] (769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > butt
+     +8252ms [click] (768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-
+     +8253ms [tela] abre(loja)
+----------------------------------------------------------------------------------------------------
+ABRIU 16:16:24  ULTIMA 16:27:22  dur=658s  batidas=86  tela=1440x900 +-3118s desde anterior
+  buracos>4s (37): 22s:7.9s 30s:10.5s 40s:5.4s 48s:4.3s 52s:4.1s 56s:12.0s 68s:8.8s 77s:12.0s 89s:11.7s 101s:6.8s ...
+  scripts: cripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: lobais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+10034ms  ultimos 5:
+     +2889ms [tela] fecha()
+     +7764ms [pointerdown] (407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrar
+     +7778ms [click] (406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 
+     +10026ms [pointerdown] (160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.m
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt
+----------------------------------------------------------------------------------------------------
+ABRIU 16:27:30  ULTIMA 16:27:44  dur=14s  batidas=8  tela=1440x900 +8s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+19985ms  ultimos 5:
+     +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS
+     +19769ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES M
+     +19819ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS
+     +19903ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES M
+     +19985ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS
+----------------------------------------------------------------------------------------------------
+ABRIU 16:27:49  ULTIMA 16:28:00  dur=11s  batidas=6  tela=1440x900 +5s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+12194ms  ultimos 5:
+     +9287ms [click] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 It
+     +11310ms [pointerdown] (354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > but
+     +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.ga
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES 
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDO
+----------------------------------------------------------------------------------------------------
+ABRIU 16:28:05  ULTIMA 16:29:50  dur=105s  batidas=53  tela=1440x900 +4s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+105361ms  ultimos 5:
+     +3133ms [init] HUB instrumentado
+     +3134ms [tela] abre(login)
+     +105199ms [pointerdown] (687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centr
+     +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRA
+     +105361ms [tela] abre(menu)
+----------------------------------------------------------------------------------------------------
+ABRIU 16:29:55  ULTIMA 16:30:17  dur=21s  batidas=11  tela=1440x900 +5s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+8738ms  ultimos 5:
+     +6696ms [click] (530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=butt
+     +8006ms [pointerdown] (288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg"
+     +8019ms [click] (288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | aca
+     +8736ms [pointerdown] (560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Qua
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B
+----------------------------------------------------------------------------------------------------
+ABRIU 16:30:20  ULTIMA 16:30:39  dur=19s  batidas=10  tela=1440x900 +3s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+7780ms  ultimos 5:
+     +4842ms [click] (649,546) alvo=button.hb-bt "ENTRARir para o menu" | topo=button.hb-bt "ENTRARir para o menu" > div.hb-c
+     +4843ms [tela] abre(menu)
+     +7753ms [pointerdown] (481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, vitórias e carteir" > bu
+     +7779ms [click] (481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb-bt "Perfilcorridas, vitórias
+     +7780ms [tela] abre(perfil)
+----------------------------------------------------------------------------------------------------
+ABRIU 16:30:43  ULTIMA 16:44:55  dur=852s  batidas=109  tela=1440x900 +3s desde anterior
+  buracos>4s (35): 8s:10.0s 18s:12.0s 30s:5.5s 35s:12.0s 47s:12.0s 59s:6.1s 71s:4.4s 76s:11.9s 88s:8.2s 96s:12.0s ...
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+2761ms  ultimos 5:
+     +262ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bc
+     +2758ms [init] log iniciado
+     +2759ms [tempo] DCL=0ms load=0ms total=0ms
+     +2760ms [init] HUB instrumentado
+     +2761ms [tela] abre(login)
+----------------------------------------------------------------------------------------------------
+ABRIU 16:44:59  ULTIMA 17:08:15  dur=1396s  batidas=117  tela=1440x900 +4s desde anterior
+  buracos>4s (38): 25s:7.8s 38s:12.0s 64s:12.0s 76s:9.7s 85s:8.0s 93s:12.0s 105s:10.5s 125s:9.4s 135s:11.7s 156s:4.5s ...
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+12097ms  ultimos 5:
+     +8286ms [click] (319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28
+     +11325ms [pointerdown] (722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.ga
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card
+     +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +12097ms [console.warn] carro falhou /models/corvette.glb {}
+----------------------------------------------------------------------------------------------------
+ABRIU 18:54:17  ULTIMA 18:54:17  dur=0s  batidas=0  tela=1440x900 +6362s desde anterior
+  buracos>4s (0): 
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  ult_evento_ms=+0ms  ultimos 5:
+----------------------------------------------------------------------------------------------------
+ABRIU 18:54:23  ULTIMA 18:55:13  dur=51s  batidas=22  tela=1440x900 +6s desde anterior
+  buracos>4s (1): 28s:8.7s
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+46341ms  ultimos 5:
+     +8879ms [erro] erro @ ?:0
+     +44370ms [pointerdown] (154,420) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > 
+     +44371ms [click] (153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.ga
+     +46337ms [pointerdown] (278,137) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36
+     +46341ms [click] (278,136) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B2
+----------------------------------------------------------------------------------------------------
+ABRIU 18:55:17  ULTIMA 18:56:54  dur=97s  batidas=41  tela=1440x900 +4s desde anterior
+  buracos>4s (3): 61s:4.6s 65s:12.1s 77s:5.4s
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+94146ms  ultimos 5:
+     +90155ms [erro] erro @ ?:0
+     +90163ms [erro] erro @ ?:0
+     +92015ms [pointerdown] (557,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > 
+     +92016ms [click] (556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.ga
+     +94146ms [erro] erro @ ?:0
+----------------------------------------------------------------------------------------------------
+ABRIU 18:56:59  ULTIMA 19:00:23  dur=204s  batidas=82  tela=1440x900 +5s desde anterior
+  buracos>4s (6): 54s:12.0s 80s:4.4s 84s:4.2s 139s:6.7s 172s:12.0s 184s:12.7s
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+157914ms  ultimos 5:
+     +29603ms [promise] Can't find variable: falhou
+     +37412ms [promise] Can't find variable: falhou
+     +120857ms [promise] Can't find variable: falhou
+     +129365ms [promise] Can't find variable: falhou
+     +157914ms [promise] Can't find variable: falhou
+----------------------------------------------------------------------------------------------------
+ABRIU 19:00:27  ULTIMA 19:01:50  dur=82s  batidas=41  tela=1440x900 +5s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+79670ms  ultimos 5:
+     +66507ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa
+     +66695ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div
+     +66711ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa
+     +79573ms [pointerdown] (836,548) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIG
+     +79670ms [click] (836,547) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" >
+----------------------------------------------------------------------------------------------------
+ABRIU 19:02:03  ULTIMA 19:02:03  dur=0s  batidas=0  tela=1440x900 +14s desde anterior
+  buracos>4s (0): 
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  ult_evento_ms=+0ms  ultimos 5:
+----------------------------------------------------------------------------------------------------
+ABRIU 19:02:09  ULTIMA 19:02:39  dur=30s  batidas=16  tela=1440x900 +5s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+20085ms  ultimos 5:
+     +7961ms [click] (843,216) alvo=b "Loja & Preparação" | topo=b "Loja & Preparação" > button.hb-bt "Loja & Preparaçãocatál
+     +7963ms [tela] abre(loja)
+     +20081ms [pointerdown] (826,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.
+     +20084ms [click] (825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt 
+     +20085ms [tela] fecha()
+----------------------------------------------------------------------------------------------------
+ABRIU 19:02:42  ULTIMA 19:05:04  dur=142s  batidas=27  tela=1440x900 +4s desde anterior
+  buracos>4s (10): 26s:11.8s 38s:12.0s 50s:10.1s 60s:8.4s 68s:12.1s 80s:11.6s 92s:6.0s 107s:12.0s 119s:9.6s 129s:11.0s
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+8947ms  ultimos 5:
+     +6288ms [erro] erro @ ?:0
+     +6664ms [erro] erro @ ?:0
+     +6675ms [erro] erro @ ?:0
+     +8932ms [pointerdown] (320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > d
+     +8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar
+----------------------------------------------------------------------------------------------------
+ABRIU 19:05:08  ULTIMA 19:09:33  dur=265s  batidas=87  tela=1440x900 +4s desde anterior
+  buracos>4s (11): 13s:12.1s 25s:11.5s 37s:11.9s 49s:10.2s 64s:4.0s 68s:11.6s 80s:9.6s 89s:5.5s 227s:12.0s 239s:11.2s ...
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+200636ms  ultimos 5:
+     +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE 
+     +197665ms [promise] Can't find variable: falhou
+     +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORR
+     +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE 
+     +200636ms [promise] Can't find variable: falhou
+----------------------------------------------------------------------------------------------------
+ABRIU 19:09:45  ULTIMA 19:11:14  dur=90s  batidas=49  tela=1440x900 +12s desde anterior
+  buracos>4s (0): 
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+97823ms  ultimos 5:
+     +96788ms [erro] erro @ ?:0
+     +97002ms [erro] erro @ ?:0
+     +97293ms [erro] erro @ ?:0
+     +97822ms [erro] erro @ ?:0
+     +97823ms [erro] erro @ ?:0
+----------------------------------------------------------------------------------------------------
+ABRIU 19:11:18  ULTIMA 19:26:36  dur=918s  batidas=171  tela=1440x900 +3s desde anterior
+  buracos>4s (51): 9s:4.5s 80s:12.0s 96s:4.2s 100s:6.3s 119s:4.7s 126s:8.4s 135s:9.4s 144s:12.0s 156s:12.0s 168s:6.6s ...
+  scripts: [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  ult_evento_ms=+326470ms  ultimos 5:
+     +71444ms [promise] Can't find variable: falhou
+     +300718ms [promise] Can't find variable: falhou
+     +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORR
+     +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE 
+     +326470ms [promise] Can't find variable: falhou

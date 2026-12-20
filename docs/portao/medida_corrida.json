@@ -1,0 +1,164 @@
+{
+ "carro": "ferrari",
+ "caiu_no_meio": "TargetClosedError na amostra 6",
+ "amostras": [
+  {
+   "i": 0,
+   "estado": "fim",
+   "area_portao": 5.2,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     13.36,
+     0.52,
+     3.64
+    ],
+    "carro": null,
+    "comp": 0,
+    "dist": 13.85,
+    "fov": 32.6,
+    "aspect": 1.6,
+    "areaPct": null,
+    "areaFrac": null
+   }
+  },
+  {
+   "i": 1,
+   "estado": "fim",
+   "area_portao": 6.3,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     4.9,
+     9.2,
+     22
+    ],
+    "carro": null,
+    "comp": 0,
+    "dist": 24.06,
+    "fov": 17.3,
+    "aspect": 1.6,
+    "areaPct": null,
+    "areaFrac": null
+   }
+  },
+  {
+   "i": 2,
+   "estado": "fim",
+   "area_portao": 7.1,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     23.5,
+     9.2,
+     22
+    ],
+    "carro": [
+     22.5,
+     -0.0,
+     0
+    ],
+    "comp": 4.53,
+    "dist": 23.58,
+    "fov": 16.7,
+    "aspect": 1.6,
+    "areaPct": 12.8,
+    "areaFrac": 7.1
+   }
+  },
+  {
+   "i": 3,
+   "estado": "fim",
+   "area_portao": 7.1,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     30.95,
+     9.2,
+     22
+    ],
+    "carro": [
+     29.95,
+     -0.0,
+     0
+    ],
+    "comp": 4.53,
+    "dist": 23.58,
+    "fov": 16.7,
+    "aspect": 1.6,
+    "areaPct": 13.1,
+    "areaFrac": 7.1
+   }
+  },
+  {
+   "i": 4,
+   "estado": "fim",
+   "area_portao": 7.1,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     44.97,
+     9.2,
+     22
+    ],
+    "carro": [
+     43.97,
+     -0.0,
+     0
+    ],
+    "comp": 4.53,
+    "dist": 23.58,
+    "fov": 16.7,
+    "aspect": 1.6,
+    "areaPct": 13.1,
+    "areaFrac": 7.1
+   }
+  },
+  {
+   "i": 5,
+   "estado": "fim",
+   "area_portao": 7.1,
+   "expo3d": {
+    "estado": "fim",
+    "cam": [
+     54.8,
+     9.21,
+     22
+    ],
+    "carro": [
+     53.8,
+     -0.0,
+     0
+    ],
+    "comp": 4.53,
+    "dist": 23.58,
+    "fov": 16.7,
+    "aspect": 1.6,
+    "areaPct": 13,
+    "areaFrac": 7.1
+   }
+  }
+ ],
+ "corrida": {
+  "n": 6,
+  "area_min": 5.2,
+  "area_max": 7.1,
+  "exemplo": {
+   "estado": "fim",
+   "cam": [
+    13.36,
+    0.52,
+    3.64
+   ],
+   "carro": null,
+   "comp": 0,
+   "dist": 13.85,
+   "fov": 32.6,
+   "aspect": 1.6,
+   "areaPct": null,
+   "areaFrac": null
+  }
+ },
+ "print": "falhou: TargetClosedError",
+ "erros": []
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>ARRANCADA — bancada de som</title>
+<style>body{background:#0b0d10;color:#cfd6df;font:13px/1.5 ui-monospace,monospace;padding:16px}
+td,th{padding:3px 8px;border-bottom:1px solid #1d2126;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+</head><body>
+<h3>Bancada de som — mesma cadeia da produção, sem o 3D</h3>
+<p id="st">carregando…</p>
+<div id="tab"></div>
+<script src="sfx.js"></script>
+<script src="som.js"></script>
+<script>
+// ---------------------------------------------------------------- estado falso
+// A bancada alimenta a MESMA fonte que o jogo alimenta: window.__jogo.estado().
+// Assim o caminho testado é o de produção (som.js -> poll 30 Hz -> worklet), sem carregar
+// three.js, GLB e pista — o que nesta VM (compartilhada e sem memória) derruba o browser.
+window.__estadoFalso = {
+  estado: 'largada',
+  carro: { rpm: 850, slip: 0, patinando: false, v: 0, quebrado: false, marcha: 1 },
+  arvore: { fase: 'pre' }
+};
+window.__jogo = { estado: function () { return window.__estadoFalso; } };
+
+function bandasDe(esp) {
+  if (!esp) return null;
+  var f = esp.hzPorBin, db = esp.db, n = db.length;
+  function soma(lo, hi) {
+    var acc = 0, k = 0;
+    for (var i = Math.max(1, Math.floor(lo / f)); i < Math.min(n, hi / f); i++) { acc += Math.pow(10, db[i] / 10); k++; }
+    return k ? +(10 * Math.log10(acc / k + 1e-12)).toFixed(1) : -120;
+  }
+  return { baixo: soma(40, 160), medio: soma(200, 700), presenca: soma(900, 3000), ar: soma(4000, 9000) };
+}
+
+function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// roda um estágio: mantém o giro alvo por ms, como o laço do jogo faz a cada quadro
+async function estagio(rpm, pedal, estado, ms) {
+  window.__estadoFalso.carro.rpm = rpm;
+  window.__estadoFalso.carro.patinando = !!estado.patinando;
+  window.__estadoFalso.carro.slip = estado.slip || 0;
+  window.__estadoFalso.carro.v = estado.v || 0;
+  window.__estadoFalso.arvore.fase = estado.fase || 'corrida';
+  var fim = performance.now() + ms, amostras = [];
+  while (performance.now() < fim) {
+    window.Som.tick(rpm, pedal, estado.redline || 7000);
+    await espera(30);
+    amostras.push({ rms: Som.rms(), b: bandasDe(Som.espectro()), som: Som.estado() });
+  }
+  var meio = amostras.slice(Math.floor(amostras.length / 2));
+  function med(key) {
+    var v = meio.map(function (a) { return key(a); }).filter(function (x) { return x !== null && x !== undefined; }).sort(function (x, y) { return x - y; });
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  }
+  return {
+    rpm: Math.round(meio[0].som.rpm || 0),
+    rms: med(function (a) { return a.rms; }),
+    bandas: bandasDe(Som.espectro()),
+    canto: med(function (a) { return a.som.canto; }),
+    torcida: med(function (a) { return a.som.torcida; }),
+    nivel: med(function (a) { return a.som.nivel; }),
+    perdidos: meio[meio.length - 1].som.perdidos,
+    fila: meio[meio.length - 1].som.fila
+  };
+}
+
+window.__prova = async function (carros) {
+  var out = [];
+  var st = document.getElementById('st');
+  for (var i = 0; i < carros.length; i++) {
+    var c = carros[i];
+    st.textContent = 'carregando ' + c.id + '…';
+    await window.Som.carrega(c.mr, c.node, c.redline);
+    if (!Som.pronto) { out.push({ id: c.id, erro: Som.falha || 'boot' }); continue; }
+    await window.Som.ligaAudio();
+    await espera(600);
+    var r = { id: c.id, nome: c.nome, pela: Som.pela, cil: Som.cilindros, redline: c.redline };
+    r.lenta = await estagio(Math.round(c.redline * 0.14), 0, { fase: 'largada', redline: c.redline }, 1500);
+    r.alto = await estagio(Math.round(c.redline * 0.88), 1, { fase: 'corrida', redline: c.redline }, 1500);
+    r.patinando = await estagio(Math.round(c.redline * 0.78), 1, { fase: 'corrida', patinando: true, slip: 0.6, redline: c.redline }, 1500);
+    r.parado = await estagio(Math.round(c.redline * 0.78), 0, { fase: 'corrida', redline: c.redline }, 900);
+    r.verde = await estagio(Math.round(c.redline * 0.30), 1, { fase: 'verde', redline: c.redline }, 900);
+    // árvore e verde pela sonda do SFX (áudio de interface, canal separado do motor)
+    var nA = 0, nV = 0;
+    window.SFX.toca('arvore');
+    for (var k = 0; k < 12; k++) { await espera(12); nA = Math.max(nA, SFX.nivel()); }
+    window.SFX.toca('verde');
+    for (var k2 = 0; k2 < 20; k2++) { await espera(12); nV = Math.max(nV, SFX.nivel()); }
+    r.arvoreNivel = +nA.toFixed(4);
+    r.verdeNivel = +nV.toFixed(4);
+    out.push(r);
+    document.getElementById('tab').innerHTML = '<pre>' + JSON.stringify(out, null, 1) + '</pre>';
+  }
+  st.textContent = 'fim';
+  return out;
+};
+window.__prontoBancada = true;
+</script>
+</body></html>

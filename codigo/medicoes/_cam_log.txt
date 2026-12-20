@@ -1,0 +1,4 @@
+tecla 1 -> cam: 0 | fov: 62 | hab: n/d
+tecla 2 -> cam: 1 | fov: 57 | hab: n/d
+tecla 3 -> cam: 2 | fov: 57 | hab: n/d
+tecla 4 -> cam: 3 | fov: 57 | hab: n/d

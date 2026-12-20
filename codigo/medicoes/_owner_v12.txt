@@ -1,0 +1,81 @@
+sessao           inicio(UTC)          fim(UTC)                dur   bt plat       tela       dpr  toque    gaps>4s
+sem-id           19:23:31.999         20:00:15.117           2203    7 None       None       None None     204s@+0, 342s@+204, 29s@+549, 1609s@+578, 16s@+2188
+smwl2yo8wqua5f   19:23:32.544         19:23:32.544              0    0 MacIntel   1440x900   2    false/0  -
+smwl331qkpxtm0   19:26:55.898         19:32:37.698            342  166 MacIntel   1440x900   2    false/0  10s@+317
+smwl3aden1c3ik   19:32:38.575         19:32:49.902             11    6 MacIntel   1440x900   2    false/0  -
+smwl3afvyyd4dl   19:32:40.834         19:32:40.834              0    0 MacIntel   1440x900   2    false/0  -
+smwl3b1awgb391   19:33:08.430         19:33:40.284             32   15 Linux x86_ 390x844    1    true/0   7s@+4, 5s@+13
+smwl49k6cg6vht   19:59:59.456         20:00:01.822              2    1 MacIntel   1440x900   2    false/0  -
+smwl49w4tph9d0   20:00:14.845         20:00:14.845              0    0 MacIntel   1440x900   2    false/0  -
+
+
+===== sem-id  (7 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=None  url=None
+      ultima batida +2203s motivo=abertura ms_desde_abertura=1 enviados=1
+
+===== smwl2yo8wqua5f  (1 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +0s motivo=None ms_desde_abertura=None enviados=None
+
+===== smwl331qkpxtm0  (167 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +342s motivo=batida ms_desde_abertura=341559 enviados=167
+        +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ET
+        +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—V
+        +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ET
+        +197294ms [promise] Can't find variable: falhou
+        +200597ms [promise] Can't find variable: falhou
+        +218957ms [promise] Can't find variable: falhou
+        +241083ms [promise] Can't find variable: falhou
+        +264388ms [promise] Can't find variable: falhou
+        +270313ms [promise] Can't find variable: falhou
+        +292612ms [promise] Can't find variable: falhou
+        +302892ms [log] gerado: 20014 bytes
+        +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+===== smwl3aden1c3ik  (7 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +11s motivo=batida ms_desde_abertura=12020 enviados=7
+        +14ms [init] log iniciado
+        +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+        +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+        +53ms [tempo] DCL=0ms load=0ms total=0ms
+        +54ms [init] HUB instrumentado
+        +58ms [tela] abre(login)
+        +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"1
+
+===== smwl3afvyyd4dl  (1 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +0s motivo=None ms_desde_abertura=None enviados=None
+
+===== smwl3b1awgb391  (16 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +32s motivo=batida ms_desde_abertura=30027 enviados=16
+        +95ms [init] HUB instrumentado
+        +105ms [tela] abre(login)
+        +1905ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"
+        +2052ms [click] (0,0) alvo=button.hb-bt "ENTRARir para o menu" | topo=div.hb-tela.on "DRAG RACER V4ACESSO← VOLTARD" > div#hub.on "DRAG RACER V4ACESSO← VOLTARD" > canvas#pista3d | acao=button.hb-bt "EN
+        +2053ms [tela] abre(menu)
+        +2054ms [tela] abre(menu)
+        +2679ms [click] (0,0) alvo=button.hb-bt "Pistapré-corrida: pista, car" | topo=div.hb-tela.on "HUB · AMBIENTESMENU← VOLTARG" > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | acao=button.h
+        +2679ms [tela] abre(pre)
+        +2691ms [tela] abre(pre)
+        +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | acao=button.h
+        +4663ms [tela] fecha()
+        +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+
+===== smwl49k6cg6vht  (2 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +2s motivo=batida ms_desde_abertura=2003 enviados=2
+        +93ms [init] log iniciado
+        +94ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+        +94ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+        +95ms [tempo] DCL=0ms load=0ms total=0ms
+        +95ms [tempo] first-contentful-paint=1482ms
+        +96ms [init] HUB instrumentado
+        +99ms [tela] abre(login)
+        +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"1
+
+===== smwl49w4tph9d0  (1 registros)  ua=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+      ambiente.ua[0]=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6  url=https://bancada.listerfy.com.br/
+      ultima batida +0s motivo=None ms_desde_abertura=None enviados=None

@@ -1,0 +1,36 @@
+smwky5jcl6omez  iPh 18:08:53    98s bat= 50 gap>4=  0 maxgap=  2.3 TRAVA= 101 falhou=  0 scr=sim
+smwky839ds1iqs  iPh 18:10:52    88s bat= 45 gap>4=  0 maxgap=  2.3 TRAVA= 105 falhou=  0 scr=sim
+smwkyaaq41v4q2  iPh 18:12:35    80s bat= 41 gap>4=  0 maxgap=  2.0 TRAVA=  99 falhou=  0 scr=sim
+smwkycc72i7r7t  iPh 18:14:11    92s bat= 47 gap>4=  0 maxgap=  2.7 TRAVA= 100 falhou=  0 scr=sim
+smwkyfaww7tqsf  iPh 18:16:29    62s bat= 32 gap>4=  0 maxgap=  2.5 TRAVA=  75 falhou=  0 scr=sim
+smwkyh25jo056r  iPh 18:17:51    90s bat= 46 gap>4=  0 maxgap=  2.2 TRAVA= 103 falhou=  0 scr=sim
+smwkyjfoo2n8zl  iPh 18:19:42    90s bat= 46 gap>4=  0 maxgap=  2.3 TRAVA= 101 falhou=  0 scr=sim
+smwkylpv1462xx  iPh 18:21:28    78s bat= 40 gap>4=  0 maxgap=  2.1 TRAVA= 100 falhou=  0 scr=sim
+smwkynt97hvuk6  iPh 18:23:06    84s bat= 43 gap>4=  0 maxgap=  2.1 TRAVA=  96 falhou=  0 scr=sim
+smwkyq0xhbvsd1  iPh 18:24:49    84s bat= 43 gap>4=  0 maxgap=  2.2 TRAVA=  97 falhou=  0 scr=sim
+smwkys6u14upst  iPh 18:26:30    64s bat= 33 gap>4=  0 maxgap=  2.0 TRAVA=  95 falhou=  0 scr=sim
+smwkyu83xshld1  iPh 18:28:05    64s bat= 33 gap>4=  0 maxgap=  2.2 TRAVA= 100 falhou=  0 scr=sim
+smwkyw06dsdok5  iPh 18:29:28    52s bat= 27 gap>4=  0 maxgap=  2.3 TRAVA=  60 falhou=  0 scr=sim
+smwkyx6oqf4mqs  iPh 18:30:23    58s bat= 30 gap>4=  0 maxgap=  2.2 TRAVA=  71 falhou=  0 scr=sim
+smwkzrw7mvfq5r  Mac 18:54:17     0s bat=  1 gap>4=  0 maxgap=  0.0 TRAVA=   0 falhou=  0 scr=sim
+smwkzrxp18pwr6  Mac 18:54:23    51s bat= 23 gap>4=  1 maxgap=  8.7 TRAVA=   0 falhou=  0 scr=sim
+smwkzt5iv61zy1  Mac 18:55:17    97s bat= 42 gap>4=  3 maxgap= 12.1 TRAVA=   0 falhou=  0 scr=sim
+smwkzvbfccnl26  Mac 18:56:58   204s bat= 83 gap>4=  6 maxgap= 12.7 TRAVA=   0 falhou=  5 scr=sim
+smwkzxnwf80it9  iPh 18:58:45    64s bat= 33 gap>4=  0 maxgap=  2.1 TRAVA=  83 falhou=  0 scr=sim
+smwkzzk6mtsai2  iPh 19:00:14   126s bat= 64 gap>4=  0 maxgap=  2.5 TRAVA=  84 falhou=  0 scr=sim
+smwkzzrysywaaz  Mac 19:00:27    82s bat= 42 gap>4=  0 maxgap=  2.7 TRAVA=   0 falhou=  0 scr=sim
+smwl01wdr3k34u  Mac 19:02:03     0s bat=  1 gap>4=  0 maxgap=  0.0 TRAVA=   0 falhou=  0 scr=sim
+smwl01yusaj03o  Mac 19:02:09    30s bat= 17 gap>4=  0 maxgap=  2.1 TRAVA=   0 falhou=  0 scr=sim
+smwl02oeehiafe  Mac 19:02:42   142s bat= 28 gap>4= 10 maxgap= 12.1 TRAVA=   0 falhou=  0 scr=sim
+smwl05sac1ht0z  Mac 19:05:08   265s bat= 88 gap>4= 11 maxgap= 12.1 TRAVA=   0 falhou=  7 scr=sim
+smwl0bkk9hh8sv  Mac 19:09:37    98s bat= 50 gap>4=  0 maxgap=  3.1 TRAVA=   0 falhou=  0 scr=sim
+smwl0dq8j9m6vo  Mac 19:11:18   949s bat=174 gap>4= 52 maxgap= 43.4 TRAVA=   0 falhou=  3 scr=sim
+smwl0fpmj3hh2p  iPh 19:12:47    86s bat= 44 gap>4=  0 maxgap=  2.1 TRAVA= 101 falhou=  0 scr=sim
+smwl2yo8wqua5f  Mac 20:23:32     0s bat=  1 gap>4=  0 maxgap=  0.0 TRAVA=   0 falhou=  0 scr=sim
+smwl331qkpxtm0  Mac 20:26:55   342s bat=167 gap>4=  1 maxgap= 10.4 TRAVA=   0 falhou= 11 scr=sim
+smwl3aden1c3ik  Mac 20:32:38    11s bat=  7 gap>4=  0 maxgap=  2.1 TRAVA=   0 falhou=  0 scr=sim
+smwl3afvyyd4dl  Mac 20:32:40     0s bat=  1 gap>4=  0 maxgap=  0.0 TRAVA=   0 falhou=  0 scr=sim
+smwl3b1awgb391  Mac 20:33:08    32s bat= 16 gap>4=  2 maxgap=  6.7 TRAVA=   0 falhou=  0 scr=sim
+smwl49k6cg6vht  Mac 20:59:59     2s bat=  2 gap>4=  0 maxgap=  2.4 TRAVA=   0 falhou=  0 scr=sim
+smwl49w4tph9d0  Mac 21:00:14     0s bat=  1 gap>4=  0 maxgap=  0.0 TRAVA=   0 falhou=  0 scr=sim
+Counter({'Mac': 18, 'iPh': 17})

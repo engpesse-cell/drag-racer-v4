@@ -1,0 +1,482 @@
+{
+ "rodadas": [
+  {
+   "quando": "2026-11-17T03:26:35+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "carrega_s": 0.46,
+   "entrar_s": 0.21,
+   "garagem_sem3d": {
+    "existe": true,
+    "disp": "none",
+    "cards": 0
+   },
+   "garagem_s": 1.02,
+   "ver3d_clique": "ok",
+   "boot3d_s": 1.65,
+   "boot_etapa": "loop inicio",
+   "triangulos": 94976,
+   "draw_calls": 75,
+   "quadros_em_5s": 5,
+   "expo3d": null,
+   "carro_area_quadro_pct": null,
+   "botao_pos3d": "MORTO TimeoutError",
+   "botao_pos3d_ms": 10042,
+   "telas": {
+    "garagem": {
+     "disp": "none",
+     "w": 0,
+     "cards": 0,
+     "texto": "DRAG RACER V4Correm Ferrari 458 Italia e Chevrolet Corvette Z06. Os demais aparecem na vit"
+    },
+    "loja": "sem elemento",
+    "ranking": "sem elemento"
+   },
+   "erros_pagina": [],
+   "log_ms_clique_3d": 3760,
+   "log_batidas_depois_3d": 14,
+   "log_ultima_batida_ms": 30003,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     1.65
+    ],
+    "C2_carro_quadro": [
+     "FALHA",
+     "area=None% (alvo >=5%) · __expo3d=null"
+    ],
+    "C3_aba_viva": [
+     "FALHA",
+     "quadros/5s=5 · botao=MORTO TimeoutError"
+    ],
+    "C4_telas_conteudo": [
+     "FALHA",
+     "garagem sem 3D: disp=none cards=0 (tela morta antes do 3D)"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "14 batidas depois do 3D"
+    ]
+   },
+   "pass": 2,
+   "total": 5
+  },
+  {
+   "quando": "2026-11-17T03:35:43+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "carrega_s": 0.36,
+   "entrar_s": 0.31,
+   "garagem_sem3d": {
+    "existe": true,
+    "disp": "none",
+    "cards": 0
+   },
+   "garagem_s": 1.07,
+   "ver3d_clique": "ok",
+   "boot3d_s": 1.12,
+   "boot_etapa": "loop inicio",
+   "triangulos": 94976,
+   "draw_calls": 75,
+   "quadros_em_5s": 4,
+   "expo3d": null,
+   "carro_area_quadro_pct": null,
+   "botao_pos3d": "MORTO TimeoutError",
+   "botao_pos3d_ms": 10012,
+   "telas": {
+    "garagem": {
+     "disp": "none",
+     "w": 0,
+     "cards": 0,
+     "texto": "DRAG RACER V4Correm Ferrari 458 Italia e Chevrolet Corvette Z06. Os demais aparecem na vit"
+    },
+    "loja": "sem elemento",
+    "ranking": "sem elemento"
+   },
+   "erros_pagina": [],
+   "log_ms_clique_3d": 3896,
+   "log_batidas_depois_3d": 15,
+   "log_ultima_batida_ms": 32002,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     1.12
+    ],
+    "C2_carro_quadro": [
+     "FALHA",
+     "area=None% (alvo >=5%) · __expo3d=null"
+    ],
+    "C3_aba_viva": [
+     "FALHA",
+     "quadros/5s=4 · botao=MORTO TimeoutError"
+    ],
+    "C4_telas_conteudo": [
+     "FALHA",
+     "garagem sem 3D: disp=none cards=0 (tela morta antes do 3D)"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "15 batidas depois do 3D"
+    ]
+   },
+   "pass": 2,
+   "total": 5
+  },
+  {
+   "quando": "2026-11-17T03:40:22+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "carrega_s": 0.26,
+   "entrar_s": 0.41,
+   "garagem_sem3d": {
+    "existe": true,
+    "disp": "none",
+    "cards": 0
+   },
+   "garagem_s": 1.23,
+   "ver3d_clique": "ok",
+   "boot3d_s": 2.22,
+   "boot_etapa": "loop inicio",
+   "triangulos": 94978,
+   "draw_calls": 76,
+   "quadros_em_5s": 1,
+   "expo3d": {
+    "estado": "garagem",
+    "cam": [
+     0,
+     0,
+     0
+    ],
+    "carro": null,
+    "comp": 0,
+    "dist": 0.78,
+    "fov": 24,
+    "aspect": 1.6,
+    "areaPct": null,
+    "areaFrac": null
+   },
+   "carro_area_quadro_pct": 3090.0,
+   "botao_pos3d": "MORTO TimeoutError",
+   "botao_pos3d_ms": 10106,
+   "telas": {
+    "garagem": {
+     "disp": "none",
+     "w": 0,
+     "cards": 0,
+     "texto": "DRAG RACER V4Correm Ferrari 458 Italia e Chevrolet Corvette Z06. Os demais aparecem na vit"
+    },
+    "loja": "sem elemento",
+    "ranking": "sem elemento"
+   },
+   "erros_pagina": [],
+   "log_ms_clique_3d": 4172,
+   "log_batidas_depois_3d": 85,
+   "log_ultima_batida_ms": 70011,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     2.22
+    ],
+    "C2_carro_quadro": [
+     "PASS",
+     3090.0
+    ],
+    "C3_aba_viva": [
+     "FALHA",
+     "quadros/5s=1 · botao=MORTO TimeoutError"
+    ],
+    "C4_telas_conteudo": [
+     "FALHA",
+     "garagem sem 3D: disp=none cards=0 (tela morta antes do 3D)"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "85 batidas depois do 3D"
+    ]
+   },
+   "pass": 3,
+   "total": 5
+  },
+  {
+   "quando": "2026-11-17T03:46:18+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "carrega_s": 0.25,
+   "entrar_s": 0.33,
+   "garagem_sem3d": {
+    "existe": true,
+    "disp": "none",
+    "cards": 0
+   },
+   "garagem_s": 1.17,
+   "ver3d_clique": "ok",
+   "boot3d_s": 1.33,
+   "boot_etapa": "loop inicio",
+   "triangulos": 362780,
+   "draw_calls": 63,
+   "quadros_em_5s": 8,
+   "expo3d": {
+    "estado": "garagem",
+    "cam": [
+     -68.97,
+     1.92,
+     -20.55
+    ],
+    "carro": [
+     -78,
+     0.16,
+     -27
+    ],
+    "comp": 4.53,
+    "dist": 11.16,
+    "fov": 30,
+    "aspect": 1.6,
+    "areaPct": 13.4,
+    "areaFrac": 9.5
+   },
+   "carro_area_quadro_pct": 9.5,
+   "botao_pos3d": "MORTO TimeoutError",
+   "botao_pos3d_ms": 10015,
+   "telas": {
+    "garagem": {
+     "disp": "none",
+     "w": 0,
+     "cards": 0,
+     "texto": "DRAG RACER V4Correm Ferrari 458 Italia e Chevrolet Corvette Z06. Os demais aparecem na vit"
+    },
+    "loja": "sem elemento",
+    "ranking": "sem elemento"
+   },
+   "erros_pagina": [],
+   "log_ms_clique_3d": 3800,
+   "log_batidas_depois_3d": 115,
+   "log_ultima_batida_ms": 258012,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     1.33
+    ],
+    "C2_carro_quadro": [
+     "PASS",
+     "9.5% do quadro"
+    ],
+    "C3_aba_viva": [
+     "FALHA",
+     "quadros/5s=8 · botao=MORTO TimeoutError"
+    ],
+    "C4_telas_conteudo": [
+     "FALHA",
+     "garagem sem 3D: disp=none cards=0 (tela morta antes do 3D)"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "115 batidas depois do 3D"
+    ]
+   },
+   "pass": 3,
+   "total": 5
+  },
+  {
+   "quando": "2026-11-17T03:57:50+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "build_antes": {
+    "index.html": "4fb6cf9f933d",
+    "jogo.js": "24f156130ee4",
+    "hub.js": "3e46bce570f1"
+   },
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "carrega_s": 0.38,
+   "entrar_s": 0.33,
+   "garagem_s": 0.16,
+   "C4_garagem": {
+    "existe": true,
+    "on": true,
+    "disp": "flex",
+    "opac": 1,
+    "w": 1280,
+    "cards": 22,
+    "texto": "GARAGEM OS CARROS DISPONIVEIS ← VOLTAR Ferrari 458 Italia 561 HP · 540"
+   },
+   "C4_jogo_antes": false,
+   "C1_boot3d_s": 1.13,
+   "boot_etapa": "loop inicio",
+   "C2_carro_entra_s": 11.7,
+   "expo3d": {
+    "estado": "garagem",
+    "cam": [
+     -68.97,
+     1.92,
+     -20.55
+    ],
+    "carro": [
+     -78,
+     0.16,
+     -27
+    ],
+    "comp": 4.53,
+    "dist": 11.16,
+    "fov": 30,
+    "aspect": 1.6,
+    "areaPct": 13.2,
+    "areaFrac": 9.5
+   },
+   "cena": {
+    "tri": 362780,
+    "calls": 63,
+    "geo": 63,
+    "tex": 3
+   },
+   "C2_area_pct": 13.2,
+   "C2_conta": "areaPct publicado no jogo (caixa do carro projetada no quadro)",
+   "C3_quadros_3s": 3,
+   "C3_fps": 0.6,
+   "C3_gap_max_ms": 5189,
+   "C3_antes": "garagem",
+   "C3_botao": "respondeu",
+   "C3_botao_ms": 694,
+   "C3_depois": "menu",
+   "C4_loja": {
+    "existe": true,
+    "on": true,
+    "disp": "flex",
+    "opac": 1,
+    "w": 1280,
+    "cards": 2,
+    "texto": "LOJA & PREPARAÇÃO O QUE EXISTE HOJE ← VOLTAR FERRARI 458 ITALIA 585 HP"
+   },
+   "erros_pagina": [],
+   "build_depois": {
+    "index.html": "4fb6cf9f933d",
+    "jogo.js": "24f156130ee4",
+    "hub.js": "3e46bce570f1"
+   },
+   "build_mudou": false,
+   "log_batidas": 93,
+   "log_ultima_ms": 110004,
+   "log_maior_gap_ms": 2088,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     "1.13s (alvo <=8s)"
+    ],
+    "C2_carro_quadro": [
+     "PASS",
+     "13.2% do quadro (faixa 5-60%) · carro em cena em 11.7s"
+    ],
+    "C3_aba_viva": [
+     "PASS",
+     "botao garagem->menu em 694ms · 3 quadros/3s (0.6 fps, ANGLE (Google, Vulkan 1.3.0 )"
+    ],
+    "C4_telas_conteudo": [
+     "PASS",
+     "garagem 22 cards sem 3D (on=True) · loja 2 itens"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "93 batidas, maior buraco 2088ms, ultima em 110004ms"
+    ]
+   },
+   "pass": 5,
+   "total": 5
+  },
+  {
+   "quando": "2026-11-17T03:59:54+00:00",
+   "url": "https://bancada.listerfy.com.br/",
+   "build_antes": {
+    "index.html": "4fb6cf9f933d",
+    "jogo.js": "24f156130ee4",
+    "hub.js": "3e46bce570f1"
+   },
+   "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "carrega_s": 0.33,
+   "entrar_s": 0.24,
+   "garagem_s": 0.38,
+   "C4_garagem": {
+    "existe": true,
+    "on": true,
+    "disp": "flex",
+    "opac": 1,
+    "w": 1280,
+    "cards": 22,
+    "texto": "GARAGEM OS CARROS DISPONIVEIS ← VOLTAR Ferrari 458 Italia 561 HP · 540"
+   },
+   "C4_jogo_antes": false,
+   "C1_boot3d_s": 3.74,
+   "boot_etapa": "loop inicio",
+   "C2_carro_entra_s": 14.7,
+   "expo3d": {
+    "estado": "garagem",
+    "cam": [
+     -68.97,
+     1.92,
+     -20.55
+    ],
+    "carro": [
+     -78,
+     0.16,
+     -27
+    ],
+    "comp": 4.53,
+    "dist": 11.16,
+    "fov": 30,
+    "aspect": 1.6,
+    "areaPct": 13.4,
+    "areaFrac": 9.5
+   },
+   "cena": {
+    "tri": 362780,
+    "calls": 63,
+    "geo": 63,
+    "tex": 3
+   },
+   "C2_area_pct": 13.4,
+   "C2_conta": "areaPct publicado no jogo (caixa do carro projetada no quadro)",
+   "C3_quadros_3s": 3,
+   "C3_fps": 0.2,
+   "C3_gap_max_ms": 11119,
+   "C3_antes": "garagem",
+   "C3_botao": "respondeu",
+   "C3_botao_ms": 8411,
+   "C3_depois": "menu",
+   "C4_loja": {
+    "existe": true,
+    "on": true,
+    "disp": "flex",
+    "opac": 1,
+    "w": 1280,
+    "cards": 2,
+    "texto": "LOJA & PREPARAÇÃO O QUE EXISTE HOJE ← VOLTAR FERRARI 458 ITALIA 585 HP"
+   },
+   "erros_pagina": [],
+   "build_depois": {
+    "index.html": "4fb6cf9f933d",
+    "jogo.js": "24f156130ee4",
+    "hub.js": "3e46bce570f1"
+   },
+   "build_mudou": false,
+   "log_batidas": 70,
+   "log_ultima_ms": 138001,
+   "log_maior_gap_ms": 2121,
+   "veredito": {
+    "C1_boot3d": [
+     "PASS",
+     "3.74s (alvo <=8s)"
+    ],
+    "C2_carro_quadro": [
+     "PASS",
+     "13.4% do quadro (faixa 5-60%) · carro em cena em 14.7s"
+    ],
+    "C3_aba_viva": [
+     "PASS",
+     "botao garagem->menu em 8411ms · 3 quadros/3s (0.2 fps, ANGLE (Google, Vulkan 1.3.0 )"
+    ],
+    "C4_telas_conteudo": [
+     "PASS",
+     "garagem 22 cards sem 3D (on=True) · loja 2 itens"
+    ],
+    "C5_log_sem_buraco": [
+     "PASS",
+     "70 batidas, maior buraco 2121ms, ultima em 138001ms"
+    ]
+   },
+   "pass": 5,
+   "total": 5
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+moto aberta em 0.5 s
+roda parada: {"pai": "corpo", "local": {"x": -0.74, "y": 0.311, "z": 0}, "mundo": {"x": -0.739, "y": 0.313, "z": 0}, "lean": 0}
+cam 1 · painel visivel: True · pov: {"x": 0.22, "y": 1.4, "fov": 0}
+pov com slides: {"x": 0.62, "y": 1.72, "fov": 18}
+gas apos arrastar: 0
+cam 2 · painel visivel: False
+pov depois de voltar para camera 2: {"x": 0.62, "y": 1.72, "fov": 18}
+roda reta: {"pai": "corpo", "local": {"x": -0.74, "y": 0.311, "z": 0}, "mundo": {"x": -0.754, "y": 0.269, "z": 0}, "lean": 0}
+roda inclinada: {"pai": "corpo", "local": {"x": -0.74, "y": 0.311, "z": 0}, "mundo": {"x": -0.778, "y": 0.035, "z": -1.231}, "lean": -47}
+roda apos endireitar: {"pai": "corpo", "local": {"x": -0.74, "y": 0.311, "z": -0.0}, "mundo": {"x": -0.781, "y": 0.189, "z": -7.419}, "lean": -2.2}

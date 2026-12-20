@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>ARRANCADA — bancada de som</title>
+<style>body{background:#0b0d10;color:#cfd6df;font:13px/1.5 ui-monospace,monospace;padding:16px}
+td,th{padding:3px 8px;border-bottom:1px solid #1d2126;text-align:right}th:first-child,td:first-child{text-align:left}</style>
+</head><body>
+<h3>Bancada de som — mesma cadeia da produção, sem o 3D</h3>
+<p id="st">carregando…</p>
+<div id="tab"></div>
+<script src="/engine_sim.js"></script>
+<script src="sfx.js"></script>
+<script src="som.js"></script>
+<script>
+// ---------------------------------------------------------------- estado falso
+// A bancada alimenta a MESMA fonte que o jogo alimenta: window.__jogo.estado().
+// Assim o caminho testado é o de produção (som.js -> poll 30 Hz -> worklet), sem carregar
+// three.js, GLB e pista — o que nesta VM (compartilhada e sem memória) derruba o browser.
+window.__estadoFalso = {
+  estado: 'largada',
+  carro: { rpm: 850, slip: 0, patinando: false, v: 0, quebrado: false, marcha: 1 },
+  arvore: { fase: 'pre' }
+};
+window.__jogo = { estado: function () { return window.__estadoFalso; } };
+
+function bandasDe(esp) {
+  if (!esp) return null;
+  var f = esp.hzPorBin, db = esp.db, n = db.length;
+  function soma(lo, hi) {
+    var acc = 0, k = 0;
+    for (var i = Math.max(1, Math.floor(lo / f)); i < Math.min(n, hi / f); i++) { acc += Math.pow(10, db[i] / 10); k++; }
+    return k ? +(10 * Math.log10(acc / k + 1e-12)).toFixed(1) : -120;
+  }
+  return { baixo: soma(40, 160), medio: soma(200, 700), presenca: soma(900, 3000), ar: soma(4000, 9000) };
+}
+
+function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+// roda um estágio: mantém o giro alvo por ms, como o laço do jogo faz a cada quadro
+async function estagio(rpm, pedal, estado, ms) {
+  window.__estadoFalso.carro.rpm = rpm;
+  window.__estadoFalso.carro.patinando = !!estado.patinando;
+  window.__estadoFalso.carro.slip = estado.slip || 0;
+  window.__estadoFalso.carro.v = estado.v || 0;
+  window.__estadoFalso.arvore.fase = estado.fase || 'corrida';
+  var fim = performance.now() + ms, amostras = [];
+  while (performance.now() < fim) {
+    window.Som.tick(rpm, pedal, estado.redline || 7000);
+    await espera(30);
+    var st = Som.estado();
+    // só conta amostra com fila cheia: fila 0 é worker sem fôlego nesta VM (starvation),
+    // e medir durante o buraco devolve espectro de silêncio — foi o que falseou o vr6.
+    if (st.fila > 0 && st.rodando) amostras.push({ rms: Som.rms(), b: bandasDe(Som.espectro()), som: st });
+  }
+  if (!amostras.length) return { rpm: 0, rms: 0, bandas: null, canto: 0, torcida: 0, nivel: 0, perdidos: 0, fila: 0, validas: 0 };
+  var meio = amostras;
+  function med(key) {
+    var v = meio.map(function (a) { return key(a); }).filter(function (x) { return x !== null && x !== undefined; }).sort(function (x, y) { return x - y; });
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  }
+  return {
+    rpm: Math.round(meio[0].som.rpm || 0),
+    rms: med(function (a) { return a.rms; }),
+    bandas: bandasDe(Som.espectro()),
+    canto: med(function (a) { return a.som.canto; }),
+    torcida: med(function (a) { return a.som.torcida; }),
+    nivel: med(function (a) { return a.som.nivel; }),
+    perdidos: meio[meio.length - 1].som.perdidos,
+    fila: meio[meio.length - 1].som.fila,
+    validas: amostras.length
+  };
+}
+
+window.__prova = async function (carros) {
+  var out = [];
+  var st = document.getElementById('st');
+  for (var i = 0; i < carros.length; i++) {
+    var c = carros[i];
+    st.textContent = 'carregando ' + c.id + '…';
+    await window.Som.carrega(c.mr, c.node, c.redline);
+    if (!Som.pronto) { out.push({ id: c.id, erro: Som.falha || 'boot' }); continue; }
+    await window.Som.ligaAudio();
+    await espera(600);
+    var r = { id: c.id, nome: c.nome, pela: Som.pela, cil: Som.cilindros, redline: c.redline };
+    r.lenta = await estagio(Math.round(c.redline * 0.14), 0, { fase: 'largada', redline: c.redline }, 1500);
+    r.alto = await estagio(Math.round(c.redline * 0.88), 1, { fase: 'corrida', redline: c.redline }, 1500);
+    r.patinando = await estagio(Math.round(c.redline * 0.78), 1, { fase: 'corrida', patinando: true, slip: 0.6, redline: c.redline }, 1500);
+    r.parado = await estagio(Math.round(c.redline * 0.78), 0, { fase: 'corrida', redline: c.redline }, 900);
+    r.verde = await estagio(Math.round(c.redline * 0.30), 1, { fase: 'verde', redline: c.redline }, 900);
+
+    // ---------- camadas isoladas: cada uma medida sozinha, em dBFS real
+    // (uma variável por vez: muta as outras camadas pelo volume do worklet)
+    var rpmAlto = Math.round(c.redline * 0.80);
+    Som.volume({ motor: 1, pneu: 0, torcida: 0, ambiente: 0 });
+    r.soMotor = await estagio(rpmAlto, 1, { fase: 'corrida', redline: c.redline }, 900);
+    Som.volume({ motor: 0, pneu: 1, torcida: 0, ambiente: 0 });
+    r.soPneu = await estagio(rpmAlto, 1, { fase: 'corrida', patinando: true, slip: 0.45, redline: c.redline }, 900);
+    Som.volume({ motor: 0, pneu: 0, torcida: 1, ambiente: 0 });
+    r.soTorcida = await estagio(rpmAlto, 0, { fase: 'verde', redline: c.redline }, 900);
+    Som.volume({ motor: 0, pneu: 0, torcida: 0, ambiente: 1 });
+    r.soAmbiente = await estagio(rpmAlto, 0, { fase: 'corrida', v: 30, redline: c.redline }, 900);
+    Som.volume({ motor: 1, pneu: 1, torcida: 1, ambiente: 1 });
+    // árvore e verde pela sonda do SFX (áudio de interface, canal separado do motor)
+    var nA = 0, nV = 0;
+    window.SFX.toca('arvore');
+    for (var k = 0; k < 12; k++) { await espera(12); nA = Math.max(nA, SFX.nivel()); }
+    window.SFX.toca('verde');
+    for (var k2 = 0; k2 < 20; k2++) { await espera(12); nV = Math.max(nV, SFX.nivel()); }
+    r.arvoreNivel = +nA.toFixed(4);
+    r.verdeNivel = +nV.toFixed(4);
+    out.push(r);
+    document.getElementById('tab').innerHTML = '<pre>' + JSON.stringify(out, null, 1) + '</pre>';
+  }
+  st.textContent = 'fim';
+  return out;
+};
+
+// ================================================================= OFFLINE
+// Medição determinística: o PCM do engine_sim e a cadeia do som-worklet são renderizados
+// num OfflineAudioContext. Nada depende de fôlego de thread de áudio nesta VM — o mesmo
+// motor dá o mesmo número em qualquer máquina. É o que a prova usa.
+
+function fft(re, im) {
+  var n = re.length;
+  for (var i = 1, j = 0; i < n; i++) {
+    var bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (var len = 2; len <= n; len <<= 1) {
+    var ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+    for (var i2 = 0; i2 < n; i2 += len) {
+      var cr = 1, ci = 0;
+      for (var k = 0; k < len / 2; k++) {
+        var ur = re[i2 + k], ui = im[i2 + k];
+        var vr = re[i2 + k + len / 2] * cr - im[i2 + k + len / 2] * ci;
+        var vi = re[i2 + k + len / 2] * ci + im[i2 + k + len / 2] * cr;
+        re[i2 + k] = ur + vr; im[i2 + k] = ui + vi;
+        re[i2 + k + len / 2] = ur - vr; im[i2 + k + len / 2] = ui - vi;
+        var ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+      }
+    }
+  }
+}
+
+function analisaOffline(buf, sr) {
+  var N = 8192, acc = new Float64Array(N / 2), jan = new Float64Array(N), n = 0;
+  for (var i = 0; i < N; i++) jan[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+  for (var s = 0; s + N <= buf.length; s += N / 2) {
+    var re = new Float64Array(N), im = new Float64Array(N);
+    for (var i2 = 0; i2 < N; i2++) re[i2] = buf[s + i2] * jan[i2];
+    fft(re, im);
+    for (var k = 0; k < N / 2; k++) acc[k] += Math.hypot(re[k], im[k]);
+    n++;
+  }
+  var df = sr / N, tot = 0;
+  for (var k2 = 0; k2 < acc.length; k2++) acc[k2] /= n;
+  for (var k3 = 0; k3 < acc.length; k3++) tot += acc[k3] * acc[k3];
+  function banda(lo, hi) {
+    var s2 = 0;
+    for (var i3 = Math.ceil(lo / df); i3 < Math.min(acc.length, hi / df); i3++) s2 += acc[i3] * acc[i3];
+    return +(10 * Math.log10(s2 / Math.max(1e-30, tot) + 1e-12)).toFixed(1);
+  }
+  var sq = 0;
+  for (var i4 = 0; i4 < buf.length; i4++) sq += buf[i4] * buf[i4];
+  return { rms: +Math.sqrt(sq / buf.length).toFixed(4), dbfs: +(20 * Math.log10(Math.sqrt(sq / buf.length) + 1e-9)).toFixed(1),
+           baixo: banda(20, 160), medio: banda(160, 700), pres: banda(700, 3000), agudo: banda(3000, 12000),
+           pneu: banda(900, 2600), voz: banda(400, 2200) };
+}
+
+function pcm16b64(f32, maxAmostras) {
+  var n = Math.min(f32.length, maxAmostras || 48000);   // 1 s para ouvir/entregar
+  var bytes = new Uint8Array(n * 2), dv = new DataView(bytes.buffer);
+  for (var i = 0; i < n; i++) dv.setInt16(i * 2, Math.max(-32767, Math.min(32767, Math.round(f32[i] * 32767))), true);
+  var bin = '';
+  for (var b = 0; b < bytes.length; b += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(b, b + 8192));
+  return btoa(bin);
+}
+
+async function pcmDoMotor(c, mod, rpm, segundos) {
+  var BLOCK = 1024, ptr = mod._malloc(BLOCK * 4);
+  var dir = c.mr.split('/').slice(0, -1).join('/');
+  var r = await fetch('/' + c.mr), txt = await r.text();
+  try { mod.FS.mkdirTree('/assets/' + dir); } catch (e) {}
+  mod.FS.writeFile('/assets/' + c.mr, txt);
+  mod.FS.writeFile('/assets/web_main.mr',
+    'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + c.mr + '"\nuse_default_theme()\nset_engine(' + c.node + '())\n');
+  var ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + c.mr, '/assets/web_main.mr']);
+  if (!ok) throw new Error('es_load: ' + mod.ccall('es_error', 'string', [], []));
+  var v = function (f, a) { try { mod.ccall(f, null, (a || []).map(function () { return 'number'; }), a || []); } catch (e) {} };
+  v('es_set_sim_freq', [4500]); v('es_ignition', [1]); v('es_set_soft_cut', [0]);
+  v('es_set_rev_limit', [c.redline - 90]); v('es_set_misfire', [0]);
+  v('es_set_dyno', [1, rpm]); v('es_set_throttle', [1.0]);
+  for (var i = 0; i < 90; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+  var n = Math.ceil(segundos * 48000 / BLOCK), heap = mod.HEAPF32, base = ptr >> 2, blocos = [];
+  for (var k = 0; k < n; k++) {
+    mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+    var p = new Float32Array(BLOCK);
+    for (var j = 0; j < BLOCK; j++) p[j] = heap[base + j];
+    blocos.push(p);
+  }
+  return { blocos: blocos, cil: (function () { try { return mod.ccall('es_cylinders', 'number', [], []); } catch (e) { return 0; } })() };
+}
+
+async function renderOffline(c, mod, opts, pronto) {
+  var seg = opts.seg || 2.0;
+  var m = pronto || await pcmDoMotor(c, mod, opts.rpm, seg + 0.15);
+  var perfil = { cil: m.cil, redline: c.redline, grave: 0, medio: 0, presenca: 0, ataque: 1 };
+  var oc = new OfflineAudioContext(2, Math.round(48000 * seg), 48000);
+  await oc.audioWorklet.addModule('som-worklet.js?v=' + Date.now());
+  var node = new AudioWorkletNode(oc, 'som-player', {
+    numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
+    processorOptions: {
+      blocos: m.blocos, modo: opts.modo || 'caixa', perfil: perfil,
+      estado: Object.assign({ rpm: opts.rpm, v: opts.v || 0 }, opts.estado || {}),
+      vol: opts.vol || {}
+    }
+  });
+  node.connect(oc.destination);
+  var buf = await oc.startRendering();
+  var canal = buf.getChannelData(0);
+  var a = analisaOffline(canal, 48000);
+  a.cil = m.cil; a.rpm = opts.rpm;
+  if (opts.pcm) a.pcm16 = pcm16b64(canal);
+  return a;
+}
+
+window.__offline = async function (carros) {
+  var st = document.getElementById('st');
+  var mod = await createEngineSim({ locateFile: function (f) { return '/' + f; } });
+  if (mod && mod.then) mod = await mod;
+  var out = [];
+  for (var i = 0; i < carros.length; i++) {
+    var c = carros[i];
+    st.textContent = 'offline ' + c.id + '…';
+    var rpm = Math.round(c.redline * 0.82);
+    var r = { id: c.id, nome: c.nome, redline: c.redline };
+    try {
+      // um render de motor por carro; as camadas reusam o mesmo PCM
+      var pcmAlto = await pcmDoMotor(c, mod, rpm, 2.15);
+      r.cil = pcmAlto.cil;
+      r.motor = await renderOffline(c, mod, { rpm: rpm, vol: { motor: 1, pneu: 0, torcida: 0, ambiente: 0 }, estado: { fase: 'corrida' }, pcm: true }, pcmAlto);
+      r.pneu = await renderOffline(c, mod, { rpm: rpm, vol: { motor: 0, pneu: 1, torcida: 0, ambiente: 0 }, estado: { fase: 'corrida', patinando: 1, slip: 0.45 }, pcm: true }, pcmAlto);
+      r.torcida = await renderOffline(c, mod, { rpm: rpm, vol: { motor: 0, pneu: 0, torcida: 1, ambiente: 0 }, estado: { fase: 'verde' }, pcm: true }, pcmAlto);
+      r.tudo = await renderOffline(c, mod, { rpm: rpm, vol: { motor: 1, pneu: 1, torcida: 1, ambiente: 1 }, estado: { fase: 'verde', patinando: 1, slip: 0.35, v: 12 }, pcm: true }, pcmAlto);
+      var rl = Math.round(c.redline * 0.16);
+      var pcmLenta = await pcmDoMotor(c, mod, rl, 2.15);
+      r.lenta = await renderOffline(c, mod, { rpm: rl, vol: { motor: 1, pneu: 0, torcida: 0, ambiente: 0 }, estado: { fase: 'corrida' }, pcm: true }, pcmLenta);
+    } catch (e) { r.erro = String(e && e.message || e); }
+    out.push(r);
+  }
+  st.textContent = 'offline fim';
+  return out;
+};
+window.__prontoBancada2 = true;
+
+// ================================================================= LARGADA
+// A largada medida de ponta a ponta, determinística:
+//   1) o PCM é do engine_sim, bloco a bloco, com o dinamo seguindo o GIRO REAL da largada
+//      (a cada 21,3 ms o alvo de giro é o da timeline da física) — combustão, não WAV;
+//   2) o estado do pneu entra por AMOSTRA pela `linha` (patinando/slip/rpm), sem poll;
+//   3) quatro renders do MESMO PCM: mix, sem-pneu (referência), só-pneu, só-voz.
+// Em cima disso o Python mede: rpm de entrada do canto, duração em ms e pico em dBFS.
+
+var __mod = null;
+async function modulo() {
+  if (__mod) return __mod;
+  __mod = await createEngineSim({ locateFile: function (f) { return '/' + f; } });
+  if (__mod && __mod.then) __mod = await __mod;
+  return __mod;
+}
+
+async function carregaMr(c, mod) {
+  var dir = c.mr.split('/').slice(0, -1).join('/');
+  var r = await fetch('/' + c.mr), txt = await r.text();
+  try { mod.FS.mkdirTree('/assets/' + dir); } catch (e) {}
+  mod.FS.writeFile('/assets/' + c.mr, txt);
+  mod.FS.writeFile('/assets/web_main.mr',
+    'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + c.mr + '"\nuse_default_theme()\nset_engine(' + c.node + '())\n');
+  var ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + c.mr, '/assets/web_main.mr']);
+  if (!ok) throw new Error('es_load: ' + mod.ccall('es_error', 'string', [], []));
+  var v = function (f, a) { try { mod.ccall(f, null, (a || []).map(function () { return 'number'; }), a || []); } catch (e) {} };
+  v('es_set_sim_freq', [4500]); v('es_ignition', [1]); v('es_set_soft_cut', [0]);
+  v('es_set_rev_limit', [c.redline - 90]); v('es_set_misfire', [0]); v('es_set_throttle', [1.0]);
+  return { cil: (function () { try { return mod.ccall('es_cylinders', 'number', [], []); } catch (e) { return 0; } })() };
+}
+
+function rpmNaLinha(linha, tMs) {
+  var i = 0;
+  while (i + 1 < linha.length && linha[i + 1].t <= tMs) i++;
+  return linha[i].rpm;
+}
+
+// PCM de combustão que SEGUE a largada: um bloco por 21,3 ms, alvo de giro = o da timeline.
+async function pcmDaLargada(c, mod, linha) {
+  var BLOCK = 1024, ptr = mod._malloc(BLOCK * 4), heap = mod.HEAPF32, base = ptr >> 2;
+  var dur = linha[linha.length - 1].t, n = Math.ceil(dur * 48 / BLOCK), blocos = [];
+  mod.ccall('es_set_dyno', 'number', ['number', 'number'], [1, Math.max(600, Math.round(linha[0].rpm))]);
+  for (var w = 0; w < 40; w++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+  for (var k = 0; k < n; k++) {
+    var tMs = k * BLOCK * 1000 / 48000;
+    mod.ccall('es_set_dyno', 'number', ['number', 'number'], [1, Math.max(600, Math.round(rpmNaLinha(linha, tMs)))]);
+    mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+    var p = new Float32Array(BLOCK);
+    for (var j = 0; j < BLOCK; j++) p[j] = heap[base + j];
+    blocos.push(p);
+  }
+  return blocos;
+}
+
+async function renderLargada(c, blocos, linha, vol, seg) {
+  var oc = new OfflineAudioContext(2, Math.round(48000 * seg), 48000);
+  await oc.audioWorklet.addModule('som-worklet.js?v=' + Date.now());
+  var node = new AudioWorkletNode(oc, 'som-player', {
+    numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
+    processorOptions: {
+      blocos: blocos, modo: 'caixa', perfil: { cil: c.cil, redline: c.redline, grave: 0, medio: 0, presenca: 0, ataque: 1 },
+      linha: linha, estado: { rpm: linha[0].rpm, fase: 'verde' }, vol: vol
+    }
+  });
+  node.connect(oc.destination);
+  var buf = await oc.startRendering();
+  var canal = buf.getChannelData(0);
+  return { pcm16: pcm16b64(canal, Math.round(seg * 48000) + 1), dbfs: analisaOffline(canal, 48000).dbfs, pico: +maxAbs(canal).toFixed(4) };
+}
+
+function maxAbs(a) { var m = 0; for (var i = 0; i < a.length; i++) { var v = a[i] < 0 ? -a[i] : a[i]; if (v > m) m = v; } return m; }
+
+// spec: { id, nome, mr, node, redline, linha:[{t(ms),rpm,slip,pat}], ref:bool }
+window.__largada = async function (specs) {
+  var mod = await modulo(), out = [];
+  for (var i = 0; i < specs.length; i++) {
+    var c = specs[i], st = document.getElementById('st');
+    st.textContent = 'largada ' + c.id + (c.ref ? ' (referência)' : '') + '…';
+    var r = { id: c.id, nome: c.nome, ref: !!c.ref, redline: c.redline };
+    try {
+      var L = c.linha;
+      var dur = L[L.length - 1].t / 1000;
+      c.cil = (await carregaMr(c, mod)).cil;
+      var blocos = await pcmDaLargada(c, mod, L);
+      var s = dur;
+      r.mix = await renderLargada(c, blocos, L, { motor: 1, pneu: 1, torcida: 1, ambiente: 1 }, s);
+      r.semPneu = await renderLargada(c, blocos, L, { motor: 1, pneu: 0, torcida: 1, ambiente: 1 }, s);
+      r.soPneu = await renderLargada(c, blocos, L, { motor: 0, pneu: 1, torcida: 0, ambiente: 0 }, s);
+      r.soVoz = await renderLargada(c, blocos, L, { motor: 0, pneu: 0, torcida: 1, ambiente: 0 }, s);
+      r.soMotor = await renderLargada(c, blocos, L, { motor: 1, pneu: 0, torcida: 0, ambiente: 0 }, s);
+      r.cil = c.cil; r.seg = s;
+      // amostra de checagem de emenda no PCM de combustão (clique entre blocos)
+      var saltos = 0, med = 0;
+      for (var k = 1; k < blocos.length; k++) {
+        var d = Math.abs(blocos[k][0] - blocos[k - 1][1023]);
+        if (d > med) med = d;
+        if (d > 0.25) saltos++;
+      }
+      r.emenda = { maiorSalto: +med.toFixed(3), blocosComSalto: saltos };
+    } catch (e) { r.erro = String(e && e.message || e); }
+    out.push(r);
+  }
+  document.getElementById('st').textContent = 'largada fim';
+  return out;
+};
+
+window.__prontoBancada = true;
+</script>
+</body></html>

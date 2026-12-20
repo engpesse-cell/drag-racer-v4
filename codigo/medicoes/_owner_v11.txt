@@ -1,0 +1,145 @@
+NOW_UTC   = 2026-11-17T22:14:12.105721+00:00
+CUTOFF_UTC= 2026-11-17T19:14:12.105721+00:00
+total linhas parseadas = 12575
+linhas com UA do dono (todo o arquivo) = 4711
+linhas do dono nas ultimas 3h = 202
+sessoes do dono na janela = 8
+======================================================================
+
+### SESSAO sem-id
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= None tela=None janela=None dpr=None toque=None mem=None
+abertura  = 2026-11-17T19:23:31.999629+00:00  ultima = 2026-11-17T20:00:15.117536+00:00  dur=2203s  linhas=7
+tipos     = {'batida/abertura': 7}
+batidas   = 7
+BURACOS >4s = 5
+   gap 203.9s  entre +0s e +204s
+   gap 341.8s  entre +204s e +546s
+   gap 29.2s  entre +549s e +578s
+   gap 1609.3s  entre +578s e +2188s
+   gap 15.6s  entre +2188s e +2203s
+ULTIMOS EVENTOS:
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl2yo8wqua5f
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T19:23:32.544037+00:00  ultima = 2026-11-17T19:23:32.544037+00:00  dur=0s  linhas=1
+tipos     = {'abertura-principal/': 1}
+batidas   = 0
+BURACOS    = nao aplicavel (menos de 2 batidas -> aba morreu na abertura)
+ULTIMOS EVENTOS:
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl331qkpxtm0
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T19:26:55.898437+00:00  ultima = 2026-11-17T19:32:37.698757+00:00  dur=342s  linhas=167
+tipos     = {'abertura-principal/': 1, 'batida/batida': 166}
+batidas   = 166
+BURACOS >4s = 1
+   gap 10.4s  entre +317s e +327s
+[scripts] (ultima, 31x):
+   +8ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+[globais] (ultima, 33x):
+   +8ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+[build] (ultima, 34x):
+   +195ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94a9","log.js":"4545a979","log-worker.js":"1f2f2565","carrega-jogo.js":"68032712","garagem-preview.js
+[tempo] (ultima, 33x):
+   +9ms [tempo] DCL=0ms load=0ms total=0ms
+[erro] (ultima, 786x):
+   +4699ms [erro] erro @ ?:0
+ULTIMOS EVENTOS:
+   +342s  +190503ms [pointerdown] (231,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +342s  +190506ms [click] (230,780) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +342s  +194178ms [pointerdown] (254,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +342s  +194239ms [click] (253,786) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "CHEGADA · — M—VOCÊ—ETvsRIVAL" | acao=SEM ACAO
+   +342s  +302896ms [click] (0,0) alvo=a | topo=canvas#pista3d > body.corrida-on "0.000s0 mCONTA-GIROKM/H0km/h" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl3aden1c3ik
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T19:32:38.575364+00:00  ultima = 2026-11-17T19:32:49.902693+00:00  dur=11s  linhas=7
+tipos     = {'abertura-principal/': 1, 'batida/batida': 6}
+batidas   = 6
+BURACOS >4s = nenhum
+[scripts] (ultima, 6x):
+   +14ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+[globais] (ultima, 6x):
+   +14ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+[build] (ultima, 6x):
+   +303ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94a9","log.js":"4545a979","log-worker.js":"1f2f2565","carrega-jogo.js":"68032712","garagem-preview.js
+[tempo] (ultima, 6x):
+   +53ms [tempo] DCL=0ms load=0ms total=0ms
+ULTIMOS EVENTOS:
+   +3s  +58ms [tela] abre(login)
+   +5s  +58ms [tela] abre(login)
+   +7s  +58ms [tela] abre(login)
+   +9s  +58ms [tela] abre(login)
+   +11s  +58ms [tela] abre(login)
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl3afvyyd4dl
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T19:32:40.834366+00:00  ultima = 2026-11-17T19:32:40.834366+00:00  dur=0s  linhas=1
+tipos     = {'abertura-principal/': 1}
+batidas   = 0
+BURACOS    = nao aplicavel (menos de 2 batidas -> aba morreu na abertura)
+ULTIMOS EVENTOS:
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl3b1awgb391
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= Linux x86_64 tela=390x844 janela=390x844 dpr=1 toque=true/0 mem=n/d
+abertura  = 2026-11-17T19:33:08.430376+00:00  ultima = 2026-11-17T19:33:40.284597+00:00  dur=32s  linhas=16
+tipos     = {'abertura-principal/': 1, 'batida/batida': 15}
+batidas   = 15
+BURACOS >4s = 2
+   gap 6.7s  entre +4s e +11s
+   gap 5.4s  entre +13s e +18s
+[scripts] (ultima, 15x):
+   +76ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+[globais] (ultima, 15x):
+   +76ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+[build] (ultima, 15x):
+   +1905ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94a9","log.js":"4545a979","log-worker.js":"1f2f2565","carrega-jogo.js":"68032712","garagem-preview.j
+[tempo] (ultima, 15x):
+   +85ms [tempo] DCL=0ms load=0ms total=0ms
+ULTIMOS EVENTOS:
+   +32s  +2679ms [tela] abre(pre)
+   +32s  +2691ms [tela] abre(pre)
+   +32s  +3306ms [click] (0,0) alvo=button.hb-bt.hb-largar "LARGAR402 m · ej25" | topo=div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " > div#hub.on "DRAG RACER V4ACESSODRAG RACE" > canvas#pista3d | acao=button.hb-bt.hb-largar "LARGAR402 m · ej25"
+   +32s  +4663ms [tela] fecha()
+   +32s  +23483ms [pointerdown] (195,640) alvo=canvas#pista3d | topo=canvas#pista3d > body.corrida-on "0.348s0 / 402 mcâmera ladoCO" > html "DRAG RACER V4 — THE NEXT GEN" | acao=SEM ACAO
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl49k6cg6vht
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T19:59:59.456811+00:00  ultima = 2026-11-17T20:00:01.822405+00:00  dur=2s  linhas=2
+tipos     = {'abertura-principal/': 1, 'batida/batida': 1}
+batidas   = 1
+BURACOS    = nao aplicavel (menos de 2 batidas -> aba morreu na abertura)
+[scripts] (ultima, 1x):
+   +94ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+[globais] (ultima, 1x):
+   +94ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+[build] (ultima, 1x):
+   +203ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pista.js":"bf5aa361","som.js":"13860d67","sfx.js":"af90fb9c","carros.json":"722ee58a","curvas.json":"34803cb8","engines.json":"aa0c94a9","log.js":"4545a979","log-worker.js":"1f2f2565","carrega-jogo.js":"68032712","garagem-preview.js
+[tempo] (ultima, 2x):
+   +95ms [tempo] first-contentful-paint=1482ms
+ULTIMOS EVENTOS:
+   +2s  +99ms [tela] abre(login)
+TRAVAS(longtask) = nenhuma
+
+### SESSAO smwl49w4tph9d0
+ua_first  = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) V
+plataforma= MacIntel tela=1440x900 janela=1440x900 dpr=2 toque=false/0 mem=n/d
+abertura  = 2026-11-17T20:00:14.845474+00:00  ultima = 2026-11-17T20:00:14.845474+00:00  dur=0s  linhas=1
+tipos     = {'abertura-principal/': 1}
+batidas   = 0
+BURACOS    = nao aplicavel (menos de 2 batidas -> aba morreu na abertura)
+ULTIMOS EVENTOS:
+TRAVAS(longtask) = nenhuma

@@ -1,0 +1,685 @@
+===============================================================================================
+smwkv5jtjwvbvx n= 118
+  inicio 16:45:00 fim 17:08:15
+  BURACO   7.8s  apos s+24
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  12.0s  apos s+37
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  12.0s  apos s+63
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.7s  apos s+75
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   8.0s  apos s+84
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  12.0s  apos s+92
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  10.5s  apos s+104
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.4s  apos s+124
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  11.7s  apos s+134
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   4.5s  apos s+155
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  10.5s  apos s+162
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   5.4s  apos s+224
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.2s  apos s+249
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  12.0s  apos s+259
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  12.0s  apos s+277
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   7.3s  apos s+289
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  10.3s  apos s+309
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  10.2s  apos s+320
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   8.4s  apos s+330
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.8s  apos s+338
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.0s  apos s+352
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  10.2s  apos s+370
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   8.1s  apos s+382
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO   9.4s  apos s+392
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  11.6s  apos s+402
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  56.8s  apos s+427
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  60.9s  apos s+484
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  61.0s  apos s+545
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  62.0s  apos s+606
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  60.9s  apos s+668
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  57.5s  apos s+728
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO 121.9s  apos s+786
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO 121.2s  apos s+908
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  60.4s  apos s+1029
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO 122.1s  apos s+1089
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  61.0s  apos s+1212
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  61.7s  apos s+1273
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  BURACO  60.8s  apos s+1334
+      ANTES: +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N
+      ANTES: +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+      ANTES: +12097ms [console.warn] carro falhou /models/corvette.glb {}
+  --- ARVORE DE EVENTOS FINAIS (ultimos 10 do backlog):
+     +6126ms [pointerdown] (151,256) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos ·
+     +6143ms [click] (150,256) alvo=button.hb-bt "Garagemos 21 modelos · 8 com" | topo=button.hb-bt "Garagemos 21 modelos · 8 com" > div.hb-grade "Garagemos 21 modelos · 8 com
+     +6144ms [tela] fecha()
+     +6148ms [tela] fecha()
+     +8270ms [pointerdown] (320,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic
+     +8286ms [click] (319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176
+     +11325ms [pointerdown] (722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-gr
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4
+     +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +12097ms [console.warn] carro falhou /models/corvette.glb {}
+===============================================================================================
+smwl0dq8j9m6vo n= 167
+  inicio 19:11:20 fim 19:25:39
+  BURACO   4.5s  apos s+8
+      ANTES: +5456ms [click] (177,243) alvo=span "os 21 modelos · 8 com carro" | topo=span "os 21 modelos · 8 com carro" > button.hb-bt "Garagemos 21 modelos · 8 c
+      ANTES: +5456ms [tela] fecha()
+      ANTES: +5457ms [tela] fecha()
+      DEPOIS: +9030ms [erro] erro @ ?:0
+      DEPOIS: +9031ms [erro] erro @ ?:0
+  BURACO  12.0s  apos s+78
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   4.2s  apos s+95
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   6.3s  apos s+99
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   4.7s  apos s+118
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   8.4s  apos s+125
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   9.4s  apos s+133
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+142
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+154
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   6.6s  apos s+166
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+181
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   8.3s  apos s+195
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+204
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+216
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   6.4s  apos s+228
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+242
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   8.3s  apos s+256
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.1s  apos s+265
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO   4.1s  apos s+279
+      ANTES: +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGA
+      ANTES: +49034ms [tela] fecha()
+      ANTES: +71444ms [promise] Can't find variable: falhou
+      DEPOIS: +300718ms [promise] Can't find variable: falhou
+      DEPOIS: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+  BURACO  12.0s  apos s+359
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  10.9s  apos s+371
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  11.9s  apos s+382
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.1s  apos s+394
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   6.0s  apos s+406
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+421
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   9.7s  apos s+433
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  11.9s  apos s+442
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+454
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   6.5s  apos s+466
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+481
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   7.9s  apos s+495
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+503
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+515
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   6.4s  apos s+527
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+543
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   9.6s  apos s+555
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+564
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+576
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+603
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  41.6s  apos s+615
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   4.2s  apos s+657
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  11.9s  apos s+665
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  40.8s  apos s+677
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  10.2s  apos s+725
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  43.4s  apos s+735
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  10.2s  apos s+786
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO  43.3s  apos s+796
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   4.2s  apos s+843
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  BURACO   9.9s  apos s+847
+      ANTES: +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +326470ms [promise] Can't find variable: falhou
+  --- ARVORE DE EVENTOS FINAIS (ultimos 10 do backlog):
+     +45684ms [pointerdown] (253,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-grade "Nitro ONN no volante durant
+     +45701ms [click] (252,640) alvo=b "Lateral longe" | topo=b "Lateral longe" > button.hb-bt "Lateral longecâmera ladoLong" > div.hb-grade "Nitro ONN no volante durante" | a
+     +49018ms [pointerdown] (1178,818) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " | acao=bu
+     +49034ms [click] (1177,817) alvo=b "LARGAR" | topo=b "LARGAR" > button.hb-bt.hb-largar "LARGAR804 m · bmw" > div.hb-tela.on "PRÉ-CORRIDAANTES DE LARGAR← " | acao=button.h
+     +49034ms [tela] fecha()
+     +71444ms [promise] Can't find variable: falhou
+     +300718ms [promise] Can't find variable: falhou
+     +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" >
+     +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+     +326470ms [promise] Can't find variable: falhou
+===============================================================================================
+smwkun7tv5lw6l n= 110
+  inicio 16:30:45 fim 16:44:55
+  BURACO  10.0s  apos s+6
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+16
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   5.5s  apos s+28
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+33
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+45
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   6.1s  apos s+57
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   4.4s  apos s+70
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  11.9s  apos s+74
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   8.2s  apos s+86
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+94
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+106
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   6.7s  apos s+118
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+134
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   6.7s  apos s+146
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   7.8s  apos s+156
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   7.2s  apos s+188
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+205
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   5.6s  apos s+219
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+261
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  10.7s  apos s+273
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   4.4s  apos s+298
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+306
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   5.8s  apos s+320
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO   4.7s  apos s+328
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+349
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  11.8s  apos s+372
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  12.0s  apos s+391
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  53.5s  apos s+407
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  46.1s  apos s+460
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  61.9s  apos s+506
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  60.9s  apos s+568
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  61.2s  apos s+629
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  63.2s  apos s+690
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  61.3s  apos s+753
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  BURACO  33.7s  apos s+815
+      ANTES: +2759ms [tempo] first-contentful-paint=565ms
+      ANTES: +2760ms [init] HUB instrumentado
+      ANTES: +2761ms [tela] abre(login)
+  --- ARVORE DE EVENTOS FINAIS (ultimos 10 do backlog):
+     +262ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f91b1f3","pi
+     +2758ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+     +2758ms [init] log iniciado
+     +2758ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+     +2759ms [tempo] DCL=0ms load=0ms total=0ms
+     +2759ms [tempo] first-contentful-paint=565ms
+     +2760ms [init] HUB instrumentado
+     +2761ms [tela] abre(login)
+===============================================================================================
+smwkzvbfccnl26 n= 83
+  inicio 18:56:58 fim 19:00:23
+  BURACO  12.0s  apos s+54
+      ANTES: +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8C
+      ANTES: +29603ms [promise] Can't find variable: falhou
+      ANTES: +37412ms [promise] Can't find variable: falhou
+      DEPOIS: +120857ms [promise] Can't find variable: falhou
+      DEPOIS: +129365ms [promise] Can't find variable: falhou
+  BURACO   4.4s  apos s+80
+      ANTES: +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8C
+      ANTES: +29603ms [promise] Can't find variable: falhou
+      ANTES: +37412ms [promise] Can't find variable: falhou
+      DEPOIS: +120857ms [promise] Can't find variable: falhou
+      DEPOIS: +129365ms [promise] Can't find variable: falhou
+  BURACO   4.2s  apos s+85
+      ANTES: +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8C
+      ANTES: +29603ms [promise] Can't find variable: falhou
+      ANTES: +37412ms [promise] Can't find variable: falhou
+      DEPOIS: +120857ms [promise] Can't find variable: falhou
+      DEPOIS: +129365ms [promise] Can't find variable: falhou
+  BURACO   6.7s  apos s+139
+      ANTES: +37412ms [promise] Can't find variable: falhou
+      ANTES: +120857ms [promise] Can't find variable: falhou
+      ANTES: +129365ms [promise] Can't find variable: falhou
+      DEPOIS: +157914ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+172
+      ANTES: +120857ms [promise] Can't find variable: falhou
+      ANTES: +129365ms [promise] Can't find variable: falhou
+      ANTES: +157914ms [promise] Can't find variable: falhou
+  BURACO  12.7s  apos s+184
+      ANTES: +120857ms [promise] Can't find variable: falhou
+      ANTES: +129365ms [promise] Can't find variable: falhou
+      ANTES: +157914ms [promise] Can't find variable: falhou
+  --- ARVORE DE EVENTOS FINAIS (ultimos 10 do backlog):
+     +15956ms [click] (947,583) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > canvas#pista3d > body.garagem-on.
+     +17183ms [pointerdown] (233,734) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORE
+     +17192ms [click] (232,733) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDI
+     +19787ms [pointerdown] (683,418) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8CILCorvette C5 
+     +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8CILCorvette C5 LS1380
+     +29603ms [promise] Can't find variable: falhou
+     +37412ms [promise] Can't find variable: falhou
+     +120857ms [promise] Can't find variable: falhou
+     +129365ms [promise] Can't find variable: falhou
+     +157914ms [promise] Can't find variable: falhou
+===============================================================================================
+smwl05sac1ht0z n= 88
+  inicio 19:05:09 fim 19:09:33
+  BURACO  12.1s  apos s+12
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO  11.5s  apos s+24
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO  11.9s  apos s+36
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO  10.2s  apos s+48
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO   4.0s  apos s+63
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO  11.6s  apos s+67
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO   9.6s  apos s+79
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO   5.5s  apos s+89
+      ANTES: +6723ms [erro] erro @ ?:0
+      ANTES: +6937ms [erro] erro @ ?:0
+      ANTES: +7235ms [erro] erro @ ?:0
+      DEPOIS: +101565ms [pointerdown] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civi
+      DEPOIS: +101578ms [click] (722,479) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda Civic Si17
+  BURACO  12.0s  apos s+226
+      ANTES: +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +200636ms [promise] Can't find variable: falhou
+  BURACO  11.2s  apos s+238
+      ANTES: +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +200636ms [promise] Can't find variable: falhou
+  BURACO  12.0s  apos s+249
+      ANTES: +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORR
+      ANTES: +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE 
+      ANTES: +200636ms [promise] Can't find variable: falhou
+  --- ARVORE DE EVENTOS FINAIS (ultimos 10 do backlog):
+     +157785ms [promise] Can't find variable: falhou
+     +177853ms [pointerdown] (653,603) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" >
+     +177870ms [click] (653,602) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+     +178133ms [promise] Can't find variable: falhou
+     +197363ms [pointerdown] (606,607) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" >
+     +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+     +197665ms [promise] Can't find variable: falhou
+     +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" >
+     +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.r
+     +200636ms [promise] Can't find variable: falhou

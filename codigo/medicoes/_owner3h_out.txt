@@ -1,0 +1,492 @@
+TOTAL SESSOES DONO (3h, 16:24-19:24 CET): 40
+
+====================================================================================================
+smwkr5xzd1uwek [macOS] 14:53:15->17:08:22 dur=8107s beats=156 1o_beat=5463.411773s tela=1440x900 ab=False
+  gaps>4s: [(5471, 12.0), (5483, 41.4), (5524, 4.1), (5532, 10.2), (5543, 42.7), (5593, 37.4), (5634, 117.6), (5760, 32.9), (5799, 115.2), (5920, 55.6), (5984, 33.2), (6021, 117.7)] ... total=62
+  scripts: +2869ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2869ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +239ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +4164ms [tela] abre(menu)
+     +4165ms [tela] abre(menu)
+     +8227ms [pointerdown] (769,250) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Gara
+     +8252ms [click] (768,249) alvo=span "catálogo e estado das peças" | topo=span "catálogo e estado das peças" > button.hb-bt "Loja & Preparaçãocatálogo e " > div.hb-grade "Garagemos 
+     +8252ms [tela] abre(loja)
+     +8253ms [tela] abre(loja)
+====================================================================================================
+smwku4v7igqfle [macOS] 16:16:23->16:27:22 dur=659s beats=25 1o_beat=474.81149s tela=1440x900 ab=False
+  gaps>4s: [(482, 12.0), (494, 41.5), (544, 10.2), (554, 42.8), (604, 12.0), (616, 22.0)] total=6
+  scripts: +66ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +66ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +245ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +2879ms [tela] fecha()
+     +2889ms [tela] fecha()
+     +7764ms [pointerdown] (407,348) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFerrari 458 
+     +7778ms [click] (406,347) alvo=span | topo=span > div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" | acao=button.gar-card "8CILFerrari 458 Italia
+     +10026ms [pointerdown] (160,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS 
+     +10034ms [click] (159,736) alvo=button#bt-entrar.bt.bt-p "ENTRAR" | topo=button#bt-entrar.bt.bt-p "ENTRAR" > div.menu-bt "ENTRARCONFIGURAÇÕES" > div.menu-in "MOTORES MEDIDOS NO DYN
+====================================================================================================
+smwkuj08uj8lhl [macOS] 16:27:23->16:27:44 dur=21s beats=8 1o_beat=6.915152s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +5730ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +5730ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +464ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +19536ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" >
+     +19636ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "
+     +19769ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" >
+     +19819ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "
+     +19903ms [pointerdown] (1366,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" >
+     +19985ms [click] (1365,42) alvo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " | topo=div#menu.tela.on "MOTORES MEDIDOS NO DYNODRAG " > button.gar-bt.gar-bt-3d "VER EM 3D" > div "
+====================================================================================================
+sem-id [macOS] 16:27:24->19:11:17 dur=9833s beats=32 1o_beat=0.0s tela=None ab=False
+  gaps>4s: [(4, 18.3), (24, 13.2), (40, 108.7), (150, 23.1), (175, 20.8), (198, 853.3), (1054, 7758.8), (8819, 52.9), (8871, 100.9), (8972, 208.2), (9182, 96.9), (9283, 33.0)] ... total=15
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: +210ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+====================================================================================================
+smwkujhm4esyui [macOS] 16:27:46->16:28:00 dur=15s beats=6 1o_beat=4.694858s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2890ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2890ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +269ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +9273ms [pointerdown] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp17
+     +9287ms [click] (371,446) alvo=button.gar-card "8CILFerrari 458 Italia584hp5" | topo=button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILHonda Civic Si176hp174Nm" >
+     +11310ms [pointerdown] (354,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade 
+     +11323ms [click] (353,344) alvo=div.gc-hd "8CILFerrari 458 Italia" | topo=div.gc-hd "8CILFerrari 458 Italia" > button.gar-card "8CILFerrari 458 Italia584hp5" > div.gar-grade "4CILH
+     +12079ms [pointerdown] (420,356) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO
+     +12194ms [click] (419,355) alvo=h1.menu-t "DRAG RACER V4" | topo=h1.menu-t "DRAG RACER V4" > div.menu-in "MOTORES MEDIDOS NO DYNODRAG " > div#menu.tela.on "MOTORES MEDIDOS NO DYNOD
+====================================================================================================
+smwkujtdooydlf [macOS] 16:28:01->16:29:50 dur=109s beats=53 1o_beat=4.693502s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +3131ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +3131ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +302ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +3134ms [tela] abre(login)
+     +105199ms [pointerdown] (687,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRAR
+     +105360ms [click] (686,578) alvo=b "ENTRAR" | topo=b "ENTRAR" > button.hb-bt "ENTRARir para o menu" > div.hb-centro "DRAG RACER V4THE NEXT GENERA" | acao=button.hb-bt "ENTRARir par
+     +105360ms [tela] abre(menu)
+     +105361ms [tela] abre(menu)
+====================================================================================================
+smwkum6t7x6k5v [macOS] 16:29:52->16:30:17 dur=25s beats=11 1o_beat=4.694977s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +298ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +6695ms [pointerdown] (531,214) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Impreza EJ25276hp"
+     +6696ms [click] (530,213) alvo=b "276" | topo=b "276" > div "276hp" > div.gc-num "276hp363Nm7000corte1270kg" | acao=button.gar-card "4CILSubaru Impreza EJ25276hp"
+     +8006ms [pointerdown] (288,829) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp280Nm"
+     +8019ms [click] (288,828) alvo=b "6500" | topo=b "6500" > div "6500corte" > div.gc-num "186hp280Nm6500corte1395kg" | acao=button.gar-card "6CILBMW E36 M52B28186hp280Nm"
+     +8736ms [pointerdown] (560,807) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp17
+     +8738ms [click] (560,806) alvo=button.gar-card "5CILAudi Quattro B2217hp285N" | topo=button.gar-card "5CILAudi Quattro B2217hp285N" > div.gar-grade "4CILHonda Civic Si176hp174Nm" >
+====================================================================================================
+smwkumq5v73zrx [macOS] 16:30:17->16:30:39 dur=23s beats=10 1o_beat=4.784638s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2938ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2938ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +318ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +4842ms [tela] abre(menu)
+     +4843ms [tela] abre(menu)
+     +7753ms [pointerdown] (481,337) alvo=span "corridas, vitórias e carteir" | topo=span "corridas, vitórias e carteir" > button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Ga
+     +7779ms [click] (481,336) alvo=button.hb-bt "Perfilcorridas, vitórias e c" | topo=button.hb-bt "Perfilcorridas, vitórias e c" > div.hb-grade "Garagemos 21 modelos · 8 com" > div.hb
+     +7779ms [tela] abre(perfil)
+     +7780ms [tela] abre(perfil)
+====================================================================================================
+smwkun7tv5lw6l [macOS] 16:30:40->16:44:55 dur=855s beats=109 1o_beat=4.954843s tela=1440x900 ab=True
+  gaps>4s: [(11, 10.0), (21, 12.0), (33, 5.5), (38, 12.0), (50, 12.0), (62, 6.1), (75, 4.4), (79, 11.9), (91, 8.2), (99, 12.0), (111, 12.0), (123, 6.7)] ... total=35
+  scripts: +2758ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2758ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +262ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +2761ms [tela] abre(login)
+====================================================================================================
+smwkv5jtjwvbvx [macOS] 16:44:55->17:08:15 dur=1400s beats=117 1o_beat=4.74163s tela=1440x900 ab=True
+  gaps>4s: [(29, 7.8), (42, 12.0), (67, 12.0), (79, 9.7), (89, 8.0), (97, 12.0), (109, 10.5), (129, 9.4), (138, 11.7), (159, 4.5), (166, 10.5), (229, 5.4)] ... total=38
+  scripts: +2750ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2750ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +288ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +8270ms [pointerdown] (320,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp17
+     +8286ms [click] (319,772) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" >
+     +11325ms [pointerdown] (722,294) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILH
+     +11340ms [click] (721,293) alvo=div.gc-hd "4CILImpreza 22B STi" | topo=div.gc-hd "4CILImpreza 22B STi" > button.gar-card "4CILImpreza 22B STi284hp363N" > div.gar-grade "4CILHonda C
+     +11672ms [console.warn] WARNING: Multiple instances of Three.js being imported.
+     +12097ms [console.warn] carro falhou /models/corvette.glb {}
+====================================================================================================
+smwkx8y0262x9s [iOS] 17:43:33->17:44:49 dur=76s beats=38 1o_beat=2.136637s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +73965ms [TRAVA] tarefa longa de 274ms
+     +74385ms [TRAVA] tarefa longa de 410ms
+     +75417ms [TRAVA] tarefa longa de 497ms
+     +75417ms [TRAVA] tarefa longa de 416ms
+     +76064ms [TRAVA] tarefa longa de 330ms
+     +76064ms [TRAVA] tarefa longa de 298ms
+====================================================================================================
+sem-id [iOS] 17:43:33->19:12:47 dur=5355s beats=18 1o_beat=0.0s tela=None ab=False
+  gaps>4s: [(0, 1520.6), (1521, 119.2), (1640, 102.9), (1743, 95.3), (1838, 138.3), (1976, 82.0), (2058, 110.8), (2169, 106.5), (2276, 97.8), (2373, 103.2), (2476, 101.0), (2577, 95.0)] ... total=17
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+====================================================================================================
+smwky5jcl6omez [iOS] 18:08:53->18:10:31 dur=98s beats=49 1o_beat=2.054132s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +94117ms [TRAVA] tarefa longa de 502ms
+     +95210ms [TRAVA] tarefa longa de 520ms
+     +95210ms [TRAVA] tarefa longa de 559ms
+     +95711ms [TRAVA] tarefa longa de 480ms
+     +96540ms [TRAVA] tarefa longa de 811ms
+     +97436ms [TRAVA] tarefa longa de 871ms
+====================================================================================================
+smwky839ds1iqs [iOS] 18:10:52->18:12:20 dur=88s beats=44 1o_beat=2.099946s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +86588ms [TRAVA] tarefa longa de 242ms
+     +86798ms [TRAVA] tarefa longa de 207ms
+     +87406ms [TRAVA] tarefa longa de 248ms
+     +87406ms [TRAVA] tarefa longa de 356ms
+     +87997ms [TRAVA] tarefa longa de 260ms
+     +87997ms [TRAVA] tarefa longa de 321ms
+====================================================================================================
+smwkyaaq41v4q2 [iOS] 18:12:35->18:13:55 dur=80s beats=40 1o_beat=2.055468s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +77954ms [TRAVA] tarefa longa de 570ms
+     +77954ms [TRAVA] tarefa longa de 580ms
+     +78554ms [TRAVA] tarefa longa de 585ms
+     +78896ms [TRAVA] tarefa longa de 333ms
+     +79586ms [TRAVA] tarefa longa de 387ms
+     +79586ms [TRAVA] tarefa longa de 298ms
+====================================================================================================
+smwkycc72i7r7t [iOS] 18:14:11->18:15:43 dur=92s beats=46 1o_beat=2.126848s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +87276ms [TRAVA] tarefa longa de 465ms
+     +87638ms [TRAVA] tarefa longa de 351ms
+     +89506ms [TRAVA] tarefa longa de 759ms
+     +89506ms [TRAVA] tarefa longa de 414ms
+     +89506ms [TRAVA] tarefa longa de 690ms
+     +91319ms [TRAVA] tarefa longa de 1799ms
+====================================================================================================
+smwkyfaww7tqsf [iOS] 18:16:29->18:17:31 dur=62s beats=31 1o_beat=2.103409s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +57159ms [TRAVA] tarefa longa de 757ms
+     +57769ms [TRAVA] tarefa longa de 595ms
+     +59522ms [TRAVA] tarefa longa de 857ms
+     +59522ms [TRAVA] tarefa longa de 853ms
+     +61015ms [TRAVA] tarefa longa de 899ms
+     +61015ms [TRAVA] tarefa longa de 540ms
+====================================================================================================
+smwkyh25jo056r [iOS] 18:17:51->18:19:21 dur=90s beats=45 1o_beat=2.047351s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +87650ms [TRAVA] tarefa longa de 251ms
+     +87650ms [TRAVA] tarefa longa de 686ms
+     +88483ms [TRAVA] tarefa longa de 423ms
+     +88483ms [TRAVA] tarefa longa de 381ms
+     +89447ms [TRAVA] tarefa longa de 465ms
+     +89447ms [TRAVA] tarefa longa de 489ms
+====================================================================================================
+smwkyjfoo2n8zl [iOS] 18:19:42->18:21:12 dur=90s beats=45 1o_beat=2.047366s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +87293ms [TRAVA] tarefa longa de 473ms
+     +88502ms [TRAVA] tarefa longa de 439ms
+     +88502ms [TRAVA] tarefa longa de 745ms
+     +89247ms [TRAVA] tarefa longa de 402ms
+     +89247ms [TRAVA] tarefa longa de 326ms
+     +89557ms [TRAVA] tarefa longa de 307ms
+====================================================================================================
+smwkylpv1462xx [iOS] 18:21:28->18:22:46 dur=78s beats=39 1o_beat=2.04545s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +76177ms [TRAVA] tarefa longa de 224ms
+     +76499ms [TRAVA] tarefa longa de 318ms
+     +77251ms [TRAVA] tarefa longa de 277ms
+     +77251ms [TRAVA] tarefa longa de 459ms
+     +77837ms [TRAVA] tarefa longa de 317ms
+     +77837ms [TRAVA] tarefa longa de 250ms
+====================================================================================================
+smwkynt97hvuk6 [iOS] 18:23:06->18:24:30 dur=84s beats=42 1o_beat=2.131498s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +82568ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > 
+     +82848ms [TRAVA] tarefa longa de 325ms
+     +82848ms [TRAVA] tarefa longa de 591ms
+     +82848ms [TRAVA] tarefa longa de 279ms
+     +83132ms [TRAVA] tarefa longa de 269ms
+     +83505ms [TRAVA] tarefa longa de 338ms
+====================================================================================================
+smwkyq0xhbvsd1 [iOS] 18:24:49->18:26:13 dur=84s beats=42 1o_beat=2.060781s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +82647ms [TRAVA] tarefa longa de 379ms
+     +82647ms [TRAVA] tarefa longa de 325ms
+     +82890ms [TRAVA] tarefa longa de 230ms
+     +83302ms [TRAVA] tarefa longa de 379ms
+     +83853ms [TRAVA] tarefa longa de 279ms
+     +83853ms [TRAVA] tarefa longa de 266ms
+====================================================================================================
+smwkys6u14upst [iOS] 18:26:30->18:27:34 dur=64s beats=32 1o_beat=2.059825s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +62404ms [TRAVA] tarefa longa de 469ms
+     +62750ms [click] (195,420) alvo=body.corrida-on "17.088s402 / 402 mreação 0.9" | topo=div.res-linhas "VELOCIDADE FINAL146 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ17" > 
+     +62985ms [TRAVA] tarefa longa de 340ms
+     +62985ms [TRAVA] tarefa longa de 232ms
+     +63301ms [TRAVA] tarefa longa de 304ms
+     +63857ms [TRAVA] tarefa longa de 550ms
+====================================================================================================
+smwkyu83xshld1 [iOS] 18:28:05->18:29:09 dur=64s beats=32 1o_beat=2.113813s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +62037ms [TRAVA] tarefa longa de 245ms
+     +62325ms [TRAVA] tarefa longa de 277ms
+     +63015ms [TRAVA] tarefa longa de 330ms
+     +63015ms [TRAVA] tarefa longa de 353ms
+     +63565ms [TRAVA] tarefa longa de 274ms
+     +63565ms [TRAVA] tarefa longa de 255ms
+====================================================================================================
+smwkyw06dsdok5 [iOS] 18:29:28->18:30:20 dur=52s beats=26 1o_beat=2.088773s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +48648ms [TRAVA] tarefa longa de 590ms
+     +50071ms [TRAVA] tarefa longa de 671ms
+     +50071ms [TRAVA] tarefa longa de 747ms
+     +51147ms [TRAVA] tarefa longa de 482ms
+     +51147ms [TRAVA] tarefa longa de 558ms
+     +51957ms [TRAVA] tarefa longa de 800ms
+====================================================================================================
+smwkyx6oqf4mqs [iOS] 18:30:23->18:31:21 dur=58s beats=29 1o_beat=2.176679s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +56489ms [TRAVA] tarefa longa de 593ms
+     +56829ms [click] (195,420) alvo=body.corrida-on "13.888s402 / 402 mreação 0.8" | topo=div.res-linhas "VELOCIDADE FINAL201 km/hREAÇ" > div.res-card "CHEGADA · 402 MVITÓRIAVOCÊ13" > 
+     +57062ms [TRAVA] tarefa longa de 328ms
+     +57062ms [TRAVA] tarefa longa de 227ms
+     +57353ms [TRAVA] tarefa longa de 272ms
+     +57608ms [TRAVA] tarefa longa de 251ms
+====================================================================================================
+smwkzrw7mvfq5r [macOS] 18:54:16->18:54:17 dur=1s beats=0 1o_beat=Nones tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+====================================================================================================
+smwkzrxp18pwr6 [macOS] 18:54:18->18:55:13 dur=56s beats=22 1o_beat=6.753866s tela=1440x900 ab=True
+  gaps>4s: [(33, 8.7)] total=1
+  scripts: +4253ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +4253ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +214ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +8879ms [erro] erro @ ?:0
+     +8879ms [erro] erro @ ?:0
+     +44370ms [pointerdown] (154,420) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.g
+     +44371ms [click] (153,419) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-car
+     +46337ms [pointerdown] (278,137) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp1
+     +46341ms [click] (278,136) alvo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" | topo=button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" 
+====================================================================================================
+smwkzt5iv61zy1 [macOS] 18:55:15->18:56:54 dur=99s beats=41 1o_beat=2.924666s tela=1440x900 ab=True
+  gaps>4s: [(63, 4.6), (68, 12.1), (80, 5.4)] total=3
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +90163ms [erro] erro @ ?:0
+     +90163ms [erro] erro @ ?:0
+     +90163ms [erro] erro @ ?:0
+     +92015ms [pointerdown] (557,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.g
+     +92016ms [click] (556,385) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "4CILSubaru Impreza EJ25276hp" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-car
+     +94146ms [erro] erro @ ?:0
+====================================================================================================
+smwkzvbfccnl26 [macOS] 18:56:56->19:00:23 dur=207s beats=82 1o_beat=2.735102s tela=1440x900 ab=True
+  gaps>4s: [(57, 12.0), (83, 4.4), (88, 4.2), (142, 6.7), (175, 12.0), (187, 12.7)] total=6
+  scripts: +2023ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2023ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +209ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +19803ms [click] (682,417) alvo=span "corte" | topo=span "corte" > div "6200corte" > div.gc-num "380hp475Nm6200corte1470kg" | acao=button.gar-card "8CILCorvette C5 LS1380hp475N"
+     +29603ms [promise] Can't find variable: falhou
+     +37412ms [promise] Can't find variable: falhou
+     +120857ms [promise] Can't find variable: falhou
+     +129365ms [promise] Can't find variable: falhou
+     +157914ms [promise] Can't find variable: falhou
+====================================================================================================
+smwkzxnwf80it9 [iOS] 18:58:45->18:59:49 dur=64s beats=32 1o_beat=2.140593s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +62299ms [TRAVA] tarefa longa de 312ms
+     +62299ms [TRAVA] tarefa longa de 275ms
+     +62611ms [TRAVA] tarefa longa de 281ms
+     +62933ms [TRAVA] tarefa longa de 314ms
+     +63311ms [TRAVA] tarefa longa de 371ms
+     +63801ms [TRAVA] tarefa longa de 487ms
+====================================================================================================
+smwkzzk6mtsai2 [iOS] 19:00:14->19:02:20 dur=126s beats=63 1o_beat=2.44971s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +123576ms [TRAVA] tarefa longa de 375ms
+     +123578ms [TRAVA] tarefa longa de 356ms
+     +123578ms [TRAVA] tarefa longa de 520ms
+     +123934ms [TRAVA] tarefa longa de 344ms
+     +124482ms [TRAVA] tarefa longa de 542ms
+     +124895ms [TRAVA] tarefa longa de 405ms
+====================================================================================================
+smwkzzrysywaaz [macOS] 19:00:24->19:01:50 dur=86s beats=41 1o_beat=4.843268s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2841ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2841ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +331ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +66504ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "D
+     +66507ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RA
+     +66695ms [pointerdown] (799,488) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "D
+     +66711ms [click] (798,487) alvo=button#pausa-gar.bt.bt-g "GARAGEM" | topo=button#pausa-gar.bt.bt-g "GARAGEM" > div#pausa-ac "CONTINUARREINICIAR CORRIDAGA" > div.pausa-card "DRAG RA
+     +79573ms [pointerdown] (836,548) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" > div.cfg "SOMLIGADOQUALIDADEALTOMÉDIOB" | acao=SEM ACA
+     +79670ms [click] (836,547) alvo=button#cfg-som.seg "LIGADO" | topo=button#cfg-som.seg "LIGADO" > div.cfg-l "SOMLIGADO" > div.cfg "SOMLIGADOQUALIDADEALTOMÉDIOB" | acao=SEM ACAO
+====================================================================================================
+smwl01wdr3k34u [macOS] 19:02:03->19:02:03 dur=1s beats=0 1o_beat=Nones tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+====================================================================================================
+smwl01yusaj03o [macOS] 19:02:06->19:02:39 dur=33s beats=16 1o_beat=2.831996s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2212ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2212ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +310ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +7961ms [tela] abre(loja)
+     +7963ms [tela] abre(loja)
+     +20081ms [pointerdown] (826,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette Z06510 hp · 637 Nm " > div.hb-grade "Ferrari
+     +20084ms [click] (825,235) alvo=span "510 hp · 637 Nm · 1421 kg" | topo=span "510 hp · 637 Nm · 1421 kg" > button.hb-bt "Corvette Z06510 hp · 637 Nm " > div.hb-grade "Ferrari 458 I
+     +20084ms [tela] fecha()
+     +20085ms [tela] fecha()
+====================================================================================================
+smwl02oeehiafe [macOS] 19:02:39->19:05:04 dur=145s beats=27 1o_beat=4.75337s tela=1440x900 ab=True
+  gaps>4s: [(29, 11.8), (41, 12.0), (53, 10.1), (63, 8.4), (72, 12.1), (84, 11.6), (95, 6.0), (111, 12.0), (123, 9.6), (132, 11.0)] total=10
+  scripts: +2868ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2868ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +212ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +6023ms [erro] erro @ ?:0
+     +6288ms [erro] erro @ ?:0
+     +6664ms [erro] erro @ ?:0
+     +6675ms [erro] erro @ ?:0
+     +8932ms [pointerdown] (320,279) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.ga
+     +8947ms [click] (320,278) alvo=img.gc-mini | topo=img.gc-mini > button.gar-card "6CILBMW E36 M52B28186hp280Nm" > div.gar-grade "4CILHonda Civic Si176hp174Nm" | acao=button.gar-card
+====================================================================================================
+smwl05sac1ht0z [macOS] 19:05:04->19:09:33 dur=269s beats=87 1o_beat=4.770535s tela=1440x900 ab=True
+  gaps>4s: [(17, 12.1), (29, 11.5), (41, 11.9), (53, 10.2), (68, 4.0), (72, 11.6), (84, 9.6), (93, 5.5), (231, 12.0), (243, 11.2), (254, 12.0)] total=11
+  scripts: +2839ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2839ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +222ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +197363ms [pointerdown] (606,607) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-c
+     +197379ms [click] (606,606) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "C
+     +197665ms [promise] Can't find variable: falhou
+     +200364ms [pointerdown] (619,588) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-c
+     +200367ms [click] (619,587) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "C
+     +200636ms [promise] Can't find variable: falhou
+====================================================================================================
+smwl0bkk9hh8sv [macOS] 19:09:34->19:11:14 dur=101s beats=49 1o_beat=2.955655s tela=1440x900 ab=True
+  gaps>4s: [] total=0
+  scripts: +2092ms [scripts] log.js | carrega-jogo.js | hub.js | garagem-dom.js | garagem-preview.js
+  globais: +2092ms [globais] THREE=undefined __jogo=undefined Jogo=object HUB=object
+  build: +301ms [build] {"gerado":"2026-11-17T03:00:18","arquivos":{"index.html":"a4740db7","jogo.js":"4eb9261c","hub.js":"3e46bce5","hud.js":"64b3d3f0","fisica.js":"1f9
+  ultimos eventos:
+     +96788ms [erro] erro @ ?:0
+     +97002ms [erro] erro @ ?:0
+     +97002ms [erro] erro @ ?:0
+     +97293ms [erro] erro @ ?:0
+     +97822ms [erro] erro @ ?:0
+     +97823ms [erro] erro @ ?:0
+====================================================================================================
+smwl0dq8j9m6vo [macOS] 19:11:15->19:24:36 dur=801s beats=161 1o_beat=5.044885s tela=1440x900 ab=True
+  gaps>4s: [(13, 4.5), (83, 12.0), (100, 4.2), (104, 6.3), (123, 4.7), (130, 8.4), (138, 9.4), (147, 12.0), (159, 12.0), (171, 6.6), (186, 12.0), (200, 8.3)] ... total=46
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +49034ms [tela] fecha()
+     +71444ms [promise] Can't find variable: falhou
+     +300718ms [promise] Can't find variable: falhou
+     +326231ms [pointerdown] (599,609) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-c
+     +326237ms [click] (599,608) alvo=button#res-denovo.bt.bt-p "CORRER DE NOVO" | topo=button#res-denovo.bt.bt-p "CORRER DE NOVO" > div.res-bt "CORRER DE NOVOGARAGEM" > div.res-card "C
+     +326470ms [promise] Can't find variable: falhou
+====================================================================================================
+smwl0fpmj3hh2p [iOS] 19:12:47->19:14:13 dur=86s beats=43 1o_beat=2.036926s tela=390x844 ab=True
+  gaps>4s: [] total=0
+  scripts: NAO ENVIADO
+  globais: NAO ENVIADO
+  build: NAO ENVIADO
+  ultimos eventos:
+     +82604ms [TRAVA] tarefa longa de 317ms
+     +83733ms [TRAVA] tarefa longa de 310ms
+     +83734ms [TRAVA] tarefa longa de 788ms
+     +84626ms [TRAVA] tarefa longa de 451ms
+     +84626ms [TRAVA] tarefa longa de 350ms
+     +85190ms [TRAVA] tarefa longa de 470ms
