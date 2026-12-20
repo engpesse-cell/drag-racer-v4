@@ -6,7 +6,7 @@ Medido em 20/12/2026, depois do commit `fc31cae`.
 
 - **Sim, 100% do que é texto está aqui**: código, testes, laboratórios (`_lab`, `_lab-inercia`,
   `lab-cru`, `_teste`), medições, logs de telemetria dos testes, scripts de QA, folhas de
-  conhecimento, falas do dono e laudos. 2.622 arquivos, 3 commits de acervo.
+  conhecimento, falas do dono e laudos. 2.623 arquivos, 4 commits de acervo.
 - **Não, não é 100% do disco**: ficaram fora **1.655 MB em 3.220 arquivos** — imagens de QA
   (`.png`), modelos 3D (`.glb`), áudios (`.wav`), `.zip`/`.bin` de ferramenta e o log bruto de
   acesso do site (`.jsonl`). Motivo: peso (o GitHub recomenda repositório abaixo de 1 GB) e
