@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>BANCADA DO HUD — prova visual sem 3D</title>
+<style>
+  html,body{margin:0;background:#0b0d10;color:#e8e4da;font:14px/1.4 sans-serif}
+  #bar{position:fixed;left:0;top:0;right:0;z-index:99;display:flex;gap:8px;padding:8px 12px;
+       background:#000a;backdrop-filter:blur(6px);border-bottom:1px solid #222}
+  #bar button{font:600 13px/1 sans-serif;letter-spacing:.08em;text-transform:uppercase;
+       padding:8px 12px;border:1px solid #3a3f46;border-radius:6px;background:#14181d;color:#e8e4da;cursor:pointer}
+  #bar button:hover{border-color:#e9a63e;color:#e9a63e}
+  #palco{position:fixed;inset:52px 0 0 0;overflow:hidden}
+  #palco iframe{width:100%;height:100%;border:0;display:block}
+  #nota{position:fixed;left:12px;bottom:8px;z-index:99;font-size:11px;color:#7b8590;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<!--
+  BANCADA DO HUD (21/11). Página de prova, não é jogo.
+  Ela NÃO tem cópia do CSS: baixa o antigo.html e injeta o <style> de lá no iframe,
+  então o que você vê aqui é exatamente a folha de estilo que está no ar.
+  O HTML das peças é o mesmo que o hud.js monta (conta, fx, hud-base, leit-linha).
+-->
+<div id="bar">
+  <button data-a="3">3</button>
+  <button data-a="2">2</button>
+  <button data-a="1">1</button>
+  <button data-a="go">GO</button>
+  <button data-a="msg">LETRAS</button>
+  <button data-a="empina">EMPINADO</button>
+  <button data-a="vel">VELOCIDADE</button>
+  <button data-a="limpa">LIMPAR</button>
+</div>
+<div id="palco"><iframe id="f"></iframe></div>
+<div id="nota">folha de estilo lida de /antigo.html no mesmo instante — nada de fork</div>
+
+<script>
+var f = document.getElementById('f');
+var alvo = null;
+
+function monta(doc) {
+  doc.open();
+  doc.write('<!doctype html><html><head><meta charset="utf-8">' + window.__CSS +
+    '</head><body style="margin:0;background:#0b0d10;overflow:hidden">' +
+    '<div id="hud" class="on" style="position:fixed;inset:0">' +
+      '<div class="fx"><div class="fx-scan"></div><div class="fx-linhas"></div>' +
+        '<div class="fx-vinheta"></div><div class="fx-red"></div><div class="fx-troca"></div></div>' +
+      '<div class="flash"></div>' +
+      '<div class="conta"></div>' +
+      '<div class="hud-msg"></div>' +
+    '</div></body></html>');
+  doc.close();
+}
+
+fetch('/antigo.html?v=' + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+  var m = t.match(/<style[^>]*>([\s\S]*?)<\/style>/);
+  window.__CSS = '<style>' + m[1] + '</style>';
+  f.onload = function () { alvo = f.contentDocument; };
+  monta(f.contentDocument);
+  f.onload = function () { alvo = f.contentDocument; };
+});
+
+function conta(txt, go) {
+  var d = alvo, c = d.querySelector('.conta');
+  c.textContent = txt;
+  c.className = 'conta' + (go ? ' go' : '');
+  void c.offsetWidth;
+  c.classList.add('on');
+  var a = c.getAnimations()[0];
+  if (a) { a.pause(); a.currentTime = 170; }   // congela no auge, para caber no print
+  if (go) { var fl = d.querySelector('.flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); }
+}
+
+function letras(txt) {
+  var d = alvo, m = d.querySelector('.hud-msg');
+  m.textContent = '';
+  for (var i = 0; i < txt.length; i++) {
+    var s = d.createElement('span');
+    s.className = 'letra';
+    s.style.setProperty('--i', i);
+    s.textContent = txt[i] === ' ' ? '\u00a0' : txt[i];
+    m.appendChild(s);
+  }
+  m.className = 'hud-msg on';
+}
+
+document.getElementById('bar').addEventListener('click', function (e) {
+  var a = e.target.getAttribute('data-a');
+  if (!a || !alvo) return;
+  var d = alvo;
+  if (a === '3' || a === '2' || a === '1') conta(a, false);
+  else if (a === 'go') conta('GO', true);
+  else if (a === 'msg') letras('LARGADA LIMPA');
+  else if (a === 'empina') {
+    var l = d.createElement('div');
+    l.className = 'leit-linha empina on';
+    l.style.cssText = 'position:absolute;left:24px;bottom:120px;width:260px';
+    l.innerHTML = '<div class="leit-rot"><span>EMPINADO</span><b>38%</b></div>' +
+      '<div class="hud-barra"><i style="width:38%"></i></div>';
+    d.getElementById('hud').appendChild(l);
+  }
+  else if (a === 'vel') {
+    d.querySelector('.fx-linhas').style.opacity = '0.55';
+    d.querySelector('.fx-vinheta').style.opacity = '0.8';
+    d.getElementById('hud').classList.add('redline');
+  }
+  else { d.querySelector('.conta').className = 'conta'; d.querySelector('.conta').textContent = ''; }
+});
+</script>
+</body>
+</html>

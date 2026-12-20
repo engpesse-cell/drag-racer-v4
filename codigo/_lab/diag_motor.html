@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><title>diag motor</title></head>
+<body style="background:#111;color:#ddd;font:13px monospace">
+<h3>diag: o motor QUEIMA na thread principal?</h3>
+<pre id="out">carregando...</pre>
+<script src="/engine_sim.js?v=P5"></script>
+<script>
+const out = document.getElementById('out');
+function L(){ out.textContent += '\n' + [].join.call(arguments,' '); }
+const MR = 'engines/atg-video-2/07_gm_ls.mr';
+let mod, ptr, BLOCK = 1024;
+
+async function boot() {
+  mod = await createEngineSim({ locateFile: f => '/' + f, print: function(){}, printErr: function(x){ L('ERR', x); } });
+  if (mod && mod.then) mod = await mod;
+  if (!mod || !mod.FS || !mod.ccall) throw new Error('modulo sem FS/ccall');
+  const r = await fetch('/' + MR + '?v=' + Date.now());
+  const txt = await r.text();
+  try { mod.FS.mkdirTree('/assets/' + MR.split('/').slice(0,-1).join('/')); } catch(e){}
+  mod.FS.writeFile('/assets/' + MR, txt);
+  const src = 'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + MR +
+              '"\nuse_default_theme()\nset_engine(ls_v8())\n';
+  mod.FS.writeFile('/assets/web_main.mr', src);
+  const ok = mod.ccall('es_load','number',['string','string'],['/assets/'+MR,'/assets/web_main.mr']);
+  mod.ccall('es_set_sim_freq','number',['number'],[4500]);
+  ptr = mod._malloc(BLOCK*4);
+  L('es_load', ok, '·', mod.ccall('es_name','string',[],[]), '· freq', mod.ccall('es_get_sim_freq','number',[],[]));
+  window.__ready = true;
+  window.__mod = mod;
+}
+
+// 1) renderiza N blocos livres (sem dyno/brake) e mede o torque ciclo a ciclo
+window.__rodar = (n) => {
+  const a = [];
+  for (let i = 0; i < n; i++) {
+    mod.ccall('es_render','number',['number','number'],[ptr,BLOCK]);
+    a.push({ rpm: mod.ccall('es_rpm','number',[],[]),
+             tq:  mod.ccall('es_torque','number',[],[]),
+             ang: mod.ccall('es_cycle_angle','number',[],[]) });
+  }
+  return a;
+};
+window.__cmd = (fn, args) => mod.ccall(fn, null, (args||[]).map(()=> 'number'), args||[]);
+window.__get = (fn) => mod.ccall(fn,'number',[],[]);
+boot().catch(e => L('ERRO', e.message));
+</script>
+</body></html>

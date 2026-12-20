@@ -1,0 +1,83 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>render de som do motor</title>
+<script src="/engine_sim.js"></script>
+<script>
+// Renderiza o audio REAL do motor simulado (engine_sim) em varios giros e devolve WAV base64.
+// Usado uma vez, offline, para gerar as amostras que o lab simples toca.
+const BLOCK = 1024;
+let mod = null, ptr = 0, sr = 48000;
+
+async function boot(engineMr) {
+  mod = await createEngineSim({ locateFile: f => '/' + f, print: () => {}, printErr: () => {} });
+  if (mod && mod.then) mod = await mod;
+  try { mod.FS.chdir('/'); } catch (e) {}
+  const ok = mod.ccall('es_load', 'number', ['string', 'string'],
+                       ['/assets/' + engineMr, '/assets/web_main.mr']);
+  if (!ok) throw new Error('es_load falhou: ' + engineMr);
+  mod.ccall('es_ignition', null, ['number'], [1]);
+  ptr = mod._malloc(BLOCK * 4);
+  return { nome: mod.ccall('es_name', 'string', [], []), cil: mod.ccall('es_cylinders', 'number', [], []) };
+}
+
+function renderRpm(rpm, segundos, descarte) {
+  mod.ccall('es_set_dyno', null, ['number', 'number'], [1, rpm]);
+  const nDesc = Math.round(descarte * sr / BLOCK), nGrav = Math.round(segundos * sr / BLOCK);
+  for (let i = 0; i < nDesc; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+  const out = new Float32Array(nGrav * BLOCK);
+  let k = 0, pico = 0;
+  for (let i = 0; i < nGrav; i++) {
+    mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+    for (let j = 0; j < BLOCK; j++) {
+      const v = mod.HEAPF32[(ptr >> 2) + j];
+      out[k++] = v;
+      if (Math.abs(v) > pico) pico = Math.abs(v);
+    }
+  }
+  return { amostras: out, pico };
+}
+
+function wavBase64(amostras, taxa) {
+  const n = amostras.length, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); str(8, 'WAVE');
+  str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, taxa, true); dv.setUint32(28, taxa * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+  str(36, 'data'); dv.setUint32(40, n * 2, true);
+  let m = 0; for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(amostras[i]));
+  const g = m > 0 ? 0.9 / m : 1;                        // normaliza no pico
+  for (let i = 0; i < n; i++) dv.setInt16(44 + i * 2, Math.max(-1, Math.min(1, amostras[i] * g)) * 32767, true);
+  let s = ''; const bytes = new Uint8Array(buf);
+  for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+
+// frequencia dominante por FFT ingenuada (para provar o giro de cada amostra)
+function dominante(a, taxa) {
+  const N = 16384, seg = a.subarray(Math.floor(a.length / 2), Math.floor(a.length / 2) + N);
+  let melhor = 0, melhorF = 0;
+  for (let f = 20; f < 1200; f += 0.5) {
+    const w = 2 * Math.PI * f / taxa;
+    let re = 0, im = 0;
+    for (let i = 0; i < N; i += 2) {           // passo 2 (decima) para ser rapido
+      const ang = w * i;
+      re += seg[i] * Math.cos(ang); im += seg[i] * Math.sin(ang);
+    }
+    const mag = re * re + im * im;
+    if (mag > melhor) { melhor = mag; melhorF = f; }
+  }
+  return melhorF;
+}
+
+window.__gerar = async (engineMr, rpms, segundos = 1.6) => {
+  const info = await boot(engineMr);
+  const res = [];
+  for (const rpm of rpms) {
+    const { amostras, pico } = renderRpm(rpm, segundos, 0.6);
+    res.push({ rpm, pico: +pico.toFixed(4), f: +dominante(amostras, sr).toFixed(1),
+               wav: wavBase64(amostras, sr), n: amostras.length });
+  }
+  return { info, res };
+};
+window.__pronto = true;
+</script>

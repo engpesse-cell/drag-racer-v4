@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>LAB — piloto GLB (Soldier/Vanguard) parametrizado por IK de alvo</title>
+<style>
+  html,body{margin:0;height:100%;background:#12151a;color:#e6e8eb;font:13px/1.4 monospace;overflow:hidden}
+  #c{display:block;width:100vw;height:100vh}
+  #info{position:fixed;left:8px;top:8px;background:#000a;padding:8px 10px;border-radius:6px;white-space:pre;font-size:12px;z-index:9}
+  #info b{color:#ffcc1a}
+  .ok{color:#3cf08e}.bad{color:#ff5566}
+  /* volta ao menu do jogo (21/11): bancada virou porta do menu do jogo */
+  #volta{position:fixed;right:8px;top:8px;z-index:20;padding:5px 9px;border-radius:4px;
+    background:#000a;border:1px solid #ffffff2e;color:#e6e8eb;font:700 10px/1 monospace;
+    letter-spacing:.12em;text-decoration:none}
+  #volta:hover{background:#e8e4da2e;border-color:#e8e4da8c}
+</style>
+</head>
+<body>
+<a id="volta" href="/jogo.html">← MENU</a>
+<canvas id="c"></canvas>
+<div id="info">carregando…</div>
+<script src="../three.min.js"></script>
+<script src="../models/GLTFLoader.js"></script>
+<!-- EXPORTADOR (21/11): assa a POSE da IK num GLB. O jogo nao refaz IK: ele carrega o
+     boneco ja' sentado. Exportar exige o mesmo three (r130, UMD). -->
+<script src="../models/GLTFExporter.js"></script>
+<script>
+// ============================================================================
+// LAB ISOLADO — NAO E' O JOGO. Serve para provar, por numero e por imagem,
+// que o piloto GLB (malha real com esqueleto mixamorig) aceita:
+//   1) pose de pilotagem resolvida por alvo (maos no guidao, pes na pedaleira)
+//   2) inclinacao de tronco (lean) para frente/tras, parametrizada em rad
+// O alvo de cada osso e' um ponto no espaco (mesma ancora que ja existe em
+// piloto.js): guidao x=+-0.30 y=1.00 z=-0.62 | pedaleira x=+-0.18 y=0.45 z=+0.30
+// ============================================================================
+// Alvos MEDIDOS na malha da Hayabusa (raycast vertical, 21/11), nao chutados:
+//   banco: superficie 0,826 m em z=+0,35 -> osso do quadril ~0,13 acima = 0,955
+//   guidão: manete a x=±0,30, y=0,93, z=-0,42 (medido em x0.28/z-0.40)
+//   pedaleira: superficie a x=±0,20, y=0,32, z=+0,20
+var ALVO = {
+  guidao: { x: 0.30, y: 0.93, z: -0.42 },
+  pedal:  { x: 0.20, y: 0.32, z:  0.20 },
+  sentar: { x: 0.00, y: 0.955, z: 0.24 },
+  esticar: 1.12,                                                    // teto de esticamento dos bracos
+  lean:   +(new URLSearchParams(location.search).get('lean') || 1.9) // rad, + = frente (busa: tronco ~43 graus)
+};
+var VIEW = (new URLSearchParams(location.search).get('view') || 'lado'); // lado|frente|tras
+var INFO = document.getElementById('info');
+var LOG = []; function log(s){ LOG.push(s); INFO.innerHTML = LOG.join('\n'); }
+
+var renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x12151a);
+scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x2a2f38, 1.1));
+var sol = new THREE.DirectionalLight(0xffffff, 2.1); sol.position.set(3, 5, 4); scene.add(sol);
+var sol2 = new THREE.DirectionalLight(0x88aaff, 0.7); sol2.position.set(-4, 2, -3); scene.add(sol2);
+
+var camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.05, 50);
+function posicionaCamera(){
+  if (VIEW === 'lado')      camera.position.set(2.6, 1.35, 0.15);
+  else if (VIEW === 'frente') camera.position.set(0.55, 1.35, -2.6);
+  else                       camera.position.set(-1.4, 1.9, 2.2);
+  camera.lookAt(0, 0.95, 0);
+  camera.updateProjectionMatrix();
+}
+posicionaCamera();
+
+// piso
+var piso = new THREE.Mesh(new THREE.PlaneGeometry(14,14), new THREE.MeshStandardMaterial({color:0x1b2028, roughness:0.95}));
+piso.rotation.x = -Math.PI/2; piso.position.y = 0.001; scene.add(piso);
+
+// gabarito: banco, pedaleiras e guidao (para ver se o corpo encaixa de verdade)
+var matGab = new THREE.MeshStandardMaterial({color:0xffcc1a, roughness:0.6, transparent:true, opacity:0.35});
+var banco = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.09, 0.72), matGab);
+banco.position.set(0, ALVO.sentar.y - 0.045, 0.10); scene.add(banco);
+[-1,1].forEach(function(s){
+  var peg = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), new THREE.MeshStandardMaterial({color:0x3cf08e}));
+  peg.position.set(s*ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z); scene.add(peg);
+  var grip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), new THREE.MeshStandardMaterial({color:0xff5566}));
+  grip.position.set(s*ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z); scene.add(grip);
+});
+
+// ---------------------------------------------------------------- utilidades IK
+var _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+var _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+
+function posMundo(o){ return o.getWorldPosition(new THREE.Vector3()); }
+
+// Aponta o osso `osso` para que o osso filho `filho` fique na direcao do ponto
+// `alvo` (mundo). Nao depende de eixos de descanso: resolve por diferenca de
+// quaternion em espaco de mundo e converte para o espaco do pai.
+function mira(osso, filho, alvo){
+  var ini = posMundo(osso);
+  var atual = posMundo(filho).sub(ini).normalize();
+  var quero = alvo.clone().sub(ini).normalize();
+  var dq = new THREE.Quaternion().setFromUnitVectors(atual, quero);
+  var qmundo = osso.getWorldQuaternion(new THREE.Quaternion());
+  var qpai = osso.parent.getWorldQuaternion(new THREE.Quaternion());
+  qmundo.premultiply(dq);
+  osso.quaternion.copy(qpai.invert().multiply(qmundo));
+  osso.updateMatrixWorld(true);
+}
+
+// IK de 2 ossos no plano YZ (a moto e' simetrica em X): devolve o ponto do
+// cotovelo/joelho. Circunferencia x circunferencia; `pole` escolhe o lado
+// (para o joelho, pole = -1 significa "para frente" = -Z).
+function ik2(raizY, raizZ, alvoY, alvoZ, L1, L2, pole){
+  var dy = alvoY - raizY, dz = alvoZ - raizZ;
+  var d = Math.min(Math.sqrt(dy*dy + dz*dz), L1 + L2 - 0.001);
+  var a = (L1*L1 - L2*L2 + d*d) / (2*d);
+  var h = Math.sqrt(Math.max(0, L1*L1 - a*a));
+  var uy = dy/d, uz = dz/d;             // unitario raiz->alvo
+  var cy = raizY + uy*a, cz = raizZ + uz*a;
+  // perpendicular no plano YZ
+  var py = -uz, pz = uy;
+  return new THREE.Vector3(0, cy + py*h*pole, cz + pz*h*pole);
+}
+
+// Giro (roll) em torno do proprio osso. `mira` acerta a DIRECAO mas deixa o roll livre:
+// por isso a palma saia virada para qualquer lado e os dedos apontavam para o vizinho.
+// Varre uma volta inteira e escolhe o roll que leva o osso `filhoAlvo` (o polegar) para a
+// direcao `alvoDir` (vetor de mundo). O alvo e' ESPELHADO por lado: sem isso as duas maos
+// saem com o polegar apontando para o mesmo lado (medido: D +0,44 / E +0,46 em X).
+function rola(osso, filhoEixo, filhoAlvo, alvoDir){
+  var q0 = osso.quaternion.clone();
+  var ini = posMundo(osso);
+  var eixo = posMundo(filhoEixo).sub(ini).normalize();
+  var qpai = osso.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
+  var querer = alvoDir.clone().normalize();
+  var melhor = q0.clone(), melhorVal = Infinity;
+  for (var i = 0; i < 36; i++){
+    var a = i / 36 * Math.PI * 2;
+    osso.quaternion.copy(q0); osso.updateMatrixWorld(true);
+    var qm = osso.getWorldQuaternion(new THREE.Quaternion());
+    qm.premultiply(new THREE.Quaternion().setFromAxisAngle(eixo, a));
+    osso.quaternion.copy(qpai.clone().multiply(qm));
+    osso.updateMatrixWorld(true);
+    var d = posMundo(filhoAlvo).sub(posMundo(osso)).normalize();
+    var v = d.distanceTo(querer);
+    if (v < melhorVal){ melhorVal = v; melhor = osso.quaternion.clone(); }
+  }
+  osso.quaternion.copy(melhor); osso.updateMatrixWorld(true);
+  return +melhorVal.toFixed(3);
+}
+
+function dist(a,b){ return a.distanceTo(b); }
+
+// ---------------------------------------------------------------- carrega o GLB
+var CARREGADO = false;
+var QUEM = new URLSearchParams(location.search).get('m') || 'soldier';
+var ARQ = QUEM === 'final' ? '../models/piloto/piloto_final.glb'
+        : QUEM === 'stigglb' ? '../models/piloto/piloto_stig.glb'
+        : QUEM === 'casca' ? '../models/piloto/piloto_casca_v2.glb'
+        : QUEM === 'v5' ? '../models/piloto/piloto_sentado_v5.glb'
+        : QUEM === 'v4' ? '../models/piloto/piloto_sentado_v4.glb'
+        : QUEM === 'v3' ? '../models/piloto/piloto_sentado_v3.glb'
+        : QUEM === 'v2' ? '../models/piloto/piloto_sentado_v2.glb'
+        : QUEM === 'sentado' ? '../models/piloto/piloto_sentado.glb'
+        : '../models/piloto/Soldier.glb';
+// ---------------------------------------------------------------- moto na cena (?bike=1)
+// Prova visual sem a moto nao vale: piloto flutuando no vazio parece aberracao.
+// A moto entra girada 180 graus porque no jogo a frente e' -z.
+var COM_MOTO = new URLSearchParams(location.search).get('bike') === '1';
+if (COM_MOTO) {
+  new THREE.GLTFLoader().load('../models/hayabusa/scene.gltf?v=' + Date.now(), function (g) {
+    var moto = g.scene;
+    moto.rotation.y = Math.PI;
+    moto.updateMatrixWorld(true);
+    var bb0 = new THREE.Box3().setFromObject(moto);
+    moto.position.y = -bb0.min.y;               // pneu no chao (y=0)
+    moto.updateMatrixWorld(true);
+    scene.add(moto);
+    window.__bike = moto;
+    window.__bikeBB = new THREE.Box3().setFromObject(moto);
+    // Sonda vertical ao longo da linha central: onde a moto "termina por cima".
+    // Serve para tirar banco/pedaleira do modelo em vez de constante chutada.
+    window.__perfil = function (zs) {
+      var rc = new THREE.Raycaster(), out = [];
+      (zs || [-0.7,-0.55,-0.4,-0.25,-0.1,0.06,0.2,0.35,0.5,0.65]).forEach(function (z) {
+        rc.set(new THREE.Vector3(0, 3, z), new THREE.Vector3(0, -1, 0));
+        var h = rc.intersectObject(moto, true);
+        out.push({ z: z, y: h.length ? +h[0].point.y.toFixed(3) : null });
+      });
+      return out;
+    };
+    console.log('MOTO ok min', window.__bikeBB.min.toArray(), 'max', window.__bikeBB.max.toArray());
+  }, undefined, function (e) { console.error('ERRO moto', e); });
+}
+
+ARQ += '?v=' + Date.now();
+new THREE.GLTFLoader().load(ARQ, function(gltf){ try {
+  var raiz = gltf.scene;
+  var B = {};                       // ossos por nome curto
+  raiz.traverse(function(o){
+    // O GLTFLoader do three r130 sanitiza nomes (PropertyBinding.sanitizeNodeName
+    // remove ':' e '.') — "mixamorig:Hips" chega como "mixamorigHips". Por isso
+    // o prefixo e' removido com regex, nao com replace('mixamorig:','').
+    if (o.name) { var n = o.name.replace(/^mixamorig:?/, ''); B[n] = o; }
+    if (o.isMesh || o.isSkinnedMesh) {
+      o.frustumCulled = false;
+      var m = o.material;
+      var STIG = new URLSearchParams(location.search).get('stig') === '1';
+      if (m && QUEM !== 'casca') {
+        if (STIG) {
+          // Visual "Stig": fato preto de corrida + capacete fechado.
+          // Mantem o mapa (detalhe da malha) e escurece por cor, que multiplica a textura:
+          // assim nao se perde o relevo das costuras, so' a cor cinza de armadura.
+          m.map = m.map || null;
+          m.color = new THREE.Color(/visor/i.test(m.name || '') ? 0x05060a : 0x1b1b1f);
+          m.metalness = /visor/i.test(m.name || '') ? 0.55 : 0.08;
+          m.roughness = /visor/i.test(m.name || '') ? 0.12 : 0.52;
+          m.needsUpdate = true;
+        } else {
+          m.map = null; m.aoMap = null; m.emissiveMap = null;
+          if (/visor/i.test(m.name)) { m.color.set(0x05060a); m.metalness = 0.85; m.roughness = 0.10; }
+          else { m.color.set(0x15181e); m.metalness = 0.30; m.roughness = 0.65; }
+          m.needsUpdate = true;
+        }
+      } else if (m) {
+        // casca: o couro vem por cor de vertice (COLOR_0) do Blender.
+        // ATENCAO: `vertexColors = true` numa malha SEM atributo de cor deixa o
+        // material preto (o visor tem 109 vertices e nenhum COLOR_0). So liga
+        // vertexColors quando o atributo existe de verdade.
+        if (o.geometry && o.geometry.attributes && o.geometry.attributes.color) {
+          m.vertexColors = true; m.map = null; m.metalness = 0.15; m.roughness = 0.42;
+        } else {
+          m.vertexColors = false; m.metalness = 0.85; m.roughness = 0.10;
+          if (m.color) m.color.set(0x0a0d14);
+        }
+        m.needsUpdate = true;
+      }
+    }
+  });
+
+  // --- altura real: mede, nao chuta
+  // Malha com skin mente no Box3: o eixo do nó raiz gira o bbox e a "altura" cai no eixo errado.
+  // Para a casca (já exportada em metros, osso e vértice na mesma unidade) usa k = 1.
+  raiz.updateMatrixWorld(true);
+  var box = new THREE.Box3().setFromObject(raiz);
+  var h0 = box.max.y - box.min.y;
+  var k = (QUEM === 'casca' || QUEM === 'sentado') ? 1.0 : (1.78 / h0);      // 1,78 m de piloto
+  raiz.scale.setScalar(k);
+  raiz.updateMatrixWorld(true);
+  box = new THREE.Box3().setFromObject(raiz);
+  log('<b>GLB</b>  altura bruta ' + h0.toFixed(3) + 'm  escala ' + k.toFixed(4) +
+      '  -> ' + (box.max.y - box.min.y).toFixed(3) + 'm');
+
+  // --- encaixa o quadril no banco
+  // Fica em funcao para poder reencaixar quando ALVO muda (o IK so' mexe nos ossos;
+  // se a raiz nao andar junto, o quadril fica preso no banco antigo e o tronco se dobra).
+  function encaixa(){
+    var quadril = posMundo(B.Hips);
+    raiz.position.y += (ALVO.sentar.y - quadril.y);
+    raiz.position.z += (ALVO.sentar.z - quadril.z);
+    raiz.position.x += (ALVO.sentar.x - quadril.x);
+    raiz.updateMatrixWorld(true);
+  }
+  encaixa();
+  window.__encaixa = encaixa;
+
+  // ---------------------------------------------------------------- POSE
+  var L1B = 0.30, L2B = 0.28;   // braco: ombro->cotovelo, cotovelo->mao (aproximado, corrigido abaixo)
+  var L1P = 0.44, L2P = 0.44;   // perna: quadril->joelho, joelho->pe
+
+  function medeOsso(a, b, padrao){ var d = dist(posMundo(a), posMundo(b)); return d > 0.02 ? d : padrao; }
+  L1B = medeOsso(B.LeftArm, B.LeftForeArm, 0.28);
+  L2B = medeOsso(B.LeftForeArm, B.LeftHand, 0.26);
+  L1P = medeOsso(B.LeftUpLeg, B.LeftLeg, 0.44);
+  L2P = medeOsso(B.LeftLeg, B.LeftFoot, 0.44);
+  log('ossos medidos: braco ' + L1B.toFixed(3) + '+' + L2B.toFixed(3) + '  perna ' + L1P.toFixed(3) + '+' + L2P.toFixed(3));
+
+  function posiciona(lean){
+    // --- pernas: pe na pedaleira, joelho para frente
+    [-1,1].forEach(function(s){
+      var up = s < 0 ? B.LeftUpLeg : B.RightUpLeg;
+      var lo = s < 0 ? B.LeftLeg   : B.RightLeg;
+      var ft = s < 0 ? B.LeftFoot  : B.RightFoot;
+      var quadrilP = posMundo(up);
+      var alvoPe = new THREE.Vector3(s*ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z);
+      // Sinal +1: o joelho tem de dobrar para FRENTE (-z), na lateral do tanque.
+      // Com -1 o joelho ia para tras (z=+0,575, acima do escapamento) e o piloto
+      // virava uma bola sentada — medido em 21/11.
+      var joelho = ik2(quadrilP.y, quadrilP.z, alvoPe.y, alvoPe.z, L1P, L2P, 1);
+      joelho.x = quadrilP.x + (s*ALVO.pedal.x - quadrilP.x) * 0.35;   // joelho abre para fora
+      mira(up, lo, joelho);
+      mira(lo, ft, alvoPe);
+      // pe chato na pedaleira: aponta o dedo um pouco para frente
+      mira(ft, s < 0 ? B.LeftToeBase : B.RightToeBase, alvoPe.clone().add(new THREE.Vector3(0, -0.03, -0.16)));
+    });
+
+    // --- tronco: distribuido em 3 vertebras, total = lean
+    // ATENCAO: `mira` aponta o FILHO para a direcao dada, em espaco de mundo. Se todas
+    // as vertebras receberem o mesmo `dir`, elas ficam PARALELAS e a inclinacao nao soma
+    // (media 7,8 deg para lean=0,62). Por isso a vertebra i mira em por*(i+1).
+    var por = lean / 3;
+    ['Spine','Spine1','Spine2'].forEach(function(n, i){
+      var o = B[n], filho = (n === 'Spine') ? B.Spine1 : (n === 'Spine1' ? B.Spine2 : B.Neck);
+      var ang = por * (i + 1);
+      var dir = new THREE.Vector3(0, Math.cos(ang), -Math.sin(ang));
+      var p = posMundo(o);
+      mira(o, filho, p.clone().add(dir.clone().multiplyScalar(0.5)));
+    });
+
+    // --- cabeca: olha para frente (menos inclinacao que o tronco)
+    // O osso da cabeca no rig Mixamo sobe do Neck para o Head: mirar em (0,0.10,-0.42)
+    // aponta o osso quase na horizontal e o capacete cai ENTRE os ombros. Por isso
+    // o alvo e' mais para CIMA (0,0.30) — o rosto continua para frente pelo HeadTop.
+    var cabeca = posMundo(B.Head);
+    mira(B.Neck, B.Head, cabeca.clone().add(new THREE.Vector3(0, 0.30, -0.20)));
+    mira(B.Head, B.HeadTop_End, cabeca.clone().add(new THREE.Vector3(0, 0.16, -0.05)));
+
+    // --- bracos: mao no guidao, cotovelo para fora/baixo
+    // MEDIDO: este rig tem braco curto (ombro->mao 0,459 m num piloto de 1,78 m;
+    // humano real ~0,57 m). Por isso o alvo e' alcancavel so' esticando o osso ao
+    // longo do proprio eixo Y (o comprimento do osso), que e' o que a malha skin
+    // segue. Sem isso a mao para 11-27 cm antes do manete, e era o defeito que
+    // aparecia como "mao no tanque".
+    [-1,1].forEach(function(s){
+      var ombro = s < 0 ? B.LeftArm : B.RightArm;
+      var ante  = s < 0 ? B.LeftForeArm : B.RightForeArm;
+      var mao   = s < 0 ? B.LeftHand : B.RightHand;
+      var ombroP = posMundo(ombro);
+      var alvoMao = new THREE.Vector3(s*ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z);
+      var alcance = L1B + L2B;
+      var need = ombroP.distanceTo(alvoMao) / alcance;
+      // Esticar osso e' deformacao de MALHA (aparece como "amassado"): no maximo 6%.
+      // Se ainda faltar, o certo e' o tronco inclinar mais — nao o braco virar macarrao.
+      var f = (need > 1.015) ? Math.min(1.06, need) : 1;
+      ombro.scale.set(1, f, 1); ante.scale.set(1, f, 1);
+      ombro.updateMatrixWorld(true);
+      var L1 = L1B * f, L2 = L2B * f;
+      var cotovelo = ik2(ombroP.y, ombroP.z, alvoMao.y, alvoMao.z, L1, L2, +1);
+      cotovelo.x = ombroP.x + (alvoMao.x - ombroP.x) * 0.45 + s*0.10;
+      mira(ombro, ante, cotovelo);
+      mira(ante, mao, alvoMao);
+      // punho: dedos para frente, fechando no manete
+      var filhoMao = s < 0 ? B.LeftHandMiddle1 : B.RightHandMiddle1;
+      if (filhoMao) mira(mao, filhoMao, alvoMao.clone().add(new THREE.Vector3(0, -0.02, -0.10)));
+      // e o polegar por baixo/frente: trava o roll para a palma nao sair virada
+      var polegar = s < 0 ? B.LeftHandThumb2 : B.RightHandThumb2;
+      if (filhoMao && polegar) rola(mao, filhoMao, polegar, new THREE.Vector3(-s * 0.30, -0.62, -0.62));
+      ALVO._esticado = +f.toFixed(3);
+    });
+
+    raiz.updateMatrixWorld(true);
+  }
+
+  // expoe para varredura numerica no console (lean x posicao do guidao)
+  window.__posiciona = posiciona;
+  window.__ALVO = ALVO;
+  window.__medeErro = function(){
+    var e1 = dist(posMundo(B.LeftHand),  new THREE.Vector3(-ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z));
+    var e2 = dist(posMundo(B.RightHand), new THREE.Vector3( ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z));
+    var e3 = dist(posMundo(B.LeftFoot),  new THREE.Vector3(-ALVO.pedal.x,  ALVO.pedal.y,  ALVO.pedal.z));
+    var e4 = dist(posMundo(B.RightFoot), new THREE.Vector3( ALVO.pedal.x,  ALVO.pedal.y,  ALVO.pedal.z));
+    return { maoE:+e1.toFixed(3), maoD:+e2.toFixed(3), peE:+e3.toFixed(3), peD:+e4.toFixed(3),
+             max:+Math.max(e1,e2,e3,e4).toFixed(3), ombro:+posMundo(B.RightArm).toArray().map(function(v){return +v.toFixed(3)}).join(','),
+             mao:+posMundo(B.RightHand).toArray().map(function(v){return +v.toFixed(3)}).join(',') };
+  };
+
+  // poser=0: mede a pose que VEIO assada no GLB, sem o solver mexer de novo.
+  // (reexportar uma pose ja' assada e' o que corrompia a v1 — Hips saia com roll de 136.8)
+  if (new URLSearchParams(location.search).get('poser') !== '0') {
+    try { posiciona(ALVO.lean); }
+    catch (e) { log('<span class="bad">EXCECAO na pose: ' + (e && (e.stack || e.message || e)) + '</span>'); console.error(e); }
+  }
+
+  // ---------------------------------------------------------------- conferencia
+  var maoE = posMundo(B.LeftHand), pdE = new THREE.Vector3(-ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z);
+  var maoD = posMundo(B.RightHand), pdD = new THREE.Vector3(ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z);
+  var peE = posMundo(B.LeftFoot), ppE = new THREE.Vector3(-ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z);
+  var peD = posMundo(B.RightFoot), ppD = new THREE.Vector3(ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z);
+  var err = Math.max(dist(maoE,pdE), dist(maoD,pdD), dist(peE,ppE), dist(peD,ppD));
+  function fmt(v){ return (v*100).toFixed(1) + 'cm'; }
+  log('<b>erro de encaixe</b> mao E ' + fmt(dist(maoE,pdE)) + ' | mao D ' + fmt(dist(maoD,pdD)) +
+      ' | pe E ' + fmt(dist(peE,ppE)) + ' | pe D ' + fmt(dist(peD,ppD)));
+  log('<span class="' + (err < 0.06 ? 'ok' : 'bad') + '">maior erro ' + fmt(err) + (err < 0.06 ? ' OK' : ' FORA') + '</span>');
+  var box2 = new THREE.Box3().setFromObject(raiz);
+  log('altura montado ' + (box2.max.y - box2.min.y).toFixed(3) + 'm | topo ' + box2.max.y.toFixed(3) + 'm' +
+      ' | quadril ' + posMundo(B.Hips).y.toFixed(3) + 'm');
+  window.__lab = { erroMax: +err.toFixed(4), quadril: +posMundo(B.Hips).y.toFixed(3),
+                   topo: +box2.max.y.toFixed(3), lean: ALVO.lean, ok: err < 0.06 };
+
+  scene.add(raiz);
+  CARREGADO = true;
+  window.__pilotoRaiz = raiz; window.__ossos = B;
+
+  // ---- EXPORTA A POSE (21/11). O IK fica aqui, no lab; o jogo recebe o GLB ja' sentado.
+  // Zero a posicao do no' raiz antes de assar: quem posiciona no assento e' o jogo.
+  // A escala `k` FICA (normaliza a altura em metros) e a pose vive nos ossos.
+  window.__exporta = function (url) {
+    return new Promise(function (res, rej) {
+      var posAntes = raiz.position.clone();
+      raiz.position.set(0, 0, 0);
+      raiz.updateMatrixWorld(true);
+      var ex = new THREE.GLTFExporter();
+      ex.parse(raiz, function (glb) {
+        raiz.position.copy(posAntes);
+        raiz.updateMatrixWorld(true);
+        if (!url) { res({ bytes: glb.byteLength, semEnvio: true }); return; }
+        fetch(url, { method: 'POST', body: glb })
+          .then(function (r) { return r.json(); })
+          .then(res).catch(rej);
+      }, { binary: true, onlyVisible: false }, function (e) { rej(e); });
+    });
+  };
+} catch (e) { log('<span class="bad">EXCECAO: ' + (e && (e.stack || e.message || e)) + '</span>'); console.error('EXCECAO', e); } }, undefined, function(e){ log('<span class="bad">ERRO ao carregar GLB: ' + e + '</span>'); });
+
+addEventListener('resize', function(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+});
+
+(function anima(){ requestAnimationFrame(anima); renderer.render(scene, camera); })();
+</script>
+</body>
+</html>

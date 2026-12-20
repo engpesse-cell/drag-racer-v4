@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>LAB · BANDAS — lataria PBR vs lataria em banda (light-ramp)</title>
+<style>
+  :root{--tinta:#0b0e12;--papel:#e8e4da;--apagado:#7a848e;--ambar:#e9a63e}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0e12;color:var(--papel);
+    font-family:"Barlow Condensed",Arial,sans-serif}
+  canvas{display:block;width:100vw;height:100vh}
+  .rot{position:fixed;top:14px;font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--apagado);
+    pointer-events:none}
+  .rot b{color:var(--ambar);font-weight:700}
+  #ra{left:18px}#rb{left:calc(50% + 18px)}
+  #meio{position:fixed;left:50%;top:0;bottom:0;width:1px;background:rgba(232,228,218,.16)}
+</style>
+</head>
+<body>
+<div id="meio"></div>
+<div class="rot" id="ra">A · <b>atual</b> · MeshStandard (PBR)</div>
+<div class="rot" id="rb">B · <b>bandas</b> · light-ramp de <span id="nd">4</span> degraus</div>
+
+<script src="../../three.min.js"></script>
+<script src="../../carrocerias-ej25.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var q = new URLSearchParams(location.search);
+  var COR = q.get('cor') ? parseInt(q.get('cor').replace('#', ''), 16) : 0xc4521e;
+
+  var W = 1400, H = 700;                    // 2 metades de 700x700
+  var rd = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  rd.setPixelRatio(1);
+  rd.setSize(W, H);
+  rd.setClearAlpha(0);
+  rd.outputEncoding = T.sRGBEncoding;
+  rd.toneMapping = T.ACESFilmicToneMapping;
+  rd.toneMappingExposure = 1.0;
+  rd.shadowMap.enabled = true;
+  rd.shadowMap.type = T.PCFSoftShadowMap;
+  document.body.appendChild(rd.domElement);
+
+  var cena = new T.Scene();
+  var cam = new T.PerspectiveCamera(34, 1, 0.1, 120);
+  var ANG = parseFloat(q.get('ang') || '0.72');
+  var r = 8.4;
+  cam.position.set(Math.cos(ANG) * r, 2.45, Math.sin(ANG) * r);
+  cam.lookAt(0, 0.70, 0);
+  cam.updateMatrixWorld(true);
+
+  // ---- luz: sódio como key, neon ciano como rim (a paleta da casa) ----
+  var HEMI = parseFloat(q.get('hemi') || '0.30');
+  var KEY = parseFloat(q.get('key') || '1.55');
+  var RIM = parseFloat(q.get('rim') || '0.95');
+  cena.add(new T.HemisphereLight(0x9fb6cc, 0x0a0c0f, HEMI));
+  var sodio = new T.DirectionalLight(0xffab2e, KEY);
+  sodio.position.set(5.6, 5.2, 3.4);
+  cena.add(sodio);
+  var neon = new T.DirectionalLight(0x3fd8e8, RIM);
+  neon.position.set(-5.4, 2.4, -2.6);
+  cena.add(neon);
+  var alto = new T.DirectionalLight(0xfff0d4, RIM * 0.47);
+  alto.position.set(-2.0, 6.5, 4.6);
+  cena.add(alto);
+
+  // ---- rampa: usa a MESMA fábrica que o jogo carrega (não uma cópia do lab) ----
+  var DEGRAUS = (q.get('degraus') || '0.13,0.38,0.70,1.0').split(',').map(Number);
+  var toon = window.CarroceriasEJ25.latariaEmBandas(COR, DEGRAUS);
+  document.getElementById('nd').textContent = DEGRAUS.length;
+
+  var gA = window.CarroceriasEJ25.ej25(COR);                        // PBR de hoje
+  var gB = window.CarroceriasEJ25.ej25(COR, { mat: { lataria: toon } }); // bandas
+  cena.add(gA); cena.add(gB);
+  window.__gA = gA; window.__gB = gB;
+  gA.visible = true; gB.visible = false;
+
+  function metade(x) {
+    rd.setViewport(x, 0, W / 2, H);
+    rd.setScissor(x, 0, W / 2, H);
+    rd.setScissorTest(true);
+    rd.render(cena, cam);
+  }
+  function desenha() {
+    rd.setScissorTest(false);
+    rd.clear();
+    gA.visible = true; gB.visible = false; metade(0);
+    gA.visible = false; gB.visible = true; metade(W / 2);
+    gA.visible = true;
+  }
+  desenha();
+  window.__desenha = desenha;
+  // custo: mesma malha, mesmo número de draw calls? (troca de material, não de geometria)
+  // CUSTO DE PIXEL: quad cheio na tela (2 triangulos) com cada material.
+  // Mesma geometria, mesmo tamanho, mesmo numero de draws -> o delta de ms/quadro
+  // e' SO o shader (fragmento). Serve para dizer se a banda pesa menos que o PBR.
+  window.__custoShader = function (quadros) {
+    var n = quadros || 40;
+    var cq = new T.Scene();
+    var oc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    var pbr = new T.MeshStandardMaterial({ color: new T.Color(COR).convertSRGBToLinear(),
+                                           roughness: 0.55, metalness: 0.12 });
+    var geo = new T.PlaneGeometry(2, 2);
+    var mA = new T.Mesh(geo, pbr), mB = new T.Mesh(geo, toon);
+    cq.add(mA); cq.add(mB);
+    rd.setScissorTest(false); rd.setViewport(0, 0, W, H);
+    // readPixels forca o driver a TERMINAR o quadro (sem isso o Chrome devolve
+    // tempo zero: o comando fica na fila e a conta mede fila, nao render).
+    var gl = rd.getContext(), lixo = new Uint8Array(4);
+    function tempo(quem) {
+      mA.visible = (quem === 'A'); mB.visible = (quem === 'B');
+      for (var k = 0; k < 5; k++) { rd.render(cq, oc); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, lixo); }
+      var t0 = performance.now();
+      for (var k2 = 0; k2 < n; k2++) { rd.render(cq, oc); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, lixo); }
+      return (performance.now() - t0) / n;
+    }
+    // alterna A/B para cancelar deriva (aquecimento, throttling do software)
+    var A = [], B = [], v;
+    for (var r = 0; r < 9; r++) { A.push(tempo('A')); B.push(tempo('B')); }
+    v = tempo('nenhum');
+    function mediana(x) { var y = x.slice().sort(function (p, q) { return p - q; }); return y[y.length >> 1]; }
+    var a = mediana(A), b = mediana(B);
+    window.__ultimas = { A: A, B: B };
+    gA.visible = true; gB.visible = false; desenha();
+    return { px: W * H, quadros: n * 9,
+             pbr_ms: +a.toFixed(2), toon_ms: +b.toFixed(2), vazio_ms: +v.toFixed(2),
+             delta_ms: +(a - b).toFixed(2), delta_pct: +(((a - b) / a) * 100).toFixed(1) };
+  };
+  // FILLRATE: o custo acompanha o numero de PIXELS? (mesma malha, so o tamanho muda)
+  window.__custoResolucao = function () {
+    var cq = new T.Scene();
+    var oc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    var m = new T.Mesh(new T.PlaneGeometry(2, 2),
+      new T.MeshStandardMaterial({ color: new T.Color(COR).convertSRGBToLinear(),
+                                   roughness: 0.55, metalness: 0.12 }));
+    cq.add(m);
+    var gl = rd.getContext(), lixo = new Uint8Array(4), out = [];
+    [[1400, 700], [990, 495], [700, 350], [490, 245]].forEach(function (sz) {
+      rd.setScissorTest(false); rd.setSize(sz[0], sz[1]);
+      for (var k = 0; k < 4; k++) { rd.render(cq, oc); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, lixo); }
+      var t0 = performance.now(), n = 10;
+      for (var i = 0; i < n; i++) { rd.render(cq, oc); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, lixo); }
+      var ms = (performance.now() - t0) / n, px = sz[0] * sz[1];
+      out.push({ px: px, ms: +ms.toFixed(2), ms_por_mpx: +(ms / (px / 1e6)).toFixed(1) });
+    });
+    rd.setSize(W, H); desenha();
+    return out;
+  };
+  window.__custo = function () {
+    rd.setScissorTest(false); rd.setViewport(0, 0, W, H);
+    function pinta(g) {
+      gA.visible = (g === 'A'); gB.visible = (g === 'B');
+      rd.render(cena, cam);
+      return { calls: rd.info.render.calls, tri: rd.info.render.triangles };
+    }
+    var a = pinta('A'), bb = pinta('B');
+    gA.visible = true; gB.visible = false; desenha();
+    return { A: a, B: bb };
+  };
+  window.__pronto = true;
+  window.__info = { cor: COR.toString(16), degraus: DEGRAUS, w: W, h: H,
+    tipoA: 'standard', tipoB: toon.type, flagBandas: window.CarroceriasEJ25.bandas() };
+})();
+</script>
+</body>
+</html>

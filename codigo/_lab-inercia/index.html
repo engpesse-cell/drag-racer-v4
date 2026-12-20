@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LAB DE FÍSICA — ARRANCADA · HUD OFICIAL + SOM + CARRO REAL</title>
+<!-- HUD OFICIAL: CSS + JS copiados do jogo (a peça aprovada não é tocada) -->
+<link rel="stylesheet" href="hud-oficial.css?v=5">
+<style>
+  /* --- painel do laboratório: só o que o HUD do jogo NÃO tem (sliders e leituras cruas) --- */
+  #lab-ctrl{position:fixed;left:0;top:0;bottom:0;width:268px;padding:12px 14px;overflow-y:auto;
+    background:linear-gradient(90deg,rgba(11,14,18,.96),rgba(11,14,18,.72) 72%,transparent);
+    z-index:30;font-family:'Barlow Condensed',Arial,sans-serif}
+  #lab-leit{position:fixed;right:0;top:0;bottom:0;width:212px;padding:12px 14px;
+    background:linear-gradient(270deg,rgba(11,14,18,.96),rgba(11,14,18,.7) 72%,transparent);
+    z-index:30;font-family:'Barlow Condensed',Arial,sans-serif}
+  #lab-ctrl h1{font-size:11px;letter-spacing:.26em;color:var(--prata,#BFC4CB);margin:0 0 8px;font-weight:600}
+  .lp-olho{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(191,196,203,.55);
+    margin:12px 0 5px}
+  .lp-l{display:flex;justify-content:space-between;align-items:center;margin:6px 0 3px;font-size:10px;
+    letter-spacing:.05em;color:#BFC4CB}
+  .lp-l b{font-family:'JetBrains Mono',monospace;color:#F1F2F4;font-variant-numeric:tabular-nums}
+  input[type=range]{-webkit-appearance:none;width:100%;height:14px;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(191,196,203,.25)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-4px;
+    border-radius:50%;background:#C91F2C}
+  select{width:100%;background:#171B22;color:#F1F2F4;border:1px solid rgba(191,196,203,.22);
+    border-radius:3px;padding:5px 6px;font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .lp-bt{width:100%;margin-top:6px;padding:8px;border:0;border-radius:3px;cursor:pointer;font:inherit;
+    font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(191,196,203,.12);color:#F1F2F4;border:1px solid rgba(191,196,203,.22)}
+  .lp-bt.p{background:#C91F2C;border-color:#C91F2C}
+  .lp-grande{font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;color:#F1F2F4}
+  .lp-un{font-size:9px;letter-spacing:.16em;color:rgba(191,196,203,.55);display:block;margin-top:2px}
+  #lab-aviso{position:fixed;left:50%;bottom:calc(min(30vh,224px) + 10px);transform:translateX(-50%);
+    font-size:11px;letter-spacing:.14em;color:#E9A63E;z-index:31;text-align:center;max-width:52vw;
+    transition:opacity .3s;opacity:0}
+  /* O HUD oficial ocupa a faixa ENTRE os dois painéis do lab (senão o conta-giro fica
+     embaixo dos sliders). É a única mudança de layout que o HUD recebe aqui. */
+  .hud-base{left:272px;right:216px}
+  .hud-topo{left:272px;right:216px}
+  .hud-pausa{display:none}
+  /* barra de freio: o HUD do jogo não tem essa linha, o CSS dela vem junto com o do HUD */
+  .leit-linha.freio .hud-barra{height:7px}
+  .leit-linha.freio .leit-rot span{color:#C0392B}
+  /* teclas do lab, coladas no rodapé do painel esquerdo */
+  .med-l{display:flex;justify-content:space-between;margin:4px 0;font-size:10px;color:#BFC4CB}
+  .med-l b{font-family:'JetBrains Mono',monospace;color:#F1F2F4;font-variant-numeric:tabular-nums}
+  #carga{position:fixed;left:50%;bottom:calc(min(30vh,224px) + 34px);transform:translateX(-50%);
+    width:min(420px,74vw);z-index:40;font-family:'Barlow Condensed',Arial,sans-serif}
+  #carga.off{display:none}
+  .carga-in{background:rgba(11,14,18,.88);border:1px solid rgba(191,196,203,.22);border-radius:4px;
+    padding:8px 10px}
+  .carga-topo{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:#BFC4CB;margin-bottom:6px}
+  .carga-topo b{font-family:'JetBrains Mono',monospace;color:#F1F2F4}
+  .carga-trilho{height:4px;background:rgba(191,196,203,.16);border-radius:3px;overflow:hidden}
+  #carga-fill{display:block;height:100%;width:0;background:#C91F2C;transition:width .15s linear}
+  #lab-teclas{margin-top:10px;font-size:9px;line-height:1.7;letter-spacing:.06em;color:rgba(191,196,203,.6)}
+  #lab-teclas kbd{background:#242A33;border-radius:2px;padding:1px 4px;font-family:'JetBrains Mono',monospace;
+    font-size:9px;color:#F1F2F4}
+  /* o HUD oficial tem a dica de teclado no rodapé: no lab ela é a do lab (definida no hud-lab.js) */
+  /* JANELA PEQUENA (o dono grava em 678x322): os dois painéis comiam a tela toda.
+     Abaixo de 1100 px o painel esquerdo vira gaveta (botão LAB no canto) e o direito some. */
+  /* JANELA BAIXA (<= 560 px de altura): o painel do HUD não cabe em 30vh de 322 px.
+     Vira faixa compacta: mostradores menores, marcha menor, leituras em uma linha. */
+  @media (max-height:560px){
+    :root{--hud-painel:120px}
+    .hud-base{height:120px;gap:6px;padding:0 8px}
+    .hud-rel canvas{height:86px}
+    .hud-rel.pequeno canvas{height:74px}
+    .hud-rot{display:none}
+    .hud-marcha{font-size:34px}
+    .hud-cambio canvas{height:74px}
+    .hud-leituras{gap:3px}
+    .hud-leds b{height:4px}
+    .hud-tempo{font-size:22px}
+    .hud-topo{padding:5px 8px}
+    .hud-dica{display:none}
+    #carga{top:8px;bottom:auto;width:min(260px,86vw)}
+    #lab-aviso{bottom:calc(120px + 8px)}
+    .arvore{top:34px;transform:translateX(-50%) scale(.6)}
+  }
+  #bt-painel{display:none}
+  /* volta ao menu do jogo — canto superior esquerdo, sempre visível, não cobre o HUD */
+  #bt-volta-jogo{position:fixed;top:6px;left:8px;z-index:80;padding:5px 9px;border-radius:4px;
+    background:rgba(10,12,14,.78);border:1px solid rgba(191,196,203,.32);color:#F1F2F4;
+    font:600 10px/1 'Barlow Condensed',Arial;letter-spacing:.14em;text-decoration:none}
+  #bt-volta-jogo:hover{background:rgba(232,228,218,.16);border-color:rgba(232,228,218,.55)}
+  #som-saude{position:fixed;top:6px;right:8px;z-index:70;font:10px/1.2 'JetBrains Mono',monospace;
+    color:#9CA3AF;background:rgba(10,12,14,.55);border:1px solid rgba(255,255,255,.10);border-radius:5px;
+    padding:3px 6px;pointer-events:none;letter-spacing:.02em}
+  #som-saude.alerta{color:#F0A3A3;border-color:rgba(240,120,120,.45)}
+  /* painel de SOM (som 100% editável): linhas compactas, números tabulares */
+  #som-painel{margin:14px 0 6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+  #som-painel .sp-t{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#C3E938;margin-bottom:8px}
+  #som-painel .sp-t2{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(191,196,203,.55);margin:12px 0 6px}
+  #som-painel .sp-b{width:100%;padding:7px 8px;margin-bottom:10px;border-radius:6px;cursor:pointer;
+    background:#C3E938;color:#0B0E12;border:0;font:600 10px/1.2 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  #som-painel .sp-b:hover{filter:brightness(1.06)}
+  #som-painel .sp-b2{width:100%;padding:5px 6px;margin:2px 0 8px;border-radius:5px;cursor:pointer;
+    background:rgba(255,255,255,.07);color:#D7DBE0;border:1px solid rgba(255,255,255,.14);
+    font:500 9px/1.3 'Inter',sans-serif;letter-spacing:.02em}
+  #som-painel .sp-b2:hover{background:rgba(255,255,255,.12)}
+  #som-painel .sp-l{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:10px;color:rgba(191,196,203,.8)}
+  #som-painel .sp-n{width:78px}
+  #som-painel .sp-s{width:132px}
+  #som-painel .sp-n,#som-painel .sp-s{background:rgba(255,255,255,.06);color:#F1F2F4;border:1px solid rgba(255,255,255,.12);
+    border-radius:4px;padding:3px 5px;font:11px/1.2 'JetBrains Mono',monospace;text-align:right}
+  #som-painel input[type=checkbox]{width:16px;height:16px;accent-color:#C3E938}
+  #som-painel .sp-leit{margin-top:10px;font:10px/1.5 'JetBrains Mono',monospace;color:#9CA3AF;word-break:break-word}
+  #som-painel .sp-leit.alerta{color:#F0A3A3}
+  #som-painel .sp-f{display:flex;flex-direction:column;gap:2px;margin:5px 0;font-size:10px;line-height:1.35;padding-left:7px;border-left:2px solid rgba(255,255,255,.14)}
+  #som-painel .sp-f b{color:#F1F2F4;font-weight:600}
+  #som-painel .sp-f span{color:rgba(191,196,203,.72)}
+  #som-painel .sp-f.ok{border-color:#7ED9A0}
+  #som-painel .sp-f.parcial{border-color:#E8C56A}
+  #som-painel .sp-f.vazio{border-color:#E07A7A}
+  @media (max-width:1100px){
+    #lab-ctrl{transform:translateX(-100%);transition:transform .2s;width:240px}
+    #lab-ctrl.aberto{transform:none;background:rgba(11,14,18,.97)}
+    #lab-leit{display:none}
+    #bt-painel{display:block;position:fixed;right:8px;bottom:calc(120px + 8px);z-index:60;padding:6px 10px;
+      border:1px solid rgba(191,196,203,.3);border-radius:3px;background:rgba(11,14,18,.85);
+      color:#F1F2F4;font:600 10px/1 'Barlow Condensed',Arial;letter-spacing:.14em;cursor:pointer}
+    .hud-base{left:8px;right:8px}
+    .hud-topo{left:8px;right:8px}
+    #carga{bottom:calc(min(26vh,190px) + 26px);width:min(300px,86vw)}
+  }
+</style>
+</head>
+<body>
+<canvas id="pista3d"></canvas>
+
+<!-- painel do jogo (montado pelo hud-lab.js dentro desta div) -->
+<div id="hud"></div>
+
+<button id="bt-painel" type="button">LAB</button>
+<!-- VOLTA AO MENU DO JOGO (21/11): a bancada agora é porta do menu do jogo; sem isto o
+     dono abria o lab e não tinha como voltar sem digitar a URL. -->
+<a id="bt-volta-jogo" href="/jogo.html" title="voltar ao menu do jogo">← MENU</a>
+<!-- saúde do áudio, sempre visível (o painel lateral fica oculto em janela pequena) -->
+<div id="som-saude" title="fila do worklet · latência medida · vezes que o buffer furou">som —</div>
+<div id="lab-ctrl">
+  <h1>LAB DE FÍSICA</h1>
+
+  <div class="lp-olho">carro (Ferrari 458)</div>
+  <div class="lp-l"><span>massa</span><b id="v_massa">1485 kg</b></div>
+  <input type="range" id="massa" min="900" max="2100" step="5" value="1485">
+  <div class="lp-l"><span>peso na dianteira</span><b id="v_dist">42 %</b></div>
+  <input type="range" id="dist" min="30" max="70" step="1" value="42">
+  <div class="lp-l"><span>altura do CG</span><b id="v_hcg">0.47 m</b></div>
+  <input type="range" id="hcg" min="0.25" max="0.75" step="0.01" value="0.47">
+  <div class="lp-l"><span>entre-eixos</span><b id="v_eixos">2.65 m</b></div>
+  <input type="range" id="eixos" min="2.2" max="3.4" step="0.01" value="2.65">
+
+  <div class="lp-olho">suspensão</div>
+  <div class="lp-l"><span>mola (por roda)</span><b id="v_mola">62 N/mm</b></div>
+  <input type="range" id="mola" min="15" max="140" step="1" value="62">
+  <div class="lp-l"><span>amortecimento</span><b id="v_amort">6.0 kN·s/m</b></div>
+  <input type="range" id="amort" min="0.6" max="14" step="0.1" value="6.0">
+
+  <div class="lp-olho">pneu</div>
+  <div class="lp-l"><span>atrito (µ)</span><b id="v_mu">1.25</b></div>
+  <input type="range" id="mu" min="0.5" max="1.8" step="0.01" value="1.25">
+  <select id="preset" title="µ medido por condição de pista">
+    <option value="rua">rua · µ 1,15</option>
+    <option value="esportivo" selected>esportivo · µ 1,25</option>
+    <option value="pista">pista preparada · µ 1,55</option>
+  </select>
+
+  <div class="lp-olho">ambiente (mundo real)</div>
+  <div class="lp-l"><span>temperatura do ar</span><b id="v_tempC">25 °C</b></div>
+  <input type="range" id="tempC" min="-5" max="45" step="0.5" value="25">
+  <div class="lp-l"><span>altitude</span><b id="v_altitudeM">0 m</b></div>
+  <input type="range" id="altitudeM" min="0" max="2000" step="10" value="0">
+  <div class="lp-l"><span>umidade</span><b id="v_umidade">50 %</b></div>
+  <input type="range" id="umidade" min="0" max="100" step="1" value="50">
+  <div class="lp-l"><span>vento</span><b id="v_ventoKmh">0 km/h</b></div>
+  <input type="range" id="ventoKmh" min="0" max="120" step="1" value="0">
+  <div class="lp-l"><span>direção do vento</span><b id="v_ventoDir">de frente</b></div>
+  <input type="range" id="ventoDir" min="0" max="180" step="15" value="0">
+  <div class="lp-l"><span>greide da pista</span><b id="v_rampaPct">0 %</b></div>
+  <input type="range" id="rampaPct" min="-12" max="12" step="0.5" value="0">
+
+  <div class="lp-olho">trem de força</div>
+  <div class="lp-l"><span>câmbio</span><b>7 marchas · 4.44</b></div>
+  <select id="modo">
+    <option value="dct">borboleta (DCT)</option>
+    <option value="auto">automático</option>
+    <option value="manual">manual com embreagem</option>
+  </select>
+  <div class="lp-l" style="margin-top:8px"><span>nitro</span><b id="v_nitro">2.2 kg</b></div>
+  <input type="range" id="nitro" min="0" max="4.54" step="0.02" value="2.2">
+
+  <button class="lp-bt p" id="bt-som">LIGAR SOM (M)</button>
+  <button class="lp-bt p" id="bt-largar">LARGAR (espaço)</button>
+  <button class="lp-bt" id="bt-burnout">BURNOUT (B + espaço)</button>
+  <button class="lp-bt" id="bt-freio">FREIO (segurar B)</button>
+  <button class="lp-bt" id="bt-reset">RESET (R)</button>
+  <button class="lp-bt p" id="bt-medir">MEDIR NÚMEROS</button>
+  <button class="lp-bt" id="bt-log">BAIXAR LOG</button>
+  <button class="lp-bt" id="bt-xray">RAIO-X (V)</button>
+  <button class="lp-bt" id="bt-buraco">BURACO 6 cm (H)</button>
+  <button class="lp-bt" id="bt-ressalto">RESSALTO 4 cm (J)</button>
+
+  <div class="lp-olho">medido agora (passo fixo)</div>
+  <div id="lab-medidas"><div class="med-l"><span>0-100 km/h</span><b>—</b></div></div>
+
+  <div id="lab-teclas">
+    <kbd>espaço</kbd> acelerar · <kbd>B</kbd> frear<br>
+    <kbd>↑</kbd><kbd>↓</kbd> ou <kbd>E</kbd><kbd>Q</kbd> marcha<br>
+    <kbd>shift</kbd> embreagem (manual) · <kbd>N</kbd> nitro<br>
+    <kbd>X</kbd> neutro · <kbd>R</kbd> reinicia · <kbd>M</kbd> som
+  </div>
+</div>
+
+<div id="lab-leit">
+  <div class="lp-olho">agora</div>
+  <div class="lp-grande" id="r_v">0<span class="lp-un">km/h</span></div>
+  <div class="lp-grande" id="r_rpm" style="margin-top:10px">0<span class="lp-un">rpm do motor</span></div>
+  <div class="lp-grande" id="r_a" style="margin-top:10px">0.00<span class="lp-un">m/s²</span></div>
+  <div class="lp-grande" id="r_th" style="margin-top:10px">0.0<span class="lp-un">graus de arfagem</span></div>
+
+  <div class="lp-olho">motor e câmbio</div>
+  <div class="lp-l"><span>torque motor</span><b id="r_te">0 N·m</b></div>
+  <div class="lp-l"><span>torque no eixo</span><b id="r_tc">0 N·m no eixo</b></div>
+  <div class="lp-l"><span>embreagem</span><b id="r_emb">travada</b></div>
+  <div class="lp-l"><span>giro p/ o som</span><b id="r_rpmalvo">900 rpm</b></div>
+  <div class="lp-l"><span>nitro</span><b id="r_nitro">2.20 kg</b></div>
+  <div class="lp-l"><span>tanque</span><b id="r_comb">78.0 L</b></div>
+  <div class="lp-l"><span>potência</span><b id="r_pot">562 cv</b></div>
+  <div class="lp-l"><span>som</span><b id="r_som">off</b></div>
+  <div class="lp-l"><span>motor (áudio)</span><b id="r_modo">—</b></div>
+  <div class="lp-l"><span>som: fila·latência·fomes</span><b id="r_fila">—</b></div>
+
+  <div class="lp-l"><span>quadros</span><b id="r_fps">— fps</b></div>
+
+  <div id="som-painel"></div>
+
+  <div class="lp-olho">suspensão (4 GDL)</div>
+  <div class="lp-l"><span>curso diant/tras</span><b id="r_susp">0 / 0 mm</b></div>
+  <div class="lp-l"><span>carga no pneu</span><b id="r_carga">0 / 0 kN</b></div>
+  <div class="lp-l"><span>contato</span><b id="r_contato">2 rodas</b></div>
+  <div class="lp-l"><span>arfagem do corpo</span><b id="r_phi">0.00°</b></div>
+  <div class="lp-l"><span>fim de curso</span><b id="r_fimcurso">0 / 0</b></div>
+
+  <div class="lp-olho">ar e carga</div>
+  <div class="lp-l"><span>densidade do ar</span><b id="r_rho">1.225 kg/m³</b></div>
+  <div class="lp-l"><span>carga tras/diant</span><b id="r_fz">0 / 0 N</b></div>
+
+  <div class="lp-olho">traseira</div>
+  <div class="lp-l"><span>escorregamento</span><b id="r_slip">0 %</b></div>
+  <div class="lp-l"><span>temperatura</span><b id="r_temp">25 °C</b></div>
+</div>
+
+<div id="lab-aviso"></div>
+
+<!-- BARRA DE CARREGAMENTO (regra do dono, 17/11): tudo que carrega mostra percentual -->
+<div id="carga">
+  <div class="carga-in">
+    <div class="carga-topo"><span id="carga-fase">iniciando…</span><b id="carga-pct">0%</b></div>
+    <div class="carga-trilho"><i id="carga-fill"></i></div>
+  </div>
+</div>
+
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/_lab-inercia/motor_main2.js?v=4"></script>
+<script src="/_lab-inercia/som-banco.js?v=1"></script>
+<script src="hud-lab.js?v=5"></script>
+<script src="som-lab.js?v=1"></script>
+<script src="lab-inercia.js?v=6"></script>
+<script>
+(function () {
+  'use strict';
+  // sliders -> parâmetros da física
+  var liga = { massa:'massa', dist:'dist', hcg:'hcg', eixos:'eixos', mola:'mola',
+               amort:'amort', mu:'mu', nitro:'nitroKg',
+               tempC:'tempC', altitudeM:'altitudeM', umidade:'umidade',
+               ventoKmh:'ventoKmh', ventoDir:'ventoDir', rampaPct:'rampaPct' };
+  function pinta() {
+    var P = LabInercia.P;
+    document.getElementById('v_massa').textContent = Math.round(P.massa) + ' kg';
+    document.getElementById('v_dist').textContent = P.dist + ' %';
+    document.getElementById('v_hcg').textContent = P.hcg.toFixed(2) + ' m';
+    document.getElementById('v_eixos').textContent = P.eixos.toFixed(2) + ' m';
+    document.getElementById('v_mola').textContent = Math.round(P.mola) + ' N/mm';
+    document.getElementById('v_amort').textContent = P.amort.toFixed(1) + ' kN·s/m';
+    document.getElementById('v_mu').textContent = P.mu.toFixed(2);
+    document.getElementById('v_nitro').textContent = P.nitroKg.toFixed(2) + ' kg';
+    document.getElementById('v_tempC').textContent = P.tempC.toFixed(1) + ' °C';
+    document.getElementById('v_altitudeM').textContent = Math.round(P.altitudeM) + ' m';
+    document.getElementById('v_umidade').textContent = Math.round(P.umidade * 100) + ' %';
+    document.getElementById('v_ventoKmh').textContent = Math.round(P.ventoKmh) + ' km/h';
+    var dir = P.ventoDir < 45 ? 'de frente' : (P.ventoDir > 135 ? 'de cauda' : 'de lado');
+    document.getElementById('v_ventoDir').textContent = dir + ' · ' + Math.round(P.ventoDir) + '°';
+    document.getElementById('v_rampaPct').textContent = (P.rampaPct > 0 ? '+' : '') + P.rampaPct.toFixed(1) + ' %';
+  }
+  Object.keys(liga).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var v = parseFloat(el.value);
+      LabInercia.P[liga[id]] = (id === 'umidade') ? v / 100 : v;
+      pinta();
+      if (id === 'nitro') LabInercia.S.nitro = LabInercia.P.nitroKg;
+    });
+  });
+  var bp = document.getElementById('bt-painel');
+  if (bp) bp.onclick = function () { document.getElementById('lab-ctrl').classList.toggle('aberto'); };
+  var ma = document.getElementById('modoAudio');
+  if (ma) ma.onchange = function () { if (window.MotorLab && MotorLab.setModoAudio) MotorLab.setModoAudio(ma.value); };
+  var pres = document.getElementById('preset');
+  if (pres) pres.onchange = function () {
+    var mu = pres.value === 'rua' ? 1.15 : (pres.value === 'pista' ? 1.55 : 1.25);
+    LabInercia.P.mu = mu;
+    var el = document.getElementById('mu');
+    if (el) el.value = mu;
+    pinta();
+  };
+  pinta();
+  LabInercia.inicia();
+})();
+</script>
+</body>
+</html>

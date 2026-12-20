@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>internos — bancada</title>
+<style>html,body{margin:0;background:#0b0e12;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script src="/three.min.js"></script>
+<script src="/pecas/motores.js"></script>
+<script src="/motor-internos.js?v=11"></script>
+<script>
+// BANCADA dos internos (fork de laboratório — nada daqui volta ao core).
+// Mede os 3 pilares por motor: quantidade de cilindros, formato (bancos/ângulo)
+// e movimento do pistão (curso medido em mm ao longo de 360°).
+var id = new URLSearchParams(location.search).get('m') || 'corvette';
+var W = 900, H = 600;
+var renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NoToneMapping; renderer.setClearColor(0x0b0e12, 1);
+
+var scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xbfd4e8, 0x1a2028, 1.15));
+var k = new THREE.DirectionalLight(0xffffff, 2.1); k.position.set(-1.4, 2.0, 1.6); scene.add(k);
+var f = new THREE.DirectionalLight(0xcfe0f2, 1.0); f.position.set(1.8, 0.9, -1.4); scene.add(f);
+var b = new THREE.DirectionalLight(0x8fa6bd, 0.6); b.position.set(0, -1.2, -0.8); scene.add(b);
+
+var camera = new THREE.PerspectiveCamera(28, W / H, 0.01, 40);
+
+var G = construirInternos({ motor: id });
+scene.add(G);
+window.__medidas = JSON.parse(JSON.stringify(G.userData.medidas));
+
+// ---- MOVIMENTO MEDIDO: varre 360° e mede o curso de cada pistão (mm)
+(function () {
+  var ps = G.userData.pistoes || [];
+  if (!ps.length) { window.__curso = null; return; }
+  var y0 = ps.map(function (p) { return p.position.y; });
+  var mn = ps.map(function () { return 1e9; }), mx = ps.map(function () { return -1e9; });
+  for (var g = 0; g <= 360; g += 2) {
+    G.userData.setAngulo(g * Math.PI / 180, 3000);
+    ps.forEach(function (p, i) { mn[i] = Math.min(mn[i], p.position.y); mx[i] = Math.max(mx[i], p.position.y); });
+  }
+  G.userData.setAngulo(0, 0);
+  window.__curso = { curso_mm: +((mx[0] - mn[0]) * 1000).toFixed(2),
+                     por_cilindro: ps.map(function (_, i) { return +((mx[i] - mn[i]) * 1000).toFixed(2); }),
+                     desalinhado: ps.map(function (_, i) { return !!((mx[i] - mn[i]) > 0.002 && Math.abs((mx[i] - mn[i]) - (mx[0] - mn[0])) > 0.0005); }) };
+})();
+
+// ---- enquadra no SILHUETA real (não na caixa): enche o quadro sem cortar
+// 1º erro: usar `dist = 0,8*maior/tan(14°)*1,15` → motor ocupava 28–54% da altura.
+// 2º erro: encaixar nos 8 cantos da CAIXA → os cantos da caixa são vazio (um V8
+//    não tem nada nos cantos) e a conta pedia 90% onde o render dava 49%
+//    (medido no corvette, 21/11). Agora amostra a caixa de CADA malha, projeta
+//    na mão e itera a distância até a silhueta encher `enche` do quadro.
+G.userData.setAngulo(140 * Math.PI / 180, 3000);   // posa igual ao render
+G.updateMatrixWorld(true);
+// caixa só das malhas VISÍVEIS: Box3.setFromObject ignora visibility, então com o
+// bloco desligado ele ainda empurrava o centro e o card saía ~20 px fora (medido 21/11)
+var bb = new THREE.Box3();
+G.traverse(function (o) {
+  if (!o.isMesh || !o.geometry || o.visible === false) return;
+  var mt = o.material;
+  if (mt && (mt.transparent === true && (mt.opacity || 0) < 0.05)) return;
+  if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+  bb.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));
+});
+if (bb.isEmpty()) bb.setFromObject(G);
+var ct = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+var DIR = new THREE.Vector3(-0.62, 0.55, 0.56).normalize();
+var alvo = +(new URLSearchParams(location.search).get('enche') || 0.90);  // fração do quadro
+var t14 = Math.tan(camera.fov * Math.PI / 360), asp = W / H;
+var dirR = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), DIR).normalize();
+var dirU = new THREE.Vector3().crossVectors(DIR, dirR).normalize();
+var amostras = [];
+G.traverse(function (o) {
+  if (!o.isMesh || !o.geometry || o.visible === false) return;
+  var mt = o.material;
+  if (mt && (mt.transparent === true && (mt.opacity || 0) < 0.05)) return;   // brilho de combustão não conta
+  var g = o.geometry;
+  if (!g.boundingBox) g.computeBoundingBox();
+  var b = g.boundingBox;
+  for (var i = 0; i < 8; i++) {
+    var v = new THREE.Vector3((i & 1) ? b.max.x : b.min.x,
+                              (i & 2) ? b.max.y : b.min.y,
+                              (i & 4) ? b.max.z : b.min.z);
+    o.localToWorld(v);
+    amostras.push(v.sub(ct));
+  }
+});
+function enche(dist) {
+  var mx = 0, my = 0;
+  for (var i = 0; i < amostras.length; i++) {
+    var c = amostras[i];
+    var z = dist - c.dot(DIR);                 // profundidade no eixo da câmera
+    if (z <= 0.02) return { mx: 9, my: 9 };
+    var px = Math.abs(c.dot(dirR)) / (z * t14 * asp);
+    var py = Math.abs(c.dot(dirU)) / (z * t14);
+    if (px > mx) mx = px;
+    if (py > my) my = py;
+  }
+  return { mx: mx, my: my };
+}
+
+// ---- MEDE A SILHUETA NO FRAMEBUFFER (a caixa nunca é a silhueta)
+function medePixels() {
+  var gl = renderer.getContext(), w = c.width, h = c.height;
+  var buf = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+  var mnx = 1e9, mxx = -1, mny = 1e9, mxy = -1;
+  for (var y = 0; y < h; y += 2) {
+    for (var x = 0; x < w; x += 2) {
+      var i = (y * w + x) * 4;
+      if (Math.abs(buf[i] - 11) + Math.abs(buf[i + 1] - 14) + Math.abs(buf[i + 2] - 18) > 18) {
+        if (x < mnx) mnx = x; if (x > mxx) mxx = x;
+        if (y < mny) mny = y; if (y > mxy) mxy = y;
+      }
+    }
+  }
+  if (mxx < 0) return { vazio: true, alt: 0, larg: 0, borda: false };
+  return { alt: (mxy - mny) / h, larg: (mxx - mnx) / w,
+           borda: (mnx <= 2 || mny <= 2 || mxx >= w - 3 || mxy >= h - 3) };
+}
+function poe(d) {
+  camera.position.copy(ct).add(DIR.clone().multiplyScalar(d));
+  camera.lookAt(ct); renderer.render(scene, camera);
+  return medePixels();
+}
+window.__camera = camera; window.__ct = ct; window.__up = dirU; window.__sz = sz;
+
+// 1) palpite analítico (barato, chega perto)
+var dist = Math.max(sz.x, sz.y, sz.z) * 1.6;
+for (var it = 0; it < 8; it++) {
+  var f = enche(dist), erro = Math.max(f.mx, f.my) / alvo;
+  if (Math.abs(erro - 1) < 0.006) break;
+  dist *= erro;
+}
+dist *= 0.80;   // medido 21/11: a caixa por malha superestima a silhueta em ~20%
+
+// 2) o pixel manda: recua até não cortar, depois BISSECIONA para chegar no
+//    maior motor possível sem corte (antes: recuava 5%/volta e ficava longe —
+//    o supra saía com 53% da altura)
+var dOk = dist, guarda = 0;
+while (poe(dOk).borda && guarda++ < 14) dOk *= 1.06;
+var med = medePixels();
+if (guarda > 0) {
+  var dCorta = dOk / 1.06;
+  for (var k = 0; k < 7; k++) {
+    var mid = (dOk + dCorta) / 2, m = poe(mid);
+    if (m.borda) dCorta = mid; else { dOk = mid; med = m; }
+  }
+}
+dist = dOk;
+med = poe(dist);
+window.__fill = { alt_px: +med.alt.toFixed(3), larg_px: +med.larg.toFixed(3),
+                  borda: med.borda, recuos: guarda, amostras: amostras.length };
+window.__dist = +dist.toFixed(3);
+window.__tam = sz.toArray().map(function (v) { return +v.toFixed(3); });
+window.__passo = function (deg) { G.userData.setAngulo(deg * Math.PI / 180, 3000); renderer.render(scene, camera); };
+window.__pronto = true;
+</script>
+</body></html>

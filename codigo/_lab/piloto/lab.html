@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piloto — bancada</title>
+<style>
+  :root{
+    --tinta:#111827; --off:#F8F7F4; --vermelho:#B22222; --cinza:#6B7280; --linha:#E5E1D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--off);color:var(--tinta);
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:22px 26px 10px;border-bottom:1px solid var(--linha)}
+  h1{margin:0;font-size:19px;letter-spacing:-.2px}
+  header p{margin:4px 0 0;color:var(--cinza);font-size:13px}
+  .wrap{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,460px);gap:0;min-height:calc(100vh - 76px)}
+  #palco{position:relative;background:linear-gradient(#EFECE4,#E4E0D6);border-right:1px solid var(--linha)}
+  #cv{display:block;width:100%;height:100%}
+  #tag{position:absolute;left:20px;bottom:16px;font-size:12px;color:#4B5563;letter-spacing:.4px}
+  #painel{padding:20px 22px 40px;overflow:auto;max-height:calc(100vh - 76px)}
+  label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--cinza);margin:14px 0 5px}
+  input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--linha);border-radius:6px;font-size:15px;background:#fff}
+  .linha{display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--vermelho)}
+  .val{min-width:74px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;padding:8px 0;border:1px solid var(--linha);background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+  .seg button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .cores{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .cores i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .cores i.on{border-color:var(--tinta)}
+  .btn{width:100%;margin-top:18px;padding:12px;border:0;border-radius:6px;background:var(--vermelho);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:6px 4px;text-align:right;border-bottom:1px solid var(--linha)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--cinza);font-weight:600}
+  .nota{font-size:12px;color:var(--cinza);margin-top:10px}
+  .big{font-size:15px;font-weight:700}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}#palco{height:52vh;border-right:0;border-bottom:1px solid var(--linha)}#painel{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Piloto do jogador — criação de perfil</h1>
+  <p>Capacete fechado, viseira escura, sem rosto. O que muda é a cor, o porte e o peso que o jogador informa.</p>
+</header>
+<div class="wrap">
+  <div id="palco"><canvas id="cv"></canvas><div id="tag">prévia — arraste para girar</div></div>
+  <div id="painel">
+    <label for="nome">Nome do piloto</label>
+    <input id="nome" type="text" value="Stig 01" maxlength="18">
+
+    <label>Peso (kg) — soma no carro e na moto</label>
+    <div class="linha"><input id="peso" type="range" min="38" max="160" step="1" value="78"><span class="val" id="pesoV">78 kg</span></div>
+
+    <label>Altura (m)</label>
+    <div class="linha"><input id="altura" type="range" min="130" max="215" step="1" value="178"><span class="val" id="alturaV">1,78 m</span></div>
+
+    <label>Sexo</label>
+    <div class="seg">
+      <button data-sexo="m" class="on">Masculino</button>
+      <button data-sexo="f">Feminino</button>
+    </div>
+
+    <label>Cor do macacão e do capacete</label>
+    <div class="cores" id="cores"></div>
+
+    <button class="btn" id="medir">Medir arrancada (402 m)</button>
+    <div id="out"></div>
+    <p class="nota">Banco de ensaio da física: mesma pista, mesmo piloto automático, só o peso do piloto muda.</p>
+  </div>
+</div>
+<script src="../../three.min.js"></script>
+<script src="piloto.js"></script>
+<script src="../../fisica.js"></script>
+<script>
+(function(){
+  var CORES = ['#B22222','#1F3A5F','#2E6B4F','#E0B32C','#C8C4BA','#111827','#7A3B8F','#D9742B'];
+  var st = { nome:'Stig 01', peso:78, altura:1.78, sexo:'m', cor:'#B22222' };
+
+  // ---------- cena ----------
+  var cv = document.getElementById('cv'), palco = document.getElementById('palco');
+  var ren = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  ren.shadowMap.enabled = true;
+  var cena = new THREE.Scene();
+  cena.background = new THREE.Color(0xE9E5DB);
+  var cam = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
+  cam.position.set(1.95, 1.15, 3.15); cam.lookAt(0, 0.90, 0);
+
+  cena.add(new THREE.HemisphereLight(0xffffff, 0xB9B3A6, 1.05));
+  var key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(3, 5.5, 3.4);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.near = 1; key.shadow.camera.far = 14;
+  key.shadow.camera.left = -3; key.shadow.camera.right = 3; key.shadow.camera.top = 3; key.shadow.camera.bottom = -3;
+  cena.add(key);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.32); fill.position.set(-4, 2.4, -2.2); cena.add(fill);
+
+  var chao = new THREE.Mesh(new THREE.CircleGeometry(6, 48),
+    new THREE.MeshStandardMaterial({ color: 0xDED9CD, roughness: 0.95 }));
+  chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; cena.add(chao);
+
+  var atual = null, giro = 0.38, arrastando = false, px = 0;
+
+  function redesenha() {
+    if (atual) { cena.remove(atual); }
+    var p = window.PILOTO.criar(st);
+    atual = p.montarEmPe();
+    atual.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    atual.position.y = 0.02;
+    cena.add(atual);
+    atual.rotation.y = giro;
+    pinta();
+  }
+  function pinta(){
+    // salva o perfil (é o mesmo caminho que o jogo vai usar)
+    try { localStorage.setItem('piloto.perfil', JSON.stringify(st)); } catch(e){}
+  }
+
+  // ---------- controles ----------
+  var dn = document.getElementById('nome'), dp = document.getElementById('peso'),
+      da = document.getElementById('altura');
+  dn.oninput = function(){ st.nome = this.value || 'Piloto'; redesenha(); };
+  dp.oninput = function(){ st.peso = +this.value; document.getElementById('pesoV').textContent = st.peso + ' kg'; redesenha(); };
+  da.oninput = function(){ st.altura = (+this.value) / 100; document.getElementById('alturaV').textContent = st.altura.toFixed(2).replace('.', ',') + ' m'; redesenha(); };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sexo]'), function(b){
+    b.onclick = function(){
+      st.sexo = b.getAttribute('data-sexo');
+      document.querySelectorAll('[data-sexo]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      redesenha();
+    };
+  });
+  var box = document.getElementById('cores');
+  CORES.forEach(function(c, i){
+    var i2 = document.createElement('i');
+    i2.style.background = c; i2.title = c;
+    if (i === 0) i2.className = 'on';
+    i2.onclick = function(){
+      st.cor = c; box.querySelectorAll('i').forEach(function(x){ x.classList.remove('on'); });
+      i2.classList.add('on'); redesenha();
+    };
+    box.appendChild(i2);
+  });
+
+  // arrastar para girar
+  cv.addEventListener('pointerdown', function(e){ arrastando = true; px = e.clientX; });
+  window.addEventListener('pointerup', function(){ arrastando = false; });
+  window.addEventListener('pointermove', function(e){
+    if (!arrastando) return;
+    giro += (e.clientX - px) * 0.008; px = e.clientX;
+    if (atual) atual.rotation.y = giro;
+  });
+
+  // ---------- ensaio de física ----------
+  var VEIC = {
+    moto: {
+      nome: 'Hayabusa', classe: 'moto', massa: 264, dist_peso: 0.52, roda: 0.311,
+      h_cg: 0.60, entre_eixos: 1.480, viaUnica: true, largadaRev: 7500, redline: 11000,
+      corte: 11000, cambioReal: true, marchas: [2.615,1.937,1.526,1.285,1.136,1.043],
+      final: 3.8119, I_motor: 0.10, I_roda: 0.42, Tcap_max: 238,
+      mu: 1.35, slip_pico: 0.12, mu_liso: 0.95, cd: 1.00, area: 0.36,
+      curva: [[1500,90],[3000,140],[5000,175],[7000,196],[9000,200],[10500,188],[11000,175]]
+    },
+    carro: {
+      nome: 'Ferrari 458', classe: 'carro', massa: 1485, dist_peso: 0.58, roda: 0.335,
+      h_cg: 0.42, entre_eixos: 2.65, awd: false, redline: 9000,
+      curva: [[1000,320],[2000,400],[3000,450],[4000,470],[5000,500],[6000,520],[7000,530],[8000,500],[9000,450]]
+    }
+  };
+
+  function corrida(v, dados) {
+    var cfg = Object.assign({}, v);
+    cfg.massaBase = v.massa;
+    if (dados) {
+      var f = window.PILOTO.fisica(v, dados, v.classe);
+      cfg.massa = f.massa; cfg.dist_peso = f.dist_peso; cfg.h_cg = f.h_cg;
+    }
+    var c = window.Fisica.cria(cfg);
+    c.reinicia();
+    var dt = 0.002, t = 0, et = null, tr = 0, t100 = null, pediu = false;
+    while (t < 60) {
+      var alvo = null;
+      if (!pediu && c.s.emTroca <= 0 && c.s.rpm > c.cfg.trocaEm[c.s.marcha-1] && c.s.marcha < c.cfg.marchas.length) { alvo = c.s.marcha + 1; pediu = true; }
+      else if (pediu && c.s.emTroca <= 0) pediu = false;
+      c.passo(dt, { pedal: t > 0.05 ? 1 : 0, emb: 'auto', marchaAlvo: alvo });
+      t += dt;
+      if (t100 === null && c.s.v * 3.6 >= 100) t100 = t;
+      if (et === null && c.s.x >= 402) { et = t; tr = c.s.v * 3.6; break; }
+    }
+    return { et: et, t100: t100, trap: tr, massa: c.cfg.massa };
+  }
+
+  document.getElementById('medir').onclick = function () {
+    var dados = window.PILOTO.normaliza(st);
+    var linhas = ['moto', 'carro'].map(function (k) {
+      var sem = corrida(VEIC[k], null), com = corrida(VEIC[k], dados);
+      return { nome: VEIC[k].nome, sem: sem, com: com };
+    });
+    var html = '<table><tr><th>Veículo</th><th>Sem piloto</th><th>Com piloto</th><th>Diferença</th></tr>';
+    linhas.forEach(function (l) {
+      var d = l.com.et - l.sem.et;
+      html += '<tr><td>' + l.nome + '</td>' +
+        '<td>' + l.sem.et.toFixed(2) + ' s</td>' +
+        '<td class="big">' + l.com.et.toFixed(2) + ' s</td>' +
+        '<td>' + (d >= 0 ? '+' : '') + d.toFixed(2) + ' s</td></tr>';
+      html += '<tr><td style="color:#6B7280">0–100 km/h</td><td style="color:#6B7280">' +
+        (l.sem.t100 ? l.sem.t100.toFixed(2) : '—') + ' s</td><td style="color:#6B7280">' +
+        (l.com.t100 ? l.com.t100.toFixed(2) : '—') + ' s</td><td style="color:#6B7280">massa ' +
+        l.com.massa.toFixed(0) + ' kg</td></tr>';
+    });
+    html += '</table>';
+    document.getElementById('out').innerHTML = html;
+  };
+
+  // ---------- resize / loop ----------
+  function medirPalco() {
+    var w = palco.clientWidth, h = palco.clientHeight;
+    ren.setSize(w, h, false);
+    cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', medirPalco);
+  (function loop() {
+    requestAnimationFrame(loop);
+    if (atual && !arrastando) { giro += 0.0022; atual.rotation.y = giro; }
+    ren.render(cena, cam);
+  })();
+
+  medirPalco();
+  redesenha();
+  document.getElementById('medir').click();
+  window.__labPronto = true;
+})();
+</script>
+</body>
+</html>

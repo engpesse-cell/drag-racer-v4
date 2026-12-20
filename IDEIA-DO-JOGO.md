@@ -240,7 +240,14 @@ models/LEIA.md        índice dos 290 MB de modelos 3D (fora do repo)
 
 ## 11. O que NÃO está neste repositório
 
-- `models/` (252 arquivos, 290 MB de GLB/texturas) — no servidor, em `/var/www/bancada/models/`.
-- `arte/` (89 MB), `_lab*`, `_backup*`, `*.bak-*` — rascunho e cópias antigas.
+O que é pesado fica fora; o resto (o que importa para revisar) entrou:
+
+- `models/` — 252 arquivos, 278 MB (GLB + texturas) em `/var/www/bancada/models/`. Aqui só `models/LEIA.md`.
+- `arte/` — 165 arquivos, 89 MB em `/var/www/bancada/arte/`. A lista completa, arquivo por arquivo, está em `codigo/arte/LEIA.md`.
+- `_lab/` — no servidor são 745 arquivos/45 MB; aqui estão os **43** de código e dado (`.js`, `.html`, `.json`, `.md`) — é onde está o ajuste. Imagens, áudio, logs e prints ficam fora.
+- `_lab-inercia/` — 13 arquivos/7 MB no servidor; aqui os **11** de código e dado (`banco.json` incluído, em `banco/`).
+- `_labtest/` — fora: só tem 2 arquivos `*.bak-1718` (cópia antiga de carros).
+- fonte do simulador (`esim/`) — aqui está o que é nosso: `codigo/esim/mudancas-nossas.patch` (**35 arquivos, +3554 / -151** contra a base `85f7c3b` do engine-sim de Ange Yaghi, MIT) e os 35 arquivos tocados. O build (`dependencies/`, `.wasm`) fica na VPS em `/root/esim-os`; ver `codigo/esim/LEIA.md`.
+- `cam/` — página HLS da câmera da cozinha (projeto Rosie): arquivo privado da casa, fora do repositório público.
 - Prints das 17 telas do V3 e do nosso UX (`conhecimento/ux/shots/`) e os vídeos de referência.
 - `wallets.json` do servidor (carteiras de jogadores — dado de gente, fica fora de propósito).

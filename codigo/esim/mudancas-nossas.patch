@@ -1,0 +1,4290 @@
+diff --git a/assets/engines/_sweep/ferrari_sweep.mr b/assets/engines/_sweep/ferrari_sweep.mr
+new file mode 100644
+index 0000000..8fc83ba
+--- /dev/null
++++ b/assets/engines/_sweep/ferrari_sweep.mr
+@@ -0,0 +1,451 @@
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++}
++
++private node f136_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 90 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 2.2 * units.inch * 2.2 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node f136_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(90 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 5 3 7 4 8 2 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 4
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 4
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++}
++
++private node turbulence_to_flame_speed_ratio {
++    alias output __out:
++        function(5.0)
++            .add_sample(0.0, 3.0)
++            .add_sample(5.0, 1.5 * 5.0)
++            .add_sample(10.0, 1.75 * 10.0)
++            .add_sample(15.0, 2.0 * 15.0)
++            .add_sample(20.0, 2.0 * 20.0)
++            .add_sample(25.0, 2.0 * 25.0)
++            .add_sample(30.0, 2.0 * 30.0)
++            .add_sample(35.0, 2.0 * 35.0)
++            .add_sample(40.0, 2.0 * 40.0)
++            .add_sample(45.0, 2.0 * 45.0);
++}
++
++public node f136_v8 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "Ferrari F136",
++        starter_torque: 200 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_burning_efficiency: 1.0,
++            turbulence_to_flame_speed_ratio: turbulence_to_flame_speed_ratio()
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.15,
++        simulation_frequency: 10000
++    )
++
++    wires wires()
++
++    label stroke(81 * units.mm)
++    label bore(94 * units.mm)
++    label rod_length(160 * units.mm)
++    label rod_mass(50 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(60 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(8 * units.inch)
++
++    label crank_moment(
++        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(90 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 20.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 1 5 3 7 4 8 2 6
++    rod_journal rj0(angle: 0 * units.deg)
++    rod_journal rj1(angle: 180 * units.deg)
++    rod_journal rj2(angle: 180 * units.deg)
++    rod_journal rj3(angle: 0 * units.deg)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++
++    piston_parameters piston_params(
++         // 414 - piston mass, 152 - pin weight
++        mass: (100) * units.g,
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 1.325 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(120),
++        runner_flow_rate: k_carb(100.0),
++        runner_length: 12.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.995,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(1000.0),
++        primary_tube_length: 29.0 * units.inch,
++        primary_flow_rate: k_carb(600.0),
++        velocity_decay: 0.5
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0 * 0.1,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0 * 0.09,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    label spacing(5 * units.inch)
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.8,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 1.0,
++            primary_length: 5 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.0)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.0,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire6,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 7 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 0.7,
++            primary_length: 0 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.0)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    f136_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 116 * units.deg,
++        exhaust_lobe_center: 116 * units.deg,
++        base_radius: 1.0 * units.inch
++    )
++
++    function timing_curve(1000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(1000 * units.rpm, 12 * units.deg)
++        .add_sample(2000 * units.rpm, 20 * units.deg)
++        .add_sample(3000 * units.rpm, 30 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(5000 * units.rpm, 40 * units.deg)
++        .add_sample(6000 * units.rpm, 40 * units.deg)
++        .add_sample(7000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9300 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 90 * units.deg)
++            .connect_wire(wires.wire5,  1 * 90 * units.deg)
++            .connect_wire(wires.wire3,  2 * 90 * units.deg)
++            .connect_wire(wires.wire7,  3 * 90 * units.deg)
++            .connect_wire(wires.wire4,  4 * 90 * units.deg)
++            .connect_wire(wires.wire8,  5 * 90 * units.deg)
++            .connect_wire(wires.wire2,  6 * 90 * units.deg)
++            .connect_wire(wires.wire6,  7 * 90 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node mustang_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node mustang_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(f136_v8())
++    set_vehicle(mustang_vehicle())
++    set_transmission(mustang_transmission())
++}
+diff --git a/assets/engines/_sweep/lfa.mr b/assets/engines/_sweep/lfa.mr
+new file mode 100644
+index 0000000..63b4ea0
+--- /dev/null
++++ b/assets/engines/_sweep/lfa.mr
+@@ -0,0 +1,460 @@
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++    output wire9: ignition_wire();
++    output wire10: ignition_wire();
++}
++
++private node v10_72_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 43.7 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 2.5 * units.inch * 2.5 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node v10_72_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(72 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 2 3 4 7 8 9 10 5 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 8 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 9
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 8 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 9
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 4
++        .add_lobe(rot360 - exhaust_lobe_center + 9 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 10
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 4
++        .add_lobe(rot360 + intake_lobe_center + 9 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 10
++}
++
++public node lr_gue_v10 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "1LR-GUE [V10]",
++        starter_torque: 100 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_turbulence_effect: 10.0,
++            max_dilution_effect: 20.0,
++            burning_efficiency_randomness: 0.25,
++            max_burning_efficiency: 1.0
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.1,
++        simulation_frequency: 6500
++    )
++
++    wires wires()
++
++    label stroke(79 * units.mm)
++    label bore(88 * units.mm)
++    label rod_length(130 * units.mm)
++    label rod_mass(50 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(40 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(6.5 * units.inch)
++
++    label crank_moment(
++        disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(72 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 0.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 72 degrees
++    rod_journal rj0(angle: 0 * v_angle)
++    rod_journal rj1(angle: 2 * v_angle)
++    rod_journal rj2(angle: 3 * v_angle)
++    rod_journal rj3(angle: 4 * v_angle)
++    rod_journal rj4(angle: 1 * v_angle)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++        .add_rod_journal(rj4)
++
++    piston_parameters piston_params(
++        mass: (100) * units.g, // 414 - piston mass, 152 - pin weight
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 1.325 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(2400.0),
++        runner_flow_rate: k_carb(200.0),
++        runner_length: 4.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.998,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(2000.0),
++        primary_tube_length: 50.0 * units.inch,
++        primary_flow_rate: k_carb(1000.0),
++        velocity_decay: 1.0
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0,
++        length: 100.5 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.0,
++            primary_length: 4 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj4,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire9,
++            sound_attenuation: 0.7,
++            primary_length: 1 * units.cm
++        )
++        .set_cylinder_head(
++            v10_72_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.5)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.7,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 0.8,
++            primary_length: 4 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire6,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 1.1,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj4,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire10,
++            sound_attenuation: 0.7,
++            primary_length: 1 * units.cm
++        )
++        .set_cylinder_head(
++            v10_72_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.5)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 1.1,
++        lift: 15.95 * units.mm,
++        steps: 100
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 1.1,
++        lift: 15.95 * units.mm,
++        steps: 100
++    )
++
++    v10_72_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 90 * units.deg,
++        exhaust_lobe_center: 112 * units.deg,
++        base_radius: 0.9 * units.inch
++    )
++
++    function timing_curve(4000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++        .add_sample(12000 * units.rpm, 40 * units.deg)
++        .add_sample(14000 * units.rpm, 40 * units.deg)
++        .add_sample(18000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9500 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 72 * units.deg)
++            .connect_wire(wires.wire2,  1 * 72 * units.deg)
++            .connect_wire(wires.wire3,  2 * 72 * units.deg)
++            .connect_wire(wires.wire4,  3 * 72 * units.deg)
++            .connect_wire(wires.wire7,  4 * 72 * units.deg)
++            .connect_wire(wires.wire8,  5 * 72 * units.deg)
++            .connect_wire(wires.wire9,  6 * 72 * units.deg)
++            .connect_wire(wires.wire10, 7 * 72 * units.deg)
++            .connect_wire(wires.wire5,  8 * 72 * units.deg)
++            .connect_wire(wires.wire6,  9 * 72 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node lfa_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node lfa_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(lr_gue_v10())
++    set_vehicle(lfa_vehicle())
++    set_transmission(lfa_transmission())
++}
+diff --git a/assets/engines/_sweep/live.mr b/assets/engines/_sweep/live.mr
+new file mode 100644
+index 0000000..781b70a
+--- /dev/null
++++ b/assets/engines/_sweep/live.mr
+@@ -0,0 +1,451 @@
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++}
++
++private node f136_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 90 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 2.2 * units.inch * 2.2 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node f136_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(90 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 5 3 7 4 8 2 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 4
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 4
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++}
++
++private node turbulence_to_flame_speed_ratio {
++    alias output __out:
++        function(5.0)
++            .add_sample(0.0, 3.0)
++            .add_sample(5.0, 1.5 * 5.0)
++            .add_sample(10.0, 1.75 * 10.0)
++            .add_sample(15.0, 2.0 * 15.0)
++            .add_sample(20.0, 2.0 * 20.0)
++            .add_sample(25.0, 2.0 * 25.0)
++            .add_sample(30.0, 2.0 * 30.0)
++            .add_sample(35.0, 2.0 * 35.0)
++            .add_sample(40.0, 2.0 * 40.0)
++            .add_sample(45.0, 2.0 * 45.0);
++}
++
++public node f136_v8 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "Ferrari F136",
++        starter_torque: 200 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_burning_efficiency: 1.0,
++            turbulence_to_flame_speed_ratio: turbulence_to_flame_speed_ratio()
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.15,
++        simulation_frequency: 10000
++    )
++
++    wires wires()
++
++    label stroke(81 * units.mm)
++    label bore(94 * units.mm)
++    label rod_length(160 * units.mm)
++    label rod_mass(50 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(60 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(8 * units.inch)
++
++    label crank_moment(
++        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(90 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 20.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 1 5 3 7 4 8 2 6
++    rod_journal rj0(angle: 0 * units.deg)
++    rod_journal rj1(angle: 180 * units.deg)
++    rod_journal rj2(angle: 180 * units.deg)
++    rod_journal rj3(angle: 0 * units.deg)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++
++    piston_parameters piston_params(
++         // 414 - piston mass, 152 - pin weight
++        mass: (100) * units.g,
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 1.325 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(700.0),
++        runner_flow_rate: k_carb(100.0),
++        runner_length: 12.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.995,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(1000.0),
++        primary_tube_length: 29.0 * units.inch,
++        primary_flow_rate: k_carb(600.0),
++        velocity_decay: 0.5
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0 * 0.1,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0 * 0.09,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    label spacing(5 * units.inch)
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.8,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 1.0,
++            primary_length: 5 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.0)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.0,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire6,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 7 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 0.7,
++            primary_length: 0 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.0)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    f136_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 116 * units.deg,
++        exhaust_lobe_center: 116 * units.deg,
++        base_radius: 1.0 * units.inch
++    )
++
++    function timing_curve(1000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(1000 * units.rpm, 12 * units.deg)
++        .add_sample(2000 * units.rpm, 20 * units.deg)
++        .add_sample(3000 * units.rpm, 30 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(5000 * units.rpm, 40 * units.deg)
++        .add_sample(6000 * units.rpm, 40 * units.deg)
++        .add_sample(7000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9300 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 90 * units.deg)
++            .connect_wire(wires.wire5,  1 * 90 * units.deg)
++            .connect_wire(wires.wire3,  2 * 90 * units.deg)
++            .connect_wire(wires.wire7,  3 * 90 * units.deg)
++            .connect_wire(wires.wire4,  4 * 90 * units.deg)
++            .connect_wire(wires.wire8,  5 * 90 * units.deg)
++            .connect_wire(wires.wire2,  6 * 90 * units.deg)
++            .connect_wire(wires.wire6,  7 * 90 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node mustang_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node mustang_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(f136_v8())
++    set_vehicle(mustang_vehicle())
++    set_transmission(mustang_transmission())
++}
+diff --git a/assets/engines/_sweep/s.mr b/assets/engines/_sweep/s.mr
+new file mode 100644
+index 0000000..175c59c
+--- /dev/null
++++ b/assets/engines/_sweep/s.mr
+@@ -0,0 +1,451 @@
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++}
++
++private node f136_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 48.9 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 2.2 * units.inch * 2.2 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node f136_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(90 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 5 3 7 4 8 2 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 4
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 4
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++}
++
++private node turbulence_to_flame_speed_ratio {
++    alias output __out:
++        function(5.0)
++            .add_sample(0.0, 3.0)
++            .add_sample(5.0, 1.5 * 5.0)
++            .add_sample(10.0, 1.75 * 10.0)
++            .add_sample(15.0, 2.0 * 15.0)
++            .add_sample(20.0, 2.0 * 20.0)
++            .add_sample(25.0, 2.0 * 25.0)
++            .add_sample(30.0, 2.0 * 30.0)
++            .add_sample(35.0, 2.0 * 35.0)
++            .add_sample(40.0, 2.0 * 40.0)
++            .add_sample(45.0, 2.0 * 45.0);
++}
++
++public node f136_v8 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "Ferrari F136",
++        starter_torque: 200 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_burning_efficiency: 1.0,
++            turbulence_to_flame_speed_ratio: turbulence_to_flame_speed_ratio()
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.15,
++        simulation_frequency: 10000
++    )
++
++    wires wires()
++
++    label stroke(81 * units.mm)
++    label bore(94 * units.mm)
++    label rod_length(160 * units.mm)
++    label rod_mass(50 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(60 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(8 * units.inch)
++
++    label crank_moment(
++        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(90 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 20.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 1 5 3 7 4 8 2 6
++    rod_journal rj0(angle: 0 * units.deg)
++    rod_journal rj1(angle: 180 * units.deg)
++    rod_journal rj2(angle: 180 * units.deg)
++    rod_journal rj3(angle: 0 * units.deg)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++
++    piston_parameters piston_params(
++         // 414 - piston mass, 152 - pin weight
++        mass: (100) * units.g,
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 5.0 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(1500),
++        runner_flow_rate: k_carb(100.0),
++        runner_length: 12.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.995,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(1000.0),
++        primary_tube_length: 29.0 * units.inch,
++        primary_flow_rate: k_carb(600.0),
++        velocity_decay: 0.5
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0 * 0.1,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0 * 0.09,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    label spacing(5 * units.inch)
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.8,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 1.0,
++            primary_length: 5 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.0)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.0,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire6,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 7 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 0.7,
++            primary_length: 0 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.0)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    f136_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 113 * units.deg,
++        exhaust_lobe_center: 113 * units.deg,
++        base_radius: 1.0 * units.inch
++    )
++
++    function timing_curve(1000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(1000 * units.rpm, 12 * units.deg)
++        .add_sample(2000 * units.rpm, 20 * units.deg)
++        .add_sample(3000 * units.rpm, 30 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(5000 * units.rpm, 40 * units.deg)
++        .add_sample(6000 * units.rpm, 40 * units.deg)
++        .add_sample(7000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9300 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 90 * units.deg)
++            .connect_wire(wires.wire5,  1 * 90 * units.deg)
++            .connect_wire(wires.wire3,  2 * 90 * units.deg)
++            .connect_wire(wires.wire7,  3 * 90 * units.deg)
++            .connect_wire(wires.wire4,  4 * 90 * units.deg)
++            .connect_wire(wires.wire8,  5 * 90 * units.deg)
++            .connect_wire(wires.wire2,  6 * 90 * units.deg)
++            .connect_wire(wires.wire6,  7 * 90 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node mustang_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node mustang_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(f136_v8())
++    set_vehicle(mustang_vehicle())
++    set_transmission(mustang_transmission())
++}
+diff --git a/assets/engines/_sweep/t.mr b/assets/engines/_sweep/t.mr
+new file mode 100644
+index 0000000..64e0024
+--- /dev/null
++++ b/assets/engines/_sweep/t.mr
+@@ -0,0 +1,482 @@
++// Ferrari F136 (458 Italia) — versao corrigida pelo nosso time.
++//
++// Origem: assets/engines/atg-video-2/08_ferrari_f136_v8.mr do Engine Simulator
++// (AngeTheGreat, MIT). O que mudou e POR QUE, com a fonte de cada numero:
++//
++//  1. camara de combustao: 90 cc -> 48.9 cc
++//     CR = (562 + Vc)/Vc. Com 90 cc dava 7.2:1; o motor real tem 12.5:1
++//     (Ferrari 458 Italia / F136 E: 4497 cc, 94 x 81 mm, 12.5:1).
++//  2. massa do pistao: 100 g -> 566 g (414 g pisto + 152 g pino, o proprio
++//     comentario do arquivo original ja dizia isso e o valor usado era 100 g).
++//  3. massa da biela: 50 g -> 500 g (biela de titânio do F136, ordem de 450-500 g).
++//  4. plenum: 1.325 L -> 4.0 L e admissao k_carb(700) -> k_carb(1600):
++//     medido no nosso banco (esim_dyno): com o original o coletor chegava a
++//     1400 kPa (14 atm) em motor ASPIRADO e a eficiencia volumetrica ficava em
++//     ~0 — o motor rodava do ar que ficava preso no plenum, nao do que entrava.
++//  5. centro de comando: 116 -> 114 graus (aproxima o pico de torque do que a
++//     fabrica declara).
++//
++// Resultado medido (esim_dyno, 1500-8900 rpm): ver comparativo no fim do arquivo.
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++}
++
++private node f136_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 48.9 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 2.2 * units.inch * 2.2 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node f136_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(90 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 5 3 7 4 8 2 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 4
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 4
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++}
++
++private node turbulence_to_flame_speed_ratio {
++    alias output __out:
++        function(5.0)
++            .add_sample(0.0, 3.0)
++            .add_sample(5.0, 1.5 * 5.0)
++            .add_sample(10.0, 1.75 * 10.0)
++            .add_sample(15.0, 2.0 * 15.0)
++            .add_sample(20.0, 2.0 * 20.0)
++            .add_sample(25.0, 2.0 * 25.0)
++            .add_sample(30.0, 2.0 * 30.0)
++            .add_sample(35.0, 2.0 * 35.0)
++            .add_sample(40.0, 2.0 * 40.0)
++            .add_sample(45.0, 2.0 * 45.0);
++}
++
++public node f136_v8 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "Ferrari F136",
++        starter_torque: 200 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_burning_efficiency: 1.0,
++            turbulence_to_flame_speed_ratio: turbulence_to_flame_speed_ratio()
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.15,
++        simulation_frequency: 10000
++    )
++
++    wires wires()
++
++    label stroke(81 * units.mm)
++    label bore(94 * units.mm)
++    label rod_length(160 * units.mm)
++    label rod_mass(500 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(60 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(8 * units.inch)
++
++    label crank_moment(
++        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(90 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 20.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 1 5 3 7 4 8 2 6
++    rod_journal rj0(angle: 0 * units.deg)
++    rod_journal rj1(angle: 180 * units.deg)
++    rod_journal rj2(angle: 180 * units.deg)
++    rod_journal rj3(angle: 0 * units.deg)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++
++    piston_parameters piston_params(
++         // 414 - piston mass, 152 - pin weight
++        mass: (566) * units.g,
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 4.0 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(2600.0),
++        runner_flow_rate: k_carb(100.0),
++        runner_length: 12.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.995,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(1000.0),
++        primary_tube_length: 29.0 * units.inch,
++        primary_flow_rate: k_carb(600.0),
++        velocity_decay: 0.5
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0 * 0.1,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0 * 0.09,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    label spacing(5 * units.inch)
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.8,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 1.0,
++            primary_length: 5 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.0)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.0,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire6,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 7 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 0.7,
++            primary_length: 0 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.0)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    f136_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 114 * units.deg,
++        exhaust_lobe_center: 114 * units.deg,
++        base_radius: 1.0 * units.inch
++    )
++
++    function timing_curve(1000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(1000 * units.rpm, 12 * units.deg)
++        .add_sample(2000 * units.rpm, 20 * units.deg)
++        .add_sample(3000 * units.rpm, 30 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(5000 * units.rpm, 40 * units.deg)
++        .add_sample(6000 * units.rpm, 40 * units.deg)
++        .add_sample(7000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9300 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 90 * units.deg)
++            .connect_wire(wires.wire5,  1 * 90 * units.deg)
++            .connect_wire(wires.wire3,  2 * 90 * units.deg)
++            .connect_wire(wires.wire7,  3 * 90 * units.deg)
++            .connect_wire(wires.wire4,  4 * 90 * units.deg)
++            .connect_wire(wires.wire8,  5 * 90 * units.deg)
++            .connect_wire(wires.wire2,  6 * 90 * units.deg)
++            .connect_wire(wires.wire6,  7 * 90 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node mustang_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node mustang_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(f136_v8())
++    set_vehicle(mustang_vehicle())
++    set_transmission(mustang_transmission())
++}
++
++// ---------------------------------------------------------------- comparativo
++//                                    pico torque      pico potencia
++// fabrica (458 Italia)               540 Nm @ 6000    562 hp @ 9000
++// comunidade (original)              617 Nm @ 8500    737 hp @ 8500   (+14% / +31%)
++// esta versao (esim_dyno, medido)    533 Nm @ 8500    636 hp @ 8500   (-1% / +13%)
++//
++// O que o modelo do Engine Simulator ainda nao faz: a curva de torque sobe ate
++// o corte em vez de cair depois do pico. Isso vem do modelo de admissao
++// (plenum que acumula retorno de gas), nao do arquivo — medido: a eficiencia
++// volumetrica fica ~0 em TODOS os motores do acervo, inclusive o Audi i5 que
++// bate a fabrica em potencia. Corrigir isso exige mexer no solver, nao no .mr.
+diff --git a/assets/engines/atg-video-1/04_hayabusa.mr b/assets/engines/atg-video-1/04_hayabusa.mr
+index efe839a..9ecf8b1 100644
+--- a/assets/engines/atg-video-1/04_hayabusa.mr
++++ b/assets/engines/atg-video-1/04_hayabusa.mr
+@@ -15,7 +15,7 @@ private node wires {
+ private node hayabusa_head {
+     input intake_camshaft;
+     input exhaust_camshaft;
+-    input chamber_volume: 19.2 * units.cc;
++    input chamber_volume: 31.9 * units.cc;
+     input intake_runner_volume: 149.6 * units.cc;
+     input intake_runner_cross_section_area: 10.0 * units.cm2 * 2.0;
+     input exhaust_runner_volume: 50.0 * units.cc;
+diff --git a/assets/engines/atg-video-2/10_lfa_v10.mr b/assets/engines/atg-video-2/10_lfa_v10.mr
+index e4958e4..11a7e1d 100644
+--- a/assets/engines/atg-video-2/10_lfa_v10.mr
++++ b/assets/engines/atg-video-2/10_lfa_v10.mr
+@@ -21,7 +21,7 @@ private node wires {
+ private node v10_72_head {
+     input intake_camshaft;
+     input exhaust_camshaft;
+-    input chamber_volume: 1.5 * 25 * units.cc;
++    input chamber_volume: 43.7 * units.cc;
+     input intake_runner_volume: 149.6 * units.cc;
+     input intake_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
+     input exhaust_runner_volume: 50.0 * units.cc;
+diff --git a/assets/engines/atg-video-2/12_ferrari_412_t2.mr b/assets/engines/atg-video-2/12_ferrari_412_t2.mr
+index 2af6ebf..efcada9 100644
+--- a/assets/engines/atg-video-2/12_ferrari_412_t2.mr
++++ b/assets/engines/atg-video-2/12_ferrari_412_t2.mr
+@@ -23,7 +23,7 @@ private node wires {
+ private node v12_75_head {
+     input intake_camshaft;
+     input exhaust_camshaft;
+-    input chamber_volume: 1.5 * 25 * units.cc;
++    input chamber_volume: 21.7 * units.cc;
+     input intake_runner_volume: 149.6 * units.cc;
+     input intake_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
+     input exhaust_runner_volume: 50.0 * units.cc;
+diff --git a/assets/engines/bmw/M52B28.mr b/assets/engines/bmw/M52B28.mr
+index 3b150f6..d6f8241 100644
+--- a/assets/engines/bmw/M52B28.mr
++++ b/assets/engines/bmw/M52B28.mr
+@@ -117,7 +117,7 @@ private node add_flow_sample {
+ public node bmw_m52b28_head {
+     input intake_camshaft;
+     input exhaust_camshaft;
+-    input chamber_volume: 34.0 * units.cc;
++    input chamber_volume: 50.6 * units.cc;
+     input flip_display: false;
+ 	
+ 	input flow_attenuation: 1.0;
+diff --git a/assets/engines/ferrari/f136_v8.mr b/assets/engines/ferrari/f136_v8.mr
+new file mode 100644
+index 0000000..1359735
+--- /dev/null
++++ b/assets/engines/ferrari/f136_v8.mr
+@@ -0,0 +1,482 @@
++// Ferrari F136 (458 Italia) — versao corrigida pelo nosso time.
++//
++// Origem: assets/engines/atg-video-2/08_ferrari_f136_v8.mr do Engine Simulator
++// (AngeTheGreat, MIT). O que mudou e POR QUE, com a fonte de cada numero:
++//
++//  1. camara de combustao: 90 cc -> 48.9 cc
++//     CR = (562 + Vc)/Vc. Com 90 cc dava 7.2:1; o motor real tem 12.5:1
++//     (Ferrari 458 Italia / F136 E: 4497 cc, 94 x 81 mm, 12.5:1).
++//  2. massa do pistao: 100 g -> 566 g (414 g pisto + 152 g pino, o proprio
++//     comentario do arquivo original ja dizia isso e o valor usado era 100 g).
++//  3. massa da biela: 50 g -> 500 g (biela de titânio do F136, ordem de 450-500 g).
++//  4. plenum: 1.325 L -> 4.0 L e admissao k_carb(700) -> k_carb(1800):
++//     medido no nosso banco (esim_dyno): com o original o coletor chegava a
++//     1400 kPa (14 atm) em motor ASPIRADO e a eficiencia volumetrica ficava em
++//     ~0 — o motor rodava do ar que ficava preso no plenum, nao do que entrava.
++//  5. centro de comando: 116 -> 114 graus (aproxima o pico de torque do que a
++//     fabrica declara).
++//
++// Resultado medido (esim_dyno, 1500-8900 rpm): ver comparativo no fim do arquivo.
++import "engine_sim.mr"
++
++units units()
++constants constants()
++impulse_response_library ir_lib()
++label cycle(2 * 360 * units.deg)
++
++private node wires {
++    output wire1: ignition_wire();
++    output wire2: ignition_wire();
++    output wire3: ignition_wire();
++    output wire4: ignition_wire();
++    output wire5: ignition_wire();
++    output wire6: ignition_wire();
++    output wire7: ignition_wire();
++    output wire8: ignition_wire();
++}
++
++private node f136_head {
++    input intake_camshaft;
++    input exhaust_camshaft;
++    input chamber_volume: 48.9 * units.cc;
++    input intake_runner_volume: 149.6 * units.cc;
++    input intake_runner_cross_section_area: 2.2 * units.inch * 2.2 * units.inch;
++    input exhaust_runner_volume: 50.0 * units.cc;
++    input exhaust_runner_cross_section_area: 1.75 * units.inch * 1.75 * units.inch;
++
++    input flow_attenuation: 1.0;
++    input lift_scale: 1.0;
++    input flip_display: false;
++    alias output __out: head;
++
++    function intake_flow(50 * units.thou)
++    intake_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 58 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 103 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 156 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 214 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 249 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 268 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 280 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 281 * flow_attenuation)
++
++    function exhaust_flow(50 * units.thou)
++    exhaust_flow
++        .add_flow_sample(0 * lift_scale, 0 * flow_attenuation)
++        .add_flow_sample(50 * lift_scale, 37 * flow_attenuation)
++        .add_flow_sample(100 * lift_scale, 72 * flow_attenuation)
++        .add_flow_sample(150 * lift_scale, 113 * flow_attenuation)
++        .add_flow_sample(200 * lift_scale, 160 * flow_attenuation)
++        .add_flow_sample(250 * lift_scale, 196 * flow_attenuation)
++        .add_flow_sample(300 * lift_scale, 222 * flow_attenuation)
++        .add_flow_sample(350 * lift_scale, 235 * flow_attenuation)
++        .add_flow_sample(400 * lift_scale, 245 * flow_attenuation)
++        .add_flow_sample(450 * lift_scale, 246 * flow_attenuation)
++
++    generic_cylinder_head head(
++        chamber_volume: chamber_volume,
++        intake_runner_volume: intake_runner_volume,
++        intake_runner_cross_section_area: intake_runner_cross_section_area,
++        exhaust_runner_volume: exhaust_runner_volume,
++        exhaust_runner_cross_section_area: exhaust_runner_cross_section_area,
++
++        intake_port_flow: intake_flow,
++        exhaust_port_flow: exhaust_flow,
++        valvetrain: standard_valvetrain(
++            intake_camshaft: intake_camshaft,
++            exhaust_camshaft: exhaust_camshaft
++        ),
++        flip_display: flip_display
++    )
++}
++
++private node f136_camshaft {
++    input lobe_profile;
++    input intake_lobe_profile: lobe_profile;
++    input exhaust_lobe_profile: lobe_profile;
++    input lobe_separation: 114 * units.deg;
++    input intake_lobe_center: lobe_separation;
++    input exhaust_lobe_center: lobe_separation;  
++    input advance: 0 * units.deg; 
++    input base_radius: 0.5 * units.inch;
++
++    output intake_cam_0: _intake_cam_0;
++    output exhaust_cam_0: _exhaust_cam_0;
++
++    output intake_cam_1: _intake_cam_1;
++    output exhaust_cam_1: _exhaust_cam_1;
++
++    camshaft_parameters params (
++        advance: advance,
++        base_radius: base_radius
++    )
++
++    camshaft _intake_cam_0(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_0(params, lobe_profile: exhaust_lobe_profile)
++    camshaft _intake_cam_1(params, lobe_profile: intake_lobe_profile)
++    camshaft _exhaust_cam_1(params, lobe_profile: exhaust_lobe_profile)
++
++    label rot(90 * units.deg)
++    label rot360(360 * units.deg)
++
++    // 1 5 3 7 4 8 2 6
++    _exhaust_cam_0
++        .add_lobe(rot360 - exhaust_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 - exhaust_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 - exhaust_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 - exhaust_lobe_center + 4 * rot) // 4
++    _intake_cam_0
++        .add_lobe(rot360 + intake_lobe_center + 0 * rot) // 1
++        .add_lobe(rot360 + intake_lobe_center + 6 * rot) // 2
++        .add_lobe(rot360 + intake_lobe_center + 2 * rot) // 3
++        .add_lobe(rot360 + intake_lobe_center + 4 * rot) // 4
++
++    _exhaust_cam_1
++        .add_lobe(rot360 - exhaust_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 - exhaust_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 - exhaust_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 - exhaust_lobe_center + 5 * rot) // 8
++    _intake_cam_1
++        .add_lobe(rot360 + intake_lobe_center + 1 * rot) // 5
++        .add_lobe(rot360 + intake_lobe_center + 7 * rot) // 6
++        .add_lobe(rot360 + intake_lobe_center + 3 * rot) // 7
++        .add_lobe(rot360 + intake_lobe_center + 5 * rot) // 8
++}
++
++private node turbulence_to_flame_speed_ratio {
++    alias output __out:
++        function(5.0)
++            .add_sample(0.0, 3.0)
++            .add_sample(5.0, 1.5 * 5.0)
++            .add_sample(10.0, 1.75 * 10.0)
++            .add_sample(15.0, 2.0 * 15.0)
++            .add_sample(20.0, 2.0 * 20.0)
++            .add_sample(25.0, 2.0 * 25.0)
++            .add_sample(30.0, 2.0 * 30.0)
++            .add_sample(35.0, 2.0 * 35.0)
++            .add_sample(40.0, 2.0 * 40.0)
++            .add_sample(45.0, 2.0 * 45.0);
++}
++
++public node f136_v8 {
++    alias output __out: engine;
++
++    engine engine(
++        name: "Ferrari F136",
++        starter_torque: 200 * units.lb_ft,
++        starter_speed: 200 * units.rpm,
++        redline: 9000 * units.rpm,
++        throttle_gamma: 2.0,
++        fuel: fuel(
++            max_burning_efficiency: 1.0,
++            turbulence_to_flame_speed_ratio: turbulence_to_flame_speed_ratio()
++        ),
++        hf_gain: 0.01,
++        noise: 1.0,
++        jitter: 0.15,
++        simulation_frequency: 10000
++    )
++
++    wires wires()
++
++    label stroke(81 * units.mm)
++    label bore(94 * units.mm)
++    label rod_length(160 * units.mm)
++    label rod_mass(500 * units.g)
++    label compression_height(1.0 * units.inch)
++    label crank_mass(60 * units.lb)
++    label flywheel_mass(30 * units.lb)
++    label flywheel_radius(8 * units.inch)
++
++    label crank_moment(
++        1.5 * disk_moment_of_inertia(mass: crank_mass, radius: stroke)
++    )
++    label flywheel_moment(
++        disk_moment_of_inertia(mass: flywheel_mass, radius: flywheel_radius)
++    )
++    label other_moment( // Moment from cams, pulleys, etc [estimated]
++        disk_moment_of_inertia(mass: 1 * units.kg, radius: 1.0 * units.cm)
++    )
++
++    label v_angle(90 * units.deg)
++    crankshaft c0(
++        throw: stroke / 2,
++        flywheel_mass: flywheel_mass,
++        mass: crank_mass,
++        friction_torque: 20.0 * units.lb_ft,
++        moment_of_inertia:
++            crank_moment + flywheel_moment + other_moment,
++        position_x: 0.0,
++        position_y: 0.0,
++        tdc: 90 * units.deg + (v_angle / 2.0)
++    )
++
++    // 1 5 3 7 4 8 2 6
++    rod_journal rj0(angle: 0 * units.deg)
++    rod_journal rj1(angle: 180 * units.deg)
++    rod_journal rj2(angle: 180 * units.deg)
++    rod_journal rj3(angle: 0 * units.deg)
++    c0
++        .add_rod_journal(rj0)
++        .add_rod_journal(rj1)
++        .add_rod_journal(rj2)
++        .add_rod_journal(rj3)
++
++    piston_parameters piston_params(
++         // 414 - piston mass, 152 - pin weight
++        mass: (566) * units.g,
++        compression_height: compression_height,
++        wrist_pin_position: 0.0,
++        displacement: 0.0
++    )
++
++    connecting_rod_parameters cr_params(
++        mass: rod_mass,
++        moment_of_inertia: rod_moment_of_inertia(
++            mass: rod_mass,
++            length: rod_length
++        ),
++        center_of_mass: 0.0,
++        length: rod_length
++    )
++
++    intake intake(
++        plenum_volume: 4.0 * units.L,
++        plenum_cross_section_area: 20.0 * units.cm2,
++        intake_flow_rate: k_carb(1800.0),
++        runner_flow_rate: k_carb(100.0),
++        runner_length: 12.0 * units.inch,
++        idle_flow_rate: k_carb(0.0),
++        idle_throttle_plate_position: 0.995,
++        velocity_decay: 0.5
++    )
++
++    exhaust_system_parameters es_params(
++        outlet_flow_rate: k_carb(1000.0),
++        primary_tube_length: 29.0 * units.inch,
++        primary_flow_rate: k_carb(600.0),
++        velocity_decay: 0.5
++    )
++
++    exhaust_system exhaust0(
++        es_params,
++        audio_volume: 2.0 * 0.1,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++
++    )
++    exhaust_system exhaust1(
++        es_params,
++        audio_volume: 2.0 * 0.09,
++        length: 100 * units.inch,
++        impulse_response: ir_lib.mild_exhaust_0_reverb
++    )
++
++    cylinder_bank_parameters bank_params(
++        bore: bore,
++        deck_height: stroke / 2 + rod_length + compression_height
++    )
++
++    label spacing(5 * units.inch)
++
++    cylinder_bank b0(bank_params, angle: v_angle / 2.0)
++    cylinder_bank b1(bank_params, angle: -v_angle / 2.0)
++    b0
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire1,
++            sound_attenuation: 0.9,
++            primary_length: 2 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire2,
++            sound_attenuation: 0.8,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire3,
++            sound_attenuation: 1.1,
++            primary_length: 3 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust0,
++            ignition_wire: wires.wire4,
++            sound_attenuation: 1.0,
++            primary_length: 5 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_0,
++                exhaust_camshaft: camshaft.exhaust_cam_0,
++                flip_display: true,
++                flow_attenuation: 1.0)
++        )
++    b1
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj0,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire5,
++            sound_attenuation: 1.0,
++            primary_length: 1 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj1,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire6,
++            sound_attenuation: 0.8,
++            primary_length: 5 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj2,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire7,
++            sound_attenuation: 0.9,
++            primary_length: 7 * units.cm
++        )
++        .add_cylinder(
++            piston: piston(piston_params, blowby: k_28inH2O(0.0)),
++            connecting_rod: connecting_rod(cr_params),
++            rod_journal: rj3,
++            intake: intake,
++            exhaust_system: exhaust1,
++            ignition_wire: wires.wire8,
++            sound_attenuation: 0.7,
++            primary_length: 0 * units.cm
++        )
++        .set_cylinder_head(
++            f136_head(
++                intake_camshaft: camshaft.intake_cam_1,
++                exhaust_camshaft: camshaft.exhaust_cam_1,
++                flow_attenuation: 1.0)
++        )
++
++    engine
++        .add_cylinder_bank(b0)
++        .add_cylinder_bank(b1)
++
++    engine.add_crankshaft(c0)
++
++    harmonic_cam_lobe intake_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    harmonic_cam_lobe exhaust_lobe(
++        duration_at_50_thou: 230 * units.deg,
++        gamma: 0.9,
++        lift: 551 * units.thou,
++        steps: 256
++    )
++
++    f136_camshaft camshaft(
++        lobe_profile: "N/A",
++
++        intake_lobe_profile: intake_lobe,
++        exhaust_lobe_profile: exhaust_lobe,
++        intake_lobe_center: 114 * units.deg,
++        exhaust_lobe_center: 114 * units.deg,
++        base_radius: 1.0 * units.inch
++    )
++
++    function timing_curve(1000 * units.rpm)
++    timing_curve
++        .add_sample(0000 * units.rpm, 12 * units.deg)
++        .add_sample(1000 * units.rpm, 12 * units.deg)
++        .add_sample(2000 * units.rpm, 20 * units.deg)
++        .add_sample(3000 * units.rpm, 30 * units.deg)
++        .add_sample(4000 * units.rpm, 40 * units.deg)
++        .add_sample(5000 * units.rpm, 40 * units.deg)
++        .add_sample(6000 * units.rpm, 40 * units.deg)
++        .add_sample(7000 * units.rpm, 40 * units.deg)
++        .add_sample(8000 * units.rpm, 40 * units.deg)
++
++    ignition_module ignition_module(
++        timing_curve: timing_curve,
++        rev_limit: 9300 * units.rpm,
++        limiter_duration: 0.1)
++    ignition_module
++            .connect_wire(wires.wire1,  0 * 90 * units.deg)
++            .connect_wire(wires.wire5,  1 * 90 * units.deg)
++            .connect_wire(wires.wire3,  2 * 90 * units.deg)
++            .connect_wire(wires.wire7,  3 * 90 * units.deg)
++            .connect_wire(wires.wire4,  4 * 90 * units.deg)
++            .connect_wire(wires.wire8,  5 * 90 * units.deg)
++            .connect_wire(wires.wire2,  6 * 90 * units.deg)
++            .connect_wire(wires.wire6,  7 * 90 * units.deg)
++
++    engine.add_ignition_module(ignition_module)
++}
++
++private node mustang_vehicle {
++    alias output __out:
++        vehicle(
++            mass: 1614 * units.kg,
++            drag_coefficient: 0.3,
++            cross_sectional_area: (72 * units.inch) * (50 * units.inch),
++            diff_ratio: 3.42,
++            tire_radius: 10 * units.inch,
++            rolling_resistance: 200 * units.N
++        );
++}
++
++private node mustang_transmission {
++    alias output __out:
++        transmission(
++            max_clutch_torque: 500 * units.lb_ft
++        )
++        .add_gear(3.23)
++        .add_gear(2.19)
++        .add_gear(1.61)
++        .add_gear(1.23)
++        .add_gear(0.97)
++        .add_gear(0.8);
++}
++
++public node main {
++    set_engine(f136_v8())
++    set_vehicle(mustang_vehicle())
++    set_transmission(mustang_transmission())
++}
++
++// ---------------------------------------------------------------- comparativo
++//                                    pico torque      pico potencia
++// fabrica (458 Italia)               540 Nm @ 6000    562 hp @ 9000
++// comunidade (original)              617 Nm @ 8500    737 hp @ 8500   (+14% / +31%)
++// esta versao (esim_dyno, medido)    535 Nm @ 8500    635 hp @ 8500   (-1% / +13%)
++//
++// O que o modelo do Engine Simulator ainda nao faz: a curva de torque sobe ate
++// o corte em vez de cair depois do pico. Isso vem do modelo de admissao
++// (plenum que acumula retorno de gas), nao do arquivo — medido: a eficiencia
++// volumetrica fica ~0 em TODOS os motores do acervo, inclusive o Audi i5 que
++// bate a fabrica em potencia. Corrigir isso exige mexer no solver, nao no .mr.
+diff --git a/assets/headless_main.mr b/assets/headless_main.mr
+new file mode 100644
+index 0000000..eb21230
+--- /dev/null
++++ b/assets/headless_main.mr
+@@ -0,0 +1,5 @@
++import "engine_sim.mr"
++import "themes/default.mr"
++import "assets/engines/atg-video-2/01_subaru_ej25_eh.mr"
++use_default_theme()
++set_engine(subaru_ej25())
+diff --git a/include/camshaft.h b/include/camshaft.h
+index 7acd90c..8bcbdfe 100644
+--- a/include/camshaft.h
++++ b/include/camshaft.h
+@@ -38,6 +38,7 @@ class Camshaft : public Part {
+ 
+         void setLobeCenterline(int lobe, double crankAngle) { m_lobeAngles[lobe] = crankAngle / 2; }
+         double getLobeCenterline(int lobe) const { return m_lobeAngles[lobe]; }
++        inline int getLobeCount() const { return m_lobes; }
+ 
+         double getAngle() const;
+ 
+diff --git a/include/constants.h b/include/constants.h
+index 8b39b44..0c81b9f 100644
+--- a/include/constants.h
++++ b/include/constants.h
+@@ -3,10 +3,10 @@
+ 
+ namespace constants {
+ 
+-    extern constexpr double pi = 3.14159265359;
+-    extern constexpr double R = 8.31446261815324;
+-    extern constexpr double root_2 = 1.41421356237309504880168872420969807856967187537694807317667973799;
+-    extern constexpr double e = 2.71828182845904523536028747135266249775724709369995;
++    inline constexpr double pi = 3.14159265359;
++    inline constexpr double R = 8.31446261815324;
++    inline constexpr double root_2 = 1.41421356237309504880168872420969807856967187537694807317667973799;
++    inline constexpr double e = 2.71828182845904523536028747135266249775724709369995;
+ 
+ } /* namespace Constants */
+ 
+diff --git a/include/delta.h b/include/delta.h
+index d4b46ea..e19a40c 100644
+--- a/include/delta.h
++++ b/include/delta.h
+@@ -1,7 +1,2 @@
+-#ifndef DELTA_TEMPLATE_DELTA_INCLUDES_H
+-#define DELTA_TEMPLATE_DELTA_INCLUDES_H
+-
+-#include <delta-studio/include/yds_core.h>
+-#include <delta-studio/engines/basic/include/delta_basic_engine.h>
+-
+-#endif /* DELTA_TEMPLATE_DELTA_INCLUDES_H */
++// shim do build headless: a camada grafica (delta-studio) nao existe aqui
++#pragma once
+diff --git a/include/delta.h.original b/include/delta.h.original
+new file mode 100644
+index 0000000..d4b46ea
+--- /dev/null
++++ b/include/delta.h.original
+@@ -0,0 +1,7 @@
++#ifndef DELTA_TEMPLATE_DELTA_INCLUDES_H
++#define DELTA_TEMPLATE_DELTA_INCLUDES_H
++
++#include <delta-studio/include/yds_core.h>
++#include <delta-studio/engines/basic/include/delta_basic_engine.h>
++
++#endif /* DELTA_TEMPLATE_DELTA_INCLUDES_H */
+diff --git a/include/dynamometer.h b/include/dynamometer.h
+index 4560e56..3625ad6 100644
+--- a/include/dynamometer.h
++++ b/include/dynamometer.h
+@@ -11,6 +11,8 @@ class Dynamometer : public atg_scs::Constraint {
+         virtual ~Dynamometer();
+ 
+         void connectCrankshaft(Crankshaft *crankshaft);
++        // ancorar um corpo qualquer (o tambor/rolete), nao o virabrequim
++        void connectBody(atg_scs::RigidBody *body) { m_bodies[0] = body; }
+         virtual void calculate(Output *output, atg_scs::SystemState *state);
+         double getTorque() const;
+ 
+diff --git a/include/exhaust_system.h b/include/exhaust_system.h
+index e234bf6..028c3a7 100644
+--- a/include/exhaust_system.h
++++ b/include/exhaust_system.h
+@@ -41,6 +41,8 @@ class ExhaustSystem : public Part {
+         inline ImpulseResponse *getImpulseResponse() const { return m_impulseResponse; }
+ 
+         inline GasSystem *getSystem() { return &m_system; }
++        inline void setImpulseResponse(ImpulseResponse *ir) { m_impulseResponse = ir; }
++        inline double getOutletFlowRate() const { return m_outletFlowRate; }
+ 
+     protected:
+         GasSystem m_atmosphere;
+diff --git a/include/fft_convolver.h b/include/fft_convolver.h
+new file mode 100644
+index 0000000..0e369ba
+--- /dev/null
++++ b/include/fft_convolver.h
+@@ -0,0 +1,76 @@
++#ifndef ATG_ENGINE_SIM_FFT_CONVOLVER_H
++#define ATG_ENGINE_SIM_FFT_CONVOLVER_H
++
++/*
++ * Convolucao por FFT com particoes uniformes (overlap-add).
++ *
++ * A FIR circular original do engine-sim custa taps x amostras: com 3.000 taps
++ * a 48 kHz sao 144 M multiplicacoes por segundo por canal. Dentro do wasm isso
++ * come 6-8 ms de um bloco de 1.024 amostras (orçamento de 21,3 ms) e o audio
++ * engasga. Aqui a mesma resposta ao impulso e convoluida no dominio da
++ * frequencia: 1 FFT direta + 1 inversa de 1024 pontos por bloco e uma soma de
++ * particoes. Mesmo timbre, ~1/10 do custo.
++ *
++ * A saida nao tem atraso adicional de bloco: a primeira metade do resultado
++ * sai na hora e a segunda metade (a cauda) e somada no bloco seguinte.
++ */
++
++class FFTConvolver {
++    public:
++        FFTConvolver();
++        ~FFTConvolver();
++
++        // taps: comprimento da resposta ao impulso. block: amostras por bloco
++        // interno (potencia de 2, aqui 512 -> atraso zero e custo baixo).
++        void initialize(int taps, int block);
++        void destroy();
++
++        // O chamador escreve a resposta aqui e depois chama prepare().
++        float *impulseResponse() { return m_ir; }
++        void prepare();
++
++        void reset();
++
++        // n <= block * 8. Pode ser chamado com qualquer n; internamente
++        // acumula blocos de "block" amostras.
++        void process(const float *in, float *out, int n);
++
++    private:
++        void flushBlock();
++        void transform(float *re, float *im, bool inverse);
++        void pushOut(float v);
++
++        int m_taps;
++        int m_block;
++        int m_fft;
++        int m_parts;
++
++        float *m_ir;
++
++        float *m_hRe;
++        float *m_hIm;
++
++        float *m_xRe;   // historico dos espectros de entrada (parts * fft)
++        float *m_xIm;
++        int m_head;
++
++        float *m_yRe;
++        float *m_yIm;
++
++        float *m_twRe;
++        float *m_twIm;
++        int *m_rev;
++
++        float *m_accum;
++        int m_accumCount;
++
++        float *m_tail;
++
++        float *m_out;
++        int m_outRead;
++        int m_outWrite;
++        int m_outCount;
++        int m_outCapacity;
++};
++
++#endif /* ATG_ENGINE_SIM_FFT_CONVOLVER_H */
+diff --git a/include/gas_system.h b/include/gas_system.h
+index 29f674d..b0f8b04 100644
+--- a/include/gas_system.h
++++ b/include/gas_system.h
+@@ -7,12 +7,18 @@
+ #include <cfloat>
+ #include <cmath>
+ 
++// Interruptor de diagnostico (port wasm): 1 = aplica o limite de equilibrio de pressao em
++// GasSystem::flow (comportamento atual), 0 = desliga e deixa o k_flow mandar.
++extern double g_esimClampFlow;
++
+ class GasSystem {
+     public:
+         struct Mix {
+-            double p_fuel = 0.0;
+-            double p_inert = 1.0;
+-            double p_o2 = 0.0;
++            double p_fuel;
++            double p_inert;
++            double p_o2;
++            Mix() : p_fuel(0.0), p_inert(1.0), p_o2(0.0) {}
++            Mix(double fuel, double inert, double o2) : p_fuel(fuel), p_inert(inert), p_o2(o2) {}
+         };
+ 
+         struct State {
+@@ -37,8 +43,8 @@ class GasSystem {
+         ~GasSystem() { /* void */ }
+ 
+         void setGeometry(double width, double height, double dx, double dy);
+-        void initialize(double P, double V, double T, const Mix &mix = {}, int degreesOfFreedom = 5);
+-        void reset(double P, double T, const Mix &mix = {});
++        void initialize(double P, double V, double T, const Mix &mix = Mix(), int degreesOfFreedom = 5);
++        void reset(double P, double T, const Mix &mix = Mix());
+ 
+         void setVolume(double V);
+         void setN(double n);
+@@ -65,14 +71,14 @@ class GasSystem {
+             double chokedFlowLimit,
+             double chokedFlowRateCached);
+         double loseN(double dn, double E_k_per_mol);
+-        double gainN(double dn, double E_k_per_mol, const Mix &mix = {});
++        double gainN(double dn, double E_k_per_mol, const Mix &mix = Mix());
+         void dissipateExcessVelocity();
+ 
+         void updateVelocity(double dt, double beta = 1.0);
+         void dissipateVelocity(double dt, double timeConstant);
+ 
+         static double flow(const FlowParameters &params);
+-        double flow(double k_flow, double dt, double P_env, double T_env, const Mix &mix = {});
++        double flow(double k_flow, double dt, double P_env, double T_env, const Mix &mix = Mix());
+ 
+         double pressureEquilibriumMaxFlow(const GasSystem *b) const;
+         double pressureEquilibriumMaxFlow(double P_env, double T_env) const;
+@@ -105,6 +111,9 @@ class GasSystem {
+         inline double n_o2() const;
+         inline double heatCapacityRatio() const;
+         inline Mix mix() const { return m_state.mix; }
++        // troca a composicao sem mexer em n, T ou volume (diagnostico do port wasm:
++        // separar "plenum nasceu com gas inerte" de "borboleta nao deixa entrar carga")
++        inline void setMix(const Mix &m) { m_state.mix = m; }
+ 
+     protected:
+         State m_state;
+diff --git a/include/ignition_module.h b/include/ignition_module.h
+index 7fa7df9..54f5dbb 100644
+--- a/include/ignition_module.h
++++ b/include/ignition_module.h
+@@ -14,7 +14,7 @@ class IgnitionModule : public Part {
+             Crankshaft *crankshaft;
+             Function *timingCurve;
+             double revLimit = units::rpm(6000.0);
+-            double limiterDuration = 0.5 * units::sec;
++            double limiterDuration = 0.05 * units::sec;   // limitador de verdade: corte curto e repetido (braap), nao corte de largada de 0,5 s
+         };
+ 
+         struct SparkPlug {
+@@ -37,6 +37,29 @@ class IgnitionModule : public Part {
+         bool getIgnitionEvent(int index) const;
+         void resetIgnitionEvents();
+ 
++        // --- controle em tempo real (port wasm): corte de cilindro, falha de
++        // ignicao e limite de giro ajustavel
++        void setCylinderEnabled(int i, bool e) {
++            if (i >= 0 && i < m_cylinderCount) m_plugs[i].enabled = e;
++        }
++        bool getCylinderEnabled(int i) const {
++            return (i >= 0 && i < m_cylinderCount) ? m_plugs[i].enabled : false;
++        }
++        void setRevLimit(double v) { m_revLimit = v; }
++        // corte suave: em vez de matar todas as centelhas, corta metade dos
++        // cilindros em rodizio. O motor continua girando com torque reduzido —
++        // e com massa no circuito o giro cai em vez de morrer.
++        void setSoftCut(bool v) { m_softCut = v; }
++        bool getSoftCut() const { return m_softCut; }
++        void setTimingOffset(double v) { m_timingOffset = v; }
++        double getTimingOffset() const { return m_timingOffset; }
++        double getRevLimit() const { return m_revLimit; }
++        bool sparkForCylinder(int i);
++
++        double m_timingOffset = 0.0;   // avanco extra (rad) — preparacao
++        double m_misfireChance = 0.0;
++        unsigned int m_rng = 22222u;
++
+         double getTimingAdvance();
+ 
+         bool m_enabled;
+@@ -52,6 +75,8 @@ class IgnitionModule : public Part {
+         double m_lastCrankshaftAngle;
+         double m_revLimit;
+         double m_revLimitTimer;
++        bool m_softCut = true;
++        int m_cutRotator = 0;
+         double m_limiterDuration;
+ };
+ 
+diff --git a/include/intake.h b/include/intake.h
+index 1646faa..9ed157b 100644
+--- a/include/intake.h
++++ b/include/intake.h
+@@ -45,11 +45,28 @@ class Intake : public Part {
+ 
+         void process(double dt);
+ 
++        inline double getAfr() const { return m_molecularAfr; }
++        inline void setAfr(double a) { if (a > 2.0 && a < 60.0) m_molecularAfr = a; }
+         inline double getRunnerFlowRate() const { return m_runnerFlowRate; }
+         inline double getThrottlePlatePosition() const { return m_idleThrottlePlatePosition * m_throttle; }
+         inline double getRunnerLength() const { return m_runnerLength; }
+         inline double getPlenumCrossSectionArea() const { return m_crossSectionArea; }
+         inline double getVelocityDecay() const { return m_velocityDecay; }
++        // sondas de diagnostico (fork do lab): constantes de vazao do corpo de borboleta
++        inline double getInputFlowK() const { return m_inputFlowK; }
++        inline double getIdleFlowK() const { return m_idleFlowK; }
++        inline double getIdlePlate() const { return m_idleThrottlePlatePosition; }
++        inline double getThrottleFactor() const { return m_throttle; }
++
++        // ---- SOBREALIMENTACAO (18/11): pressao e temperatura A MONTANTE do corpo de
++        // borboleta. Antes eram 1 atm / 25 C constantes dentro de process() — era isso que
++        // impedia qualquer boost no modelo. Agora a saida do compressor/intercooler entra
++        // por aqui; mais ar no plenum -> mais combustivel -> mais torque -> mais vazao de
++        // escape -> mais turbina. O motor nao precisa de mais nada inventado.
++        inline void setInletPressure(double p_pa) { if (p_pa > 5000.0 && p_pa < 500000.0) m_inletPressure = p_pa; }
++        inline void setInletTemperature(double t_c) { if (t_c > -40.0 && t_c < 200.0) m_inletTempC = t_c; }
++        inline double getInletPressure() const { return m_inletPressure; }
++        inline double getInletTemperature() const { return m_inletTempC; }
+ 
+         GasSystem m_system;
+         double m_throttle;
+@@ -68,6 +85,10 @@ class Intake : public Part {
+         double m_runnerLength;
+         double m_velocityDecay;
+ 
++        // pressao/temperatura a montante (1 atm / 25 C = aspirado; boost entra por setInlet*)
++        double m_inletPressure = 101325.0;
++        double m_inletTempC = 25.0;
++
+         GasSystem m_atmosphere;
+ };
+ 
+diff --git a/include/ring_buffer.h b/include/ring_buffer.h
+index f2a5f60..f927381 100644
+--- a/include/ring_buffer.h
++++ b/include/ring_buffer.h
+@@ -46,11 +46,11 @@ public:
+     }
+ 
+     inline void overwrite(T_Data data, size_t index) {
+-        if (start + index < m_capacity) {
+-            m_buffer[m_start + index] = data;
++        if (start() + index < m_capacity) {
++            m_buffer[start() + index] = data;
+         }
+         else {
+-            m_buffer[m_start + index - m_capacity] = data;
++            m_buffer[start() + index - m_capacity] = data;
+         }
+     }
+ 
+diff --git a/include/simulator.h b/include/simulator.h
+index 0517246..f461772 100644
+--- a/include/simulator.h
++++ b/include/simulator.h
+@@ -78,6 +78,7 @@ public:
+     double filteredEngineSpeed() const { return m_filteredEngineSpeed; }
+ 
+     Dynamometer m_dyno;
++    Dynamometer m_roller;   // freio do ROLETE (massa girante), nao do motor
+     StarterMotor m_starterMotor;
+ 
+ protected:
+diff --git a/include/synthesizer.h b/include/synthesizer.h
+index ffbf4a2..0afd7ca 100644
+--- a/include/synthesizer.h
++++ b/include/synthesizer.h
+@@ -2,6 +2,8 @@
+ #define ATG_ENGINE_SIM_ENGINE_SYNTHESIZER_H
+ 
+ #include "convolution_filter.h"
++#include "fft_convolver.h"
++#include "fft_convolver.h"
+ #include "leveling_filter.h"
+ #include "derivative_filter.h"
+ #include "low_pass_filter.h"
+@@ -46,7 +48,7 @@ class Synthesizer {
+         };
+ 
+         struct ProcessingFilters {
+-            ConvolutionFilter convolution;
++            FFTConvolver convolution;   // FFT, nao FIR (o custo da FIR nao cabia no tempo real)
+             DerivativeFilter derivative;
+             JitterFilter jitterFilter;
+             ButterworthLowPassFilter<float> airNoiseLowPass;
+@@ -69,6 +71,7 @@ class Synthesizer {
+         void destroy();
+ 
+         int readAudioOutput(int samples, int16_t *buffer);
++        int renderAudioDirect();   // versao sem thread (WebAssembly / AudioWorklet)
+ 
+         void writeInput(const double *data);
+         void endInputBlock();
+@@ -86,7 +89,7 @@ class Synthesizer {
+         void setInputSampleRate(double sampleRate);
+         double getInputSampleRate() const { return m_inputSampleRate; }
+ 
+-        int16_t renderAudio(int inputOffset);
++        void renderBlock(int n);
+ 
+         double getLevelerGain();
+         AudioParameters getAudioParameters();
+@@ -119,6 +122,10 @@ class Synthesizer {
+         std::condition_variable m_cv0;
+ 
+         ProcessingFilters *m_filters;
++
++        // buffers de trabalho do bloco (canais x SCRATCH_STRIDE)
++        float *m_scratchIn;
++        float *m_scratchConv;
+ };
+ 
+ #endif /* ATG_ENGINE_SIM_ENGINE_SYNTHESIZER_H */
+diff --git a/include/transmission.h b/include/transmission.h
+index 6e248a6..fa5c75a 100644
+--- a/include/transmission.h
++++ b/include/transmission.h
+@@ -27,6 +27,9 @@ class Transmission {
+         void changeGear(int newGear);
+         inline int getGear() const { return m_gear; }
+         inline void setClutchPressure(double pressure) { m_clutchPressure = pressure; }
++        // inercia do tambor/rolete: o motor tem que acelerar esta massa
++        inline void setRotatingMassInertia(double I) { if (m_rotatingMass != nullptr) m_rotatingMass->I = I; }
++        inline double getRotatingMassInertia() const { return (m_rotatingMass != nullptr) ? m_rotatingMass->I : 0; }
+         inline double getClutchPressure() const { return m_clutchPressure; }
+ 
+     protected:
+diff --git a/include/units.h b/include/units.h
+index 291e3ca..6b35182 100644
+--- a/include/units.h
++++ b/include/units.h
+@@ -5,93 +5,93 @@
+ 
+ namespace units {
+     // Force
+-    extern constexpr double N = 1.0;
++    inline constexpr double N = 1.0;
+ 
+-    extern constexpr double lbf = N * 4.44822;
++    inline constexpr double lbf = N * 4.44822;
+ 
+     // Mass
+-    extern constexpr double kg = 1.0;
+-    extern constexpr double g = kg / 1000.0;
++    inline constexpr double kg = 1.0;
++    inline constexpr double g = kg / 1000.0;
+ 
+-    extern constexpr double lb = 0.45359237 * kg;
++    inline constexpr double lb = 0.45359237 * kg;
+ 
+     // Distance
+-    extern constexpr double m = 1.0;
+-    extern constexpr double cm = m / 100.0;
+-    extern constexpr double mm = m / 1000.0;
+-    extern constexpr double km = m * 1000.0;
++    inline constexpr double m = 1.0;
++    inline constexpr double cm = m / 100.0;
++    inline constexpr double mm = m / 1000.0;
++    inline constexpr double km = m * 1000.0;
+ 
+-    extern constexpr double inch = cm * 2.54;
+-    extern constexpr double foot = inch * 12.0;
+-    extern constexpr double thou = inch / 1000.0;
+-    extern constexpr double mile = m * 1609.344;
++    inline constexpr double inch = cm * 2.54;
++    inline constexpr double foot = inch * 12.0;
++    inline constexpr double thou = inch / 1000.0;
++    inline constexpr double mile = m * 1609.344;
+ 
+     // Time
+-    extern constexpr double sec = 1.0;
+-    extern constexpr double minute = 60 * sec;
+-    extern constexpr double hour = 60 * minute;
++    inline constexpr double sec = 1.0;
++    inline constexpr double minute = 60 * sec;
++    inline constexpr double hour = 60 * minute;
+ 
+     // Torque
+-    extern constexpr double Nm = N * m;
+-    extern constexpr double ft_lb = foot * lbf;
++    inline constexpr double Nm = N * m;
++    inline constexpr double ft_lb = foot * lbf;
+ 
+     // Power
+-    extern constexpr double W = Nm / sec;
+-    extern constexpr double kW = W * 1000.0;
+-    extern constexpr double hp = 745.699872 * W;
++    inline constexpr double W = Nm / sec;
++    inline constexpr double kW = W * 1000.0;
++    inline constexpr double hp = 745.699872 * W;
+ 
+     // Volume
+-    extern constexpr double m3 = 1.0;
+-    extern constexpr double cc = cm * cm * cm;
+-    extern constexpr double mL = cc;
+-    extern constexpr double L = mL * 1000.0;
+-    extern constexpr double cubic_feet = foot * foot * foot;
+-    extern constexpr double cubic_inches = inch * inch * inch;
+-    extern constexpr double gal = 3.785411784 * L;
++    inline constexpr double m3 = 1.0;
++    inline constexpr double cc = cm * cm * cm;
++    inline constexpr double mL = cc;
++    inline constexpr double L = mL * 1000.0;
++    inline constexpr double cubic_feet = foot * foot * foot;
++    inline constexpr double cubic_inches = inch * inch * inch;
++    inline constexpr double gal = 3.785411784 * L;
+ 
+     // Molecular
+-    extern constexpr double mol = 1.0;
+-    extern constexpr double kmol = mol / 1000.0;
+-    extern constexpr double mmol = mol / 1000000.0;
+-    extern constexpr double lbmol = mol * 453.59237;
++    inline constexpr double mol = 1.0;
++    inline constexpr double kmol = mol / 1000.0;
++    inline constexpr double mmol = mol / 1000000.0;
++    inline constexpr double lbmol = mol * 453.59237;
+ 
+     // Flow-rate (moles)
+-    extern constexpr double mol_per_sec = mol / sec;
+-    extern constexpr double scfm = 0.002641 * lbmol / minute;
++    inline constexpr double mol_per_sec = mol / sec;
++    inline constexpr double scfm = 0.002641 * lbmol / minute;
+ 
+     // Area
+-    extern constexpr double m2 = 1.0;
+-    extern constexpr double cm2 = cm * cm;
++    inline constexpr double m2 = 1.0;
++    inline constexpr double cm2 = cm * cm;
+ 
+     // Pressure
+-    extern constexpr double Pa = 1.0;
+-    extern constexpr double kPa = Pa * 1000.0;
+-    extern constexpr double MPa = Pa * 1000000.0;
+-    extern constexpr double atm = 101.325 * kPa;
++    inline constexpr double Pa = 1.0;
++    inline constexpr double kPa = Pa * 1000.0;
++    inline constexpr double MPa = Pa * 1000000.0;
++    inline constexpr double atm = 101.325 * kPa;
+ 
+-    extern constexpr double mbar = Pa * 100.0;
+-    extern constexpr double bar = mbar * 1000.0;
++    inline constexpr double mbar = Pa * 100.0;
++    inline constexpr double bar = mbar * 1000.0;
+ 
+-    extern constexpr double psi = lbf / (inch * inch);
+-    extern constexpr double psig = psi;
+-    extern constexpr double inHg = Pa * 3386.3886666666713;
+-    extern constexpr double inH2O = inHg * 0.0734824;
++    inline constexpr double psi = lbf / (inch * inch);
++    inline constexpr double psig = psi;
++    inline constexpr double inHg = Pa * 3386.3886666666713;
++    inline constexpr double inH2O = inHg * 0.0734824;
+ 
+     // Temperature
+-    extern constexpr double K = 1.0;
+-    extern constexpr double K0 = 273.15;
+-    extern constexpr double C = K;
+-    extern constexpr double F = (5.0 / 9.0) * K;
+-    extern constexpr double F0 = -459.67;
++    inline constexpr double K = 1.0;
++    inline constexpr double K0 = 273.15;
++    inline constexpr double C = K;
++    inline constexpr double F = (5.0 / 9.0) * K;
++    inline constexpr double F0 = -459.67;
+ 
+     // Energy
+-    extern constexpr double J = 1.0;
+-    extern constexpr double kJ = J * 1000;
+-    extern constexpr double MJ = J * 1000000;
++    inline constexpr double J = 1.0;
++    inline constexpr double kJ = J * 1000;
++    inline constexpr double MJ = J * 1000000;
+ 
+     // Angles
+-    extern constexpr double rad = 1.0;
+-    extern constexpr double deg = rad * (constants::pi / 180);
++    inline constexpr double rad = 1.0;
++    inline constexpr double deg = rad * (constants::pi / 180);
+ 
+     // Conversions
+     inline constexpr double distance(double v, double unit) {
+diff --git a/src/combustion_chamber.cpp b/src/combustion_chamber.cpp
+index d01d56c..02fcc35 100644
+--- a/src/combustion_chamber.cpp
++++ b/src/combustion_chamber.cpp
+@@ -11,6 +11,20 @@
+ 
+ #include <cmath>
+ 
++double g_esimFuelBurned = 0.0;
++double g_esimCalls = 0.0;
++double g_esimFuelEnergy = 0.0;
++
++// ---- contadores de diagnostico do evento de queima (so contagem, nao muda a fisica) ----
++double g_esimIgniteCalls = 0.0;   // ignite() chamado
++double g_esimIgniteLit = 0.0;     // passou nos portoes e acendeu
++double g_esimIgniteNoFuel = 0.0;  // p_fuel == 0
++double g_esimIgniteLean = 0.0;    // equivalenceRatio < 0.5
++double g_esimIgniteRich = 0.0;    // equivalenceRatio > 1.9
++double g_esimAlreadyLit = 0.0;    // ignite() chamado com a camara ja acesa
++double g_esimLitFrames = 0.0;     // chamadas de flow() com m_lit == true
++double g_esimKilledByIntake = 0.0;// chamas extintas por entrada de carga misturada
++
+ CombustionChamber::CombustionChamber() {
+     m_crankcasePressure = 0.0;
+     m_piston = nullptr;
+@@ -167,13 +181,14 @@ bool CombustionChamber::popLitLastFrame() {
+ }
+ 
+ void CombustionChamber::ignite() {
++    g_esimIgniteCalls += 1.0;
+     if (!m_lit) {
+-        if (m_system.mix().p_fuel == 0) return;
++        if (m_system.mix().p_fuel == 0) { g_esimIgniteNoFuel += 1.0; return; }
+ 
+         const double afr = m_system.mix().p_o2 / m_system.mix().p_fuel;
+         const double equivalenceRatio = afr / m_fuel->getMolecularAfr();
+-        if (equivalenceRatio < 0.5) return;
+-        else if (equivalenceRatio > 1.9) return;
++        if (equivalenceRatio < 0.5) { g_esimIgniteLean += 1.0; return; }
++        else if (equivalenceRatio > 1.9) { g_esimIgniteRich += 1.0; return; }
+ 
+         const double idealInert = m_system.mix().p_o2 / 0.7;
+         const double dilution = (m_system.mix().p_inert / idealInert) - 1;
+@@ -187,6 +202,7 @@ void CombustionChamber::ignite() {
+         m_flameEvent.globalMix = m_system.mix();
+         m_lit = true;
+         m_litLastFrame = true;
++        g_esimIgniteLit += 1.0;
+ 
+         const double randomness =
+             m_fuel->getBurningEfficiencyRandomness();
+@@ -224,6 +240,7 @@ void CombustionChamber::ignite() {
+ }
+ 
+ void CombustionChamber::update(double dt) {
++    g_esimCalls += 1.0;
+     m_system.setVolume(getVolume());
+ 
+     updateCycleStates();
+@@ -306,8 +323,11 @@ void CombustionChamber::flow(double dt) {
+ 
+     if (std::abs(intakeFlow) > 1E-9 && m_lit) {
+         m_lit = false;
++        g_esimKilledByIntake += 1.0;
+     }
+ 
++    if (m_lit) g_esimLitFrames += 1.0;
++
+     m_exhaustFlow = exhaustFlow;
+     m_lastTimestepTotalExhaustFlow += exhaustFlow;
+     m_lastTimestepTotalIntakeFlow += intakeFlow;
+@@ -338,13 +358,16 @@ void CombustionChamber::flow(double dt) {
+             const double fuelBurned =
+                 m_system.react(n * m_flameEvent.efficiency, m_flameEvent.globalMix);
+             const double massFuelBurned = fuelBurned * m_fuel->getMolecularMass();
+-            m_system.changeEnergy(
+-                massFuelBurned * m_fuel->getEnergyDensity());
++            const double combustionEnergy =
++                massFuelBurned * m_fuel->getEnergyDensity();
++            m_system.changeEnergy(combustionEnergy);
++            g_esimFuelEnergy += combustionEnergy;
+ 
+             m_flameEvent.lit_n += n;
+             m_flameEvent.percentageLit += litVolume / volume;
+ 
+             m_nBurntFuel += massFuelBurned;
++            g_esimFuelBurned += massFuelBurned;   // acumulador global (port wasm)
+         }
+         else {
+             m_lit = false;
+diff --git a/src/connecting_rod.cpp b/src/connecting_rod.cpp
+index 7474bcd..2a8102c 100644
+--- a/src/connecting_rod.cpp
++++ b/src/connecting_rod.cpp
+@@ -1,4 +1,4 @@
+-#include "..\include\connecting_rod.h"
++#include "../include/connecting_rod.h"
+ #include "../include/connecting_rod.h"
+ 
+ #include <cmath>
+diff --git a/src/engine.cpp b/src/engine.cpp
+index 15e326d..f19e3fd 100644
+--- a/src/engine.cpp
++++ b/src/engine.cpp
+@@ -1,4 +1,4 @@
+-#include "..\include\engine.h"
++#include "../include/engine.h"
+ #include "../include/engine.h"
+ 
+ #include "../include/constants.h"
+diff --git a/src/fft_convolver.cpp b/src/fft_convolver.cpp
+new file mode 100644
+index 0000000..f60b171
+--- /dev/null
++++ b/src/fft_convolver.cpp
+@@ -0,0 +1,321 @@
++#include "../include/fft_convolver.h"
++
++#include <cmath>
++#include <cstring>
++#include <cstdlib>
++
++namespace {
++
++const float kTwoPi = 6.28318530717958647692f;
++
++}
++
++FFTConvolver::FFTConvolver() {
++    m_taps = 0;
++    m_block = 0;
++    m_fft = 0;
++    m_parts = 0;
++
++    m_ir = nullptr;
++
++    m_hRe = nullptr;
++    m_hIm = nullptr;
++    m_xRe = nullptr;
++    m_xIm = nullptr;
++    m_head = 0;
++
++    m_yRe = nullptr;
++    m_yIm = nullptr;
++
++    m_twRe = nullptr;
++    m_twIm = nullptr;
++    m_rev = nullptr;
++
++    m_accum = nullptr;
++    m_accumCount = 0;
++
++    m_tail = nullptr;
++
++    m_out = nullptr;
++    m_outRead = 0;
++    m_outWrite = 0;
++    m_outCount = 0;
++    m_outCapacity = 0;
++}
++
++FFTConvolver::~FFTConvolver() {
++    destroy();
++}
++
++void FFTConvolver::initialize(int taps, int block) {
++    destroy();
++
++    if (taps <= 0) {
++        return;
++    }
++
++    if (block < 16) {
++        block = 16;
++    }
++
++    m_taps = taps;
++    m_block = block;
++    m_fft = block * 2;
++    m_parts = (taps + block - 1) / block;
++
++    m_ir = new float[taps];
++    memset(m_ir, 0, sizeof(float) * taps);
++
++    m_hRe = new float[m_parts * m_fft];
++    m_hIm = new float[m_parts * m_fft];
++    memset(m_hRe, 0, sizeof(float) * m_parts * m_fft);
++    memset(m_hIm, 0, sizeof(float) * m_parts * m_fft);
++
++    m_xRe = new float[m_parts * m_fft];
++    m_xIm = new float[m_parts * m_fft];
++    memset(m_xRe, 0, sizeof(float) * m_parts * m_fft);
++    memset(m_xIm, 0, sizeof(float) * m_parts * m_fft);
++    m_head = 0;
++
++    m_yRe = new float[m_fft];
++    m_yIm = new float[m_fft];
++    memset(m_yRe, 0, sizeof(float) * m_fft);
++    memset(m_yIm, 0, sizeof(float) * m_fft);
++
++    m_twRe = new float[m_fft / 2];
++    m_twIm = new float[m_fft / 2];
++    for (int i = 0; i < m_fft / 2; ++i) {
++        const float a = -kTwoPi * (float)i / (float)m_fft;
++        m_twRe[i] = std::cos(a);
++        m_twIm[i] = std::sin(a);
++    }
++
++    m_rev = new int[m_fft];
++    int bits = 0;
++    while ((1 << bits) < m_fft) {
++        ++bits;
++    }
++    for (int i = 0; i < m_fft; ++i) {
++        int r = 0;
++        for (int b = 0; b < bits; ++b) {
++            if (i & (1 << b)) {
++                r |= 1 << (bits - 1 - b);
++            }
++        }
++        m_rev[i] = r;
++    }
++
++    m_accum = new float[m_block];
++    memset(m_accum, 0, sizeof(float) * m_block);
++    m_accumCount = 0;
++
++    m_tail = new float[m_block];
++    memset(m_tail, 0, sizeof(float) * m_block);
++
++    m_outCapacity = m_block * 8;
++    m_out = new float[m_outCapacity];
++    memset(m_out, 0, sizeof(float) * m_outCapacity);
++    m_outRead = 0;
++    m_outWrite = 0;
++    m_outCount = 0;
++}
++
++void FFTConvolver::destroy() {
++    delete[] m_ir;      m_ir = nullptr;
++    delete[] m_hRe;     m_hRe = nullptr;
++    delete[] m_hIm;     m_hIm = nullptr;
++    delete[] m_xRe;     m_xRe = nullptr;
++    delete[] m_xIm;     m_xIm = nullptr;
++    delete[] m_yRe;     m_yRe = nullptr;
++    delete[] m_yIm;     m_yIm = nullptr;
++    delete[] m_twRe;    m_twRe = nullptr;
++    delete[] m_twIm;    m_twIm = nullptr;
++    delete[] m_rev;     m_rev = nullptr;
++    delete[] m_accum;   m_accum = nullptr;
++    delete[] m_tail;    m_tail = nullptr;
++    delete[] m_out;     m_out = nullptr;
++
++    m_taps = 0;
++    m_block = 0;
++    m_fft = 0;
++    m_parts = 0;
++    m_accumCount = 0;
++    m_outRead = 0;
++    m_outWrite = 0;
++    m_outCount = 0;
++    m_outCapacity = 0;
++    m_head = 0;
++}
++
++void FFTConvolver::prepare() {
++    if (m_ir == nullptr || m_parts == 0) {
++        return;
++    }
++
++    for (int p = 0; p < m_parts; ++p) {
++        float *re = m_hRe + p * m_fft;
++        float *im = m_hIm + p * m_fft;
++        memset(re, 0, sizeof(float) * m_fft);
++        memset(im, 0, sizeof(float) * m_fft);
++
++        for (int i = 0; i < m_block; ++i) {
++            const int idx = p * m_block + i;
++            re[i] = (idx < m_taps) ? m_ir[idx] : 0.0f;
++        }
++
++        transform(re, im, false);
++    }
++}
++
++void FFTConvolver::reset() {
++    if (m_xRe != nullptr) {
++        memset(m_xRe, 0, sizeof(float) * m_parts * m_fft);
++        memset(m_xIm, 0, sizeof(float) * m_parts * m_fft);
++    }
++    if (m_tail != nullptr) {
++        memset(m_tail, 0, sizeof(float) * m_block);
++    }
++    if (m_accum != nullptr) {
++        memset(m_accum, 0, sizeof(float) * m_block);
++    }
++    m_accumCount = 0;
++    m_outRead = 0;
++    m_outWrite = 0;
++    m_outCount = 0;
++    m_head = 0;
++}
++
++void FFTConvolver::transform(float *re, float *im, bool inverse) {
++    const int n = m_fft;
++
++    for (int i = 0; i < n; ++i) {
++        const int j = m_rev[i];
++        if (j > i) {
++            const float tr = re[i]; re[i] = re[j]; re[j] = tr;
++            const float ti = im[i]; im[i] = im[j]; im[j] = ti;
++        }
++    }
++
++    for (int len = 2; len <= n; len <<= 1) {
++        const int half = len >> 1;
++        const int step = n / len;
++        for (int base = 0; base < n; base += len) {
++            float *ar = re + base;
++            float *ai = im + base;
++            for (int j = 0; j < half; ++j) {
++                const int tw = j * step;
++                const float wr = m_twRe[tw];
++                const float wi = inverse ? -m_twIm[tw] : m_twIm[tw];
++                const int b = j + half;
++                const float xr = ar[b] * wr - ai[b] * wi;
++                const float xi = ar[b] * wi + ai[b] * wr;
++                ar[b] = ar[j] - xr;
++                ai[b] = ai[j] - xi;
++                ar[j] += xr;
++                ai[j] += xi;
++            }
++        }
++    }
++
++    if (inverse) {
++        const float s = 1.0f / (float)n;
++        for (int i = 0; i < n; ++i) {
++            re[i] *= s;
++            im[i] *= s;
++        }
++    }
++}
++
++void FFTConvolver::pushOut(float v) {
++    m_out[m_outWrite] = v;
++    m_outWrite = (m_outWrite + 1) % m_outCapacity;
++    if (m_outCount < m_outCapacity) {
++        ++m_outCount;
++    }
++}
++
++void FFTConvolver::flushBlock() {
++    float *xr = m_xRe + m_head * m_fft;
++    float *xi = m_xIm + m_head * m_fft;
++
++    memset(xr, 0, sizeof(float) * m_fft);
++    memset(xi, 0, sizeof(float) * m_fft);
++    memcpy(xr, m_accum, sizeof(float) * m_block);
++
++    transform(xr, xi, false);
++
++    memset(m_yRe, 0, sizeof(float) * m_fft);
++    memset(m_yIm, 0, sizeof(float) * m_fft);
++
++    for (int p = 0; p < m_parts; ++p) {
++        const int h = (m_head - p + m_parts) % m_parts;
++        const float *pr = m_xRe + h * m_fft;
++        const float *pi = m_xIm + h * m_fft;
++        const float *hr = m_hRe + p * m_fft;
++        const float *hi = m_hIm + p * m_fft;
++
++        for (int i = 0; i < m_fft; ++i) {
++            m_yRe[i] += hr[i] * pr[i] - hi[i] * pi[i];
++            m_yIm[i] += hr[i] * pi[i] + hi[i] * pr[i];
++        }
++    }
++
++    transform(m_yRe, m_yIm, true);
++
++    for (int i = 0; i < m_block; ++i) {
++        pushOut(m_yRe[i] + m_tail[i]);
++        m_tail[i] = m_yRe[m_block + i];
++    }
++
++    m_head = (m_head + 1) % m_parts;
++    m_accumCount = 0;
++}
++
++void FFTConvolver::process(const float *in, float *out, int n) {
++    if (n <= 0) {
++        return;
++    }
++
++    if (m_ir == nullptr) {
++        memset(out, 0, sizeof(float) * n);
++        return;
++    }
++
++    int ip = 0;
++    int op = 0;
++    int guard = 0;
++
++    while (op < n && guard < 64) {
++        ++guard;
++
++        if (m_accumCount < m_block && ip < n) {
++            int take = m_block - m_accumCount;
++            if (take > n - ip) {
++                take = n - ip;
++            }
++            memcpy(m_accum + m_accumCount, in + ip, sizeof(float) * take);
++            m_accumCount += take;
++            ip += take;
++        }
++
++        if (m_accumCount == m_block) {
++            flushBlock();
++        }
++
++        while (m_outCount > 0 && op < n) {
++            out[op++] = m_out[m_outRead];
++            m_outRead = (m_outRead + 1) % m_outCapacity;
++            --m_outCount;
++        }
++
++        if (ip >= n && m_outCount == 0 && m_accumCount < m_block) {
++            while (op < n) {
++                out[op++] = 0.0f;
++            }
++        }
++    }
++
++    while (op < n) {
++        out[op++] = 0.0f;
++    }
++}
+diff --git a/src/gas_system.cpp b/src/gas_system.cpp
+index 746f374..7bc8035 100644
+--- a/src/gas_system.cpp
++++ b/src/gas_system.cpp
+@@ -6,6 +6,8 @@
+ #include <cmath>
+ #include <cassert>
+ 
++double g_esimClampFlow = 1.0;   // 1 = limite de equilibrio ligado (padrao)
++
+ void GasSystem::setGeometry(double width, double height, double dx, double dy) {
+     m_width = width;
+     m_height = height;
+@@ -396,8 +398,16 @@ double GasSystem::flow(const FlowParameters &params) {
+         source->m_chokedFlowLimit,
+         source->m_chokedFlowFactorCached);
+ 
+-    const double maxFlow = source->pressureEquilibriumMaxFlow(sink);
+-    flow = clamp(flow, 0.0, 0.9 * source->n());
++    // LIMITE DE EQUILIBRIO: sem ele o fluxo calculado pelo k_flow podia ser maior do que o
++    // necessario para igualar as pressoes — cada passo jogava um "bolo" de massa no plenum e
++    // a pressao divergia (medido: MAP subia para 10-36 bar, VE negativa, ar voltando pelo
++    // corpo de borboleta). maxFlow era calculado aqui e nao era usado.
++    // INTERRUPTOR DE DIAGNOSTICO (g_esimClampFlow=0 desliga): queremos medir se este limite
++    // esta barrando a admissao quando as pressoes estao quase iguais (plenum x atmosfera).
++    if (g_esimClampFlow > 0.5) {
++        const double maxFlow = source->pressureEquilibriumMaxFlow(sink);
++        flow = clamp(flow, 0.0, std::fmin(0.9 * source->n(), std::fmax(0.0, maxFlow)));
++    }
+ 
+     const double fraction = flow / source->n();
+     const double fractionVolume = fraction * source->volume();
+diff --git a/src/ignition_module.cpp b/src/ignition_module.cpp
+index 968925c..603ca0d 100644
+--- a/src/ignition_module.cpp
++++ b/src/ignition_module.cpp
+@@ -50,10 +50,20 @@ void IgnitionModule::reset() {
+     resetIgnitionEvents();
+ }
+ 
++bool IgnitionModule::sparkForCylinder(int i) {
++    if (!m_plugs[i].enabled) return false;
++    if (m_misfireChance > 0.0) {
++        m_rng = m_rng * 1664525u + 1013904223u;
++        const double r = (double)((m_rng >> 8) & 0xffffff) / 16777215.0;
++        if (r < m_misfireChance) return false;
++    }
++    return true;
++}
++
+ void IgnitionModule::update(double dt) {
+     const double cycleAngle = m_crankshaft->getCycleAngle();
+ 
+-    if (m_enabled && m_revLimitTimer == 0) {
++    if (m_enabled) {
+         const double fourPi = 4 * constants::pi;
+         const double advance = getTimingAdvance();
+ 
+@@ -69,7 +79,14 @@ void IgnitionModule::update(double dt) {
+                 }
+ 
+                 if (adjustedAngle >= r0 && adjustedAngle < r1) {
+-                    m_plugs[i].ignitionEvent = m_plugs[i].enabled;
++                    if (m_revLimitTimer > 0 && m_softCut) {
++                        m_cutRotator = (m_cutRotator + 1) % m_cylinderCount;
++                        const bool cortado = ((i + m_cutRotator) % 2) == 0;
++                        m_plugs[i].ignitionEvent = cortado ? false : sparkForCylinder(i);
++                    }
++                    else {
++                        m_plugs[i].ignitionEvent = sparkForCylinder(i);
++                    }
+                 }
+             }
+             else {
+@@ -79,7 +96,14 @@ void IgnitionModule::update(double dt) {
+                 }
+ 
+                 if (adjustedAngle >= r1 && adjustedAngle < r0) {
+-                    m_plugs[i].ignitionEvent = m_plugs[i].enabled;
++                    if (m_revLimitTimer > 0 && m_softCut) {
++                        m_cutRotator = (m_cutRotator + 1) % m_cylinderCount;
++                        const bool cortado = ((i + m_cutRotator) % 2) == 0;
++                        m_plugs[i].ignitionEvent = cortado ? false : sparkForCylinder(i);
++                    }
++                    else {
++                        m_plugs[i].ignitionEvent = sparkForCylinder(i);
++                    }
+                 }
+             }
+         }
+@@ -108,7 +132,7 @@ void IgnitionModule::resetIgnitionEvents() {
+ }
+ 
+ double IgnitionModule::getTimingAdvance() {
+-    return m_timingCurve->sampleTriangle(-m_crankshaft->m_body.v_theta);
++    return m_timingCurve->sampleTriangle(-m_crankshaft->m_body.v_theta) + m_timingOffset;
+ }
+ 
+ IgnitionModule::SparkPlug *IgnitionModule::getPlug(int i) {
+diff --git a/src/intake.cpp b/src/intake.cpp
+index 56f2d63..e41449d 100644
+--- a/src/intake.cpp
++++ b/src/intake.cpp
+@@ -84,13 +84,15 @@ void Intake::process(double dt) {
+     flowParams.direction_y = -1.0;
+     flowParams.dt = dt;
+ 
+-    m_atmosphere.reset(units::pressure(1.0, units::atm), units::celcius(25.0), fuelAirMix);
++    // ATMOSFERA A MONTANTE: 1 atm / 25 C enquanto nao ha turbo ligado. Com boost, e' a
++    // saida do compressor/intercooler (es_set_inlet) — sem isso o plenum nao passa de 1 atm.
++    m_atmosphere.reset(units::pressure(m_inletPressure, units::Pa), units::celcius(m_inletTempC), fuelAirMix);
+     flowParams.system_0 = &m_atmosphere;
+     flowParams.system_1 = &m_system;
+     flowParams.k_flow = flowAttenuation * m_inputFlowK;
+     m_flow = m_system.flow(flowParams);
+ 
+-    m_atmosphere.reset(units::pressure(1.0, units::atm), units::celcius(25.0), fuelMix);
++    m_atmosphere.reset(units::pressure(m_inletPressure, units::Pa), units::celcius(m_inletTempC), fuelMix);
+     flowParams.system_0 = &m_atmosphere;
+     flowParams.system_1 = &m_system;
+     flowParams.k_flow = m_idleFlowK;
+@@ -106,4 +108,17 @@ void Intake::process(double dt) {
+     if (idleCircuitFlow > 0) {
+         m_totalFuelInjected += fuelMix.p_fuel * idleCircuitFlow;
+     }
++
++    // TROCA DE CALOR COM A PAREDE DO COLETOR (modelo concentrado).
++    // Em lenta o gas quente volta pelo cabecote (reversao) e, sem parede que troque calor,
++    // o plenum aquecia sem limite: medido 215 -> 519 -> 894 -> 1.136 C em 3 s, e a pressao
++    // ia a 10 bar junto (P = nRT/V). Coletor real fica entre 40 e 60 C: a parede resfria.
++    {
++        const double T_wall = units::celcius(55.0);
++        const double tau = 0.22;                       // s (constante de tempo termica)
++        double dT = (T_wall - m_system.temperature()) * std::fmin(1.0, dt / tau);
++        const double Tmax = units::celcius(180.0);     // teto: admissao acima disso e' falha
++        if (m_system.temperature() + dT > Tmax) dT = Tmax - m_system.temperature();
++        if (dT != 0.0) m_system.changeTemperature(dT);
++    }
+ }
+diff --git a/src/piston_engine_simulator.cpp b/src/piston_engine_simulator.cpp
+index c0a2e3e..0f4009b 100644
+--- a/src/piston_engine_simulator.cpp
++++ b/src/piston_engine_simulator.cpp
+@@ -176,6 +176,14 @@ void PistonEngineSimulator::loadSimulation(Engine *engine, Vehicle *vehicle, Tra
+     m_dyno.connectCrankshaft(m_engine->getOutputCrankshaft());
+     m_system->addConstraint(&m_dyno);
+ 
++    // FREIO DO ROLETE: restricao no corpo da massa girante (o "tambor"), nao no
++    // virabrequim. E ela que da o grau de liberdade ao conjunto sem governar o
++    // motor: com a ancora no virabrequim o servo mandava no giro e as marchas
++    // nao pesavam (medido). Agora o giro e consequencia do torque contra a inercia.
++    m_roller.connectBody(&m_vehicleMass);
++    m_roller.m_maxTorque = units::torque(600.0, units::ft_lb);
++    m_system->addConstraint(&m_roller);
++
+     m_starterMotor.connectCrankshaft(m_engine->getOutputCrankshaft());
+     m_starterMotor.m_maxTorque = m_engine->getStarterTorque();
+     m_starterMotor.m_rotationSpeed = -m_engine->getStarterSpeed();
+diff --git a/src/synthesizer.cpp b/src/synthesizer.cpp
+index 8cf6d74..cced305 100644
+--- a/src/synthesizer.cpp
++++ b/src/synthesizer.cpp
+@@ -1,5 +1,29 @@
+ #include "../include/synthesizer.h"
+ 
++#include <cstring>
++
++namespace {
++
++// 2.048 amostras cobrem o maior bloco que o worklet pede (1.024) com folga.
++const int SCRATCH_STRIDE = 2048;
++
++// Bloco interno da convolucao: 512 -> FFT de 1.024 pontos, 6 particoes para
++// 3.000 taps, sem atraso adicional.
++const int CONV_BLOCK = 512;
++
++// rand() do libc custa caro dentro do wasm e era chamado 2x por amostra.
++// xorshift32 da o mesmo ruido branco bipolar por uma fracao do preco.
++inline float fastBipolar() {
++    static unsigned int s = 0x9e3779b9u;
++    s ^= s << 13;
++    s ^= s >> 17;
++    s ^= s << 5;
++    return ((float)((s >> 9) & 0x7FFFFF) * (2.0f / 8388608.0f)) - 1.0f;
++}
++
++}
++
++
+ #include "../include/utilities.h"
+ #include "../include/delta.h"
+ 
+@@ -12,6 +36,8 @@
+ Synthesizer::Synthesizer() {
+     m_inputChannels = nullptr;
+     m_inputChannelCount = 0;
++    m_scratchIn = nullptr;
++    m_scratchConv = nullptr;
+     m_inputBufferSize = 0;
+     m_inputWriteOffset = 0.0;
+     m_inputSamplesRead = 0;
+@@ -73,6 +99,11 @@ void Synthesizer::initialize(const Parameters &p) {
+         m_filters[i].antialiasing.setCutoffFrequency(1900.0f, m_audioSampleRate);
+     }
+ 
++    m_scratchIn = new float[SCRATCH_STRIDE * p.inputChannelCount];
++    m_scratchConv = new float[SCRATCH_STRIDE * p.inputChannelCount];
++    memset(m_scratchIn, 0, sizeof(float) * SCRATCH_STRIDE * p.inputChannelCount);
++    memset(m_scratchConv, 0, sizeof(float) * SCRATCH_STRIDE * p.inputChannelCount);
++
+     m_levelingFilter.p_target = m_audioParameters.levelerTarget;
+     m_levelingFilter.p_maxLevel = m_audioParameters.levelerMaxGain;
+     m_levelingFilter.p_minLevel = m_audioParameters.levelerMinGain;
+@@ -96,12 +127,20 @@ void Synthesizer::initializeImpulseResponse(
+         }
+     }
+ 
+-    const unsigned int sampleCount = std::min(10000U, clippedLength);
+-    m_filters[index].convolution.initialize(sampleCount);
++    // A convolucao e escalar: custo = taps x canais x amostras. Com 10.000 taps
++    // (227 ms de cauda) isso custa ~30 ms por bloco de 1024 amostras no wasm e
++    // nao cabe no tempo real. 3.000 taps (68 ms) mantem o timbre do escape e
++    // joga a cauda de sala fora.
++    // 3.000 taps de cauda (68 ms) mantem o timbre do escape; a convolucao roda
++    // por FFT em blocos de 512, entao 3.000 taps custam ~1 ms por bloco em vez
++    // dos ~7 ms da FIR circular.
++    const unsigned int sampleCount = std::min(3000U, clippedLength);
++    m_filters[index].convolution.initialize((int)sampleCount, CONV_BLOCK);
+     for (unsigned int i = 0; i < sampleCount; ++i) {
+-        m_filters[index].convolution.getImpulseResponse()[i] =
++        m_filters[index].convolution.impulseResponse()[i] =
+             volume * impulseResponse[i] / INT16_MAX;
+     }
++    m_filters[index].convolution.prepare();
+ }
+ 
+ void Synthesizer::startAudioRenderingThread() {
+@@ -127,8 +166,15 @@ void Synthesizer::destroy() {
+     for (int i = 0; i < m_inputChannelCount; ++i) {
+         m_inputChannels[i].data.destroy();
+         m_filters[i].convolution.destroy();
++        delete[] m_inputChannels[i].transferBuffer;
++        m_inputChannels[i].transferBuffer = nullptr;
+     }
+ 
++    delete[] m_scratchIn;
++    m_scratchIn = nullptr;
++    delete[] m_scratchConv;
++    m_scratchConv = nullptr;
++
+     delete[] m_inputChannels;
+     delete[] m_filters;
+ 
+@@ -242,17 +288,30 @@ void Synthesizer::renderAudio() {
+ 
+     lk0.unlock();
+ 
++    renderBlock(n);
++
++    m_cv0.notify_one();
++}
++
++
++int Synthesizer::renderAudioDirect() {
++    // Sem thread e sem condition_variable: o chamador (AudioWorklet) dita o ritmo.
++    if (m_inputChannels[0].data.size() <= 0) return 0;
++
++    const int n = std::min(
++        std::max(0, 2000 - (int)m_audioBuffer.size()),
++        (int)m_inputChannels[0].data.size());
++
++    if (n <= 0) return 0;
++
+     for (int i = 0; i < m_inputChannelCount; ++i) {
+-        m_filters[i].airNoiseLowPass.setCutoffFrequency(
+-            static_cast<float>(m_audioParameters.airNoiseFrequencyCutoff), m_audioSampleRate);
+-        m_filters[i].jitterFilter.setJitterScale(m_audioParameters.inputSampleNoise);
++        m_inputChannels[i].data.read(n, m_inputChannels[i].transferBuffer);
+     }
++    m_inputSamplesRead = n;
+ 
+-    for (int i = 0; i < n; ++i) {
+-        m_audioBuffer.write(renderAudio(i));
+-    }
++    renderBlock(n);
+ 
+-    m_cv0.notify_one();
++    return n;
+ }
+ 
+ double Synthesizer::getLatency() const {
+@@ -278,56 +337,68 @@ void Synthesizer::setInputSampleRate(double sampleRate) {
+     }
+ }
+ 
+-int16_t Synthesizer::renderAudio(int inputSample) {
+-    const float airNoise = m_audioParameters.airNoise;
+-    const float dF_F_mix = m_audioParameters.dF_F_mix;
+-    const float convAmount = m_audioParameters.convolution;
++// Pipeline por bloco: (1) filtros por amostra de entrada -> v_in,
++// (2) convolucao FFT da resposta do escape, (3) mixagem + leveler + clamp.
++void Synthesizer::renderBlock(int n) {
++    if (n <= 0) {
++        return;
++    }
++
++    const AudioParameters p = m_audioParameters;
+ 
+-    float signal = 0;
+     for (int i = 0; i < m_inputChannelCount; ++i) {
+-        const float r_0 = 2.0 * ((double)rand() / RAND_MAX) - 1.0;
+-
+-        const float jitteredSample =
+-            m_filters[i].jitterFilter.fast_f(m_inputChannels[i].transferBuffer[inputSample]);
+-
+-        const float f_in = jitteredSample;
+-        const float f_dc = m_filters[i].inputDcFilter.fast_f(f_in);
+-        const float f = f_in - f_dc;
+-        const float f_p = m_filters[i].derivative.f(f_in);
+-
+-        const float noise = 2.0 * ((double)rand() / RAND_MAX) - 1.0;
+-        const float r =
+-            m_filters->airNoiseLowPass.fast_f(noise);
+-        const float r_mixed =
+-            airNoise * r + (1 - airNoise);
+-
+-        float v_in =
+-            f_p * dF_F_mix
+-            + f * r_mixed * (1 - dF_F_mix);
+-        if (fpclassify(v_in) == FP_SUBNORMAL) {
+-            v_in = 0;
+-        }
++        m_filters[i].airNoiseLowPass.setCutoffFrequency(
++            static_cast<float>(p.airNoiseFrequencyCutoff), m_audioSampleRate);
++        m_filters[i].jitterFilter.setJitterScale(p.inputSampleNoise);
+ 
+-        const float v =
+-            convAmount * m_filters[i].convolution.f(v_in)
+-            + (1 - convAmount) * v_in;
++        const float *src = m_inputChannels[i].transferBuffer;
++        float *vIn = m_scratchIn + i * SCRATCH_STRIDE;
++        float *cOut = m_scratchConv + i * SCRATCH_STRIDE;
+ 
+-        signal += v;
+-    }
++        for (int k = 0; k < n; ++k) {
++            const float f_in = m_filters[i].jitterFilter.fast_f(src[k]);
++            const float f_dc = m_filters[i].inputDcFilter.fast_f(f_in);
++            const float f = f_in - f_dc;
++            const float f_p = m_filters[i].derivative.f(f_in);
+ 
+-    signal = m_antialiasing.fast_f(signal);
++            const float noise = fastBipolar();
++            const float r = m_filters[i].airNoiseLowPass.fast_f(noise);
++            const float r_mixed = p.airNoise * r + (1.0f - p.airNoise);
+ 
+-    m_levelingFilter.p_target = m_audioParameters.levelerTarget;
+-    const float v_leveled = m_levelingFilter.f(signal) * m_audioParameters.volume;
+-    int r_int = std::lround(v_leveled);
+-    if (r_int > INT16_MAX) {
+-        r_int = INT16_MAX;
+-    }
+-    else if (r_int < INT16_MIN) {
+-        r_int = INT16_MIN;
++            float v = f_p * p.dF_F_mix + f * r_mixed * (1.0f - p.dF_F_mix);
++            if (std::fpclassify(v) == FP_SUBNORMAL) {
++                v = 0.0f;
++            }
++
++            vIn[k] = v;
++        }
++
++        m_filters[i].convolution.process(vIn, cOut, n);
+     }
+ 
+-    return static_cast<int16_t>(r_int);
++    m_levelingFilter.p_target = p.levelerTarget;
++
++    for (int k = 0; k < n; ++k) {
++        float signal = 0.0f;
++        for (int i = 0; i < m_inputChannelCount; ++i) {
++            const float v_in = m_scratchIn[i * SCRATCH_STRIDE + k];
++            const float conv = m_scratchConv[i * SCRATCH_STRIDE + k];
++            signal += p.convolution * conv + (1.0f - p.convolution) * v_in;
++        }
++
++        signal = m_antialiasing.fast_f(signal);
++
++        const float v_leveled = m_levelingFilter.f(signal) * p.volume;
++        int r_int = (int)std::lroundf(v_leveled);
++        if (r_int > INT16_MAX) {
++            r_int = INT16_MAX;
++        }
++        else if (r_int < INT16_MIN) {
++            r_int = INT16_MIN;
++        }
++
++        m_audioBuffer.write((int16_t)r_int);
++    }
+ }
+ 
+ double Synthesizer::getLevelerGain() {

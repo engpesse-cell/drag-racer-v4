@@ -1,0 +1,15 @@
+{
+ "_nota": "Base real: DEM 1 m derivado de LiDAR (USGS 3DEP) da Rota 66 no Painted Desert, Arizona.",
+ "fonte": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
+ "bbox": [
+  -111.62,
+  35.02,
+  -111.3,
+  35.3
+ ],
+ "W": 640,
+ "H": 640,
+ "formato": "float32 little-endian, linha a linha (norte->sul)",
+ "elev_min": 1702.1,
+ "elev_max": 2910.5
+}

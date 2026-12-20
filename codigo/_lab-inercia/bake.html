@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>bake do engine_sim</title>
+<style>body{background:#111;color:#eee;font:14px monospace;padding:16px}pre{white-space:pre-wrap}</style>
+</head><body>
+<pre id="saida">subindo worker…</pre>
+<script>
+// Página de bancada (não é o jogo): só existe para o processo de pré-renderização falar com o
+// worker do engine_sim e receber o PCM de cada célula. Não toca áudio, não desenha nada.
+var w = null, pend = {};
+function log(s) { var e = document.getElementById('saida'); e.textContent += '\n' + s; }
+function sobe(carro) {
+  return new Promise(function (res, rej) {
+    w = new Worker('/_lab-inercia/bake-worker.js');
+    w.onmessage = function (e) {
+      var d = e.data || {};
+      if (d.type === 'pronto') { log('pronto: ' + d.info.nome + ' · ' + d.info.mr); res(d.info); }
+      else if (d.type === 'erro') {
+        var p = pend[d.id]; if (p) { delete pend[d.id]; p.rej(new Error(d.erro)); } else rej(new Error(d.erro));
+      } else if (d.type === 'cella') {
+        var q = pend[d.dados.id]; if (q) { delete pend[d.dados.id]; q.res(d.dados); }
+      } else if (d.type === 'ensaio') {
+        var q2 = pend[d.id]; if (q2) { delete pend[d.id]; q2.res(d.dados); }
+      } else if (d.type === 'mapa') {
+        var q8 = pend[d.id]; if (q8) { delete pend[d.id]; q8.res(d.dados); }
+      } else if (d.type === 'fixa') {
+        var q7 = pend[d.id]; if (q7) { delete pend[d.id]; q7.res(d.dados); }
+      } else if (d.type === 'call') {
+        var q6 = pend[d.id]; if (q6) { delete pend[d.id]; q6.res(d.valor); }
+      } else if (d.type === 'puxada') {
+        var q5 = pend[d.id]; if (q5) { delete pend[d.id]; q5.res(d.dados); }
+      } else if (d.type === 'pull') {
+        var q4 = pend[d.id]; if (q4) { delete pend[d.id]; q4.res(d.dados); }
+      } else if (d.type === 'partida') {
+        var q3 = pend[d.id]; if (q3) { delete pend[d.id]; q3.res(d.dados); }
+      }
+    };
+    w.postMessage({ cmd: 'boot', carro: carro || 'ferrari' });
+  });
+}
+function cella(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'c' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'cella', rpm: o.rpm, thr: o.thr, seg: o.seg, din: o.din, aquece: o.aquece,
+                    freio: o.freio, dyno: o.dyno, gear: o.gear, id: o.id });
+  });
+}
+function ensaio(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'e' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'ensaio', rpm: o.rpm, thr: o.thr, din: o.din, seg: o.seg, id: o.id });
+  });
+}
+function partida(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'p' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'partida', thr: o.thr, id: o.id });
+  });
+}
+function pull(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'u' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'pull', thr: o.thr, inercia: o.inercia, seg: o.seg, freio: o.freio, id: o.id });
+  });
+}
+function puxada(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'x' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'puxada', thr: o.thr, seg: o.seg, inercia: o.inercia, freio: o.freio,
+                    sobe: o.sobe, din: o.din, zera: o.zera, id: o.id });
+  });
+}
+function call(fn, args) {
+  return new Promise(function (res, rej) {
+    var id = 'k' + (window.__n = (window.__n || 0) + 1);
+    pend[id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'call', fn: fn, args: args || [], id: id });
+  });
+}
+function fixa(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'f' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'fixa', rpm: o.rpm, thr: o.thr, seg: o.seg, din: o.din, freio0: o.freio0, id: o.id });
+  });
+}
+function mapa(o) {
+  return new Promise(function (res, rej) {
+    o.id = 'm' + (window.__n = (window.__n || 0) + 1);
+    pend[o.id] = { res: res, rej: rej };
+    w.postMessage({ cmd: 'mapa', thr: o.thr, freios: o.freios, id: o.id });
+  });
+}
+window.Bake = { sobe: sobe, cella: cella, ensaio: ensaio, partida: partida, pull: pull, puxada: puxada, call: call, fixa: fixa, mapa: mapa };
+</script>
+</body></html>

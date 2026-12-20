@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>LAB — POSE À MÃO (1 osso por vez)</title>
+<style>
+  html,body{margin:0;height:100%;background:#12151a;color:#e6e8eb;font:13px/1.45 monospace;overflow:hidden}
+  #c{display:block;width:100vw;height:100vh}
+  #info{position:fixed;left:8px;top:8px;background:#000c;padding:8px 10px;border-radius:6px;
+        white-space:pre;font-size:12px;z-index:9;max-height:88vh;overflow:auto}
+  #info b{color:#ffcc1a}
+  .ok{color:#3cf08e}.bad{color:#ff5566}
+  #volta{position:fixed;right:8px;top:8px;z-index:20;padding:5px 9px;border-radius:4px;
+    background:#000a;border:1px solid #ffffff2e;color:#e6e8eb;font:700 10px/1 monospace;
+    letter-spacing:.12em;text-decoration:none}
+</style>
+</head>
+<body>
+<a id="volta" href="/jogo.html">← MENU</a>
+<canvas id="c"></canvas>
+<div id="info">carregando…</div>
+<script src="../three.min.js"></script>
+<script src="../models/GLTFLoader.js"></script>
+<script>
+// ============================================================================
+// LAB DE POSE (23/11). O jogo tinha IK resolvendo tronco/braco/perna e o dono
+// viu "todo torto... nao tem articulacoes?". Aqui a POSE E' ASSADA em ossos
+// locais, um por um, conferida na imagem, e depois copiada como NUMERO para o
+// moto.js. Nada de IK em tempo real: IK sem controle de eixo de dobra dobra o
+// cotovelo ao contrario e o joelho para tras.
+//
+// API (console):
+//   BO                     -> lista de ossos
+//   SET('Spine',[10,0,0])  -> gira o osso em GRAUS, no espaco LOCAL dele (sobre a pose de descanso)
+//   SET({Spine:[10,0,0], ...}) -> varios de uma vez
+//   REST()                 -> volta a pose de descanso
+//   T([x,y,z])             -> move a raiz do piloto (m, frame do lab: -Z=frente)
+//   R([x,y,z])             -> gira a raiz (graus)
+//   MEDE()                 -> erros mao/pe/quadril contra os alvos do banco
+//   POSE()                 -> devolve {osso:[rx,ry,rz]} de TODOS os ossos alterados
+// ============================================================================
+var Q = new URLSearchParams(location.search);
+var QUEM = Q.get('m') || 'v5';
+var VIEW = Q.get('view') || 'lado';
+var ARQ = QUEM === 'v5' ? '../models/piloto/piloto_sentado_v5.glb'
+        : QUEM === 'sentado' ? '../models/piloto/piloto_sentado.glb'
+        : QUEM === 'final' ? '../models/piloto/piloto_final.glb'
+        : QUEM === 'stig' ? '../models/piloto/piloto_stig.glb'
+        : '../models/piloto/Soldier.glb';
+
+// alvos medidos na malha da Hayabusa (frame do lab: frente = -Z)
+var ALVO = {
+  sentar: { x: 0.00, y: 0.955, z: 0.24 },
+  guidao: { x: 0.30, y: 1.00, z: -0.47 },   // raycast 23/11: barra a y 1,02-1,09 em z -0,55..-0,60
+  pedal:  { x: 0.20, y: 0.33, z:  0.21 }
+};
+
+var INFO = document.getElementById('info'), LOG = [];
+function log(s){ LOG.push(s); INFO.innerHTML = LOG.join('\n'); }
+
+var renderer = new THREE.WebGLRenderer({canvas:document.getElementById('c'), antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x12151a);
+scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x2a2f38, 1.15));
+var sol = new THREE.DirectionalLight(0xffffff, 2.0); sol.position.set(3,5,4); scene.add(sol);
+var sol2 = new THREE.DirectionalLight(0x88aaff, 0.65); sol2.position.set(-4,2,-3); scene.add(sol2);
+
+var camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.05, 60);
+function cam(){
+  if (VIEW === 'lado')        camera.position.set(2.55, 1.25, 0.05);
+  else if (VIEW === 'frente') camera.position.set(0.6, 1.3, -2.4);
+  else if (VIEW === 'tras')   camera.position.set(-0.4, 1.55, 2.4);
+  else                        camera.position.set(2.05, 1.85, 1.75);   // 3/4
+  camera.lookAt(0, 0.92, 0);
+  camera.updateProjectionMatrix();
+}
+cam();
+
+var piso = new THREE.Mesh(new THREE.PlaneGeometry(16,16), new THREE.MeshStandardMaterial({color:0x1b2028, roughness:0.95}));
+piso.rotation.x = -Math.PI/2; scene.add(piso);
+
+// gabarito dos alvos
+var matGab = new THREE.MeshStandardMaterial({color:0x3cf08e, roughness:.5, transparent:true, opacity:.5});
+[-1,1].forEach(function(s){
+  var peg = new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8), matGab);
+  peg.position.set(s*ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z); scene.add(peg);
+  var grip = new THREE.Mesh(new THREE.SphereGeometry(0.04,10,8), new THREE.MeshStandardMaterial({color:0xff5566}));
+  grip.position.set(s*ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z); scene.add(grip);
+});
+
+// ------------------------------------------------------------------ moto
+new THREE.GLTFLoader().load('../models/hayabusa/scene.gltf?v=' + Date.now(), function(g){
+  var moto = g.scene;
+  moto.rotation.y = Math.PI;
+  moto.updateMatrixWorld(true);
+  var bb = new THREE.Box3().setFromObject(moto);
+  moto.position.y = -bb.min.y;
+  moto.updateMatrixWorld(true);
+  scene.add(moto);
+  window.__bike = moto;
+  log('moto ok');
+}, undefined, function(e){ log('<span class="bad">erro moto</span> ' + e); });
+
+// ------------------------------------------------------------------ piloto
+var B = {}, RESTQ = {}, RESTPOS = {}, BASE = {};   // BASE: euler local acumulado (graus)
+var RAIZ = null;
+
+function rotLocal(o, deg){
+  // aplica a rotacao no espaco LOCAL do osso, sobre a pose de descanso
+  var e = new THREE.Euler(deg[0]*Math.PI/180, deg[1]*Math.PI/180, deg[2]*Math.PI/180, 'XYZ');
+  o.quaternion.copy(RESTQ[o.name]).multiply(new THREE.Quaternion().setFromEuler(e));
+}
+function aplica(){
+  // ESQUECER OSSO E' BUG: quem saiu de BASE ficava com a rotacao antiga e o boneco
+  // saia assimetrico (medido: mao D a 19 cm do alvo e mao E a 37 cm). Por isso
+  // TODOS os ossos voltam ao descanso antes de reaplicar o que esta' em BASE.
+  Object.keys(B).forEach(function(n){ B[n].quaternion.copy(RESTQ[B[n].name]); });
+  Object.keys(BASE).forEach(function(n){ if (B[n]) rotLocal(B[n], BASE[n]); });
+  if (RAIZ) RAIZ.updateMatrixWorld(true);
+}
+
+new THREE.GLTFLoader().load(ARQ + '?v=' + Date.now(), function(gltf){
+  var raiz = gltf.scene;
+  raiz.traverse(function(o){
+    if (o.name){ var n = o.name.replace(/^mixamorig:?/, ''); B[n] = o; }
+    if (o.isMesh || o.isSkinnedMesh){
+      o.frustumCulled = false;
+      var m = o.material; if (!m) return;
+      m.map = null; m.aoMap = null; m.emissiveMap = null;
+      if (/visor/i.test(m.name || o.name || '')) { m.color.set(0x05060a); m.metalness = .8; m.roughness = .1; }
+      else { m.color.set(0x0d1015); m.metalness = .05; m.roughness = .7; }
+      m.needsUpdate = true;
+    }
+  });
+  // altura 1,78 m
+  raiz.updateMatrixWorld(true);
+  var box = new THREE.Box3().setFromObject(raiz);
+  var h0 = box.max.y - box.min.y;
+  var k = (QUEM === 'v5' || QUEM === 'sentado' || QUEM === 'final') ? 1.0 : (1.78 / h0);
+  raiz.scale.setScalar(k);
+  scene.add(raiz);
+  raiz.updateMatrixWorld(true);
+  RAIZ = raiz;
+  window.__p = raiz;
+
+  // guarda a pose de descanso (a que veio no GLB)
+  Object.keys(B).forEach(function(n){
+    var o = B[n];
+    RESTQ[o.name] = o.quaternion.clone();
+    RESTPOS[o.name] = o.position.clone();
+  });
+  // encaixa quadril no banco
+  ['Hips'].forEach(function(n){ if (!B[n]) return; });
+  var hip = B.Hips.getWorldPosition(new THREE.Vector3());
+  raiz.position.x += ALVO.sentar.x - hip.x;
+  raiz.position.y += ALVO.sentar.y - hip.y;
+  raiz.position.z += ALVO.sentar.z - hip.z;
+  raiz.updateMatrixWorld(true);
+
+  window.BO = Object.keys(B).sort();
+  // REST TEM QUE DEVOLVER A RAIZ TAMBEM. Sem isso cada T() somava e o quadril
+  // ia descendo: medido, quadril em 0,03 m e depois -0,04 m com o banco em 0,24.
+  var RESTROOT = raiz.position.clone(), RESTROT = raiz.rotation.clone();
+  window.REST = function(){
+    BASE = {};
+    raiz.position.copy(RESTROOT); raiz.rotation.copy(RESTROT);
+    aplica(); return 'rest';
+  };
+  window.SET = function(a, b){
+    if (typeof a === 'string'){ BASE[a] = b; }
+    else { Object.keys(a).forEach(function(k){ BASE[k] = a[k]; }); }
+    aplica();
+    // guarda a pose: trocar de camera (?view=frente) nao pode perder o ajuste
+    try { localStorage.setItem('pose_lab', JSON.stringify(BASE)); } catch(e){}
+    return JSON.stringify(BASE);
+  };
+  // ?pose=1 volta com a ultima pose salva
+  if (Q.get('pose') === '1') {
+    try { var gp = JSON.parse(localStorage.getItem('pose_lab') || '{}');
+      Object.keys(gp).forEach(function(k){ if (B[k]) BASE[k] = gp[k]; });
+      aplica();
+    } catch(e){}
+  }
+  window.SOM = function(a, b){   // soma graus ao que ja' tem
+    if (typeof a === 'string'){ BASE[a] = (BASE[a]||[0,0,0]).map(function(v,i){ return v + (b[i]||0); }); }
+    else { Object.keys(a).forEach(function(k){ BASE[k] = (BASE[k]||[0,0,0]).map(function(v,i){ return v + a[k][i]; }); }); }
+    aplica(); return JSON.stringify(BASE);
+  };
+  window.T = function(v){ raiz.position.x += v[0]; raiz.position.y += v[1]; raiz.position.z += v[2]; raiz.updateMatrixWorld(true); return raiz.position.toArray().map(function(x){return +x.toFixed(3);}); };
+  window.R = function(v){ raiz.rotation.set(v[0]*Math.PI/180, v[1]*Math.PI/180, v[2]*Math.PI/180); raiz.updateMatrixWorld(true); return 'rot'; };
+  window.POSE = function(){ return BASE; };
+  // ---------------------------------------------------------------- BUSCA
+  // Otimiza os angulos LOCAIS de ate' 3 ossos em cadeia para levar um osso-sonda
+  // (mao/pe') ate' um ponto. Coordenada a coordenada, passo que cai pela metade.
+  // Faixas apertadas de proposito: sem elas a busca dobra o cotovelo ao contrario
+  // e o joelho para tras — foi assim que a versao IK saiu torta.
+  window.OPT = function(ossos, sonda, alvo, faixas){
+    var k = ossos.length, cur = ossos.map(function(){ return [0,0,0]; });
+    function err(c){
+      var novo = {};
+      ossos.forEach(function(n,i){ novo[n] = c[i]; });
+      Object.keys(BASE).forEach(function(n){ if (ossos.indexOf(n) < 0) novo[n] = BASE[n]; });
+      BASE = novo; aplica();
+      return B[sonda].getWorldPosition(new THREE.Vector3()).distanceTo(alvo);
+    }
+    var melhor = err(cur);
+    for (var passo = 24; passo >= 1; passo /= 2){
+      var mudou = true;
+      while (mudou){
+        mudou = false;
+        for (var i = 0; i < k; i++){
+          for (var ax = 0; ax < 3; ax++){
+            var t = cur[i][ax];
+            [t + passo, t - passo].forEach(function(v){
+              var lim = faixas[i][ax];
+              if (v < lim[0] || v > lim[1]) return;
+              var bak = cur[i][ax];
+              cur[i][ax] = v;
+              var e = err(cur);
+              if (e < melhor - 1e-5){ melhor = e; mudou = true; }
+              else cur[i][ax] = bak;
+            });
+          }
+        }
+      }
+    }
+    err(cur);
+    return { ang: cur, err: +melhor.toFixed(4), ang2: window.POSE() };
+  };
+  window.MEDE = function(){
+    function w(n){ return B[n].getWorldPosition(new THREE.Vector3()); }
+    var out = {};
+    [-1,1].forEach(function(s){
+      var lado = s < 0 ? 'E' : 'D';
+      var mao = w(s<0?'LeftHand':'RightHand');
+      var pe  = w(s<0?'LeftFoot':'RightFoot');
+      var gt = new THREE.Vector3(s*ALVO.guidao.x, ALVO.guidao.y, ALVO.guidao.z);
+      var pt = new THREE.Vector3(s*ALVO.pedal.x, ALVO.pedal.y, ALVO.pedal.z);
+      out['mao'+lado] = +(mao.distanceTo(gt)*100).toFixed(1);
+      out['pe'+lado]  = +(pe.distanceTo(pt)*100).toFixed(1);
+      out['mao'+lado+'v'] = mao.toArray().map(function(x){return +x.toFixed(3);});
+      out['pe'+lado+'v']  = pe.toArray().map(function(x){return +x.toFixed(3);});
+    });
+    var h = w('Hips');
+    out.quadril = h.toArray().map(function(x){return +x.toFixed(3);});
+    out.cabeca = w('Head').toArray().map(function(x){return +x.toFixed(3);});
+    out.ombro = w('LeftArm').toArray().map(function(x){return +x.toFixed(3);});
+    return out;
+  };
+
+  log('<b>POSE LAB</b> ' + QUEM + ' · ' + VIEW + '\nossos: ' + window.BO.length +
+      '\nAPI: SET/SOM/REST/T/R/MEDE/POSE');
+  window.__pronto = true;
+}, undefined, function(e){ log('<span class="bad">ERRO piloto</span> ' + e); });
+
+(function anima(){ requestAnimationFrame(anima); renderer.render(scene, camera); })();
+addEventListener('resize', function(){
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); cam();
+});
+</script>
+</body>
+</html>

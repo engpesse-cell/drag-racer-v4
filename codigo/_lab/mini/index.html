@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>mini · foto de peça</title>
+<style>
+  html,body{margin:0;background:#0a0c10;overflow:hidden}
+  canvas{display:block;width:400px;height:300px}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/models/DRACOLoader.js"></script>
+<script src="/rodas.js"></script>
+<script>
+/* mini/index.html — fotografo de peça/carro, uma página só.
+ *
+ *   ?m=/models/x.glb          malha a fotografar (obrigatório)
+ *   &cor=%23C8102E            tinta (materiais 'pickup' / 'Body_Color')
+ *   &def=/carros/corvette.js  ficha: se vier, monta as RODAS com o código do jogo
+ *   &w=480&h=360
+ *
+ * O fundo é transparente (alpha:true + clearColor alfa 0): o card da loja é escuro e a
+ * foto se encaixa sem moldura. A luz é um estúdio de ambiente procedural (PMREM), que é o
+ * que faz metal ler como metal — sem isso o aro metálico sai preto.
+ */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var url = q.get('m');
+  var defUrl = q.get('def');
+  var cor = q.get('cor');
+  var corNum = cor ? parseInt(cor.replace('#', ''), 16) : null;
+  var W = +(q.get('w') || 480), H = +(q.get('h') || 360);
+
+  var renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'),
+                                           antialias: true, alpha: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H, false);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.NoToneMapping;   // ACES puxa vermelho saturado para rosa
+  renderer.toneMappingExposure = 0.95;
+  renderer.setClearColor(0x000000, 0);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(26, W / H, 0.01, 200);
+
+  // --- estúdio: gradiente equiretangular + dois softboxes -> PMREM
+  var cv = document.createElement('canvas'); cv.width = 128; cv.height = 64;
+  var g2 = cv.getContext('2d');
+  var grad = g2.createLinearGradient(0, 0, 0, 64);
+  grad.addColorStop(0.00, '#eaf3ff');
+  grad.addColorStop(0.45, '#9fb2c6');
+  grad.addColorStop(0.52, '#4e5866');
+  grad.addColorStop(1.00, '#161b21');
+  g2.fillStyle = grad; g2.fillRect(0, 0, 128, 64);
+  g2.fillStyle = '#ffffff'; g2.fillRect(12, 6, 26, 12); g2.fillRect(78, 4, 22, 14);
+  var tex = new THREE.CanvasTexture(cv);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  var pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+  scene.environment = pmrem.fromEquirectangular(tex).texture;
+  tex.dispose(); pmrem.dispose();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2f38, 1.25));
+  var k1 = new THREE.DirectionalLight(0xffffff, 2.1); k1.position.set(4, 6, 5); scene.add(k1);
+  var k2 = new THREE.DirectionalLight(0xbcd0ff, 0.85); k2.position.set(-5, 3, -4); scene.add(k2);
+
+  var loader = new THREE.GLTFLoader();
+  if (THREE.DRACOLoader) {
+    var dr = new THREE.DRACOLoader(); dr.setDecoderPath('/models/draco/');
+    loader.setDRACOLoader(dr);
+  }
+
+  function vidroEtrinta(m) {
+    m.traverse(function (o) {
+      if (!o.isMesh || !o.material) return;
+      [].concat(o.material).forEach(function (mat) {
+        if (!mat) return;
+        var nm = ((mat.name || '') + '').toLowerCase();
+        if (/glass|vidro/.test(nm) && !/invisib|head|tail|signal|reverse|projector|light/.test(nm)) {
+          mat.transparent = true; mat.opacity = 0.22; mat.depthWrite = false;
+          mat.roughness = 0.05; mat.metalness = 0.0; mat.side = THREE.DoubleSide;
+          mat.needsUpdate = true;
+        }
+        if (corNum !== null && (mat.name === 'pickup' || mat.name === 'Body_Color')) {
+          mat.color.setHex(corNum); mat.needsUpdate = true;
+        }
+      });
+    });
+  }
+
+  function enquadra(obj) {
+    var bb = new THREE.Box3().setFromObject(obj);
+    var s = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+    obj.position.sub(c);                                  // centraliza na origem
+    window.__mini = { renderer: renderer, scene: scene, camera: camera,
+                      raio: Math.max(s.x, s.y, s.z) / 2, size: [s.x, s.y, s.z] };
+    window.__miniPronto = true;
+  }
+
+  function montaRodas(modelo, def) {
+    // usa o MESMO código de montagem do jogo (rodas.js), então a roda da foto é a roda
+    // que o jogador vê: aro e pneu tirados da malha do próprio carro, no lugar de fábrica.
+    if (!window.Rodas || !def || !def.rodas || !def.rodas.pos) return false;
+    try {
+      window.Rodas.montaRodasMalha(modelo, def.rodas);
+      return true;
+    } catch (e) { window.__miniErroRodas = String(e && e.message || e); return false; }
+  }
+
+  loader.load(url, function (gl) {
+    var m = gl.scene;
+    vidroEtrinta(m);
+    scene.add(m);
+    if (!defUrl) { enquadra(m); return; }
+    import(defUrl).then(function (mod) {
+      var def = mod.default || mod;
+      montaRodas(m, def);
+      setTimeout(function () { enquadra(m); }, 1200);   // espera aro/pneu entrarem
+    }).catch(function (e) {
+      window.__miniErroDef = String(e && e.message || e);
+      enquadra(m);
+    });
+  }, undefined, function (e) {
+    window.__miniErro = String(e && e.message || e);
+  });
+})();
+</script>
+</body></html>

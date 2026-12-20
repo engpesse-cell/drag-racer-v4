@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>LAB · custo x freq de simulação</title>
+<style>body{background:#0d0f13;color:#e8eaee;font:13px/1.6 ui-monospace,monospace;padding:24px}h2{font-size:14px;color:#8fd}pre{white-space:pre-wrap}table{border-collapse:collapse}td,th{padding:2px 8px;border-bottom:1px solid #263}</style>
+</head><body>
+<h2>engine_sim · custo por bloco em cada freq de simulação (porta 2 da economia)</h2>
+<pre id="s">carregando…</pre>
+<script src="/engine_sim.js"></script>
+<script>
+var out = document.getElementById('s'), mod = null, ptr = 0, BLOCK = 1024;
+
+function log(t) { out.textContent += t + '\n'; }
+
+function copiaEsParaAssets() {
+  var n = 0;
+  function walk(rel) {
+    var src = '/es' + rel, nomes;
+    try { nomes = mod.FS.readdir(src); } catch (e) { return; }
+    for (var i = 0; i < nomes.length; i++) {
+      var nome = nomes[i]; if (nome === '.' || nome === '..') continue;
+      var s = src + '/' + nome, d = '/assets' + rel + '/' + nome, st;
+      try { st = mod.FS.stat(s); } catch (e) { continue; }
+      try {
+        if (mod.FS.isDir(st.mode)) { try { mod.FS.mkdirTree(d); } catch (e2) {} walk(rel + '/' + nome); }
+        else { mod.FS.writeFile(d, mod.FS.readFile(s)); n++; }
+      } catch (e3) {}
+    }
+  }
+  walk(''); return n;
+}
+
+function medir(nBlocos) {
+  var t = [];
+  var pcm = new Float32Array(BLOCK);
+  for (var i = 0; i < nBlocos; i++) {
+    var t0 = performance.now();
+    mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+    t.push(performance.now() - t0);
+  }
+  var ult = mod.HEAPF32;
+  for (var k = 0; k < BLOCK; k++) pcm[k] = ult[(ptr >> 2) + k];
+  return { ms: t.slice(5).reduce(function (a, b) { return a + b; }, 0) / (t.length - 5), pcm: pcm };
+}
+
+function analisa(pcm) {
+  var s = 0, pico = 0, zc = 0, prev = 0;
+  for (var i = 0; i < pcm.length; i++) {
+    var x = pcm[i]; s += x * x; if (Math.abs(x) > pico) pico = Math.abs(x);
+    if ((x >= 0) !== (prev >= 0)) zc++; prev = x;
+  }
+  return { rms: Math.sqrt(s / pcm.length), pico: pico, zcr: zc / pcm.length };
+}
+
+(async function () {
+  mod = await createEngineSim({ locateFile: function (f) { return '/' + f; }, print: function () {}, printErr: function () {} });
+  if (mod && mod.then) mod = await mod;
+  mod.FS.chdir('/');
+  copiaEsParaAssets();
+  var MR = 'engines/ferrari/f136_v8.mr';
+  mod.FS.writeFile('/assets/' + MR, await (await fetch('/' + MR + '?v=1')).text());
+  mod.FS.writeFile('/assets/web_main.mr',
+    'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + MR + '"\nuse_default_theme()\nset_engine(f136_v8())\n');
+  var ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + MR, '/assets/web_main.mr']);
+  if (!ok) { log('es_load falhou: ' + mod.ccall('es_error', 'string', [], [])); return; }
+  ptr = mod._malloc(BLOCK * 4);
+  mod.ccall('es_ignition', 'number', ['number'], [1]);
+  mod.ccall('es_set_soft_cut', 'number', ['number'], [0]);
+  mod.ccall('es_set_rev_limit', 'number', ['number'], [6000]);
+  mod.ccall('es_set_dyno', 'number', ['number', 'number'], [1, 3000]);
+  mod.ccall('es_set_throttle', 'number', ['number'], [0.85]);
+  mod.ccall('es_set_sim_freq', 'number', ['number'], [4500]);
+  medir(120);  // aquece
+
+  var freqs = [4500, 3500, 2800, 2200, 1800];
+  var base = null;
+  log('freq  ms/bloco  ms de CPU por segundo de áudio  rpm   rms     zcr     erro de forma');
+  for (var i = 0; i < freqs.length; i++) {
+    var f = freqs[i];
+    mod.ccall('es_set_sim_freq', 'number', ['number'], [f]);
+    medir(40);  // assenta o solver na nova frequência
+    var m = medir(60);
+    var a = analisa(m.pcm);
+    var rpm = mod.ccall('es_rpm', 'number', [], []);
+    var custoS = m.ms * 1000 / (BLOCK / 48000) / 1000;  // ms de CPU por 1 s de áudio
+    if (!base) base = a;
+    var err = base ? (Math.abs(a.rms - base.rms) / (base.rms || 1) * 100) : 0;
+    log(f + '  ' + m.ms.toFixed(2) + '     ' + custoS.toFixed(0).padStart(4) + ' ms/s (' + (custoS / 10).toFixed(1) + '% de 1 core)   ' +
+        rpm.toFixed(0) + '  ' + a.rms.toFixed(4) + '  ' + a.zcr.toFixed(3) + '  rms±' + err.toFixed(1) + '%');
+  }
+  log('\n(Lembrando: 1 s de áudio = 46,875 blocos de 1024. custo por segundo de jogo = ms/bloco × 46,875.)');
+})();
+</script>
+</body></html>

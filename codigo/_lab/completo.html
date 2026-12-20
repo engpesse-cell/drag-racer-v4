@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>LAB · motor cru</title>
+<style>
+  body{background:#0b0d10;color:#e8ecf1;font:14px/1.5 -apple-system,system-ui,sans-serif;margin:0;padding:20px}
+  h1{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8b96a5;margin:0 0 16px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  button{background:#1b2027;color:#e8ecf1;border:1px solid #2c343f;border-radius:8px;padding:10px 16px;font-size:13px;cursor:pointer}
+  button:hover{border-color:#4a5666}
+  button.on{background:#2f6b3f;border-color:#3f8f55}
+  input[type=range]{width:300px}
+  .big{display:flex;gap:16px;margin:20px 0;flex-wrap:wrap}
+  .big div{background:#11151a;border:1px solid #1f262f;border-radius:10px;padding:12px 18px;min-width:112px}
+  .big b{display:block;font-size:30px;font-weight:500;font-variant-numeric:tabular-nums}
+  .big span{font-size:11px;color:#7d8794;letter-spacing:.1em}
+  #log{background:#0f1216;border:1px solid #1f262f;border-radius:10px;padding:10px;height:240px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,monospace;color:#9fb0c2;white-space:pre-wrap}
+  .hint{color:#8b96a5;font-size:12.5px;margin:0 0 16px}
+  kbd{background:#1b2027;border:1px solid #2c343f;border-bottom-width:2px;border-radius:4px;padding:1px 6px;font:12px ui-monospace}
+  #gearBox{font-size:34px;line-height:1}
+</style>
+
+<style>
+  .faixa-led { display:flex; gap:3px; justify-content:center; margin:4px 0; }
+  .faixa-led i { width:14px; height:10px; border-radius:2px; background:#1b2330; display:block; }
+  .faixa-led.embaixo i { width:16px; height:8px; }
+  .faixa-txt { text-align:center; font:600 12px/1.4 ui-monospace,monospace; margin:0 0 6px;
+               letter-spacing:.04em; }
+</style>
+</head>
+<body>
+<h1>LAB · motor + trem de força</h1>
+<p class="hint" id="fichaCarro"></p>
+<p class="hint" id="curvaTxt">-</p>
+<p class="hint">Segure <kbd>ESPAÇO</kbd> para acelerar. O carro é um Cupê de 1.485 kg: motor (simulador), câmbio, roda de 0,335 m e chão. A embreagem está sempre acoplada.</p>
+
+<div class="row">
+  <button id="bFerrari">FERRARI 458</button>
+  <button id="bCorvette">CORVETTE LS V8</button>
+</div>
+
+<div class="row">
+  <button id="bSom">LIGAR SOM</button>
+  <select id="caixa" style="background:#1b2027;color:#e8ecf1;border:1px solid #2c343f;border-radius:8px;padding:9px">
+    <option value="notebook" selected>caixa: MacBook</option>
+    <option value="fone">caixa: fone</option>
+    <option value="celular">caixa: celular</option>
+  </select>
+  <button id="bPartida">PARTIDA</button>
+  <button id="bLog" style="background:#20303f">BAIXAR LOG</button>
+  <button id="bLargada" style="background:#3f3020">TESTE DE LARGADA</button>
+  <button id="bArrancadao" style="background:#4a2020">ARRANCADÃO COMPLETO</button>
+  <span id="st"></span>
+</div>
+
+<div class="row">
+  <label>acelerador</label>
+  <input id="thr" type="range" min="0" max="1" step="0.01" value="0">
+  <b id="thrV">0.00</b>
+</div>
+
+<div class="row">
+  <label>câmbio</label>
+  <select id="modo" style="background:#1b2027;color:#e8ecf1;border:1px solid #2c343f;border-radius:8px;padding:9px">
+    <option value="auto">automático</option>
+    <option value="man">manual · borboleta (dupla embreagem)</option>
+    <option value="h">manual com embreagem (H · Corvette)</option>
+    <option value="bancada">bancada · motor no dinamômetro (sem roda)</option>
+    <option value="depuracao">depuração · cortar variáveis</option>
+  </select>
+  <span class="hint" style="margin:0">manual: <kbd>E</kbd> sobe · <kbd>Q</kbd> reduz (ou ↑ ↓)</span>
+</div>
+
+<div class="row" id="linhaClt" style="display:none">
+  <label>embreagem (pedal)</label>
+  <input id="clt" type="range" min="0" max="1" step="0.01" value="1">
+  <b id="cltV">1.00</b>
+  <span class="hint" style="margin:0 0 0 8px"><kbd>SHIFT</kbd> pisa · solta para acoplar</span>
+</div>
+
+<div class="row">
+  <label>peso do virabrequim (inércia)</label>
+  <input id="iner" type="range" min="1" max="10" step="0.5" value="4">
+  <b id="inerV">4.0</b>
+</div>
+
+<div class="row">
+  <label>vento de frente</label>
+  <input id="vento" type="range" min="0" max="120" step="5" value="0">
+  <b id="ventoV">0 km/h</b>
+</div>
+
+<div class="row">
+  <label><input id="auto" type="checkbox"> rampa automática (sem ESPAÇO)</label>
+</div>
+
+
+<div id="painelDbg" style="display:none;font:600 12px/1.6 ui-monospace,monospace;background:#0e131a;
+     border:1px solid #2c343f;border-radius:8px;padding:10px;margin:8px auto;max-width:720px">
+  <div style="margin-bottom:6px;color:#9fb3c8">DEPURAÇÃO · corte uma variável por vez</div>
+  <label><input type="checkbox" id="dCaixa" checked> caixa de marcha</label>
+  <label style="margin-left:14px"><input type="checkbox" id="dPneu" checked> pneu / aderência</label>
+  <label style="margin-left:14px"><input type="checkbox" id="dEmbre" checked> embreagem</label>
+  <div id="dbgLinha" style="margin-top:8px;color:#e8ecf1">—</div>
+</div>
+<div class="faixa-led" id="faixaShift"></div>
+<div class="faixa-txt" id="txtShift">—</div>
+<div id="cluster" style="display:flex;gap:10px;justify-content:center;align-items:center;margin:6px 0;flex-wrap:nowrap">
+  <svg id="tacometro" viewBox="0 0 240 240" width="240" height="240"></svg>
+  <svg id="velocimetro" viewBox="0 0 240 240" width="240" height="240"></svg>
+</div>
+<div class="big">
+  <div><span>RPM</span><b id="vRpm">0</b></div>
+  <div><span>MARCHA</span><b id="vGear" id="gearBox">—</b></div>
+  <div><span>KM/H</span><b id="vKmh">0</b></div>
+  <div><span>TORQUE</span><b id="vTq">0</b></div>
+  <div><span>ESCREG.</span><b id="vSlip">0</b></div>
+  <div><span>EMBR. Nm</span><b id="vEmbTq">0</b></div>
+  <div><span>BLOCO ms</span><b id="vMs">0</b></div>
+</div>
+
+<div id="ficha" style="font:12px/1.5 ui-monospace,monospace;color:#9fb3c8;border:1px solid #1b2330;border-radius:6px;padding:8px 10px;margin:6px 0"></div>
+<button id="bTelemetria" style="margin:6px 0;padding:6px 12px;border-radius:6px;border:1px solid #1b2330;background:#111a24;color:#9fb3c8;font:12px ui-monospace,monospace;cursor:pointer">TELEMETRIA</button>
+<canvas id="traco" width="760" height="90" style="width:100%;height:90px;background:#0b1016;border:1px solid #1b2330;border-radius:6px;display:none"></canvas>
+<div id="avisoMotor" style="display:none;padding:10px 14px;border-radius:8px;margin:8px 0;background:#3a0d0d;border:1px solid #ff3b30;color:#ffb3ad;font:600 14px/1.4 system-ui,sans-serif">
+  MOTOR MORREU — aperte <b>PARTIDA</b> (e mantenha a embreagem pisada)
+</div>
+<div class="faixa-led embaixo" id="faixaTracao"></div>
+<div class="faixa-txt" id="txtTracao">NO ASFALTO</div>
+<div id="log"></div>
+
+<script src="/engine_sim.js"></script>
+<script>
+const TL = [];
+const L = (...a) => {
+  const linha = new Date().toISOString().slice(11, 23) + ' ' + a.join(' ');
+  TL.push(linha);
+  const el = document.getElementById('log');
+  el.textContent += linha + '\n';
+  el.scrollTop = 1e9;
+  if (TL.length > 4000) TL.shift();
+};
+window.onerror = (m, f, l) => L('ERRO_JS', m, '@', f + ':' + l);
+window.onunhandledrejection = e => L('ERRO_PROMISE', (e.reason && e.reason.message) || e.reason);
+
+const $ = id => document.getElementById(id);
+window.addEventListener('load', () => {
+  const ativo = (location.search.match(/carro=(\w+)/) || [])[1] || 'ferrari';
+  const b = ativo === 'corvette' ? 'bCorvette' : 'bFerrari';
+  const el = $(b); if (el) { el.style.background = '#2f6b3f'; el.style.borderColor = '#3f8f55'; }
+});
+const BLOCK = 1024;
+const CARS = {
+  // Parametros REAIS de cada carro: motor, corte, cambio, massa e roda.
+  ferrari:  {
+    nome: 'Ferrari 458 Italia', motor: 'F136 4.5 V8', mr: 'engines/atg-video-2/08_ferrari_f136_v8.mr', node: 'f136_v8',
+    red: 9000, cv: 562, kgfm: 55, largada: 5500, I_motor: 0.38, mola_s: 0.75, gears: [3.08, 2.19, 1.63, 1.29, 1.04, 0.84, 0.69], final: 5.14,
+    massa: 1485, roda: 0.335, vmax: 325, cambio: '7 marchas dupla embreagem',
+    curva: [[900,190],[1500,250],[2500,340],[3250,430],[4000,480],[5000,510],[6000,540],[7000,530],[8000,495],[9000,455]]
+  },
+  corvette: {
+    nome: 'Corvette C6 Z06', motor: 'LS7 7.0 V8', mr: 'engines/atg-video-2/07_gm_ls.mr', node: 'ls_v8',
+    red: 6800, cv: 505, kgfm: 65, largada: 5000, I_motor: 0.55, mola_s: 1.0, gears: [2.66, 1.78, 1.30, 1.00, 0.74, 0.50], final: 3.42,
+    massa: 1421, roda: 0.35, vmax: 320, cambio: '6 marchas manual (embreagem)',
+    curva: [[900,300],[1500,380],[2000,450],[3000,520],[4000,600],[4800,637],[5500,620],[6300,565],[6800,505]]
+  }
+};
+let car = (location.search.match(/carro=(\w+)/) || [])[1] === "corvette" ? CARS.corvette : CARS.ferrari;
+let RED = car.red;
+let GEARS = car.gears;
+let FINAL = car.final;
+let MASSA = car.massa;
+let RODA = car.roda;
+const CARRO = car.mr;
+
+// ---- carro (mesmos números do jogo) ----
+// Relações derivadas das VELOCIDADES REAIS da 458 no corte (fonte: fastestlaps):
+// 1ª 76 km/h · 2ª 106 · 3ª 143 · 4ª 180 · 5ª 227 · 6ª 278 · 7ª 325
+
+const CD_A = 0.70;           // arrasto
+const CRR = 0.015;           // atrito de rolamento
+const IDLE = 800;
+const CD_A_KEEP = 1;
+
+let mod = null, actx = null, node = null, ptr = 0, pronto = false;
+let thr = 0, thrAlvo = 0, som = false, fila = 0;
+let rpm = IDLE, v = 0, gear = 0, corte = 0;
+let cltPedal = 1;          // 1 = pisado (desacoplado), 0 = solto (acoplado)
+let shiftHeld = false, cltPorTecla = true, ultimaPisada = 0;
+let wEng = IDLE * 2 * Math.PI / 60;
+let wRoda = 0;                 // rad/s da roda (estado proprio p/ patinacao)
+let morreu = false;
+
+function medirCurva() {
+  // Varre o giro com o dyno e le o torque real do motor em cada ponto.
+  const pts = [];
+  for (let r = 900; r <= RED; r += 300) {
+    mod.ccall('es_set_dyno', null, ['number', 'number'], [1, r]);
+    mod.ccall('es_set_throttle', null, ['number'], [Math.min(1, r / RED)]);
+    for (let i = 0; i < 6; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]);
+    pts.push([r, Math.abs(mod.ccall('es_torque', 'number', [], []) || 0)]);
+  }
+  window.__curva = pts;
+  let melhor = pts[0];
+  for (const p of pts) if (p[1] > melhor[1]) melhor = p;
+  const rel1 = GEARS[0] * FINAL;
+  const forca = pts.map(p => [p[0], (p[1] * rel1 * 0.9) / RODA]);
+  let melhorF = forca[0];
+  for (const f of forca) if (f[1] > melhorF[1]) melhorF = f;
+  L('curva: pico de torque', Math.round(melhor[1]), 'Nm a', melhor[0], 'rpm',
+    '· melhor largada', melhorF[0], 'rpm (forca na roda', Math.round(melhorF[1]), 'N)');
+  // CABECALHO: usa a curva DE FABRICA do nucleo novo (o dyno do wasm estava medindo
+  // 2.402 Nm onde o motor tem 637 — alimentava shift light e largada com dado falso).
+  {
+    const _c = (window.__FS && window.__FS.carro) || null;
+    if (_c && _c.curva) {
+      const pk = _c.curva.reduce((a, b) => (b[1] > a[1] ? b : a));
+      $('curvaTxt').textContent = 'curva de fabrica: pico ' + Math.round(pk[1]) + ' Nm @ ' + pk[0] + ' rpm';
+    }
+  }
+}
+
+function torqueCurva(r) {
+  const c = car.curva || [[800, 300], [RED, 300]];
+  if (r <= c[0][0]) return c[0][1];
+  for (let i = 1; i < c.length; i++) {
+    if (r <= c[i][0]) {
+      const [r0, t0] = c[i - 1], [r1, t1] = c[i];
+      return t0 + (t1 - t0) * (r - r0) / (r1 - r0);
+    }
+  }
+  return c[c.length - 1][1];
+}
+
+function marcar(s) { $('st').textContent = s; }
+function ficha() {
+  const c = car;
+  $('fichaCarro').innerHTML = '<b>' + c.nome + '</b> · ' + c.motor + ' · ' + c.cv + ' cv · ' +
+    c.kgfm + ' kgfm · corte ' + c.red + ' · ' + c.cambio + ' · ' + c.massa + ' kg · vmax ' + c.vmax + ' km/h';
+}
+
+async function boot() {
+  marcar('carregando wasm...');
+  mod = await createEngineSim({ locateFile: f => '/' + f, print: () => {}, printErr: s => L('ERR', s) });
+  if (mod && mod.then) mod = await mod;
+  if (!mod || !mod.FS || !mod.ccall) throw new Error('modulo sem FS/ccall — data nao carregou');
+  try { mod.FS.chdir('/'); } catch (e) {}
+
+  await carregarMotor();
+  L('cilindros', mod.ccall('es_cylinders', 'number', [], []));
+
+  ptr = mod._malloc(BLOCK * 4);
+  window.__mod = mod;
+  pronto = true;
+  ficha();
+  try { medirCurva(); } catch (e) { L('curva falhou', e.message); }
+  marcar('motor carregado');
+  loop();
+}
+
+async function carregarMotor() {
+  const c = car;
+  const r = await fetch('/' + c.mr + '?v=' + Date.now());
+  if (!r.ok) throw new Error('.mr http ' + r.status + ' (' + c.mr + ')');
+  const txt = await r.text();
+  try { mod.FS.mkdirTree('/assets/' + c.mr.split('/').slice(0, -1).join('/')); } catch (e) {}
+  mod.FS.writeFile('/assets/' + c.mr, txt);
+  const src = 'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + c.mr +
+              '"\nuse_default_theme()\nset_engine(' + c.node + '())\n';
+  mod.FS.writeFile('/assets/web_main.mr', src);
+  const ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + c.mr, '/assets/web_main.mr']);
+  mod.ccall('es_set_sim_freq', 'number', ['number'], [4500]);
+  const lim = mod.ccall('es_get_rev_limit', 'number', [], []);
+  L('motor', mod.ccall('es_name', 'string', [], []), '· es_load', ok, '· corte', Math.round(lim), '·', c.nome);
+  if (!ok) throw new Error('es_load falhou para ' + c.mr);
+  const CARRO_ID = (location.search.match(/carro=(\w+)/) || [])[1] === 'ferrari' ? 'ferrari' : 'corvette';
+  try { window.__FIS = await import('./fisica.js'); window.__FS = window.__FIS.criarEstado(CARRO_ID); L('fisica nova ON ·', CARRO_ID); }
+  catch (e) { L('fisica nova OFF:', e.message); }
+}
+
+function partida() {
+  if (!pronto) return;
+  // FISICA NOVA: o arranque e dela. A partida legada (WASM + engata 1a) nao roda mais.
+  if (window.__FS) { L('partida: arranque (fisica)'); return; }
+  morreu = false; rpm = IDLE; wEng = IDLE * 2 * Math.PI / 60;
+  mod.ccall('es_ignition', null, ['number'], [1]);
+  mod.ccall('es_set_soft_cut', null, ['number'], [0]);
+  mod.ccall('es_ignition', null, ['number'], [1]);
+  mod.ccall('es_starter', null, ['number'], [1]);
+  L('partida: arranque LIGADO · marcha N');
+  setTimeout(() => {
+    mod.ccall('es_starter', null, ['number'], [0]);
+    if (!window.__FS) gear = 1;      // a fisica nova NUNCA engata sozinha depois da partida
+    L('arranque desligado' + (window.__FS ? ' · engate a 1a com SHIFT+E' : ' · 1ª engatada'));
+  }, 1200);
+}
+
+let ligando = false;
+async function ligarSom() {
+  if (ligando) return; ligando = true;
+  try {
+  if (!actx) {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    await actx.audioWorklet.addModule('/worklet.js?v=' + Date.now());
+    node = new AudioWorkletNode(actx, 'dyno-player');
+    node.connect(actx.destination);
+    let ult = 0;
+    node.port.onmessage = e => {
+      const d = e.data;
+      if (d.type === 'stats') {
+        fila = d.queued;
+        if (performance.now() - ult > 4000) { ult = performance.now(); L('audio · fila', d.queued, '· underruns', d.underruns, '· nivel', d.level); }
+      }
+    };
+  }
+  await actx.resume();
+  if (node) node.port.postMessage({ type: 'mode', mode: $('caixa').value });
+  som = true; $('bSom').classList.add('on');
+  L('som ligado ·', actx.state, actx.sampleRate + 'Hz');
+  } finally { ligando = false; }
+}
+
+let emT = 0;                       // tempo de acoplamento da 2a embreagem
+function trocar(dir) {
+  const modo = $('modo').value;
+  if (modo === 'h') {
+    // vale: SHIFT segurado, OU pedal ainda na zona de troca, OU pisou nos ultimos 0,9 s
+    const pisou = shiftHeld || cltPedal > 0.55;   // SO com a embreagem pisada de verdade
+    // NEUTRO SEMPRE POSSIVEL: ir para o ponto morto nao precisa de embreagem (so engatar
+    // precisa). Antes, reduzir de 1a com Q sem embreagem apenas "raspava".
+    if (dir < 0 && gear === 1 && !pisou) { gear = 0; L('ponto morto (N) · caixa desacoplada'); return; }
+    if (!pisou) { L('raspou (pedal ' + cltPedal.toFixed(2) + '): pise a embreagem para trocar'); return; }
+    const alvo = gear + dir;
+    if (alvo < 0 || alvo > GEARS.length) return;
+    // OVER-REV: reduzir para uma marcha que passaria do corte e RECUSADO.
+    // (era isto que jogava o giro no maximo em todas as marchas da descida)
+    if (dir < 0 && alvo >= 1) {
+      const relNovo = GEARS[alvo - 1] * FINAL;
+      const rpmNovo = (v / RODA) * 60 / (2 * Math.PI) * relNovo;
+      if (rpmNovo > RED * 1.02) {
+        L('negado: ' + alvo + 'ª daria ' + Math.round(rpmNovo) + ' rpm (corte ' + RED + ')');
+        return;
+      }
+    }
+    gear = Math.max(0, alvo);
+    window.__alivio = 0.35;
+    L('marcha ' + (gear === 0 ? 'N' : gear + 'ª') + ' · embreagem pisada');
+    return;
+  }
+  if (modo !== 'man') return;
+  if (window.__cd > 0 || corte > 0) return;
+  const alvo = gear + dir;
+  if (alvo < 1 || alvo > GEARS.length) return;
+  const relNovo = GEARS[alvo - 1] * FINAL;
+  const rpmNovo = (v / RODA) * 60 / (2 * Math.PI) * relNovo;
+  // SUBIR MARCHA PARADO E PERMITIDO: numa DCT a embreagem esta aberta, entao voce pode
+  // escolher a 5a com o carro a 0 km/h e sair nela (vai patinar, mas engata). A trava de
+  // giro baixo so vale com o carro ANDANDO.
+  if (dir > 0 && gear > 0 && rpm < 1200 && v > 3) { L('negado: giro baixo para subir (' + Math.round(rpm) + ')'); return; }
+  if (dir > 0 && gear === 0) { gear = 1; window.__cd = 0.15; L('1ª engatada (de N)'); return; }
+  if (dir < 0 && rpmNovo > RED + 120) { L('negado: passaria do corte (' + Math.round(rpmNovo) + ')'); return; }
+  gear = alvo;
+  emT = 0.045;                     // dupla embreagem: troca em ~45 ms
+  window.__cd = 0.10;
+  L('borboleta ' + (dir > 0 ? '+' : '−') + ' · ' + gear + 'ª · ' + Math.round(rpm) + 'rpm · ' + Math.round(v * 3.6) + 'km/h');
+}
+
+
+
+// ===== SHIFT LIGHT E SENSOR DE TRACAO =====
+// Ponto de troca = rpm onde a forca na roda da marcha SEGUINTE empata com a atual.
+// (nao e % do corte: e a fisica do motor que manda)
+function montaFaixas() {
+  const fs = document.getElementById('faixaShift');
+  const ft = document.getElementById('faixaTracao');
+  if (!fs || !ft || fs.dataset.pronto) return;
+  for (let i = 0; i < 12; i++) { fs.appendChild(document.createElement('i')); ft.appendChild(document.createElement('i')); }
+  fs.dataset.pronto = '1'; ft.dataset.pronto = '1';
+}
+
+function pontosDeTroca(c) {
+  const out = [];
+  const cv = c.curva, pico = cv.reduce((a, b) => (b[1] > a[1] ? b : a));
+  for (let g = 0; g < c.marchas.length; g++) {
+    const r1 = c.marchas[g] * c.final, r2 = g + 1 < c.marchas.length ? c.marchas[g + 1] * c.final : 0;
+    if (!r2) { out.push(c.corte); continue; }
+    // PONTO DE TROCA = o MAIOR giro em que a marcha atual ainda empurra mais que a
+    // seguinte. (antes eu varria de baixo para cima e parava no primeiro empate, que e o
+    // pico de torque — dava 4.800 rpm em vez de ~6.700)
+    let alvo = pico[0];
+    for (let r = c.corte; r >= pico[0]; r -= 25) {
+      const f1 = torqueEm(cv, r) * r1;
+      const rpm2 = r * r2 / r1;
+      const f2 = torqueEm(cv, rpm2) * r2;
+      if (f1 >= f2) { alvo = r; break; }
+    }
+    out.push(Math.min(c.corte, Math.max(pico[0], alvo)));
+  }
+  return out;
+}
+function torqueEm(cv, rpm) {
+  if (rpm <= cv[0][0]) return cv[0][1];
+  for (let i = 1; i < cv.length; i++) if (rpm <= cv[i][0]) {
+    const a = cv[i-1], b = cv[i];
+    return a[1] + (b[1] - a[1]) * (rpm - a[0]) / (b[0] - a[0]);
+  }
+  return cv[cv.length-1][1];
+}
+
+function atualizaLed(agora) {
+  montaFaixas();
+  const FS = window.__FS; if (!FS || !FS.carro) return;
+  const c = FS.carro;
+  if (!window.__pts || window.__ptsCarro !== c.id) { window.__pts = pontosDeTroca(c); window.__ptsCarro = c.id; }
+  const g = FS.marcha > 0 ? FS.marcha - 1 : 0;
+  const alvo = window.__pts[g] || c.corte;
+  const abaixoTroca = torqueEm(c.curva, Math.round(c.corte * 0.5));
+  const picoNm = c.curva.reduce((a,b)=>(b[1]>a[1]?b:a))[1];
+  const frac = Math.max(0, Math.min(1, (FS.rpm - c.idle * 4) / Math.max(1, alvo - c.idle * 4)));
+
+  const fs = document.getElementById('faixaShift');
+  const n = Math.round(frac * fs.children.length);
+  for (let i = 0; i < fs.children.length; i++) {
+    let cor = i < n ? (frac > 0.92 ? '#ef4444' : '#fbbf24') : '#1b2330';
+    if (i < n && frac < 0.55) cor = '#4ade80';
+    if (fs.children[i].dataset.c !== cor) { fs.children[i].style.background = cor; fs.children[i].dataset.c = cor; }
+  }
+  const falta = Math.max(0, Math.round(alvo - FS.rpm));
+  const txt = FS.rpm >= alvo ? 'TROCA! (' + Math.round(alvo) + ' rpm)' : (FS.rpm > c.idle * 4 ? 'faltam ' + falta + ' rpm' : '—');
+  const el = document.getElementById('txtShift');
+  if (el.textContent !== txt) { el.textContent = txt; el.style.color = FS.rpm >= alvo ? '#ef4444' : '#9fb3c8'; }
+
+  // ---- tracao: forca pedida / aderencia disponivel ----
+  const Fz = c.massa * 9.81 * c.dist_peso;
+  const grip = Math.min(1.5, Math.abs(FS.Fx) / Math.max(1, c.mu * Fz));
+  const slip = Math.abs(FS.slip || 0);
+  let estado = 'NO ASFALTO', cor2 = '#4ade80';
+  if (slip > 0.25) { estado = 'DESTRACIONANDO'; cor2 = '#ef4444'; }
+  else if (slip > 0.10) { estado = 'NO LIMITE'; cor2 = '#fbbf24'; }
+  const ft = document.getElementById('faixaTracao');
+  const nl = Math.round(Math.min(1, grip) * ft.children.length);
+  for (let i = 0; i < ft.children.length; i++) {
+    const cc = i < nl ? (i > ft.children.length * 0.75 ? cor2 : (estado === 'NO ASFALTO' ? '#4ade80' : cor2)) : '#1b2330';
+    if (ft.children[i].dataset.c !== cc) { ft.children[i].style.background = cc; ft.children[i].dataset.c = cc; }
+  }
+  const linha = estado + ' · grip ' + Math.round(grip * 100) + '% · pedal ' + Math.round(FS.pedal * 100) + '% · escorregamento ' + Math.round(slip * 100) + '%';
+  const et = document.getElementById('txtTracao');
+  if (et.textContent !== linha) { et.textContent = linha; et.style.color = cor2; }
+}
+
+function loop() {
+  // TOQUINHO NO ESPACO (GLOBAL: vale para qualquer carro e qualquer caixa). O pedal e a
+  // MEDIA dos toques, nao um interruptor. Com o pe no fundo o giro sobe; um toque no meio
+  // da subida derruba a media para o pedal correspondente e o motor PARA naquele giro —
+  // dosando a forca no pneu junto com o monitor de tracao.
+  {
+    const _agp = performance.now();
+    if (window.__tAntPed === undefined) window.__tAntPed = _agp;
+    const _dtp = Math.min(0.1, (_agp - window.__tAntPed) / 1000);
+    window.__tAntPed = _agp;
+    if (!$('auto').checked) {
+      const _tau = (espaco && (_agp - (window.__tEsp || 0) > 250)) ? 0.10 : 0.30;
+      thr += (thrAlvo - thr) * Math.min(1, _dtp / _tau);
+      $('thr').value = thr.toFixed(2);
+      $('thrV').textContent = thr.toFixed(2);
+    }
+  }
+
+  if (!pronto) return;
+  const t0 = performance.now();
+  const agora = t0;
+  const dt = Math.min(0.02, (agora - (window.__tAnt || agora - 16)) / 1000) || 0.016;
+  window.__tAnt = agora;
+
+  if ($('auto').checked) { thr = (Math.sin(agora / 3000) + 1) / 2; $('thr').value = thr.toFixed(2); $('thrV').textContent = thr.toFixed(2); }
+
+  // ---------- TREM DE FORÇA ----------
+  // ---- FISICA SUB-PASSO: motor, roda e carro integrados a 4 ms ----
+
+  const rel = gear > 0 ? GEARS[gear - 1] * FINAL : 0;
+  const rpmRoda = (v / RODA) * 60 / (2 * Math.PI);      // giro equivalente na roda
+  const acoplado = rel > 0 && corte <= 0;
+
+  const pesoSlider = +$('iner').value;
+  const I_motor = 0.030 * Math.pow(pesoSlider, 1.6);     // kg.m^2 (V8 real: 0,15-0,35)
+  const torque = torqueCurva(rpm);        // curva real do carro (Nm)
+
+  const modoH = ($('modo').value === 'h');
+  if (modoH) {
+    // EMBREAGEM COM MOLA (forca em PARCELAS):
+    //  - a mola puxa o pedal para 0 continuamente (taxa depende do carro)
+    //  - SEGURAR o SHIFT = forca total (segura o pedal)
+    //  - CADA TOQUE = uma parcela de forca (empurra o pedal ~18% para cima)
+    //  - mola mais dura (carro de corrida) = volta mais rapido = mais toques por segundo
+    const molaCarro = (car && car.mola_s) ? car.mola_s : 1.0;   // segundos de volta
+    if (gear >= 2) {
+      // DA 2a EM DIANTE: aperta 100% e solta 100% (troca seca, sem dosar)
+      if (window.__graceClt && performance.now() < window.__graceClt) cltPedal = 1;  // pos-partida: embreagem pisada por 1 s
+      else if (shiftHeld) cltPedal = 1;
+      else if (window.__seguraAte && performance.now() < window.__seguraAte) { /* toque segurando */ }
+      else cltPedal = Math.max(0, cltPedal - dt / 0.12);
+    } else if (shiftHeld) {
+      /* 1a MARCHA: SEGURAR apenas mantem o pedal onde esta */
+    } else {
+      cltPedal = Math.max(0, cltPedal - dt / molaCarro);         // mola puxando de volta
+    }
+  }
+  if (modoH) {
+    // ---------- MANUAL COM EMBREAGEM (H) ----------
+    // A VELOCIDADE e o estado; o giro VEM da roda quando a embreagem esta acoplada.
+    // (Antes eu integrava motor e carro separados e o carro passava do que a
+    //  marcha permite: 238 km/h em 2ª com o giro travado no corte.)
+    // CURVA DA EMBREAGEM: zona morta no comeco do curso, mordida progressiva,
+    // e capacidade maxima quando solta. Tcap = quanto torque ela transmite.
+    const PONTO = 0.45;
+    const acopla = Math.max(0, Math.min(1, (PONTO - cltPedal) / PONTO));
+    const TcapMax = 780;                        // Nm que a embreagem do LS7 aguenta
+    const Tcap = TcapMax * Math.pow(acopla, 1.7);   // mordida progressiva (nao linear)
+    if (window.__alivio > 0) window.__alivio -= dt;
+    const thrEf = (window.__alivio > 0) ? 0 : thr;
+    // inercia REAL por carro (kg.m^2): V8 grande ~0,55 · motor leve de corrida ~0,38
+    // o slider de peso vira multiplicador em cima desse valor
+    const Ibase = (car && car.I_motor) ? car.I_motor : 0.50;
+    const I_eng = Math.max(0.10, Ibase * ((+$('iner').value || 4) / 4));
+    const ventoMs = (+$('vento').value) / 3.6;
+    const vAr = Math.max(0, v + ventoMs);
+    const Freso = 0.5 * 1.2 * CD_A * vAr * vAr + CRR * MASSA * 9.81;
+
+    if (rel > 0 && acopla > 0.02) {
+      // ================= MODELO REAL DE ARRANCADA =================
+      // Tres corpos: motor, roda e carro. A embreagem liga motor<->roda por
+      // atrito; o pneu liga roda<->chao pelo escorregamento. Sem a roda como
+      // estado proprio NAO existe patinacao — e sem patinacao nao existe
+      // arrancada: o motor afoga sempre que voce solta a embreagem.
+      const I_roda = 1.6;                     // kg.m^2 (roda + semi-eixos)
+      const rpmRoda = wRoda * 60 / (2 * Math.PI) * 0;   // (placeholder)
+      const wMotor = rpm * 2 * Math.PI / 60;
+      const wRodaAlvo = wMotor / rel;         // se estivesse travado
+      const Teng = torque * thrEf;
+
+      // --- embreagem: atrito proporcional ao escorregamento, limitada pela capacidade
+      const TcapE = 780 * Math.pow(acopla, 1.7);
+      const slipClt = wMotor - wRoda * rel;
+      let Tclt = slipClt * 4.0;
+      Tclt = Math.max(-TcapE, Math.min(TcapE, Tclt));
+      if (thrEf < 0.05) Tclt += -(60 + 26.0 * (rpm / 1000)) * acopla;   // freio-motor
+
+      // --- pneu: curva de aderencia x escorregamento (pico ~12%)
+      // peso no eixo motriz + TRANSFERENCIA DE PESO na aceleracao (o carro
+      // senta no eixo traseiro e a aderencia sobe — e o que faz a arrancada)
+      const aAnt = window.__aAnt || 0;
+      const Fz = MASSA * 9.81 * 0.52 + MASSA * Math.max(0, Math.min(aAnt, 9)) * 0.25;
+      const vRef = Math.max(Math.abs(v), 0.6);
+      const slip = (wRoda * RODA - v) / vRef;
+      const as = Math.abs(slip);
+      let mu;
+      if (as < 0.12) mu = 1.15 * (as / 0.12);
+      else mu = Math.max(0.75, 1.15 - 1.0 * (as - 0.12));
+      const Fx = Math.sign(slip || 1) * mu * Fz;
+
+      // --- dinamica: roda e carro
+      const TnaRoda = Tclt * rel * 0.9;
+      wRoda += ((TnaRoda - Fx * RODA) / I_roda) * dt;
+      if (wRoda < 0) wRoda = 0;
+      // TRAVA FISICA: embreagem acoplada = trem de forca rigido (roda anda com o carro).
+      // Sem isso a roda colapsa a zero e o torque inverte, alimentando o giro.
+      if (acopla > 0.8 && v > 2) wRoda = v / RODA;
+      v = Math.max(0, v + ((Fx - Freso) / MASSA) * dt);
+
+      // --- dinamica do motor
+      rpm += ((Teng - Tclt) / I_eng) * dt * 60 / (2 * Math.PI);
+      rpm = Math.max(0, Math.min(RED + 120, rpm));
+      if (rpm < 300) rpm = IDLE;              // antimorte
+      window.__patina = as > 0.16;
+      window.__slipPneu = slip;
+      window.__aAnt = (Fx - Freso) / MASSA;
+      window.__fdbg = { wRoda: Math.round(wRoda), Fx: Math.round(Fx), Tclt: Math.round(Tclt), slip: slip.toFixed(2) };
+    } else {
+      // DESACOPLADA: motor livre pelo pedal; carro perdendo velocidade
+      // motor LIVRE: so torque e inercia (nada de 'alvo'), por isso tem peso
+      const Tlivre = torque * thrEf - (25 + 0.012 * rpm);
+      rpm += (Tlivre / I_eng) * dt * 60 / (2 * Math.PI);
+      rpm = Math.max(IDLE, Math.min(RED + 120, rpm));
+      v = Math.max(0, v - (Freso / MASSA) * dt);
+    }
+    wEng = rpm * 2 * Math.PI / 60;
+  } else if (rel > 0) {
+    // ---------- ACOPLADO: velocidade é o estado, giro vem da roda ----------
+    // Força na roda menos resistências, dividida pela massa EFETIVA:
+    //   m_efet = massa do carro + inércia do motor refletida (I * (rel/R)^2)
+    const rpmRoda = (v / RODA) * 60 / (2 * Math.PI);
+    rpm = rpmRoda * rel;
+    if (rpm < IDLE) rpm = IDLE;                    // embreagem patina na arrancada
+    let Tuso = torque * thr;
+    if (rpm > RED) Tuso = 0;        // corte de centelha
+    if (corte > 0) Tuso *= 0.05;    // troca: 50 ms de torque cortado (DCT)                   // corte de centelha no limitador
+    // FREIO-MOTOR: com o pé fora, o motor resiste (compressão + atrito + bombeamento).
+    // Sem isto o carro "planava" eternamente — o servo do dyno entrega torque ~0
+    // quando segura o giro, entao o freio-motor tem que entrar na conta.
+    const TfreioMotor = -(60 + 26.0 * (rpm / 1000)) * (1 - Math.min(1, thr * 1.3));
+    let Fmotor = ((Tuso + TfreioMotor) * rel * 0.9) / RODA;
+    // limite de aderencia tambem no automatico/dupla embreagem
+    const _aAnt = window.__aAnt || 0;
+    const _Fz = MASSA * 9.81 * 0.52 + MASSA * Math.max(0, Math.min(_aAnt, 9)) * 0.25;
+    const _Fgrip = 1.15 * _Fz;
+    window.__patina = false;
+    if (Math.abs(Fmotor) > _Fgrip) { Fmotor = Math.sign(Fmotor) * _Fgrip; window.__patina = true; }
+    const ventoMs = (+$('vento').value) / 3.6;
+    const vAr = Math.max(0, v + ventoMs);                       // ar chegando de frente
+    const Freso = 0.5 * 1.2 * CD_A * vAr * vAr + CRR * MASSA * 9.81;
+    const mEfet = MASSA + I_motor * Math.pow(rel / RODA, 2);
+    v = Math.max(0, v + ((Fmotor - Freso) / mEfet) * dt);
+    window.__aAnt = (Fmotor - Freso) / MASSA;
+    rpm = Math.min(RED + 120, Math.max(IDLE, (v / RODA) * 60 / (2 * Math.PI) * rel));
+  } else {
+    const alvoL = IDLE + thr * (RED - IDLE);
+    rpm += (alvoL - rpm) * Math.min(1, dt / 0.22);
+    const ventoMs2 = (+$('vento').value) / 3.6;
+    const vAr2 = Math.max(0, v + ventoMs2);
+    const arr = 0.5 * 1.2 * CD_A * vAr2 * vAr2 + CRR * MASSA * 9.81;
+    v = Math.max(0, v - (arr / MASSA) * dt);
+  }
+
+
+  // ===== BANCADA: motor sozinho, sem roda, pneu nem chao =====
+  // O giro responde SO ao acelerador contra a inercia do virabrequim + atrito + a carga da
+  // marcha. Serve para provar o motor isolado: se ele nao sobe suave aqui, o defeito e do
+  // motor (mapa, inercia, cortador) e nao do trem de forca.
+  if (document.getElementById("modo").value === "bancada") {
+    const c = (window.__FS && window.__FS.carro) || null;
+    if (c && c.curva) {
+      const cv = c.curva;
+      const tq = (r) => {
+        if (r <= cv[0][0]) return cv[0][1];
+        for (let i = 1; i < cv.length; i++) if (r <= cv[i][0]) {
+          const a2 = cv[i-1], b2 = cv[i];
+          return a2[1] + (b2[1]-a2[1]) * (r - a2[0]) / (b2[0]-a2[0]);
+        }
+        return cv[cv.length-1][1];
+      };
+      // O bloco antigo da pagina recalcula rpm a partir do pneu no comeco de cada quadro;
+      // na bancada ele nao manda. Guardamos o giro num estado proprio.
+      let r = (window.__bancRpm == null) ? rpm : window.__bancRpm;
+      const _thr = espaco ? 1 : thr;
+      let Teng = tq(r) * Math.pow(_thr, 1.15);
+      // CORTADOR com histerese: corta no limite, so volta 150 rpm abaixo (sem vaivem)
+      // CORTADOR: ja cortou, so volta 250 rpm abaixo; e o atraso agora e 1 quadro (antes
+      // 60 ms deixava passar do corte e o giro vaivava 300 rpm)
+      if (window.__bancCorte) {
+        if (r > c.corte - 250) Teng = 0;
+        else window.__bancCorte = false;
+      } else if (r >= c.corte) { window.__bancCorte = true; Teng = 0; }
+      const atrito = 18 + 0.020 * r;
+      // SEM POWER TRAIN: nao existe marcha, roda, pneu nem embreagem nesta conta.
+      // So acelerador x motor (mapa de torque + inercia do virabrequim + atrito interno).
+      const cargaMarcha = 0;
+      const I = c.I_motor || 0.25;
+      r += ((Teng - atrito - cargaMarcha) / I) * dt * 60 / (2 * Math.PI);
+      if (_thr < 0.05 && r < c.idle) r += (c.idle - r) * Math.min(1, dt * 6);
+      r = Math.max(0, Math.min(c.corte + 150, r));
+      window.__bancRpm = rpm = r;
+      v = 0; wRoda = 0;
+      if (window.__FS) { window.__FS.rpm = rpm; window.__FS.v = 0; window.__FS.marcha = 0; window.__FS.Fx = 0; window.__FS.slip = 0; }
+      window.__bancadaOn = true;
+    }
+  } else {
+    window.__bancadaOn = false;
+  }
+
+  // ===== FISICA OFICIAL (modulo): sobrescreve o calculo acima =====
+  // ===== DEPURACAO: cortar variaveis uma por vez =====
+  const _modoDbg = (document.getElementById('modo').value === 'depuracao');
+  const _pdbg = document.getElementById('painelDbg');
+  if (_pdbg) _pdbg.style.display = _modoDbg ? 'block' : 'none';
+  if (_modoDbg && window.__FS) {
+    window.__FS.dbg = {
+      caixa: document.getElementById('dCaixa').checked,
+      pneu:  document.getElementById('dPneu').checked,
+      embre: document.getElementById('dEmbre').checked,
+    };
+    const F = window.__FS;
+    const el = document.getElementById('dbgLinha');
+    if (el) el.textContent =
+      'rpm ' + Math.round(F.rpm) + ' · ' + Math.round(F.v * 3.6) + ' km/h · marcha ' + F.marcha +
+      ' · embreagem ' + (F.estadoEmb || '?') + ' · Tclt ' + Math.round(F.Tclt) + ' Nm' +
+      ' · Fx ' + Math.round(F.Fx) + ' N · slip ' + Math.round((F.slip || 0) * 100) + '%' +
+      ' · pedal ' + Math.round(F.pedal * 100) + '%';
+  }
+
+  if (window.__FS && window.__FIS && !window.__bancadaOn) {
+    const FS = window.__FS;
+    // embreagem por MODO: no H e o pedal do jogador; no auto/man e a caixa que gerencia
+    // (aberta so durante a troca, quando ha corte)
+    const _modoH = (document.getElementById("modo").value === "h");
+    // DCT/AUTOMATICO: a embreagem fecha em RAMPA — por velocidade (creep) e por pedal
+    // (largada). Fechando de uma vez a 0 km/h o motor afogava.
+    const _ehH = _modoH || document.getElementById('modo').value === 'depuracao' ? false : _modoH;
+    if (_ehH) FS.embreagem = cltPedal;
+    else if (corte > 0) FS.embreagem = 1;
+    else { FS.embreagem = 1 - Math.min(1, Math.max((v * 3.6) / 6, thr)); }
+    FS.tc = !_modoH;      // sem pedal de embreagem (auto/DCT) = controle de tracao; manual H = quem dosa e o jogador
+    FS.pedal = thr; FS.marcha = (gear > 0 ? gear : 0);
+    window.__FIS.passo(FS, dt);
+    rpm = FS.rpm; v = FS.v; wRoda = FS.wRoda;
+    window.__slipPneu = FS.slip; window.__patina = Math.abs(FS.slip) > 0.16;
+    if (FS.ignicao === false && (FS.partindo || 0) <= 0 && !window.__morreuAvisado) {
+      window.__morreuAvisado = true;
+      L('MOTOR MORREU em ' + Math.round(FS.rpm) + ' rpm — aperte PARTIDA');
+    }
+    if (FS.ignicao !== false) window.__morreuAvisado = false;
+    window.__fdbg = { wRoda: Math.round(FS.wRoda), Fx: Math.round(FS.Fx), Tclt: Math.round(FS.Tclt), slip: FS.slip.toFixed(2) };
+  }
+  // MOTOR MORTO OU DANDO PARTIDA: caixa em NEUTRO (carro parado nao se engata sozinho)
+  if (window.__FS && (window.__FS.ignicao === false || (window.__FS.partindo || 0) > 0)) {
+    gear = 0;
+  }
+
+  // ---------- CÂMBIO AUTOMÁTICO ----------
+  // uma troca por vez + tempo morto: sem isso ele subia 1->5 no mesmo quadro.
+  if (corte > 0) corte -= dt;
+  if (window.__cd > 0) window.__cd -= dt;
+  if (window.__trocaBlock > 0) window.__trocaBlock -= dt;   // tempo minimo entre trocas
+  if (emT > 0) emT -= dt;
+  const modoMan = ($('modo').value === 'man' || $('modo').value === 'h');
+  // NEUTRO SEGURADO: em automatico ele reengatava a 1a no quadro seguinte (thr>0,05). Agora
+  // so sai do neutro quando voce pede (E) ou afunda o pe (>0,35).
+  if (neutroTravado && thr < 0.35) { gear = 0; }
+  else if (neutroTravado && thr >= 0.35) { neutroTravado = false; }
+  // MANUAL: protecao de lenta (DCT real reduz sozinho antes de morrer)
+  const embreagemPisada = ($('modo').value === 'h' && cltPedal > 0.3);
+  const podeReduzir = (() => {                       // nao reduzir se passaria do corte
+    if (gear <= 1) return false;
+    const relNovo = GEARS[gear - 2] * FINAL;
+    return ((v / RODA) * 60 / (2 * Math.PI) * relNovo) <= RED * 1.02;
+  })();
+  if (modoMan && !embreagemPisada && podeReduzir && gear > 1 && v > 3 && rpm < 1200 && corte <= 0 && !(window.__cd > 0)) {
+    gear--; window.__cd = 0.2; emT = 0.045; L('protecao: reduz para ' + gear + 'ª em ' + Math.round(rpm) + 'rpm');
+  }
+  // AUTOMATICO: se estiver em N e o piloto acelerar, engata a 1ª sozinho.
+  // (era isto que fazia o modo automatico "nao funcionar": o carro ficava em N)
+  if (!modoMan && !neutroTravado && gear === 0 && thr > 0.05 && v < 3) { gear = 1; L('auto: 1ª engatada'); }
+  // KICKDOWN (como num automatico real): acelerar fundo em giro baixo cai marcha na hora
+  if (!modoMan && gear > 1 && thr > 0.55 && rpm < 3400 && !(window.__cd > 0)) {
+    const menor = Math.max(1, gear - 2);
+    const rpmNova = rpm * (GEARS[menor - 1] / GEARS[gear - 1]);
+    if (rpmNova < RED * 0.92) {
+      L('kickdown: ' + gear + 'a -> ' + menor + 'a (' + Math.round(rpm) + ' -> ' + Math.round(rpmNova) + ' rpm)');
+      gear = menor;
+      window.__cd = 0.35;
+    }
+  }
+  if (!modoMan && gear > 0 && corte <= 0 && v > 3 && (typeof acopla === "undefined" || acopla > 0.5) && !(window.__cd > 0)) {
+    // 458 automatico: pedal leve sobe ~2.500, pedal no fundo ~8.900
+    const rpmSobe = 3000 + thr * (RED * 0.99 - 3000);   // leve: 3.000 · fundo: 8.910
+    const _pneuColado = Math.abs(window.__slipPneu || 0) < 0.18;   // nao sobe com pneu patinando
+    if (rpm > rpmSobe && _pneuColado && gear < GEARS.length) {
+      // 0,9 s entre trocas: com 0,25 s ele subia 1->2->3 em um segundo (log 00:26:07)
+      gear++; window.__cd = 0.90; corte = 0.10;
+      L('sobe para ' + gear + 'ª · rpm', Math.round(rpm), '·', Math.round(v * 3.6) + 'km/h');
+    } else if (rpm < 2100 && gear > 1 && _pneuColado) {
+      gear--; window.__cd = 0.90; corte = 0.08;
+      L('reduz para ' + gear + 'ª · rpm', Math.round(rpm), '·', Math.round(v * 3.6) + 'km/h');
+    }
+  }
+
+  // CORTE DE GIRO: quando chega no limite, o alvo passa um pouco acima -> o simulador
+  // corta combustivel e devolve -> o giro QUICA (o "bap-bap-bap" caracteristico)
+  // O SOM É A FISICA: o dinamometro do WASM e mandado pelo giro da fisica.
+  // Assim o audio nao pode divergir do motor — se a fisica diz 3.000, o WASM canta 3.000.
+  if (window.__FS) {
+    const _alvoSom = (window.__FS.ignicao === false) ? 0 : Math.round(window.__FS.rpm);
+    mod.ccall('es_set_dyno', null, ['number', 'number'], [1, Math.min(9000, _alvoSom)]);
+  } else {
+    mod.ccall('es_set_dyno', null, ['number', 'number'], [1, Math.max(800, Math.round(rpm))]);
+  }
+  // O servo manda no giro; o acelerador do SIM so precisa sustentar esse giro.
+  // Mandar o pedal real fazia servo e pedal brigarem e o motor travar (~5.175 rpm).
+  const thrSim = Math.max(0, Math.min(1, rpm / RED));
+  mod.ccall('es_set_throttle', null, ['number'], [thrSim]);
+
+  const n = ptr ? mod.ccall('es_render', 'number', ['number', 'number'], [ptr, BLOCK]) : 0;
+  let rpmSim = mod.ccall('es_rpm', 'number', [], []);
+  if (window.__FS) {
+    // o som segue a fisica: motor morto = silencio; vivo = giro do modulo
+    rpmSim = (window.__FS.ignicao === false) ? 0 : Math.round(window.__FS.rpm);
+  }
+
+  // FONTE UNICA: giro e velocidade vem do modulo (a fisica). A pagina nao recalcula.
+  if (window.__FS) {
+    rpm = Math.round(window.__FS.rpm);
+    if (window.__FS.ignicao !== false) v = window.__FS.v;
+  }
+  $('vRpm').textContent = Math.round(rpm);
+  $('vGear').textContent = gear === 0 ? 'N' : gear;
+  $('vKmh').textContent = Math.round(v * 3.6);
+  $('vTq').textContent = Math.round(torque * 0.1383);
+  try {
+    var _rel = gear > 0 ? GEARS[gear - 1] * FINAL : 0;
+    var _slip = _rel > 0 ? Math.round(rpm - (v / RODA) * 60 / (2 * Math.PI) * _rel) : 0;
+    $('vSlip').textContent = (_slip > 0 ? '+' : '') + _slip;
+    var _ac2 = Math.max(0, Math.min(1, (0.45 - cltPedal) / 0.45));
+    $('vEmbTq').textContent = Math.round(780 * Math.pow(_ac2, 1.7)) + (window.__patina ? ' PAT' : '');
+  } catch (e) {}
+  $('vMs').textContent = Math.round(performance.now() - t0);
+  // aviso visivel de motor morto (o acelerador nao responde de proposito)
+  if (window.__FS) {
+    const av = document.getElementById('avisoMotor');
+    if (av) av.style.display = (window.__FS.ignicao === false) ? 'block' : 'none';
+  }
+
+  // ---------- PONTEIROS VETORIAIS (SVG): monta 1x, atualiza por atributo ----------
+  function montaPonteiro(id, maximo, iniVermelho, rotulo, digitos) {
+    const svg = document.getElementById(id);
+    if (!svg || svg.dataset.pronto === '1') return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const cx = 120, cy = 120, R = 100, A0 = Math.PI * 0.75, A1 = Math.PI * 2.25;
+    const pt = a => [cx + Math.cos(a) * R, cy + Math.sin(a) * R];
+    const [x0, y0] = pt(A0), [x1, y1] = pt(A1);
+    const comp = R * (A1 - A0);
+    const arco = `M ${x0.toFixed(2)} ${y0.toFixed(2)} A ${R} ${R} 0 1 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`;
+    const el = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); return e; };
+
+    svg.appendChild(el('path', { d: arco, fill: 'none', stroke: '#1b2330', 'stroke-width': 12 }));
+    const zona = el('path', { d: arco, fill: 'none', stroke: '#3a0d0d', 'stroke-width': 12,
+      'stroke-dasharray': `${(comp * (1 - iniVermelho)).toFixed(1)} ${comp}`, 'stroke-dashoffset': `${-(comp * iniVermelho).toFixed(1)}` });
+    svg.appendChild(zona);
+    // tres faixas de cor (verde / amarelo / vermelho), cada uma com seu proprio preenchimento
+    [['#3ddc84', 0.00, 0.75], ['#ffcc00', 0.75, 0.92], ['#ff3b30', 0.92, 1.00]].forEach(([cor, de, ate], k) => {
+      svg.appendChild(el('path', { d: arco, fill: 'none', stroke: cor, 'stroke-width': 12,
+        'stroke-dasharray': `0 ${comp}`, 'stroke-dashoffset': `${-(comp * de).toFixed(1)}`, id: id + '_prog' + k }));
+    });
+
+    const passo = maximo / 8;
+    for (let i = 0; i <= maximo + 0.01; i += passo) {
+      const f = i / maximo, a = A0 + (A1 - A0) * f;
+      const [tx, ty] = [cx + Math.cos(a) * (R - 8), cy + Math.sin(a) * (R - 8)];
+      const [tx2, ty2] = [cx + Math.cos(a) * (R - 18), cy + Math.sin(a) * (R - 18)];
+      svg.appendChild(el('line', { x1: tx.toFixed(1), y1: ty.toFixed(1), x2: tx2.toFixed(1), y2: ty2.toFixed(1),
+        stroke: (f > iniVermelho) ? '#ff3b30' : '#33465c', 'stroke-width': 2 }));
+      const t = el('text', { x: (cx + Math.cos(a) * (R - 30)).toFixed(1), y: (cy + Math.sin(a) * (R - 30)).toFixed(1),
+        fill: '#8fa3b8', 'font-size': 10, 'font-family': 'ui-monospace,monospace',
+        'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+      t.textContent = String(Math.round(i * digitos));
+      svg.appendChild(t);
+    }
+
+    const g = el('g', { id: id + '_agulha', transform: `rotate(${-135} ${cx} ${cy})` });
+    g.appendChild(el('path', { d: `M ${cx - 10} ${cy} L ${R - 24} ${cy - 2.5} L ${R - 16} ${cy} L ${R - 24} ${cy + 2.5} Z`,
+      fill: '#e8eef6', id: id + '_agulhaCor' }));
+    svg.appendChild(g);
+    svg.appendChild(el('circle', { cx, cy, r: 5, fill: '#33465c' }));
+
+    const v = el('text', { x: cx, y: cy + 42, fill: '#e8eef6', 'font-size': 22, 'font-weight': 600,
+      'font-family': 'ui-monospace,monospace', 'text-anchor': 'middle', id: id + '_valor' });
+    svg.appendChild(v);
+    const r2 = el('text', { x: cx, y: cy + 60, fill: '#5f7285', 'font-size': 9,
+      'font-family': 'ui-monospace,monospace', 'text-anchor': 'middle' });
+    r2.textContent = rotulo;
+    svg.appendChild(r2);
+
+    svg.dataset.pronto = '1';
+    svg.dataset.max = maximo; svg.dataset.verm = iniVermelho; svg.dataset.dig = digitos;
+    svg.dataset.comp = comp;
+  }
+
+  function atualizaPonteiro(id, valor) {
+    const svg = document.getElementById(id);
+    if (!svg || svg.dataset.pronto !== '1') return;
+    const maximo = +svg.dataset.max, dig = +svg.dataset.dig, comp = +svg.dataset.comp;
+    const frac = Math.max(0, Math.min(1, valor / maximo));
+    [[0.00, 0.75], [0.75, 0.92], [0.92, 1.00]].forEach(([de, ate], k) => {
+      const el2 = document.getElementById(id + '_prog' + k);
+      if (!el2) return;
+      const vis = Math.max(0, Math.min(frac, ate) - de);
+      el2.setAttribute('stroke-dasharray', `${(comp * vis).toFixed(1)} ${comp}`);
+    });
+    document.getElementById(id + '_agulha').setAttribute('transform', `rotate(${-135 + 270 * frac} 120 120)`);
+    document.getElementById(id + '_valor').textContent = String(Math.round(valor * dig));
+  }
+
+  if (window.__FS) {
+    const _c = window.__FS.carro;
+    montaPonteiro('tacometro', _c.corte, 0.85, 'RPM x1000', 0.001);
+    montaPonteiro('velocimetro', 320, 0.90, 'KM/H', 1);
+    atualizaPonteiro('tacometro', rpm);
+    atualizaPonteiro('velocimetro', v * 3.6);
+  }
+
+  // ---------- TREMOR (13): vibra no corte e no limite de aderencia ----------
+  (function () {
+    const alvo = document.querySelector('.big');
+    if (!alvo) return;
+    const slipAbs = Math.abs(window.__slipPneu || 0);
+    const noCorte = window.__FS && rpm >= window.__FS.carro.corte * 0.97;
+    const noLimite = slipAbs > 0.14;
+    const amp = noCorte ? 1.6 : (noLimite ? 0.9 : 0);
+    if (amp > 0) {
+      const dx = (Math.random() - 0.5) * amp * 2;
+      const dy = (Math.random() - 0.5) * amp * 2;
+      alvo.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    } else alvo.style.transform = 'none';
+  })();
+
+  // ---------- TELEMETRIA (15): traco do giro e da velocidade ----------
+  (function () {
+    const cv = document.getElementById('traco');
+    if (!cv || cv.style.display === 'none') return;
+    window.__traco = window.__traco || [];
+    const t = window.__traco;
+    t.push({ r: rpm, v: v * 3.6 });
+    if (t.length > 380) t.shift();
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    const RED = (window.__FS ? window.__FS.carro.corte : 7000);
+    ctx.strokeStyle = '#3ddc84'; ctx.lineWidth = 1.5; ctx.beginPath();
+    t.forEach((p, i) => { const x = (i / 380) * W, y = H - (p.r / RED) * H; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+    ctx.strokeStyle = '#3b82f6'; ctx.beginPath();
+    t.forEach((p, i) => { const x = (i / 380) * W, y = H - Math.min(1, p.v / 320) * H; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke();
+  })();
+
+  // ---------- FICHA (14): dado real do motor na tela ----------
+  if (window.__FS && document.getElementById('ficha').dataset.ok !== '1') {
+    const c = window.__FS.carro;
+    document.getElementById('ficha').dataset.ok = '1';
+    document.getElementById('ficha').innerHTML =
+      '<b style="color:#e8eef6">' + c.nome + '</b><br>' +
+      'corte ' + c.corte + ' rpm · lenta ' + c.idle + ' rpm · ' + c.marchas.length + ' marchas · final ' + c.final + '<br>' +
+      'massa ' + c.massa + ' kg · I ' + c.I_motor + ' kg·m² · embreagem ' + c.Tcap_max + ' N·m<br>' +
+      '<span style="color:#5f7285">curva e relações: dado de fábrica · I e embreagem: calibrados</span>';
+  }
+  if (!window.__tLog || performance.now() - window.__tLog > 1000) {
+    window.__tLog = performance.now();
+    var _ac = ($('modo').value === 'h')
+      ? Math.max(0, Math.min(1, (0.45 - cltPedal) / 0.45)) : 1;
+    L('t · painel', Math.round(rpm), '· sim', Math.round(mod.ccall('es_rpm','number',[],[])), '· marcha', gear || 'N', '·', Math.round(v * 3.6) + 'km/h',
+      '· pedal', thr.toFixed(2), '· embr', cltPedal.toFixed(2), '· acopla', _ac.toFixed(2), '· dbg', JSON.stringify(window.__fdbg||{}));
+  }
+
+  const _noArranque = window.__FS && (window.__FS.partindo || 0) > 0;
+  if (som && node && (n > 0 || _noArranque)) {
+    // durante o arranque o WASM fica mudo e pode devolver 0 amostras:
+    // nesse caso criamos o buffer e sintetizamos o arranque sobre ele.
+    const pcm = (n > 0)
+      ? new Float32Array(mod.HEAPF32.buffer, ptr, BLOCK).slice()
+      : new Float32Array(BLOCK);
+    if (_noArranque) window.__postsArr = (window.__postsArr || 0) + 1;
+    // MOTOR MORTO = SILENCIO: o PCM vem do WASM, que continua girando. Zera o buffer.
+    // ===== ARRANQUE: "ploc-ploc-ploc" de compressao em giro baixissimo =====
+    if (window.__FS && (window.__FS.partindo || 0) > 0) {
+      const sr = 48000;
+      window.__arrT = window.__arrT || 0;
+      let _nz = window.__arrNz || 0;
+      for (let i = 0; i < pcm.length; i++) {
+        window.__arrT += 1 / sr;
+        const t = window.__arrT;
+        const fase = (t * 7.5) % 1;                    // ~7,5 pulsos por segundo
+        const env = Math.exp(-fase * 7);                 // cada ploc: ataque e queda
+        const ploc = Math.sin(2 * Math.PI * 68 * t) * env * 0.30;   // baque do cilindro
+        _nz = _nz * 0.86 + (Math.random() * 2 - 1) * 0.14;          // ruido suave do motor eletrico
+        pcm[i] = pcm[i] * 0.15 + ploc + _nz * env * 0.10;
+      }
+      window.__arrNz = _nz;
+    }
+    // ===== MORRER: cai suave (nada de corte seco = sem estralo) =====
+    window.__gain = (window.__gain === undefined) ? 1 : window.__gain;
+    const _alvoGain = (window.__FS && window.__FS.ignicao === false && (window.__FS.partindo || 0) <= 0) ? 0 : 1;
+    for (let i = 0; i < pcm.length; i++) {
+      window.__gain += (_alvoGain - window.__gain) * 0.0008;   // ~15 ms
+      pcm[i] *= window.__gain;
+    }
+    // ===== CONDENSADOR: filtro passa-baixa (tira a estralada digital) =====
+    window.__lp = window.__lp || 0;
+    for (let i = 0; i < pcm.length; i++) {
+      window.__lp += 0.22 * (pcm[i] - window.__lp);   // corte ~1,7 kHz, alisa o agudo
+      pcm[i] = window.__lp;
+    }
+    // ---------- TEMPERO AUDIO 1: estalo no corte de giro (pop-pop no escape) ----------
+    if (window.__FS && window.__FS.ignicao !== false) {
+      const _RED = window.__FS.carro.corte;
+      const noCorte = window.__FS.rpm >= _RED * 0.95;
+      const agora = performance.now();
+      if (noCorte) {
+        const fase = agora % 72;                 // rajada a cada 72 ms
+        if (fase < 16) {
+          const g = (1 - fase / 16) * 0.55;
+          for (let i = 0; i < pcm.length; i++) pcm[i] += (Math.random() * 2 - 1) * g * Math.exp(-i / 110);
+          window.__pops = (window.__pops || 0) + 1;
+        }
+      }
+      // ---------- TEMPERO AUDIO 2: estalo na troca (pe no fundo, giro alto) ----------
+      const _g = window.__FS.marcha;
+      if (window.__gAnt !== undefined && _g !== window.__gAnt && window.__FS.rpm > _RED * 0.55) {
+        window.__popTroca = performance.now() + 90;
+        window.__popsTroca = (window.__popsTroca || 0) + 1;
+      }
+      window.__gAnt = _g;
+      if (window.__popTroca && agora < window.__popTroca) {
+        const k = (window.__popTroca - agora) / 90;
+        for (let i = 0; i < pcm.length; i++) pcm[i] += (Math.random() * 2 - 1) * 0.35 * k * Math.exp(-i / 90);
+      }
+    }
+    node.port.postMessage({ type: 'push', pcm, info: { rpm: rpmSim, veh: v, torque, power: 0 } }, [pcm.buffer]);
+  }
+  // ---- AO VIVO: manda o estado para o servidor (vira linha no access.log) ----
+  if (!window.__tLive || agora - window.__tLive > 1000) {
+    window.__tLive = agora;
+    var _st = [Math.round(rpm), Math.round(mod.ccall('es_rpm', 'number', [], [])), gear || 'N', Math.round(v * 3.6), thr.toFixed(2),
+               cltPedal.toFixed(2), (modoH ? Math.max(0, Math.min(1, (0.45 - cltPedal) / 0.45)) : 1).toFixed(2),
+               $('modo').value, car === CARS.corvette ? 'cov' : 'fer'].join(',');
+    try { fetch('/_lab/live?d=' + encodeURIComponent(_st), { keepalive: true }); } catch (e) {}
+  }
+  try { atualizaLed(performance.now()); } catch (e) {}
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('keydown', e => {
+  if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) {
+    // PISAR / DOSAR: 1o toque pisa, toque durante a volta segura o ponto,
+    // toque de novo libera. E o "pe" analogico no teclado.
+    if (cltPedal < 0.20) cltPedal = 1;                  // pedal solto: primeira pisada vai ao fundo
+    else window.__seguraAte = performance.now() + 260;  // TOQUE = SEGURA onde esta (nao empurra)
+    shiftHeld = true;
+  }
+  if (false) {
+    e.preventDefault(); shiftHeld = true; cltPorTecla = true; ultimaPisada = performance.now();
+    if ($('modo').value === 'h') { cltPedal = 1; $('clt').value = 1; $('cltV').textContent = '1.00'; }
+  }
+  // N = NEUTRO (ponto morto). Segura em neutro ate voce pedir marcha (E) ou afundar o pe.
+  if (e.code === 'KeyN') { e.preventDefault(); neutroTravado = true; gear = 0; L('ponto morto (N) · caixa desacoplada'); }
+  if (e.code === 'KeyE' || e.code === 'ArrowUp' || e.code === 'BracketRight') { e.preventDefault(); neutroTravado = false; trocar(+1); }
+  if (e.code === 'KeyQ' || e.code === 'ArrowDown' || e.code === 'BracketLeft') { e.preventDefault(); trocar(-1); }
+});
+
+let espaco = false;
+let neutroTravado = false;   // N de verdade: segura em neutro ate voce querer sair
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.key === ' ') {
+    e.preventDefault();
+    if (!espaco) { espaco = true; window.__tEsp = performance.now(); $('auto').checked = false; }
+    thrAlvo = 1;
+  }
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { e.preventDefault(); shiftHeld = false; if (cltPorTecla === 'pisa') cltPorTecla = 'volta'; }
+  if (e.code === 'Space' || e.key === ' ') {
+    e.preventDefault(); espaco = false; thrAlvo = 0;
+  }
+});
+$('thr').oninput = e => { thrAlvo = +e.target.value; $('thrV').textContent = thr.toFixed(2); $('auto').checked = false; };
+$('iner').oninput = e => { $('inerV').textContent = (+e.target.value).toFixed(1); };
+$('vento').oninput = e => { $('ventoV').textContent = (+e.target.value) + ' km/h'; };
+$('modo').onchange = e => {
+  const h = e.target.value === 'h';
+  $('linhaClt').style.display = h ? 'flex' : 'none';
+  if (h) {
+    cltPedal = 1; $('clt').value = 1; $('cltV').textContent = '1.00';
+    gear = 0; morreu = false; rpm = IDLE; wEng = IDLE * 2 * Math.PI / 60;
+    if (mod) mod.ccall('es_ignition', null, ['number'], [1]);
+  }
+  L('cambio:', e.target.value === 'man' ? 'manual borboleta (DCT)' : (h ? 'manual com embreagem (H)' : 'automatico'));
+};
+$('clt').oninput = e => { cltPorTecla = true; cltPedal = +e.target.value; $('cltV').textContent = cltPedal.toFixed(2); };
+
+// TROCAR DE CARRO = recarregar com outro carro inteiro:
+// motor, giro maximo, potencia, cambio, massa e roda mudam juntos.
+$('bFerrari').onclick = () => { location.href = '/_lab/?carro=ferrari'; };
+$('bCorvette').onclick = () => { location.href = '/_lab/?carro=corvette'; };
+$('caixa').onchange = e => { if (node) { node.port.postMessage({ type: 'mode', mode: e.target.value }); L('caixa de som:', e.target.value); } };
+$('bTelemetria').onclick = () => {
+  const t = document.getElementById('traco');
+  t.style.display = (t.style.display === 'none') ? 'block' : 'none';
+};
+$('bPartida').onclick = () => {
+  if (window.__FS) {
+    window.__FS.partindo = 0.8;   // arranque girando o motor (som de partida)
+    window.__FS.tPartida = 0;
+    window.__FS.ignicao = false;
+    window.__FS.pedal = 0;
+    window.__FS.embreagem = 1;      // dar partida com a embreagem pisada (como na vida real)
+    window.__FS.marcha = 0;         // e em ponto morto, senao o motor e arrastado de novo
+    cltPedal = 1;
+    gear = 0;
+    window.__graceClt = performance.now() + 1000;
+  }
+  partida();
+};
+$('bSom').onclick = ligarSom;
+$('bLargada').onclick = async () => {
+  if (!pronto) return;
+  // ARRANCADAO: 1a engatada, embreagem no fundo, pedal no fundo (motor cheio),
+  // e o piloto SOLTA a embreagem num tempo. Testa varios tempos de soltura.
+  L('=== ARRANCADAO: pedal 100% e vários tempos de embreagem ===');
+  $('auto').checked = false;
+  for (const solta of [0.25, 0.5, 0.9, 1.5, 2.5]) {
+    v = 0; rpm = IDLE; gear = 1; morreu = false; cont = 1;
+    cltPorTecla = false; cltPedal = 1;
+    mod.ccall('es_ignition', null, ['number'], [1]);
+    thr = 1;
+    let t0 = performance.now();
+    while (rpm < RED * 0.95 && performance.now() - t0 < 3000) await new Promise(r => setTimeout(r, 50));
+    const rpmL = Math.round(rpm);
+    const t1 = performance.now();
+    let t60 = null;
+    while (performance.now() - t1 < 12000) {
+      const dtE = (performance.now() - t1) / (solta * 1000);
+      cltPedal = Math.max(0, 1 - dtE);
+      await new Promise(r => setTimeout(r, 40));
+      if (v * 3.6 >= 60 && t60 === null) t60 = (performance.now() - t1) / 1000;
+      if (t60 !== null && v * 3.6 >= 100) break;
+    }
+    L('soltura em', solta.toFixed(2), 's · largou a', rpmL, 'rpm → 0-60:', t60 ? t60.toFixed(2) + ' s' : 'nao chegou');
+    thr = 0; cltPedal = 1;
+    await new Promise(r => setTimeout(r, 900));
+  }
+  L('=== fim ===');
+};
+
+$('bArrancadao').onclick = async () => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const h = n => String(Math.round(n)).padStart(4, ' ');
+
+  if ($('auto')) $('auto').checked = false;
+  thr = 0; cltPorTecla = 'pisa'; cltPedal = 1; v = 0; wRoda = 0; rpm = 800; gear = 1;
+  $('thr').value = 0; $('modo').value = 'h'; $('clt').value = 1;
+  L('ARRANCADÃO · ' + car.nome + ' · 1ª engatada · carro parado');
+  await sleep(400);
+
+  // pre-carga: motor cheio com a embreagem no fundo
+  thr = 1; $('thr').value = 1;
+  const t0 = performance.now();
+  while (rpm < car.largada && performance.now() - t0 < 4000) await sleep(30);
+  L('pré-carga: ' + h(rpm) + ' rpm · janela ' + car.largada);
+
+  // ---------- LARGADA: embreagem dosada POR TORQUE (nao por escorregamento) ----------
+  // O piloto bom nao deixa o pneu queimar: ele transmite quase o limite de aderencia
+  // e deixa o pneu GANHAR velocidade junto com o carro (patina ~12%, nao 100%).
+  const tv = performance.now();
+  let t60 = null, t100 = null, patMax = 0, trocas = [], amostras = 0, somaPat = 0;
+  cltPorTecla = 'volta';
+  while (performance.now() - tv < 14000) {
+    await sleep(25);
+    const el = (performance.now() - tv) / 1000;
+    const relAt = gear > 0 ? GEARS[gear - 1] * FINAL : 0;
+
+    // limite de aderencia atual (com transferencia de peso)
+    const aAnt = window.__aAnt || 0;
+    const Fz = MASSA * 9.81 * 0.52 + MASSA * Math.max(0, aAnt) * 0.28;
+    const Fgrip = 1.12 * Fz;
+
+    // torque que queremos na roda: 2% acima do limite (pneu no fio)
+    const TdesejRoda = Fgrip * 1.02 * RODA;
+    const TdesejMotor = TdesejRoda / (relAt * 0.9 || 1);
+
+    // inverte a curva da embreagem: Tcap = 780 * acopla^1.7  ->  pedal
+    const acopla = Math.min(1, Math.pow(Math.max(0.02, TdesejMotor) / 780, 1 / 1.7));
+    cltPedal = 0.45 * (1 - acopla);
+    cltPorTecla = 'pisa_dosado';
+
+    const pat = Math.abs(window.__slipPneu || 0);
+    if (pat > patMax) patMax = pat; somaPat += pat; amostras++;
+
+    const rpmRoda = (wRoda * 60) / (2 * Math.PI);
+    if (gear < GEARS.length && rpmRoda > RED * 0.94) {
+      cltPorTecla = 'pisa'; cltPedal = 1; await sleep(90);
+      gear++; trocas.push(gear + 'ª@' + Math.round(v * 3.6));
+      L('   ' + gear + 'ª a ' + Math.round(v * 3.6) + ' km/h · ' + Math.round(rpmRoda) + ' rpm de roda');
+      cltPorTecla = 'volta';
+    }
+    if (t60 === null && v * 3.6 >= 60) t60 = el;
+    if (t100 === null && v * 3.6 >= 100) t100 = el;
+    if (t100 !== null && gear >= 4) break;
+  }
+  thr = 0; $('thr').value = 0; cltPorTecla = 'pisa'; cltPedal = 1;
+  L('RESULTADO · 0-60 ' + (t60 ? t60.toFixed(2) + 's' : '-') +
+    ' · 0-100 ' + (t100 ? t100.toFixed(2) + 's' : '-') +
+    ' · patinacao media ' + (amostras ? (somaPat / amostras * 100).toFixed(0) : '-') + '%' +
+    ' · pico ' + (patMax * 100).toFixed(0) + '%' +
+    ' · ' + trocas.join(' '));
+};
+
+$('bLog').onclick = () => {
+  const t = 'LAB trem de forca — ' + new Date().toISOString() + '\n' + TL.join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], { type: 'text/plain' }));
+  a.download = 'lab-cambio-' + Date.now() + '.txt';
+  a.click();
+};
+
+boot().catch(e => { L('FALHOU', e.message); marcar('erro'); });
+
+$('bArrancadao').onclick = async () => {
+  L('=== ARRANCADAO (fisica nova) ===');
+  try {
+    const M = await import('./arrancadao.js');
+    const id = (car && car.id) ? car.id : 'corvette';
+    const r = M.rodarArrancadao(id);
+    L('carro ......... ' + r.carro);
+    L('pre-carga ..... ' + r.rpmPre + ' rpm');
+    L('60 pes ........ ' + (r.t60ft ? r.t60ft.toFixed(2) + ' s' : '-'));
+    L('0-60 km/h ..... ' + (r.t60 ? r.t60.toFixed(2) + ' s' : '-'));
+    L('0-100 km/h .... ' + (r.t100 ? r.t100.toFixed(2) + ' s' : '-'));
+    L('1/4 milha ..... ' + (r.t402 ? r.t402.toFixed(2) + ' s a ' + Math.round(r.v402) + ' km/h' : '-'));
+    L('trocas ........ ' + r.trocas.map(t => (t.marcha||t.m||'?') + 'a@' + Math.round(t.kmh||0)).join('  '));
+    window.__ultimaCorrida = r;
+    L('curva de giro pronta: ' + r.giro.length + ' amostras (som)');
+  } catch (e) { L('FALHOU ' + e.message); }
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>LAB · vazão do motor de áudio</title>
+<style>body{background:#0d0f13;color:#e8eaee;font:14px/1.5 ui-monospace,monospace;padding:24px}pre{white-space:pre-wrap}</style>
+</head><body>
+<pre id="s">medindo…</pre>
+<script>
+// LAB isolado (fork): cria o MESMO motor_worker.js do jogo e conta quantos blocos
+// de PCM ele entrega por segundo. Necessário: 48000/1024 = 46,9 blocos/s.
+// Reproduz o fluxo de contrapressão que o som.js usa: a cada 100 ms manda
+// {cmd:'q', n: Math.max(0, 10 - fila)}, que é exatamente o que está no som.js.
+var out = document.getElementById('s');
+var w = new Worker('/motor_worker.js?v=' + Date.now());
+var blocos = 0, ultimo = 0, t0 = 0, amostras = [], msBlock = 0, filaSim = 0;
+var MR = 'engines/ferrari/f136_v8.mr', NODE = 'f136_v8';
+
+w.onmessage = function (e) {
+  var d = e.data || {};
+  if (d.type === 'ready') {
+    out.textContent = 'pronto: ' + (d.info && d.info.nome) + ' | freq=' + d.info.freq +
+      ' | boot=' + d.info.tempos.total + 'ms\n';
+    w.postMessage({ cmd: 'start' });
+    t0 = performance.now();
+    // dreno de fila como o worklet real: 46,9 blocos/s
+    setInterval(function () { filaSim = Math.max(0, filaSim - 0.47); }, 10);
+    // o MESMO comando do som.js (som.js:233)
+    setInterval(function () {
+      w.postMessage({ cmd: 'q', n: Math.round(filaSim) });   // nova semântica: profundidade real da fila
+    }, 100);
+    setInterval(function () {
+      var t = performance.now(), dt = (t - ultimo) / 1000, bps = (blocos - (arguments.callee._p || 0)) / dt;
+      arguments.callee._p = blocos;
+      ultimo = t;
+      amostras.push(bps);
+      out.textContent = 't=' + ((t - t0) / 1000).toFixed(1) + 's  blocos/s=' + bps.toFixed(1) +
+        '  (necessário 46,9 → ' + (bps / 46.9).toFixed(1) + '× o tempo real)' +
+        '  ms/bloco=' + msBlock.toFixed(2) + '  ms de CPU por segundo=' + (bps * msBlock).toFixed(0) + '\n' +
+        'filaSim=' + filaSim.toFixed(1) + '  amostras=' + amostras.map(function (x) { return x.toFixed(0); }).join(',');
+    }, 1000);
+  } else if (d.type === 'block') {
+    blocos++; if (d.info) { msBlock = d.info.ms; filaSim += 1; }
+  } else if (d.type === 'erro') {
+    out.textContent += '\nERRO: ' + d.erro;
+  }
+};
+w.onerror = function (e) { out.textContent += '\nWORKER ERROR: ' + (e.message || e); };
+w.postMessage({ cmd: 'boot', mr: MR, node: NODE, lim: 9000 });
+</script>
+</body></html>

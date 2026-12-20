@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>teste plenum</title>
+<pre id="o">...</pre>
+<script src="/engine_sim.js?v=P3"></script>
+<script>
+// Experimento: o plenum do 07_gm_ls.mr é 1,325 L (num V8 5.7 o real é ~5,5 L).
+// Aqui o mesmo .mr é carregado com vários volumes de plenum e medimos MAP / VE / vazão.
+const MR = 'engines/atg-video-2/07_gm_ls.mr';
+const out = document.getElementById('o');
+function L(s) { out.textContent += '\n' + s; }
+
+async function roda(mod, txt, idem) {
+  try { mod.FS.chdir('/'); } catch (e) {}
+  mod.FS.writeFile('/assets/' + MR, txt);
+  mod.FS.writeFile('/assets/web_main.mr',
+    'import "engine_sim.mr"\nimport "themes/default.mr"\nimport "' + MR +
+    '"\nuse_default_theme()\nset_engine(ls_v8())\n');
+  const ok = mod.ccall('es_load', 'number', ['string', 'string'], ['/assets/' + MR, '/assets/web_main.mr']);
+  if (!ok) return { erro: mod.ccall('es_error', 'string', [], []) };
+  mod.ccall('es_set_sim_freq', 'number', ['number'], [4500]);
+  const ptr = mod._malloc(1024 * 4);
+  const g = (f) => mod.ccall(f, 'number', [], []);
+  const v = (f, a) => mod.ccall(f, null, (a || []).map(() => 'number'), a || []);
+  v('es_ignition', [1]); v('es_set_soft_cut', [0]); v('es_set_rev_limit', [7000]);
+  v('es_set_dyno', [1, 900]); v('es_set_throttle', [0.10]);
+  for (let i = 0; i < 90; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, 1024]);
+  const lenta = { rpm: Math.round(g('es_rpm')), map: Math.round(g('es_map_pa')), ve: +g('es_ve').toFixed(2),
+                  scfm: +g('es_air_scfm').toFixed(1), afr: +g('es_afr_mass').toFixed(1) };
+  v('es_set_dyno', [1, 5000]); v('es_set_throttle', [1]);
+  for (let i = 0; i < 120; i++) mod.ccall('es_render', 'number', ['number', 'number'], [ptr, 1024]);
+  const wot = { rpm: Math.round(g('es_rpm')), map: Math.round(g('es_map_pa')), ve: +g('es_ve').toFixed(2),
+                scfm: +g('es_air_scfm').toFixed(1), afr: +g('es_afr_mass').toFixed(1) };
+  mod._free(ptr);
+  return { lenta: lenta, wot: wot, idem: idem };
+}
+
+(async () => {
+  const txt0 = await (await fetch('/' + MR + '?v=' + Date.now())).text();
+  L('plenum original: ' + (txt0.match(/plenum_volume:\s*([\d.]+)/) || [])[1] + ' L');
+  const casos = [
+    { nome: 'original 1,325 L', txt: txt0 },
+    { nome: 'plenum 5,5 L',     txt: txt0.replace(/plenum_volume:\s*[\d.]+\s*\*\s*units\.L/, 'plenum_volume: 5.5 * units.L') },
+    { nome: 'plenum 5,5 L + idle 30', txt: txt0.replace(/plenum_volume:\s*[\d.]+\s*\*\s*units\.L/, 'plenum_volume: 5.5 * units.L')
+                                               .replace(/idle_flow_rate:\s*k_carb\([\d.]+\)/, 'idle_flow_rate: k_carb(30.0)') }
+  ];
+  for (const c of casos) {
+    const mod = await createEngineSim({ locateFile: (f) => '/' + f, print: () => {}, printErr: () => {} });
+    const r = await roda(mod, c.txt, c.nome);
+    L(c.nome + '  ->  ' + JSON.stringify(r));
+    try { mod.destroy ? mod.destroy() : null; } catch (e) {}
+  }
+  window.__fim = true;
+})();
+</script>

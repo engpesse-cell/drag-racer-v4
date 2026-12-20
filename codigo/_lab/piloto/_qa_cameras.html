@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>QA cameras</title></head>
+<body>
+<h1 id="r">carregando…</h1>
+<pre id="det"></pre>
+<script src="/three.min.js"></script>
+<script src="/cameras.js?v=3"></script>
+<script>
+// Bancada crua: só three + cameras.js. Prova que os planos existem e que o nome
+// inválido ('ladoBaixo' era fantasma) agora resolve de verdade. Sem laço de render,
+// então roda até no navegador sem GPU.
+try {
+  var nomes = Cameras.nomes();
+  Cameras.usa('ladoBaixo'); var a = Cameras.atual;
+  Cameras.usa('ladoLonge'); var b = Cameras.atual;
+  Cameras.usa('cockpit');   var c = Cameras.atual;
+  var ok = nomes.indexOf('ladoBaixo') > -1 && nomes.indexOf('ladoLonge') > -1;
+  document.getElementById('r').textContent = (ok ? 'OK' : 'FALHA') +
+    ' planos=' + nomes.length + ' ladoBaixo->' + a + ' ladoLonge->' + b + ' cockpit->' + c;
+  document.getElementById('det').textContent = nomes.join(', ');
+} catch (e) {
+  document.getElementById('r').textContent = 'ERRO ' + e.message;
+}
+</script>
+</body></html>

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>motor · acelerador · embreagem</title>
+<style>
+  :root { --bg:#0b0f14; --ink:#e8ecf1; --dim:#7d8b9c; --line:#1e2731; --red:#ef4444; --amb:#fbbf24; --grn:#4ade80; --azul:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+         display:flex; align-items:center; justify-content:center; min-height:100vh; }
+  main { width:min(900px,94vw); }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  h1 { font-size:13px; font-weight:600; letter-spacing:.16em; color:var(--dim); margin:0; text-transform:uppercase; }
+  .carros button { background:#111821; color:var(--dim); border:1px solid var(--line); padding:6px 12px;
+                   border-radius:6px; font:inherit; font-size:12px; cursor:pointer; }
+  .carros button.on { color:var(--ink); border-color:#3a4a5c; background:#182231; }
+  #caixa { background:#111821; color:var(--dim); border:1px solid var(--line); border-radius:6px;
+           padding:6px 10px; font:inherit; font-size:12px; }
+  #caixa.auto { color:#0b0f14; background:#fbbf24; border-color:#fbbf24; }
+
+  .giro { display:flex; align-items:flex-end; gap:18px; }
+  #rpm { font-size:clamp(52px,12vw,96px); font-weight:700; line-height:.9; letter-spacing:-.02em; }
+  #rpm small { font-size:15px; font-weight:600; color:var(--dim); margin-left:8px; letter-spacing:.1em; }
+  .eixoLado { font-size:12px; color:var(--dim); line-height:1.5; }
+  .eixoLado b { color:var(--azul); font-size:16px; }
+  #estado { font-size:12px; color:var(--dim); margin-left:auto; text-align:right; }
+
+  .relogios { display:flex; gap:10px; justify-content:flex-end; margin:2px 0 8px; }
+  .relogios canvas { width:164px; height:164px; margin:0; border-radius:50%; border:1px solid var(--line);
+    background:radial-gradient(circle at 50% 42%,#151c24,#0a0e12 70%); box-shadow:inset 0 0 22px rgba(0,0,0,.75); }
+  @media(max-width:760px){ .relogios canvas{width:110px;height:110px} }
+  #eqBands { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; align-items:end;
+    min-width:0; overflow:hidden; }
+  #eqBands label { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px;
+    color:var(--dim); min-width:0; line-height:1; }
+  #eqBands input { -webkit-appearance:slider-vertical; appearance:slider-vertical;
+    writing-mode:vertical-lr; direction:rtl; width:22px; height:74px; margin:0; accent-color:#4ade80;
+    background:transparent; border:0; padding:0; }
+  #eqBands b { font-size:9px; color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+  .ctrl.eq { grid-template-columns:150px 1fr 92px; align-items:start; gap:8px; }
+  .ctrl.eq button, .ctrl.eq select { background:#111821; color:var(--dim); border:1px solid var(--line);
+    border-radius:6px; padding:5px 8px; font:inherit; font-size:11px; cursor:pointer; width:100%; }
+  .ctrl.eq button:hover { color:var(--ink); border-color:#3a4a5c; }
+
+  .ctrl { display:grid; grid-template-columns:170px 1fr 78px; gap:10px; align-items:center; margin:10px 0 0; font-size:12px; color:var(--dim); }
+  .ctrl input { accent-color:#fbbf24; width:100%; }
+  .ctrl b { color:var(--ink); text-align:right; font-weight:700; }
+  .ctrl.emb input { accent-color:#60a5fa; }
+  .barra { height:6px; background:#141b23; border-radius:3px; overflow:hidden; margin:8px 0 0; }
+  .barra i { display:block; height:100%; width:0%; background:var(--grn); }
+
+  canvas { width:100%; height:200px; display:block; margin:14px 0 6px; background:#0e141b; border:1px solid var(--line); border-radius:8px; }
+  .eixo { display:flex; justify-content:space-between; font-size:11px; color:#546070; }
+  .teclas { margin-top:12px; font-size:12px; color:var(--dim); }
+  kbd { background:#141b23; border:1px solid var(--line); border-radius:4px; padding:1px 6px; color:var(--ink); }
+  .faixa { display:flex; align-items:center; gap:12px; margin:12px 0 0; }
+  .leds { display:flex; gap:4px; }
+  .leds i { width:11px; height:18px; border-radius:2px; background:#141b23; border:1px solid #1e2731; display:block; }
+  .leds i.verde { background:#4ade80; border-color:#4ade80; }
+  .leds i.amb { background:#fbbf24; border-color:#fbbf24; }
+  .leds i.verm { background:#ef4444; border-color:#ef4444; }
+  .leds i.pisca { animation: pisca .12s steps(2) infinite; }
+  @keyframes pisca { 50% { opacity:.25; } }
+  .hudTxt { font-size:11px; color:#546070; letter-spacing:.04em; }
+  .hudTxt b { color:#9fb3c8; font-weight:600; }
+  #curva, #somTxt { font-size:11px; color:#546070; margin-top:5px; }
+  #somLinha { display:flex; align-items:center; gap:10px; margin-top:6px; }
+  #bSom { background:#141b23; color:#9fb3c8; border:1px solid var(--line); border-radius:6px;
+          padding:5px 12px; font:inherit; font-size:11px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  #bSom.on { color:#0b0f14; background:#4ade80; border-color:#4ade80; }
+
+  #monitor { position:fixed; right:10px; bottom:10px; width:min(520px,44vw); height:200px; display:flex; flex-direction:column;
+             background:rgba(9,13,18,.94); border:1px solid #1e2731; border-radius:8px; overflow:hidden;
+             font:11px/1.45 ui-monospace,monospace; }
+  #monitor header { display:flex; align-items:center; gap:8px; padding:5px 8px; border-bottom:1px solid #1e2731; color:#7d8b9c; font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+  #monitor header button { margin-left:auto; background:#141b23; color:#9fb3c8; border:1px solid #1e2731; border-radius:4px; padding:2px 7px; font:inherit; font-size:10px; cursor:pointer; }
+  #logLinhas { flex:1; overflow-y:auto; padding:5px 8px; color:#9fb3c8; white-space:pre; }
+  #logLinhas .w { color:#fbbf24; } #logLinhas .e { color:#ef4444; } #logLinhas .g { color:#4ade80; } #logLinhas .a { color:#60a5fa; }
+  /* ===== VISUALIZACAO 3D DO MOTOR (mesma linguagem da tela Engine Sound Simulator) ===== */
+  #motorview { position:relative; height:260px; margin:14px 0 0; border:1px solid var(--line);
+               border-radius:14px; overflow:hidden; background:#07080a;
+               box-shadow:0 0 0 1px rgba(233,166,62,.05), 0 18px 40px -22px #000 inset; }
+  #motorview canvas { display:block; }
+  #mvTag { position:absolute; left:14px; bottom:10px; font:600 11px/1 ui-monospace,monospace;
+           letter-spacing:.12em; text-transform:uppercase; color:#7d8794; pointer-events:none; }
+  #mvTag b { color:#e9a63e; font-weight:700; }
+  #mvTag i { color:#4c5661; font-style:normal; }
+  @media (max-width:640px) { #motorview { height:200px; } }
+  /* volta ao menu do jogo (21/11): a bancada virou porta do menu; sem isto não havia retorno */
+  #bt-volta-jogo{position:fixed;top:8px;left:10px;z-index:80;padding:5px 9px;border-radius:4px;
+    background:rgba(10,12,14,.78);border:1px solid rgba(191,196,203,.32);color:#F1F2F4;
+    font:600 10px/1 'Barlow Condensed',Arial;letter-spacing:.14em;text-decoration:none}
+  #bt-volta-jogo:hover{background:rgba(232,228,218,.16);border-color:rgba(232,228,218,.55)}
+</style>
+</head>
+<body>
+<a id="bt-volta-jogo" href="/jogo.html" title="voltar ao menu do jogo">← MENU</a>
+<script src="/three.min.js"></script>
+<script src="/models/GLTFLoader.js"></script>
+<script src="/_lab/motor_vivo_lab.js?v=3"></script>
+<script src="/_lab/motor_main.js?v=2"></script>
+<main>
+  <header>
+    <h1>motor · acelerador · embreagem <small id="bBuild" style="font-size:10px;opacity:.55;letter-spacing:.08em"></small></h1>
+    <div class="carros">
+      <button id="bCorv" class="on">Corvette LS7</button>
+      <button id="bFerr">Ferrari 458</button>
+      <select id="caixa" class="auto" title="câmbio">
+        <option value="auto" selected>automático (a caixa troca)</option>
+        <option value="h">manual H · embreagem no SHIFT</option>
+        <option value="man">borboleta · DCT 60 ms</option>
+      </select>
+    </div>
+  </header>
+
+  <div id="motorview"><div id="mvTag">motor <b id="mvRpm">0</b> rpm <i>· pistões pelo ângulo real do virabrequim</i></div></div>
+
+  <div class="relogios">
+    <canvas id="gTac" width="200" height="200"></canvas>
+    <canvas id="gVel" width="200" height="200"></canvas>
+  </div>
+
+  <div class="giro">
+    <div id="rpm">0<small>RPM</small></div>
+    <div class="eixoLado">roda<br><b id="rpmE">0</b> rpm<br><span id="slipTxt">escorreg. —</span><br><span id="kmh">0 km/h</span></div>
+    <div id="estado">—</div>
+  </div>
+
+  <div class="faixa" id="hudShift">
+    <div class="leds" id="shiftLeds"></div>
+    <div class="hudTxt" id="shiftTxt">shift light · ponto de troca —</div>
+  </div>
+
+  <div class="barra"><i id="pedalBar"></i></div>
+
+  <div class="ctrl">
+    <label for="pedal">acelerador</label>
+    <input id="pedal" type="range" min="0" max="100" step="1" value="0">
+    <b id="pedalTxt">0%</b>
+  </div>
+  <div class="ctrl">
+    <label for="cargaFreio">carga no virabrequim</label>
+    <input id="cargaFreio" type="range" min="0" max="700" step="10" value="0">
+    <b id="cargaTxt">0 Nm</b>
+  </div>
+  <div class="ctrl">
+    <label for="massa">massa do carro</label>
+    <input id="massa" type="range" min="600" max="2200" step="20" value="1421">
+    <b id="massaTxt">1421 kg</b>
+  </div>
+  <div class="ctrl">
+    <label for="ader">aderência (μ)</label>
+    <input id="ader" type="range" min="40" max="200" step="5" value="115">
+    <b id="aderTxt">1.15</b>
+  </div>
+  <div class="ctrl emb">
+    <label for="emb">embreagem (0% aberta → 100% fechada)</label>
+    <input id="emb" type="range" min="0" max="100" step="1" value="0">
+    <b id="embTxt">0%</b>
+  </div>
+
+
+  <div class="ctrl">
+    <label for="comb">combustível</label>
+    <select id="comb">
+      <option value="comum" selected>gasolina comum (E27) · 0,78 kg/L</option>
+      <option value="podium">gasolina podium · 0,75 kg/L</option>
+      <option value="etanol">etanol (E100) · 0,79 kg/L</option>
+    </select>
+    <b id="combTxt">68,0 L</b>
+  </div>
+  <div class="barra"><i id="tanqueBar"></i></div>
+  <div class="hudTxt" id="tanqueTxt">tanque 68,0 L · — L/100km · autonomia — km</div>
+  <div class="ctrl">
+    <label for="nitroShot">nitro (shot)</label>
+    <select id="nitroShot">
+      <option value="50">50 hp</option>
+      <option value="75">75 hp</option>
+      <option value="100" selected>100 hp</option>
+      <option value="150">150 hp</option>
+    </select>
+    <b id="nitroTxt">4,5 kg · 950 psi</b>
+  </div>
+  <div class="barra"><i id="nitroBar" style="background:#60a5fa"></i></div>
+  <div class="teclas" style="margin-top:4px">
+    <button id="bAbastecer">abastecer tanque</button>
+    <button id="bRecarga">recarregar garrafa</button>
+    · segure <kbd>N</kbd> para o nitro (só com pé no fundo)
+  </div>
+
+  <div class="ctrl eq">
+    <label>equalizador do som do motor</label>
+    <div id="eqBands"></div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <select id="aparelho" title="aparelho de escuta">
+        <option value="notebook" selected>notebook</option>
+        <option value="fone">fone / caixa boa</option>
+        <option value="celular">celular</option>
+      </select>
+      <select id="eqPreset" title="presets por aparelho de escuta"></select>
+      <button id="eqReset" type="button">resetar EQ</button>
+    </div>
+  </div>
+
+  <div class="faixa" id="hudGrip">
+    <div class="leds" id="gripLeds"></div>
+    <div class="hudTxt" id="gripTxt">NO ASFALTO · grip — · pedal — · escorregamento —</div>
+  </div>
+
+  <canvas id="grafico" width="1800" height="400"></canvas>
+  <div class="eixo"><span>-6 s</span><span>-4 s</span><span>-2 s</span><span>agora</span></div>
+
+  <div class="teclas">
+    <kbd>Espaço</kbd> acelerar · <kbd>↑</kbd><kbd>↓</kbd> acelerador ±5% · <kbd>SHIFT</kbd> embreagem (segure = pedal no fundo) · <kbd>E</kbd>/<kbd>Q</kbd> marcha · <kbd>C</kbd>/<kbd>V</kbd> ajuste fino ±10% · <kbd>R</kbd> reiniciar
+  </div>
+  <div id="curva">—</div>
+  <div id="somLinha"><button id="bSom">ligar som</button><button id="bLog" title="manda o estado do motor e do audio para o servidor">gerar log</button><span id="somTxt">clique em LIGAR SOM (ou aperte qualquer tecla)</span></div>
+
+  <div id="monitor">
+    <header>log ao vivo <button id="copiarLog">copiar</button></header>
+    <div id="logLinhas"></div>
+  </div>
+</main>
+
+<script>
+// ====== MOTOR + EMBREAGEM (sem roda, sem caixa) ======
+const CARROS = {
+  corvette: { nome:'Corvette LS7', idle:650, corte:7000, I:0.26, J2:0.55, Tcap:900,
+              marchas:[2.66,1.78,1.30,1.00,0.74,0.50], final:3.42,
+              massa:1421, roda:0.34, dist_peso:0.52, mu:1.15, mu_liso:0.95, slip_pico:0.09, I_roda:2.5,
+              h_cg:0.47, entre_eixos:2.686, cd:0.34, area:1.90, tanque:68, bsfc:300,
+              caixa:'h', tSincro:0.30, tDCT:0.060, temPedal:true,
+              I_sinc:0.040, Tc_sinc:50,          // árvore de entrada + anel bloqueador do T56
+              curva:[[800,420],[2000,520],[3500,600],[4800,637],[6000,590],[7000,520]] },
+  ferrari:  { nome:'Ferrari F136', idle:850, corte:9000, I:0.22, J2:0.35, Tcap:950,
+              marchas:[3.00,2.21,1.63,1.28,1.05,0.88,0.74], final:5.14,
+              massa:1485, roda:0.335, dist_peso:0.48, mu:1.42, mu_liso:1.05, slip_pico:0.09, I_roda:2.5,
+              h_cg:0.44, entre_eixos:2.650, cd:0.33, area:1.95, tanque:86, bsfc:330,
+              caixa:'man', tSincro:0.30, tDCT:0.060, temPedal:false,
+              I_sinc:0.030, Tc_sinc:60,          // DCT: garfo hidráulico
+              curva:[[850,380],[2000,460],[4000,510],[6000,540],[7500,530],[9000,470]] },
+};
+let carro = CARROS.corvette;
+const BUILD = '2026-11-15 · nucleo 1 corpo + transferencia de peso';
+
+let rpm = carro.idle;      // motor
+let wEng = rpm * 2 * Math.PI / 60; // motor em rad/s (a integracao e' em rad/s; a tela mostra rpm)
+let rpmE = 0;              // lado movido (entrada da caixa)
+let pedal = 0, pedalAlvo = 0;
+let origemPedal = 'nada';  // 'tecla' | 'slider' | 'nada' — quem mandou no acelerador
+let ultimoEspaco = 0;      // carimbo do ultimo keydown de Espaco (watchdog)
+let carga = 0;             // Nm no virabrequim (freio)
+let emb = 0;               // 0 = solta (aberta), 1 = fechada
+let embAtual = 0;          // engate REAL — anda no tempo (0,22 s fechando / 50 ms abrindo)
+let cortou = false, estadoEmb = 'ABERTA';
+let arrebentou = null;     // 'motor' = quebrou por over-rev mecanico (reduzida errada)
+let danoMotor = 0, danoEmbreagem = 0;   // 0..100 (%)
+let rpmQuebrou = 0;
+let marcha = 0;            // 0 = N
+let wRoda = 0, vcar = 0;   // roda (rad/s) e carro (m/s)
+let axCarro = 0;           // aceleracao do carro (m/s2) — transferencia de peso
+let slipAtual = 0;
+let FxAtual = 0;           // forca no pneu no passo atual (o HUD usa)
+let tcCorte = 1;           // corte de torque do controle de tracao (1 = sem corte)
+
+// ====== COMBUSTIVEL E NITRO (numeros de ficha / de catalogo) ======
+// densidade a 20 C: gasolina E27 (brasileira) 0,78 kg/L · podium 0,75 · etanol 0,79
+// BSFC (consumo especifico): V8 LS7 em carga plena ~ 300 g/kWh (0,49 lb/hp.h) · F136 ~ 330
+// tanque: C6 Z06 = 68 L (18 gal) · Ferrari 458 = 86 L
+const COMBUSTIVEIS = {
+  comum:  { nome:'gasolina comum (E27)', dens:0.78, mjkg:39.0, oct:95,  forca:1.000 },
+  podium: { nome:'gasolina podium',       dens:0.75, mjkg:43.0, oct:98,  forca:1.030 },
+  etanol: { nome:'etanol (E100)',         dens:0.79, mjkg:26.8, oct:105, forca:0.970 },
+};
+let comb = { tipo:'comum', litros: 68, cap: 68, bsfc: 300 };
+let consumoInst = 0;        // L/100 km instantaneo (media movel)
+let massaBase = 1421;       // massa do carro sem combustivel (slider)
+// NITRO: garrafa de 10 lb (4,54 kg) a 950 psi. Vazao real ~ 3 g/s por hp de shot
+// (garrafa de 10 lb a 100 hp dura ~15 s). So funciona com acelerador no fundo (WOT switch).
+let nitro = { kg: 4.54, cap: 4.54, psi: 950, shot: 100, ativo: false, tecla: false };
+
+let picoRpm = 0, picoT = 0;   // maior giro dos ultimos 2 s
+let rpmAntesTroca = 0;     // giro no instante da troca (para o veredito do shift light)
+let caixa = 'auto';        // 'auto' = a caixa troca sozinha (padrao) | 'man' = borboleta E/Q
+let tUltimaTroca = 0, tipoUltimaTroca = '';   // travas: 0,30 s de dwell / 1,2 s / 1,4 s
+// TROCA EM CURSO: o câmbio tem TEMPO. Enquanto ela acontece a embreagem abre e o torque corta.
+let troca = null;            // { alvo, tipo, t0, dur, rpmAlvo }
+let shiftPisado = false;     // SHIFT = pedal de embreagem no fundo
+let filaPedidos = [];        // puxadas enfileiradas (o TCU executa na sequência, sem timer inventado)
+let idleI = 0;             // integral da valvula de marcha lenta (Nm)
+// VARIACAO CICLO A CICLO DA COMBUSTAO (COV de IMEP). Motor real NAO fica cravado num giro:
+// cada queima entrega um pouco mais ou menos (mistura cilindro a cilindro, temperatura de
+// parede, turbulencia). Em marcha lenta essa dispersao e' a MAIOR da vida do motor (COV 3-6%);
+// com carga cai para ~1%. E' ela que faz a lenta "respirar" — o ponteiro anda 10-30 rpm e o
+// escape borbulha — e e' tambem o que o dono ve no carro dele.
+let varComb = 1, fazPulso = 0;
+// VIREBREQUIM x VOLANTE (modelo de duas massas): o virabrequim NAO e' rigido — cada queima
+// torce o eixo e a velocidade INSTANTANEA do motor oscila dentro do ciclo. E' essa oscilacao
+// que faz o ponteiro de um motor real tremer na lenta e quase desaparecer com o giro.
+// Mola/amortecedor entre virabrequim (I_CRANK) e o resto do trem (volante/embreagem).
+let wTor = 0, aTor = 0;                                  // velocidade relativa e torcao
+const I_CRANK = 0.10, K_TOR = 2400, C_TOR = 4.5;
+let rpmCrank = 0;                                        // giro INSTANTANEO do virabrequim
+// PULSO DA COMBUSTAO: o torque do ciclo nao e' constante — ele e' entregue na expansao
+// (~45% do evento de queima) e o resto do tempo o cilindro esta comprimindo/trocando gas.
+// Media ponderada = 1,00, entao o torque MEDIO (o que move o carro) nao muda.
+function pulsoCombustao(dt, ped) {
+  const ncil = carro.cilindros || 8;
+  const dtQueima = (720 / ncil) / 360 * (60 / Math.max(60, rpm));
+  fazPulso += dt;
+  if (fazPulso >= dtQueima) {
+    fazPulso = fazPulso % dtQueima;
+    varComb = 1 + ((Math.random() + Math.random()) - 1) * (ped < 0.06 ? 0.045 : (ped < 0.30 ? 0.020 : 0.008));
+  }
+  return (fazPulso / dtQueima) < 0.45 ? 1.80 : 0.345;
+}
+function variacaoCombustao() { return varComb; }
+
+let massa = carro.massa, ader = carro.mu;
+let hist = [];
+const JANELA = 6;
+
+const $ = (id) => document.getElementById(id);
+const TAU = 2 * Math.PI;
+
+function torque(r) {
+  const c = carro.curva;
+  if (r <= c[0][0]) return c[0][1];
+  for (let i = 1; i < c.length; i++) if (r <= c[i][0]) {
+    const a = c[i-1], b = c[i];
+    return a[1] + (b[1]-a[1]) * (r - a[0]) / (b[0] - a[0]);
+  }
+  return c[c.length-1][1];
+}
+
+// CURVA DE PNEU RADIAL (nao rampa longa): chega perto do pico com 3% de escorregamento,
+// fica no patamar ate 12% e so depois cai para o valor de derrapagem. A rampa antiga ia ate
+// 9% em linha reta, entao em uso normal (1-3% de escorregamento) o carro andava com ~30% da
+// aderencia que o pneu tem de verdade.
+function muPneu(slip) {
+  const as = Math.abs(slip);
+  const pico = ader, liso = carro.mu_liso;
+  if (as <= 0.03) return pico * Math.min(1, as / 0.008);
+  if (as <= 0.12) return pico;
+  return pico - (pico - liso) * Math.min(1, (as - 0.12) / 0.5);
+}
+
+// ---- roda + pneu + carro (IDENTICO ao nucleo da bancada, trem.js) ----
+// O estado do PNEU manda no ramo: roda girando muito mais rapido que o carro continua
+// patinando ate o atrito cinetico baixar o giro. Antes, forca pedida pequena jogava a roda
+// de 90 km/h para a velocidade do carro num unico passo.
+function rodaEPneu(Fdem, J_roda, dt) {
+  const FzEst = massa * 9.81 * carro.dist_peso;
+  // TRANSFERENCIA DE PESO: acelerando, o eixo motriz ganha m*a*h/L. Sem isto a aderencia fica
+  // presa na carga estatica e nenhum ajuste de torque faz o carro sair em 2 s.
+  const dz = (carro.h_cg && carro.entre_eixos) ? massa * axCarro * carro.h_cg / carro.entre_eixos : 0;
+  const Fz = Math.max(0.3 * FzEst, FzEst + dz);
+  // ARRASTO REAL: 0,5 * rho * Cd * A * v^2 (ficha do carro). O valor fixo antigo era 2,8x menor.
+  const Fres = 0.5 * 1.225 * (carro.cd || 0.34) * (carro.area || 1.9) * vcar * vcar + 0.015 * massa * 9.81;
+  const Fgrip = muPneu(slipAtual) * Fz;
+  const slipAgora = vcar > 0.2 ? (wRoda * carro.roda - vcar) / vcar : (wRoda > 1 ? 1 : 0);
+  const patinando = Math.abs(slipAgora) > carro.slip_pico * 1.6;
+  if (Math.abs(Fdem) < 45 && !patinando) {                 // banda morta
+    slipAtual = 0; FxAtual = 0; axCarro = -Fres / massa;
+    window.__dbgRod = { ramo:'morto', Fdem:Math.round(Fdem), Fres:Math.round(Fres), m:massa, J:+J_roda.toFixed(2), ax:+axCarro.toFixed(2) };
+    vcar = Math.max(0, vcar + axCarro * dt); wRoda = vcar / carro.roda;
+    return;
+  }
+  if (!patinando && Math.abs(Fdem) <= Fgrip) {             // AGARROU: um corpo so
+    FxAtual = Fdem;
+    axCarro = (Fdem - Fres) / (massa + J_roda / (carro.roda * carro.roda));
+    window.__dbgRod = { ramo:'agarrou', Fdem:Math.round(Fdem), Fres:Math.round(Fres), m:massa, J:+J_roda.toFixed(2), ax:+axCarro.toFixed(2) };
+    vcar = Math.max(0, vcar + axCarro * dt);
+    wRoda = vcar / carro.roda;
+    // escorregamento de trabalho do pneu proporcional ao esforco sobre o PICO de aderencia
+    const FgripPico = ader * Fz;
+    slipAtual = Math.max(-1, Math.min(1, (Fdem / Math.max(1, FgripPico)) * carro.slip_pico));
+    return;
+  }
+  const s = Math.sign(slipAgora) || 1;                     // PATINANDO
+  const Fx = s * Fgrip;
+  FxAtual = Fx;
+  axCarro = (Fx - Fres) / massa;
+  window.__dbgRod = { ramo:'patinou', Fdem:Math.round(Fdem), Fx:Math.round(Fx), Fres:Math.round(Fres), Fgrip:Math.round(Fgrip), m:massa, J:+J_roda.toFixed(2), ax:+axCarro.toFixed(2) };
+  vcar = Math.max(0, vcar + axCarro * dt);
+  const J = Math.max(0.5, J_roda);
+  wRoda = Math.max(0, wRoda + (((Fdem - Fx) * carro.roda) / J) * dt);
+  slipAtual = Math.max(-1, Math.min(1, (wRoda * carro.roda - vcar) / Math.max(vcar, 1.0)));
+}
+
+function passo1ms(dt) {
+  const rel = marcha > 0 ? carro.marchas[marcha-1] * carro.final : 0;
+  rpm = Math.max(0, wEng * 60 / TAU);      // a FISICA usa o giro MEDIO; o tremor fica na tela
+  // MOTOR QUEBRADO NAO GIRA LIVRE: peca rocando/travando cobra atrito enorme. E' esse atrito
+  // que puxa o giro e o carro para baixo — nao um freio inventado no codigo.
+  const atrito = 18 + 0.020 * rpm + (arrebentou ? (140 + 0.055 * rpm) : 0);
+
+  let T = torque(rpm) * Math.pow(pedal, 1.15) * tcCorte * COMBUSTIVEIS[comb.tipo].forca - carga;
+  // NITRO (N2O): so com pe no fundo (WOT switch) e garrafa com pressao. O ganho e' potencia:
+  // torque extra = potencia extra / velocidade angular, entao o empurrao aparece mais forte
+  // em giro baixo — que e' como o nitro se comporta de verdade.
+  nitro.ativo = nitro.tecla && pedal > 0.85 && nitro.kg > 0.01 && nitro.psi > 500 && comb.litros > 0.05 && !arrebentou;
+  if (nitro.ativo) {
+    const potExtra = nitro.shot * 745.7;                       // hp -> W
+    T += potExtra / Math.max(90, rpm * TAU / 60);              // Nm
+  }
+  // CORTADOR = corte de combustivel, como no carro. Corta acima do limite e devolve quando o giro
+  // cai 120 rpm (histerese tipica de ECU); a amplitude do vaivem e' EMERGENTE (inercia + atrito),
+  // nao imposta pelo modelo.
+  // MEDIDO (15/11): histerese de 320 rpm dobrava o vaivem do giro (329 rpm de balanço a 12,2 Hz) —
+  // ECU de série trabalha em 100-200 rpm (o LS fica em ~150). Com 320 o motor fica batendo no corte
+  // numa faixa de 400 rpm, o que não é o que o dono vê no carro dele: a agulha senta no limite.
+  // HISTERESE DO CORTE: e' ela que faz o ponteiro balancar no limite. 320 rpm = balanco de
+  // ~330 rpm a ~12 Hz (medido quadro a quadro). De fabrica o LS usa 100-200 rpm: ponta o
+  // ponteiro quase parado. Este numero e' o unico dado da ECU que o lab impoe.
+  const HIS_CORTE = (window.__hisCorte || 320);
+  window.HIS_CORTE = HIS_CORTE;
+  if (cortou) {
+    if (rpm > carro.corte - HIS_CORTE) T = 0;
+    else { cortou = false; if (window.__onCorte) window.__onCorte(false); }
+  } else if (rpm >= carro.corte) {
+    cortou = true; T = 0; window.__cortes = (window.__cortes || 0) + 1;
+    if (window.__onCorte) window.__onCorte(true);   // avisa o motor (worker) na hora exata
+  }
+  // MOTOR ARREBENTADO: nao gera torque, e com marcha engatada o virabrequim trava as rodas
+  if (arrebentou) T = 0;
+
+  // TROCA EM CURSO: corte de torque (a DCT corta a injeção; no manual o pé já saiu) e embreagem
+  // aberta. É o que dá o "gap" físico de 60 ms da borboleta e do sincronizador no manual.
+  const emTroca = !!troca;
+  if (emTroca) {
+    T = 0;
+    // BLIP DE REDUÇÃO (rev-match da DCT): o motor sobe sozinho até o giro da marcha de destino
+    if (troca.tipo === 'desce' && caixa === 'man' && troca.rpmAlvo) {
+      if (rpm < troca.rpmAlvo - 60) T = Math.min(240, 60 + (troca.rpmAlvo - rpm) * 0.40);
+    }
+  }
+  // VALVULA DE MARCHA LENTA: entrega TORQUE conforme o giro cai. E' o que segura a lenta, faz
+  // o carro sair sozinho em 1a (creep) e impede o motor de morrer no tranco.
+  // VALVULA DE MARCHA LENTA com INTEGRAL (como uma ECU). O P sozinho estacionava no ponto em que
+  // o torque iguala o atrito: giro abaixo do alvo e ZERO de sobra — o carro nao saia sozinho em 1a.
+  if (pedal < 0.06) {
+    const falta = carro.idle - rpm;
+    idleI = Math.max(0, Math.min(130, idleI + falta * dt * 60));
+    T += Math.min(150, idleI + Math.max(0, falta) * 2.0);
+  } else idleI = Math.max(0, idleI - dt * 200);
+
+  // A QUEIMA NAO E' CONSTANTE: pulso de expansao + variacao ciclo a ciclo (COV de IMEP).
+  // T_fogo e' o torque instantaneo; o MEDIO continua sendo T (e' ele que move o carro).
+  varComb = 1;                                   // (recalculado dentro do pulso)
+  const T_fogo = T * pulsoCombustao(dt, pedal) * varComb;
+  // torcao do virabrequim: o EXCESSO sobre a media e' o que sacode o giro instantaneo
+  {
+    const Ttor = K_TOR * aTor + C_TOR * wTor;
+    wTor += ((T_fogo - T - Ttor) / I_CRANK) * dt;
+    aTor += wTor * dt;
+    aTor = Math.max(-0.30, Math.min(0.30, aTor));      // curso da torcao elastica
+    wTor = Math.max(-260, Math.min(260, wTor));        // ~2.500 rpm de pico de folga
+  }
+  window.__dbgLenta = { rpmMedia: +rpm.toFixed(2), rpmCrank: +rpmCrank.toFixed(2), varComb: +varComb.toFixed(4),
+                        idleI: +idleI.toFixed(1), pulso: +(fazPulso).toFixed(5), pedal: +pedal.toFixed(3),
+                        marcha: marcha, emb: estadoEmb, T: +T.toFixed(1), atrito: +atrito.toFixed(1),
+                        wTor: +wTor.toFixed(3), aTor: +aTor.toFixed(4) };
+
+  // ENGATE da embreagem anda no tempo: soltar de uma vez nao aplica Tcap no primeiro ms
+  const taxa = emb > embAtual ? 1 / 0.22 : 1 / 0.05;
+  embAtual += Math.max(-taxa * dt, Math.min(taxa * dt, emb - embAtual));
+  embAtual = Math.max(0, Math.min(1, embAtual));
+  const cap = carro.Tcap * embAtual * (emTroca ? 0 : 1);
+
+  const dw = wEng - wRoda * rel;
+  const neto = T - atrito;
+  let travada = false, escorregando = false;
+  if (rel > 0 && cap > 0) {
+    const Tsinc = dw * carro.I / dt;
+    if (Math.abs(Tsinc) <= cap && Math.abs(neto) <= cap) travada = true; else escorregando = true;
+  }
+  estadoEmb = rel > 0 && cap > 0 ? (travada ? 'TRAVADA' : 'ESCORREGANDO') : 'ABERTA';
+
+  if (travada) {
+    // TRAVADA = UM CORPO: motor, roda e carro giram juntos (inercia do motor refletida por rel^2).
+    // Antes o motor era integrado sozinho, ficava parado no giro enquanto o carro desacelerava,
+    // o escorregamento crescia e a embreagem "arrebentava" num quadro — era o tranco.
+    const Tclt = Math.max(-cap, Math.min(cap, neto));
+    const J = carro.I_roda + carro.I * rel * rel;
+    rodaEPneu((Tclt * rel * 0.92) / carro.roda, J, dt);
+    wEng = wRoda * rel;
+    rpm = Math.max(0, wEng * 60 / TAU);
+  } else {
+    // MODO CREPE: de pe fora, em giro de lenta, a embreagem entrega o que o motor consegue dar
+    // (nao a capacidade). Sem isso: 900 Nm contra um motor de 34 Nm = motor morto e carro parado.
+    const crepe = escorregando && pedal < 0.06 && rpm < carro.idle * 1.15 && dw > 0;
+    const Tclt = escorregando ? (crepe ? Math.max(0, Math.min(cap, neto)) : cap * Math.sign(dw)) : 0;
+    wEng += ((T - Tclt - atrito) / carro.I) * dt;
+    rpm = Math.max(0, wEng * 60 / TAU);
+    if (rel > 0) rodaEPneu((Tclt * rel * 0.92) / carro.roda, carro.I_roda, dt);
+    else {
+      const Fres = 0.5 * 1.225 * (carro.cd || 0.34) * (carro.area || 1.9) * vcar * vcar + 0.015 * massa * 9.81;
+      vcar = Math.max(0, vcar - (Fres / massa) * dt);
+      wRoda = vcar / carro.roda; axCarro = -Fres / massa; slipAtual = 0;
+    }
+  }
+  rpmE = wRoda * rel * 60 / TAU;
+  // GIRO INSTANTANEO do virabrequim (media + torcao do eixo): e' ele que vai para o ponteiro,
+  // para o modelo e para o som. O MEDIO (wEng) e' quem move o carro.
+  rpmCrank = Math.max(0, (wEng + wTor) * 60 / TAU);
+
+  // ===== CONSUMO DE COMBUSTIVEL (potencia x BSFC) =====
+  // g/s = kW * BSFC(g/kWh) / 3600 ; litros/s = g/s / (densidade kg/L * 1000)
+  if (rpm > 50 && !arrebentou) {
+    // BSFC e' por potencia EFETIVA (freio). O piso de 2,5 kW representa a marcha lenta:
+    // um 6,2 V8 em lenta queima ~1,1 L/h e isso nao sai de potencia util nenhuma.
+    const potKW = Math.max(1.9, Math.max(0, T) * (rpm * TAU / 60) / 1000);
+    const g_s = potKW * comb.bsfc / 3600;
+    comb.litros = Math.max(0, comb.litros - (g_s / (COMBUSTIVEIS[comb.tipo].dens * 1000)) * dt);
+  }
+  // NITRO: a garrafa esvazia e a pressao cai com o uso (10 lb a 100 hp ~ 15 s)
+  if (nitro.ativo) {
+    nitro.kg = Math.max(0, nitro.kg - nitro.shot * 0.003 * dt);  // ~3 g/s por hp de shot
+    nitro.psi = 950 * Math.sqrt(nitro.kg / nitro.cap);
+  }
+  // TANQUE VAZIO = motor morre (nao ha o que queimar)
+  if (comb.litros <= 0 && rpm > 0) {
+    if (!window.__semComb) { window.__semComb = true; log('TANQUE VAZIO — acabou o combustível', 'e'); }
+    T = 0;
+  } else if (comb.litros > 0) window.__semComb = false;
+  // MASSA REAL = carro + combustivel (68 L = ~53 kg): o carro fica mais leve e mais rapido
+  massaBase = massaBase || carro.massa;
+  massa = massaBase + comb.litros * COMBUSTIVEIS[comb.tipo].dens;
+
+  // (a trava que cravava a lenta em ponto morto no valor exato saiu: quem segura a lenta e' a
+  //  valvula + a combustao, entao o giro respira em vez de ficar parado no numero)
+  if (rpm < 200 && pedal < 0.05) { rpm = 0; wEng = 0; }
+
+  // ===== OVER-REV MECANICO (reduzida errada) =====
+  // Bater no cortador NAO danifica: o cortador corta combustivel. O que danifica e' a RODA
+  // arrastar o motor acima do corte com o pe aliviado. Acima de 6% cobra motor e embreagem;
+  // acima de 15% o motor arrebenta na hora. O teto numerico aqui e' so para nao explodir o numero.
+  if (marcha > 0 && embAtual > 0.85 && !arrebentou) {
+    const rpmForcado = wRoda * rel * 60 / TAU;
+    if (rpmForcado > carro.corte * 1.06 && pedal < 0.35) {
+      const ex = (rpmForcado - carro.corte * 1.06) / (carro.corte * 0.10);
+      danoMotor = Math.min(100, danoMotor + ex * 55 * dt);
+      danoEmbreagem = Math.min(100, danoEmbreagem + ex * 30 * dt);
+      if (rpmForcado > carro.corte * 1.15 || danoMotor >= 100) {
+        arrebentou = 'motor'; rpmQuebrou = Math.round(rpmForcado); danoMotor = 100;
+        try { Som.quebra(rpmQuebrou); } catch (e) {}
+        danoEmbreagem = Math.max(danoEmbreagem, 50);
+        log('MOTOR ARREBENTOU — ' + rpmQuebrou + ' rpm (corte ' + carro.corte + '). Reduzida errada. R = oficina', 'e');
+      }
+    }
+  }
+  // MOTOR ARREBENTADO: aqui NAO se trava a roda nem se zera o giro. Com a marcha engatada o
+  // virabrequim quebrado continua sendo ARRASTADO pela roda: o carro segue andando e o motor
+  // segue girando (batendo) enquanto o atrito interno come a velocidade. O giro so chega a
+  // zero quando o carro para ou quando o dono pisa na embreagem — como na vida real.
+  rpm = Math.max(0, Math.min(carro.corte * 1.35, rpm));
+  wEng = rpm * TAU / 60;
+}
+
+// ====== HUD: shift light (em cima) e aderencia do pneu (embaixo) ======
+const N_SHIFT = 10, N_GRIP = 12;
+const ledShift = [], ledGrip = [];
+for (let i = 0; i < N_SHIFT; i++) { const el = document.createElement('i'); $('shiftLeds').appendChild(el); ledShift.push(el); }
+for (let i = 0; i < N_GRIP; i++)  { const el = document.createElement('i'); $('gripLeds').appendChild(el);  ledGrip.push(el); }
+
+// PONTO DE TROCA: giro onde a forca na roda da marcha SEGUINTE alcanca a da atual.
+// Nao e' o corte: trocar no corte ja perdeu tempo. Corvette ~6.790 rpm.
+function pontoDeTroca(g) {
+  const m = carro.marchas;
+  if (g <= 0 || g >= m.length) return carro.corte;
+  const rel = m[g - 1] * carro.final, relN = m[g] * carro.final;
+  for (let r = carro.idle; r <= carro.corte; r += 20) {
+    if (torque(r * relN / rel) * relN >= torque(r) * rel) return r;
+  }
+  return carro.corte;
+}
+// PRIMEIRO LED: giro onde o torque chega a 90% do pico (antes disso acender e' enfeite).
+function rpmDoPrimeiroLed() {
+  const pico = carro.curva.reduce((a, b) => (b[1] > a[1] ? b : a))[1];
+  for (let r = carro.idle; r <= carro.corte; r += 20) if (torque(r) >= pico * 0.9) return r;
+  return carro.idle;
+}
+let PONTO = carro.corte, LED1 = carro.idle, hudMarcha = -1, veredito = '', vereditoAte = 0, ultimaMarcha = 0;
+function recalculaHud() { LED1 = rpmDoPrimeiroLed(); PONTO = pontoDeTroca(marcha); hudMarcha = marcha; }
+
+function hud(agora) {
+  if (hudMarcha !== marcha) {
+    // veredito da troca que acabou de acontecer
+    if (marcha > ultimaMarcha && ultimaMarcha > 0) {
+      const alvo = pontoDeTroca(ultimaMarcha), desvio = (rpmAntesTroca - alvo) / alvo;
+      veredito = Math.abs(desvio) <= 0.012 ? 'TROCA PERFEITA'
+        : desvio > 0 ? (rpmAntesTroca >= carro.corte * 0.995 ? 'TROCOU MUITO TARDE' : 'TROCA ATRASADA')
+        : 'TROCOU CEDO';
+      vereditoAte = agora + 2500;
+    }
+    recalculaHud();
+  }
+  const ultimo = marcha > 0 ? PONTO : carro.corte;
+  const passo = Math.max(50, (ultimo - LED1) / (N_SHIFT - 1));
+  for (let i = 0; i < N_SHIFT; i++) {
+    // em ponto morto nao existe ponto de troca: a faixa fica apagada
+    const on = marcha > 0 && rpm >= LED1 + passo * i - passo * 0.5;
+    let cls = '';
+    if (on) cls = i >= N_SHIFT * 0.8 ? 'verm' : (i >= N_SHIFT * 0.5 ? 'amb' : 'verde');
+    if (on && i === N_SHIFT - 1 && rpm >= ultimo * 0.988) cls += ' pisca';
+    if (ledShift[i].className !== cls) ledShift[i].className = cls;
+  }
+  const falta = Math.round(ultimo - rpm);
+  const txtShift = agora < vereditoAte ? '<b>' + veredito + '</b>'
+    : (marcha > 0
+        ? 'ponto de troca <b>' + Math.round(PONTO) + ' rpm</b> · ' + (falta > 30 ? 'faltam <b>' + falta + '</b> rpm' : '<b>TROCAR AGORA</b>')
+        : 'shift light · engate uma marcha');
+  const elS = $('shiftTxt');
+  if (elS.innerHTML !== txtShift) elS.innerHTML = txtShift;
+
+  // aderencia: fracao do grip TOTAL que esta sendo usada + escorregamento
+  const FzEst = massa * 9.81 * carro.dist_peso;
+  const dz = (carro.h_cg && carro.entre_eixos) ? massa * axCarro * carro.h_cg / carro.entre_eixos : 0;
+  const gripMax = ader * Math.max(0.3 * FzEst, FzEst + dz);
+  const uso = Math.max(0, Math.min(100, Math.round(Math.abs(FxAtual) / Math.max(1, gripMax) * 100)));
+  const esc = Math.abs(slipAtual) * 100;
+  let cor = 'verde', estado = 'NO ASFALTO';
+  if (esc >= 30) { cor = 'verm'; estado = 'DESTRACIONANDO'; }
+  else if (esc >= 15) { cor = 'amb'; estado = 'NO LIMITE'; }
+  const lit = Math.round(pedal * N_GRIP);
+  for (let i = 0; i < N_GRIP; i++) {
+    const cls = i < lit ? (cor + (esc >= 30 ? ' pisca' : '')) : '';
+    if (ledGrip[i].className !== cls) ledGrip[i].className = cls;
+  }
+  const txtGrip = '<b>' + estado + '</b> · grip <b>' + uso + '%</b> · pedal <b>' + Math.round(pedal * 100) +
+                  '%</b> · escorregamento <b>' + Math.round(esc) + '%</b>';
+  const elG = $('gripTxt');
+  if (elG.innerHTML !== txtGrip) elG.innerHTML = txtGrip;
+}
+
+// ====== CAIXA AUTOMATICA (modo auto) ======
+// Regras que vieram do lab antigo e ficaram MEDIDAS:
+//  - sobe no MESMO ponto do shift light (nao em "3000 + pedal*(corte-3000)"): trocar no corte
+//    ja perdeu tempo;
+//  - dwell de 0,30 s entre trocas (sem isso a caixa emendava 2a->3a em 0,45 s);
+//  - trava de 1,2 s para descer depois de subir e 1,4 s para subir depois de descer;
+//  - reduz de 1 em 1 (kickdown), com pe fundo e giro baixo;
+//  - nunca reduz para um giro que passe de 97% do corte (freio de motor nao pode quebrar nada);
+//  - em ponto morto sai sozinho em 1a quando ha pedal.
+const relDe = (g) => (g > 0 && g <= carro.marchas.length ? carro.marchas[g-1] * carro.final : 0);
+
+function trocaPara(nova, agora, texto) {
+  nova = Math.max(0, Math.min(carro.marchas.length, nova));
+  if (nova === marcha) return false;
+  rpmAntesTroca = rpm; ultimaMarcha = marcha; marcha = nova;
+  tipoUltimaTroca = nova > ultimaMarcha ? 'sobe' : 'desce';
+  tUltimaTroca = agora;
+  hudMarcha = -1;
+  if (texto) log(texto, 'a');
+  return true;
+}
+
+function autoCambio(agora) {
+  if (caixa !== 'auto') return;
+  // 100% AUTOMATICO = sem pedal de embreagem. ENGATE CONTROLADO, como uma DCT: na largada a
+  // caixa dosa a embreagem para o motor NAO afogar. Fechando de uma vez em 1a com o carro
+  // parado, o motor cai a ~580 rpm e a arrancada vira 7 s em vez de 4 s.
+  let alvoEmb = 1;
+  if (pedal > 0.06) {
+    // largada em duas fases, como uma DCT: 1) embreagem quase aberta ate o motor chegar no
+    // giro de largada (sem isso perde meio segundo subindo de 1.000 a 4.000 rpm);
+    // 2) engata dosando pelo erro de giro.
+    const alvo = Math.max(carro.idle * 1.8, pontoDeTroca(marcha || 1) * 0.60);
+    // LARGADA NO LIMITE DE ADERÊNCIA (física, não tabela): a capacidade da embreagem é a que
+    // transmite exatamente o torque que o pneu aguenta — Fgrip·raio/relação — limitada pelo que
+    // o motor entrega no giro atual. Assim o motor não é arrastado para 266 rpm como antes.
+    const relL = relDe(marcha || 1) || 1;
+    const FzL = Math.max(0.3 * massa * 9.81 * carro.dist_peso,
+                         massa * 9.81 * carro.dist_peso + massa * Math.max(0, axCarro) * carro.h_cg / carro.entre_eixos);
+    const capIdeal = (ader * FzL) * carro.roda / (relL * 0.92);
+    const TemMotor = torque(Math.max(rpm, carro.idle)) * Math.pow(pedal, 1.15);
+    const capAlvo = Math.min(carro.Tcap, Math.max(0.15 * carro.Tcap, Math.min(capIdeal, TemMotor * 1.15)));
+    const trava = Math.min(1, Math.max(0, (vcar - 1.2) / 3.0));   // 1,2 -> 4,2 m/s fecha de vez
+    const base = vcar < 4 ? Math.max(0.25, capAlvo / carro.Tcap) : 1;
+    alvoEmb = base + (1 - base) * trava;
+    // CONTROLE DE TRACAO: corta TORQUE do motor (como um carro de verdade faz), nao a embreagem
+    // — cortando a embreagem o motor gira solto, grita, e o pneu continua patinando. Aqui o
+    // escorregamento e' CINEMATICO (roda contra carro) e o corte e' proporcional ao excesso
+    // sobre o pico de aderencia do pneu.
+    // SLIP RATIO de verdade: κ = (ωr − v) / max(|ωr|,|v|). Normalizar pela velocidade do CARRO
+    // explodia na largada (v≈0) e o controle de tração cortava 78% do torque com o carro parado.
+    const velRoda = Math.abs(wRoda * carro.roda);
+    const slipCine = Math.abs((wRoda * carro.roda - vcar) / Math.max(0.5, velRoda, Math.abs(vcar)));
+    const alvoSlip = carro.slip_pico * 1.1;
+    // malha fechada: corta o que for preciso para manter o pneu no pico, com suavizacao
+    // (corte instantaneo oscilava; corte raso deixava o pneu queimando 100%)
+    const alvoCorte = slipCine > alvoSlip ? Math.max(0.22, alvoSlip / Math.max(0.001, slipCine)) : 1;
+    tcCorte += (alvoCorte - tcCorte) * 0.35;
+  } else {
+    alvoEmb = vcar < 4 ? 0.30 : 1;   // parado e pe fora: ponto de mordida (crepe)
+    tcCorte = 1;
+  }
+  emb = Math.round(alvoEmb * 40) / 40;                 // passo de 2,5%: nao treme
+  const elEmb = $('emb');
+  if (elEmb && +elEmb.value !== Math.round(emb * 100)) { elEmb.value = Math.round(emb * 100); $('embTxt').textContent = Math.round(emb * 100) + '%'; }
+  if (marcha === 0) {
+    // em D a caixa engata 1ª mesmo com pé fora — é isso que faz o carro rastejar (creep)
+    trocaPara(1, agora, 'auto: em D, 1ª engatada · ' + Math.round(vcar * 3.6) + ' km/h');
+    return;
+  }
+  const desde = agora - tUltimaTroca;
+  const ponto = pontoDeTroca(marcha);
+  // TRAVAS (a que faltava era a de DESCER depois de descer: sem ela o kickdown reduzia
+  // 5ª->4ª->3ª->2ª->1ª em 0,95 s e jogava o motor a 5.249 rpm a 70 km/h)
+  const bloqueiaSobe  = desde < 300  || (tipoUltimaTroca === 'desce' && desde < 1400);
+  const bloqueiaDesce = (tipoUltimaTroca === 'sobe'  && desde < 1200)
+                     || (tipoUltimaTroca === 'desce' && desde < 1000);   // <- cascata morre aqui
+  const dwellOk = desde > 300;
+
+  // o cortador segura o giro ~100 rpm abaixo do ponto: sobe no ponto OU quando bate no corte
+  // durante a patinacao/deslize o giro do MOTOR nao representa a velocidade: decide pelo
+  // lado da roda (rpmE) quando a diferenca passa de 400 rpm
+  const rTroca = (rpm - rpmE > 400) ? rpmE : rpm;
+  if ((rTroca >= ponto * 0.985 || (cortou && rpm - rpmE < 400)) && marcha < carro.marchas.length && !bloqueiaSobe && dwellOk) {
+    trocaPara(marcha + 1, agora, 'auto: sobe para ' + (marcha + 1) + 'ª · ' + Math.round(rpm) + ' rpm · ' + Math.round(vcar * 3.6) + ' km/h');
+    return;
+  }
+  if (marcha <= 1 || bloqueiaDesce || !dwellOk) return;
+
+  const rpmDepois = rpm * relDe(marcha - 1) / relDe(marcha);
+  if (rpmDepois > carro.corte * 0.97) return;               // reduziria acima do corte: nao faz
+  const lentaBaixa = rpm < carro.idle * 1.45 && vcar > 1.5; // vai morrer de giro baixo
+  // KICKDOWN DE VERDADE: uma marcha, e so se o giro DEPOIS da reducao ainda ficar abaixo do
+  // ponto de troca (senao ele cai numa marcha gritando e reduz de novo — era a cascata)
+  const kickdown = pedal > 0.85 && rpm < ponto * 0.50 && rpmDepois < ponto * 0.85;
+  if (lentaBaixa || kickdown) {
+    trocaPara(marcha - 1, agora, 'auto: reduz para ' + (marcha - 1) + 'ª · ' + Math.round(rpm) + ' → ' + Math.round(rpmDepois) + ' rpm');
+  }
+}
+
+function passoPedal(dt) { pedal += (pedalAlvo - pedal) * Math.min(1, dt / 0.28); }
+
+let ultimo = performance.now();
+function loop(agora) {
+  const dt = Math.min(0.05, (agora - ultimo) / 1000);
+  ultimo = agora;
+  avancaTroca(agora);
+  autoCambio(agora);
+  window.__tsim = (window.__tsim || 0) + dt;   // tempo SIMULADO (medir sem depender do fps da maquina)
+  const n = Math.max(1, Math.ceil(dt / 0.001));
+  // ============================================================================
+  // QUEM MANDA NO GIRO E' O MOTOR. Com o engine_sim rodando, o giro e a velocidade
+  // vem DELE (combustao -> virabrequim -> cambio -> massa). A integracao local sai do
+  // caminho: era ela que fazia o contador marcar 816 enquanto o motor estava em outro giro.
+  // ============================================================================
+  const motorVivo = !!(window.MotorLab && window.MotorLab.pronto && window.MotorLab.estado().ctx === 'running');
+  if (motorVivo) {
+    // O TREM DE FORCA CONTINUA NO LAB (cambio troca, roda escorrega, carro anda) e do motor
+    // vem SO O GIRO — o que o dono pede: contador = motor.
+    for (let i = 0; i < n; i++) { passoPedal(dt / n); passo1ms(dt / n); }
+    // GIRO: quem calcula e' a fisica do lab (trem de forca). O motor do engine_sim segue esse
+    // giro pelo dinamometro e devolve som + torque (medido: ele responde ao alvo do dyno).
+    wEng = rpm * TAU / 60;
+    rpmE = wRoda * (marcha > 0 ? carro.marchas[marcha - 1] * carro.final : 0) * 60 / TAU;
+  } else {
+    for (let i = 0; i < n; i++) { passoPedal(dt / n); passo1ms(dt / n); }
+  }
+
+  // PONTEIRO, SOM e MODELO seguem o giro INSTANTANEO (tremor real do virabrequim).
+  if (rpmCrank > 0 && !window.__semTremor) rpm = rpmCrank;
+  hist.push({ t: agora, rpm, rpmE });
+  while (hist.length && agora - hist[0].t > JANELA * 1000) hist.shift();
+
+  // consumo instantaneo (L/h) medido: diferenca de volume por tempo simulado
+  {
+    const agoraC = comb.litros, dtC = dt;
+    if (window.__litrosAnt !== undefined && dtC > 0) {
+      const lh = (window.__litrosAnt - agoraC) / dtC * 3600;
+      consumoInst = consumoInst * 0.9 + lh * 0.1;
+    }
+    window.__litrosAnt = agoraC;
+  }
+  // PICO DOS ULTIMOS 2 s: o ponteiro pula no corte e o olho nunca ve o 7.000; o pico mostra.
+  if (rpm > picoRpm) { picoRpm = rpm; picoT = agora; }
+  else if (agora - picoT > 2000) { picoRpm = rpm; picoT = agora; }
+  window.__pico = Math.round(picoRpm);
+  Som.atualiza(rpm, pedal, cortou, vcar * 3.6);
+  if (!window.__tLog || agora - window.__tLog > 200) {
+    window.__tLog = agora;
+    const esc = Math.abs(rpm - rpmE);
+    log('t · ' + Math.round(rpm) + ' rpm · movido ' + Math.round(rpmE) + ' · escorreg ' + Math.round(esc) +
+        ' · embreagem ' + Math.round(emb*100) + '% (' + estadoEmb + ') · pedal ' + pedal.toFixed(2) +
+        ' · velocidade ' + Math.round(vcar * 3.6) + ' km/h · slip ' + Math.round(slipAtual*100) + '%' +
+        ' · carga ' + carga + 'Nm · marcha ' + (marcha || 'N') +
+        ' · tanque ' + comb.litros.toFixed(1) + 'L (' + (vcar > 0.8 ? ((consumoInst / Math.max(1, vcar*3.6)) * 100).toFixed(1) + ' L/100km' : consumoInst.toFixed(1) + ' L/h') + ')' +
+        ' · massa ' + Math.round(massa) + 'kg' +
+        (nitro.ativo ? ' · NITRO ' + nitro.shot + 'hp (' + nitro.kg.toFixed(2) + 'kg ' + Math.round(nitro.psi) + 'psi)' : '') +
+        ' · ' + carro.nome,
+        cortou ? 'e' : (estadoEmb === 'ESCORREGANDO' ? 'a' : ''));
+  }
+  // VISUALIZACAO 3D: pistões na posição real da manivela (ângulo vem do motor)
+  if (window.MotorVivo) {
+    if (!MotorVivo.montado) {
+      const box = document.getElementById('motorview');
+      if (box) MotorVivo.monta(box, {});
+    }
+    if (MotorVivo.montado) {
+      const m = (window.MotorLab && MotorLab.pronto) ? MotorLab.estado() : null;
+      // ângulo REAL do virabrequim vem do engine_sim: pistão, fogo e escape seguem a combustão
+      MotorVivo.atualiza({ rpm: rpm, pedal: pedal, corte: cortou, angulo: m ? m.angulo : (window.__ang || 0) });
+      const tag = document.getElementById('mvRpm');
+      if (tag) tag.textContent = Math.round(rpm);
+    }
+  }
+  desenha(agora);
+  desenhaRelogios(agora);
+  atualizaTexto();
+  hud(agora);
+  requestAnimationFrame(loop);
+}
+
+// ====== CONTA-GIRO E VELOCÍMETRO ======
+let ponteiroRpm = 0, ponteiroKmh = 0, tRelogio = 0, tAgulha = 0;
+function relogio(cv, valor, max, unidade, passo, zonaVermelha, rotulo) {
+  if (!cv) return;
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const cx = W / 2, cy = H / 2 + 4, r = W * 0.40;
+  const A0 = Math.PI * 0.75, A1 = Math.PI * 2.25;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,.09)'; g.lineWidth = W * 0.055;
+  g.beginPath(); g.arc(cx, cy, r, A0, A1); g.stroke();
+  if (zonaVermelha > 0) {
+    g.strokeStyle = 'rgba(239,68,68,.55)';
+    g.beginPath(); g.arc(cx, cy, r, A0 + (A1 - A0) * (zonaVermelha / max), A1); g.stroke();
+  }
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2;
+  for (let v = 0; v <= max; v += passo) {
+    const a = A0 + (A1 - A0) * (v / max), c = Math.cos(a), s2 = Math.sin(a);
+    g.beginPath();
+    g.moveTo(cx + c * (r - W * 0.035), cy + s2 * (r - W * 0.035));
+    g.lineTo(cx + c * (r - W * 0.085), cy + s2 * (r - W * 0.085));
+    g.stroke();
+  }
+  const f = Math.max(0, Math.min(1, valor / max)), a = A0 + (A1 - A0) * f;
+  const c = Math.cos(a), s2 = Math.sin(a);
+  g.strokeStyle = (valor >= zonaVermelha && zonaVermelha > 0) ? '#ef4444' : '#e9a63e';
+  g.lineWidth = 3.5; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - c * W * 0.05, cy - s2 * W * 0.05); g.lineTo(cx + c * r * 0.92, cy + s2 * r * 0.92); g.stroke();
+  g.fillStyle = '#0d1114'; g.beginPath(); g.arc(cx, cy, W * 0.045, 0, 6.283); g.fill();
+  g.strokeStyle = '#e9a63e'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#eef2f6'; g.textAlign = 'center';
+  g.font = '700 ' + (W * 0.135) + 'px "Barlow Condensed",sans-serif';
+  g.fillText(Math.round(valor), cx, cy + r * 0.62);
+  g.font = '600 ' + (W * 0.062) + 'px "Barlow Condensed",sans-serif';
+  g.fillStyle = '#8b939c'; g.fillText(unidade, cx, cy + r * 0.86);
+  g.fillStyle = '#6c757d';
+  g.font = '600 ' + (W * 0.055) + 'px "Barlow Condensed",sans-serif';
+  g.fillText(rotulo, cx, cy - r * 0.30);
+}
+function desenhaRelogios(agora) {
+  // A BALÍSTICA RODA A TODO QUADRO (integração), o DESENHO só a cada 45 ms.
+  // Se a filtragem rodar apenas na taxa de desenho (22 Hz), o vaivém de 10,6 Hz do cortador cai
+  // perto de Nyquist e volta como ondulação lenta — foi por isso que a 1ª versão ainda mexia 63 rpm.
+  // E o dt tem de vir do quadro anterior DESTA agulha (tAgulha), não do último desenho: usando o
+  // relógio do desenho o filtro integrava 3x no mesmo intervalo e ficava mais fraco que o pedido.
+  const dtRel = tAgulha ? Math.min(0.1, (agora - tAgulha) / 1000) : 0.016;
+  tAgulha = agora;
+  // BALÍSTICA DA AGULHA (medida, não gosto pessoal): no cortador o giro vaivém 165 rpm a 10,6 Hz
+  // (medido: 6.845..7.008, média 6.927 em N com pedal no fundo). Isso é real — é a histerese de
+  // 150 rpm do corte de combustível. O ponteiro de um conta-giro de verdade tem massa e mola
+  // (resposta ~180 ms), então ele NÃO segue esse vaivém: fica praticamente parado no limite.
+  const TAU_RPM = 0.18;   // s — constante de tempo do ponteiro (instrumento real)
+  ponteiroRpm += (rpm - ponteiroRpm) * Math.min(1, dtRel / TAU_RPM);
+  ponteiroKmh += (vcar * 3.6 - ponteiroKmh) * Math.min(1, dtRel / 0.13);
+  window.__ponteiro = Math.round(ponteiroRpm);   // telemetria: a agulha, para medir o corte
+  if (agora - tRelogio < 45) return;
+  tRelogio = agora;
+  relogio($('gTac'), ponteiroRpm, carro.corte + 1000, 'rpm', 1000, carro.corte * 0.96, 'CONTA-GIRO');
+  relogio($('gVel'), ponteiroKmh, 320, 'km/h', 40, 0, 'VELOCÍMETRO');
+}
+
+function desenha(agora) {
+  const cv = $('grafico'), g = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  g.clearRect(0,0,W,H);
+  const y = (r) => H - 10 - (r / (carro.corte + 200)) * (H - 20);
+  g.strokeStyle = '#1e2731'; g.lineWidth = 2;
+  for (const rr of [carro.idle, carro.corte*0.5, carro.corte]) { g.beginPath(); g.moveTo(0,y(rr)); g.lineTo(W,y(rr)); g.stroke(); }
+  g.strokeStyle = 'rgba(239,68,68,.45)'; g.beginPath(); g.moveTo(0,y(carro.corte)); g.lineTo(W,y(carro.corte)); g.stroke();
+  if (hist.length < 2) return;
+  const x = (t) => W - ((agora - t) / (JANELA*1000)) * W;
+  // lado movido
+  g.beginPath(); hist.forEach((h,i)=> i ? g.lineTo(x(h.t), y(h.rpmE)) : g.moveTo(x(h.t), y(h.rpmE)));
+  g.lineWidth = 2; g.strokeStyle = '#60a5fa'; g.stroke();
+  // motor
+  g.beginPath(); hist.forEach((h,i)=> i ? g.lineTo(x(h.t), y(h.rpm)) : g.moveTo(x(h.t), y(h.rpm)));
+  g.lineWidth = 3; g.lineJoin = 'round';
+  g.strokeStyle = rpm > carro.corte-300 ? '#ef4444' : (rpm > carro.corte*0.75 ? '#fbbf24' : '#4ade80');
+  g.stroke();
+}
+
+function atualizaTexto() {
+  $('rpm').innerHTML = Math.round(rpm) + '<small>RPM</small>';
+  $('rpmE').textContent = Math.round(rpmE);
+  const kmh = $('kmh'); if (kmh) kmh.textContent = Math.round(vcar * 3.6) + ' km/h';
+  const esc = Math.abs(rpm - rpmE);
+  $('slipTxt').textContent = 'escorreg. ' + Math.round(esc) + ' rpm';
+  $('slipTxt').style.color = esc > 200 ? '#60a5fa' : '#7d8b9c';
+  $('pedalBar').style.width = (pedal*100) + '%';
+  $('pedalBar').style.background = pedal > .85 ? '#ef4444' : (pedal > .45 ? '#fbbf24' : '#4ade80');
+  $('pedalTxt').textContent = Math.round(pedal*100) + '%';
+  // ---- tanque e nitro na tela ----
+  const FU = COMBUSTIVEIS[comb.tipo];
+  const litrosH = (consumoInst || 0);
+  const kmhAgora = vcar * 3.6;
+  const l100 = kmhAgora > 3 ? (litrosH / kmhAgora) * 100 : 0;
+  const autonomia = l100 > 0.2 ? (comb.litros / l100) * 100 : 0;
+  const barraT = $('tanqueBar');
+  if (barraT) {
+    barraT.style.width = Math.max(0, Math.min(100, comb.litros / comb.cap * 100)) + '%';
+    barraT.style.background = comb.litros / comb.cap < 0.12 ? '#ef4444' : (comb.litros / comb.cap < 0.25 ? '#fbbf24' : '#4ade80');
+  }
+  const tq = $('tanqueTxt');
+  if (tq) tq.innerHTML = 'tanque <b>' + comb.litros.toFixed(1) + ' L</b> de ' + comb.cap + ' L · ' +
+    (kmhAgora > 3 ? '<b>' + l100.toFixed(1) + '</b> L/100km' : 'consumo <b>' + (litrosH).toFixed(1) + '</b> L/h') +
+    (autonomia > 1 ? ' · autonomia <b>' + Math.round(autonomia) + ' km</b>' : '') +
+    ' · massa <b>' + Math.round(massa) + ' kg</b>' + (comb.litros/comb.cap < 0.12 ? ' · <b style="color:#ef4444">RESERVA</b>' : '');
+  const cu = $('combTxt'); if (cu) cu.textContent = comb.litros.toFixed(1) + ' L';
+  const nb = $('nitroBar'); if (nb) nb.style.width = Math.max(0, Math.min(100, nitro.kg / nitro.cap * 100)) + '%';
+  const nt = $('nitroTxt');
+  if (nt) nt.innerHTML = '<b>' + nitro.kg.toFixed(2) + ' kg</b> · <b>' + Math.round(nitro.psi) + ' psi</b>' +
+    (nitro.ativo ? ' · <b style="color:#60a5fa">ATIVO</b>' : '') + ' · shot ' + nitro.shot + ' hp';
+  const rel = marcha > 0 ? carro.marchas[marcha-1] * carro.final : 0;
+  const jr = rel > 0 ? (carro.I + carro.I_roda / (rel * rel)).toFixed(2) : '—';   // inercia que o motor sente
+  $('estado').textContent = 'pico ' + Math.round(picoRpm) + ' rpm · ' + (troca ? 'TROCANDO ' + Math.round(troca.dur * 1000) + ' ms' : (cortou ? 'CORTANDO' : (estadoEmb === 'ABERTA' ? 'embreagem aberta' : estadoEmb))) +
+    ' · marcha ' + (marcha || 'N') + ' · ' + nomeModo().toUpperCase() + ' · embreagem ' + Math.round(emb * 100) + '%' +
+    ' · rel ' + (rel ? rel.toFixed(1) : '—') + ' · inércia refletida ' + jr + ' kg·m²';
+  const st = $('somTxt');
+  const bS = $('bSom'); if (bS) { bS.textContent = Som.pronto ? 'desligar som' : 'ligar som'; bS.classList.toggle('on', Som.pronto); }
+  st.textContent = Som.pronto ? ('som ligado' + (window.__SID ? ' · sessão ' + window.__SID : '')) : 'clique em LIGAR SOM (ou aperte qualquer tecla)';
+  st.style.color = Som.pronto ? '#4ade80' : '#546070';
+}
+
+function escolhe(id) {
+  carro = CARROS[id];
+  // motor certo para o carro certo: sem isso a Ferrari rodava com o LS7 dentro.
+  // (so troca com motor JA carregado: no boot da pagina quem carrega e' o Som.inicia)
+  if (window.MotorLab && window.MotorLab.pronto && window.MotorLab.troca) MotorLab.troca(id);
+  rpm = carro.idle; wEng = rpm * TAU / 60; rpmE = 0; wRoda = 0; vcar = 0; axCarro = 0; pedal = 0; pedalAlvo = 0; cortou = false; hist = [];
+  emb = 1; embAtual = 1; idleI = 0; troca = null; shiftPisado = false; filaPedidos = [];
+  $('emb').value = 100; $('embTxt').textContent = '100%';   // pé fora = embreagem FECHADA
+  massaBase = carro.massa; ader = carro.mu;
+  comb.cap = carro.tanque; comb.litros = carro.tanque; comb.bsfc = carro.bsfc;
+  massa = massaBase + comb.litros * COMBUSTIVEIS[comb.tipo].dens;
+  $('massa').value = massaBase; $('massaTxt').textContent = Math.round(massa) + ' kg';
+  $('ader').value = Math.round(ader*100); $('aderTxt').textContent = ader.toFixed(2);
+  $('bCorv').classList.toggle('on', id === 'corvette');
+  $('bFerr').classList.toggle('on', id === 'ferrari');
+  const pk = carro.curva.reduce((a,b)=> b[1] > a[1] ? b : a);
+  $('curva').textContent = carro.nome + ' · pico ' + pk[1] + ' Nm @ ' + pk[0] + ' rpm · inércia motor ' + carro.I +
+                           ' · lado movido ' + carro.J2 + ' kg·m²';
+  log('motor: ' + carro.nome + ' · limite ' + carro.corte + ' · Tcap ' + carro.Tcap + ' Nm · ' + BUILD, 'g');
+}
+$('bCorv').onclick = () => escolhe('corvette');
+$('bFerr').onclick = () => escolhe('ferrari');
+
+// ---- controles
+const sP = $('pedal'), sC = $('cargaFreio'), sE = $('emb');
+sP.oninput = () => { pedalAlvo = +sP.value / 100; origemPedal = 'slider'; $('pedalTxt').textContent = sP.value + '%'; };
+$('bAbastecer').onclick = () => { comb.litros = comb.cap; log('abastecido: ' + comb.cap + ' L de ' + COMBUSTIVEIS[comb.tipo].nome, 'g'); };
+$('bRecarga').onclick = () => { nitro.kg = nitro.cap; nitro.psi = 950; log('garrafa de nitro recarregada: ' + nitro.cap + ' kg a 950 psi', 'g'); };
+$('comb').onchange = (e) => {
+  comb.tipo = e.target.value;
+  massa = massaBase + comb.litros * COMBUSTIVEIS[comb.tipo].dens;
+  log('combustível: ' + COMBUSTIVEIS[comb.tipo].nome + ' · ' + COMBUSTIVEIS[comb.tipo].dens + ' kg/L · ' + COMBUSTIVEIS[comb.tipo].oct + ' octanas · rendimento ' + Math.round(COMBUSTIVEIS[comb.tipo].forca*100) + '%', 'w');
+};
+$('nitroShot').onchange = (e) => { nitro.shot = +e.target.value; log('nitro: shot de ' + nitro.shot + ' hp (vazão ~' + (nitro.shot*0.003).toFixed(2) + ' kg/s)', 'w'); };
+const sK = $('caixa');
+sK.onchange = () => {
+  const anterior = caixa;
+  caixa = sK.value;
+  sK.classList.toggle('auto', caixa === 'auto');
+  troca = null; shiftPisado = false; filaPedidos = [];
+  if (caixa === 'auto') { tipoUltimaTroca = ''; tUltimaTroca = performance.now(); }
+  else if (anterior === 'auto') {
+    // SAIU DO AUTOMATICO: a caixa estava DOSANDO a embreagem (30% no crepe, 40% na largada).
+    // Se esse engate fica no borboleta, o carro patina a embreagem e nao anda — foi o
+    // "engato as marchas e a velocidade nao sobe" (motor em 6.900 e carro preso em ~130 km/h).
+    emb = 1; embAtual = 1;
+    $('emb').value = 100; $('embTxt').textContent = '100%';
+    log('descanso de embreagem: engate 100% (a caixa devolveu o pedal) — no borboleta quem abre/fecha é você (C/V)', 'w');
+  }
+  if (caixa === 'h') log('manual H (Tremec T56): SHIFT = pedal · sincronizador calculado (I·Δω/Tc) · E sobe / Q desce', 'g');
+  else if (caixa === 'man') log('borboleta (F1-DCT): 60 ms sobe / 45 ms desce · sem pedal · blip na redução · puxada durante a troca vai para a fila', 'g');
+  else log('câmbio: automático' + (marcha === 0 ? ' · engata sozinho com pedal' : ''), 'g');
+};
+sC.oninput = () => { carga = +sC.value; $('cargaTxt').textContent = carga + ' Nm'; log('carga: ' + carga + ' Nm', carga ? 'w' : ''); };
+sE.oninput = () => {
+  if (caixa === 'auto') { sE.value = Math.round(emb * 100); return; }   // no automático quem manda é a caixa
+  emb = +sE.value / 100; $('embTxt').textContent = sE.value + '%';
+};
+const sM = $('massa'), sA = $('ader');
+sM.oninput = () => { massaBase = +sM.value; massa = massaBase + comb.litros * COMBUSTIVEIS[comb.tipo].dens; $('massaTxt').textContent = Math.round(massa) + ' kg'; log('massa do carro: ' + massaBase + ' kg (+' + Math.round(comb.litros*COMBUSTIVEIS[comb.tipo].dens) + ' kg de combustível)', 'w'); };
+sA.oninput = () => { ader = +sA.value / 100; $('aderTxt').textContent = ader.toFixed(2); log('aderencia: ' + ader.toFixed(2), 'w'); };
+
+$('bSom').onclick = (e) => { e.stopPropagation(); Som.alterna(); atualizaTexto(); };
+window.__somAnalisa = () => Som.analisa();
+window.__somBandas = () => Som.bandas();
+window.__hud = () => ({ ponto: Math.round(PONTO), led1: Math.round(LED1), acesos: ledShift.filter(e => e.className).length, gripTxt: $('gripTxt').textContent, shiftTxt: $('shiftTxt').textContent, pontoCalc: Math.round(pontoDeTroca(1)) });
+addEventListener('keydown', () => Som.inicia());
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space') { e.preventDefault(); pedalAlvo = 1; origemPedal = 'tecla'; ultimoEspaco = performance.now(); sP.value = 100; $('pedalTxt').textContent = '100%'; }
+  if (e.code === 'ArrowUp') { e.preventDefault(); pedalAlvo = Math.min(1, pedalAlvo + .05); sP.value = pedalAlvo*100; $('pedalTxt').textContent = Math.round(pedalAlvo*100) + '%'; }
+  if (e.code === 'ArrowDown') { e.preventDefault(); pedalAlvo = Math.max(0, pedalAlvo - .05); sP.value = pedalAlvo*100; $('pedalTxt').textContent = Math.round(pedalAlvo*100) + '%'; }
+  if (e.code === 'KeyC') { emb = Math.min(1, emb + .1); sE.value = emb*100; $('embTxt').textContent = Math.round(emb*100) + '%'; }
+  if (e.code === 'KeyV') { emb = Math.max(0, emb - .1); sE.value = emb*100; $('embTxt').textContent = Math.round(emb*100) + '%'; }
+  // TROCA DE MARCHA: sem auto-repeat e sem roubar tecla de dentro dos controles da tela
+  // (seta dentro do slider de acelerador estava trocando marcha — era troca "do nada").
+  // E/Q trocam marcha SEMPRE (menos no auto-repeat: segurar a tecla nao pula 3 marchas).
+  // As SETAS so sao ignoradas quando o foco esta num controle da tela, porque la elas servem
+  // para mover o slider — era isso que fazia a marcha cair "do nada".
+  if (!e.repeat) {
+    if (e.code === 'KeyE') pedirMarcha(1, 'tecla E');
+    if (e.code === 'KeyQ') pedirMarcha(-1, 'tecla Q');
+  } else if (e.code === 'KeyE' || e.code === 'KeyQ') {
+    window.__teclaRepetida = (window.__teclaRepetida || 0) + 1;
+  }
+  if (e.code === 'KeyN') { nitro.tecla = true; }
+  if (e.code === 'KeyR') { Som.reinicia(); arrebentou = null; danoMotor = 0; danoEmbreagem = 0; rpmQuebrou = 0; marcha = 0; wRoda = 0; vcar = 0; axCarro = 0; rpm = carro.idle; wEng = rpm * TAU / 60; rpmE = 0; pedal = 0; pedalAlvo = 0; cortou = false; hist = []; carga = 0; emb = 0; embAtual = 0; idleI = 0;
+                           sP.value = 0; sC.value = 0; sE.value = 0; $('pedalTxt').textContent = '0%'; $('cargaTxt').textContent = '0 Nm'; $('embTxt').textContent = '0%'; log('reset', 'g'); }
+});
+addEventListener('keyup', (e) => { if (e.code === 'KeyN') { nitro.tecla = false; nitro.ativo = false; }
+  if (e.code === 'Space') { e.preventDefault(); pedalAlvo = 0; origemPedal = 'nada'; sP.value = 0; $('pedalTxt').textContent = '0%'; } });
+
+// ============================================================ EMBREAGEM NO SHIFT
+// Pedal de verdade: SHIFT no fundo = embreagem ABERTA; soltou = fecha pela rampa de 0,22 s.
+function sincronizaEmb() {
+  const el = $('emb'), t = $('embTxt');
+  if (el) el.value = Math.round(emb * 100);
+  if (t) t.textContent = Math.round(emb * 100) + '%';
+}
+function nomeModo() { return caixa === 'auto' ? 'automático' : (caixa === 'h' ? 'manual H' : 'borboleta DCT'); }
+
+// PEDIDO DE MARCHA pelo caminho com TEMPO FÍSICO:
+//   manual H : só entra com o pedal no fundo; o sincronizador leva t = I·Δω / Tc (sem tabela);
+//   borboleta: 60 ms subindo e 45 ms descendo (F1-DCT da 458), com corte de torque e blip.
+//   Troca em curso NÃO recusa por tempo: o pedido entra na FILA e o TCU executa na sequência.
+function pedirMarcha(dir, origem) {
+  origem = origem || 'fila';
+  if (caixa === 'auto') { log('câmbio automático: a caixa troca sozinha — escolha manual H ou borboleta', 'w'); return; }
+  // PEDIDO VELHO NAO EXECUTA: se ficou na fila por mais de 1,2 s, morre (era isso que fazia a
+  // marcha cair "do nada" muito depois do toque).
+  const agoraFila = performance.now();
+  filaPedidos = filaPedidos.filter(pd => (agoraFila - (pd.t || 0)) < 1200);
+  if (troca) {
+    if (filaPedidos.length >= 4) { log('fila do câmbio cheia (4 pedidos) — espere a troca atual', 'w'); return; }
+    filaPedidos.push({ dir, t: agoraFila, origem });
+    log('puxada enfileirada — executa ao fim da troca atual (' + Math.round(troca.dur * 1000) + ' ms)', 'a');
+    return;
+  }
+  const nova = Math.max(0, Math.min(carro.marchas.length, marcha + dir));
+  if (nova === marcha) return;
+  const agora = performance.now();
+  const tipo = dir > 0 ? 'sobe' : 'desce';
+  if (caixa === 'h') {
+    if (embAtual > 0.12) { log('RASPOU — segure o SHIFT (pedal no fundo) antes de trocar', 'w'); return; }
+    const dOmega = Math.abs(wRoda * (relDe(nova) - relDe(marcha)));
+    const tSinc = Math.min(0.45, Math.max(0.12, carro.I_sinc * dOmega / carro.Tc_sinc));
+    troca = { alvo: nova, tipo: tipo, t0: agora, dur: tSinc };
+  } else {
+    // ÚNICA recusa que existe no carro: redução que passaria do corte (over-rev protection).
+    if (tipo === 'desce' && caixa !== 'h') {
+      const relN = relDe(nova), rpmDepois = relN > 0 ? wRoda * relN * 60 / TAU : 0;
+      if (rpmDepois > carro.corte * 0.97) {
+        log('REDUÇÃO BLOQUEADA: ' + (nova || 'N') + 'ª levaria o motor a ' + Math.round(rpmDepois) +
+            ' rpm (corte ' + carro.corte + ')', 'e');
+        return;
+      }
+    }
+    troca = { alvo: nova, tipo: tipo, t0: agora, dur: dir > 0 ? carro.tDCT : carro.tDCT * 0.75 };
+  }
+  const relNovo = relDe(nova);
+  troca.rpmAlvo = relNovo > 0 ? Math.min(carro.corte, Math.max(carro.idle, wRoda * relNovo * 60 / TAU)) : carro.idle;
+  rpmAntesTroca = rpm; ultimaMarcha = marcha;
+  log((caixa === 'h' ? 'H' : 'borboleta') + ' → ' + (nova || 'N') + 'ª · ' + Math.round(troca.dur * 1000) + ' ms · pedido por ' + origem + ' · ' + Math.round(rpm) + ' rpm · ' + Math.round(vcar*3.6) + ' km/h', 'a');
+}
+function avancaTroca(agora) {
+  if (!troca) return;
+  if (agora - troca.t0 < troca.dur * 1000) return;
+  marcha = troca.alvo;
+  tipoUltimaTroca = troca.tipo;
+  tUltimaTroca = agora;
+  hudMarcha = -1;
+  const ms = Math.round(troca.dur * 1000), tipo = troca.tipo;
+  troca = null;
+  if (caixa === 'man') { emb = 1; sincronizaEmb(); }     // a DCT fecha a embreagem sozinha
+  log((caixa === 'h' ? 'H ' : 'borboleta ') + (tipo === 'sobe' ? '+' : '−') + marcha + 'ª engatada · ' + ms + ' ms', 'a');
+  if (filaPedidos.length) { const pd = filaPedidos.shift(); pedirMarcha(pd.dir, pd.origem + ' (fila)'); }
+}
+addEventListener('keydown', (e) => {
+  if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+    e.preventDefault();
+    if (caixa === 'auto') { log('automático não usa pedal — escolha manual H para dirigir com embreagem', 'w'); return; }
+    if (!shiftPisado) { shiftPisado = true; emb = 0; sincronizaEmb(); log('embreagem PISADA — pedal no fundo (SHIFT)', 'g'); }
+  }
+});
+addEventListener('keyup', (e) => {
+  if (e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+    if (!shiftPisado) return;
+    shiftPisado = false;
+    if (caixa !== 'auto') { emb = 1; sincronizaEmb(); log('embreagem SOLTA — fecha em 0,22 s', 'g'); }
+  }
+});
+
+// PERDER O FOCO COM A TECLA PRESA = ACELERADOR GRUDADO.
+// Alt-tab, notificacao, clique fora da janela: o keyup nunca chega e o pedal fica em 100%
+// com o motor no corte para sempre. Zera em qualquer saida de foco.
+function soltaTudo() {
+  if (origemPedal === 'tecla') { pedalAlvo = 0; origemPedal = 'nada'; }
+  sP.value = Math.round(pedalAlvo * 100); $('pedalTxt').textContent = Math.round(pedalAlvo * 100) + '%';
+}
+addEventListener('blur', soltaTudo);
+addEventListener('pagehide', soltaTudo);
+document.addEventListener('visibilitychange', () => { if (document.hidden) soltaTudo(); });
+// clicou na pagina (slider, botao, fundo) com o pedal no teclado: o keyup pode ter sido
+// engolido — solta. Quem segura ESPACO nao esta clicando em nada ao mesmo tempo.
+addEventListener('pointerdown', soltaTudo, true);
+
+// ====== SOM DO MOTOR — AMOSTRAS DO MOTOR SIMULADO (nao e' sintetizador) ======
+// Os WAV em /_lab/som/<carro>_<rpm>.wav sao o audio RENDERIZADO pelo engine_sim
+// (o mesmo motor do lab completo), em 10 giros, com o loop cortado em ciclos inteiros de
+// 720 graus. Aqui eles tocam em duas camadas cruzadas e afinadas pelo giro real: som de
+// motor de verdade, nao aspirador de po.
+const Som = (() => {
+  const RPMS = [800, 1200, 1700, 2300, 3000, 3800, 4600, 5400, 6200, 6800];
+  // Amostras SEM COMBUSTAO: nao e' sintese — e' o proprio engine_sim rodando com a ignicao
+  // desligada (es_ignition(0)). E' o som real do motor girando sem queimar nada.
+  const RPMS_MEC = [700, 1100, 1600, 2200, 2900, 3700, 4600, 5600, 6600];
+  // EQUALIZADOR: 8 bandas em oitava, todas PEQING (não mexem na fase das vizinhas).
+  // Fica entre os samples do motor e a mestra.
+  const BANDAS = [63, 125, 250, 500, 1000, 2000, 4000, 8000];
+  let hpf = null, lpf = null, dip = null;
+  let PERFIL_APARELHO = 'notebook';
+  const PERFIS = {
+    notebook: { nome:'notebook', alto:110, baixo:4500, dip:-4.0 },
+    fone:     { nome:'fone / caixa boa', alto:45, baixo:9000, dip:-1.0 },
+    celular:  { nome:'celular', alto:300, baixo:4000, dip:-2.0 },
+  };
+  function perfilAparelho(nome) {
+    const pr = PERFIS[nome] || PERFIS.notebook;
+    PERFIL_APARELHO = nome;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    hpf.frequency.setTargetAtTime(pr.alto, t, 0.05);
+    lpf.frequency.setTargetAtTime(pr.baixo, t, 0.05);
+    dip.gain.setTargetAtTime(pr.dip, t, 0.05);
+  }
+  const EQ = new Array(BANDAS.length).fill(0);      // dB por banda
+  let eqIn = null, filtros = [];
+  let ctx = null, mestra = null, ana = null, busPop = null, ultimoPop = -1;
+  let ligado = false, prontoAmostras = false, carroDasAmostras = null, pedindo = false;
+  let quebrado = false, arrastoQuebra = null, ganhoArrasto = null, proximaBiela = 0;
+  let vozes = [], ganhos = [], amostras = [];
+  let vozesMec = [], ganhosMec = [], amostrasMec = [], prontoMec = false;
+  let amostrasFalha = [], pedindoFalha = false;
+
+  const camada = (carroId, rpm) => '/_lab/som/' + carroId + '_' + rpm + '.wav';
+  const camadaMec = (rpm) => '/_lab/som/mec_' + rpm + '.wav';
+  const camadaFalha = (rpm) => '/_lab/som/falha_' + rpm + '.wav';
+  let ruido = null, ruidoLongo = null, corteAntes = false;
+  window.__pops = 0;
+
+  function ruidoBranco(seg = 1) {
+    const b = ctx.createBuffer(1, ctx.sampleRate * seg, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  // ===== SOM DO CORTADOR =====
+  // O que acontece de verdade: a combustao PARA por alguns milissegundos e volta com a mistura
+  // acumulada. O que se ouve e' o escape sendo CHOPPADO (rajada de ~10-15 Hz) + um latido curto
+  // e AGUDO a cada reignicao (300-1.800 Hz, 15-30 ms) + um corpo grave curto por baixo.
+  // Nada de varredura grave longa: senão vira "bloop" abafado, som de piscina.
+  function pipoco(t, forca) {
+    // RITMO: um estouro por ciclo de corte (o ciclo medido e' ~12 Hz). Piso de 55 ms.
+    if (t - ultimoPop < 0.055) return;
+    ultimoPop = t;
+    const destino = busPop || mestra;
+    // ============================================================================
+    // O ESTOURO E' SOM REAL: um pedaco da amostra de combustao do proprio engine_sim no giro
+    // alto, cortado seco por um envelope de ~2 ms. Nao e' ruido sintetizado — e' o motor
+    // acendendo, grampeado pelo corte de combustivel. E' exatamente o que o escape faz quando
+    // a injecao volta com mistura acumulada.
+    // ============================================================================
+    const disp = amostras.length ? (amostras[amostras.length - 1] || amostras[amostras.length - 2]) : null;
+    if (disp) {
+      const s = ctx.createBufferSource(); s.buffer = disp;
+      const g = ctx.createGain();
+      const dur = 0.026 + Math.random() * 0.022;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.62 * forca, t + 0.0018);
+      g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      s.connect(g); g.connect(destino);
+      s.start(t, Math.random() * Math.max(0.01, disp.duration - dur - 0.05), dur + 0.02);
+      s.stop(t + dur + 0.03);
+    }
+    // (o thump sintetizado de 110-165 Hz foi removido: nao quero nada fora do modelo)
+    window.__pops++;
+  }
+
+  async function carrega(carroId) {
+    if (!ctx || pedindo || carroDasAmostras === carroId) return;
+    pedindo = true;
+    try {
+      const bufs = [];
+      for (const rpm of RPMS) {
+        const r = await fetch(camada(carroId, rpm) + '?v=1');
+        bufs.push(await ctx.decodeAudioData(await r.arrayBuffer()));
+      }
+      // biblioteca MECANICA (sem combustao): e' ela que faz o corte de giro e o motor quebrado
+      const bufsMec = [];
+      for (const rpm of RPMS_MEC) {
+        try {
+          const r = await fetch(camadaMec(rpm) + '?v=1');
+          bufsMec.push(await ctx.decodeAudioData(await r.arrayBuffer()));
+        } catch (e) { bufsMec.push(null); }
+      }
+      // NAO deixa 10 loops tocando juntos: em notebook fraco isso vira estalo por falta de
+      // buffer. So as duas camadas ativas tocam; as outras nascem quando entram em uso.
+      vozes.forEach(v => { try { v.stop(); } catch (e) {} });
+      vozesMec.forEach(v => { try { v.stop(); } catch (e) {} });
+      vozes = []; ganhos = []; vozesMec = []; ganhosMec = [];
+      amostras = bufs;
+      amostrasMec = bufsMec; prontoMec = bufsMec.some(b => b);
+      carroDasAmostras = carroId; prontoAmostras = true;
+    } catch (e) { log('som do motor: falhou carregar amostras (' + e.message + ')', 'e'); }
+    pedindo = false;
+  }
+
+  function inicia() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    mestra = ctx.createGain(); mestra.gain.value = 0;
+    // ESTAGIO 1 — compressor do motor (volume geral, nao transiente).
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -8; comp.knee.value = 8; comp.ratio.value = 3; comp.attack.value = 0.006; comp.release.value = 0.18;
+    // ESTAGIO 2 — LIMITADOR de verdade. O pico medido no cortador era -2 dBFS e o compressor
+    // de ataque 3 ms deixava o transiente passar: em caixinha de notebook isso vira cone batendo
+    // no fim do curso — era isso o "estourando o alto-falante, som rachado".
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.06;
+    // TETO do conversor: o limiter sozinho deixa passar pico acima de 0 dBFS quando a soma das
+    // camadas e' grande (media 1,5 dBFS gravando o quebrado). A curva e' LINEAR ate 0,7 e trava
+    // em 0,98 — corta o que estouraria o falante sem colorir o som normal.
+    const teto = ctx.createWaveShaper();
+    const curvaTeto = new Float32Array(4096);
+    for (let i = 0; i < 4096; i++) {
+      const x = (i / 4095) * 2.8 - 1.4;                     // -1,4 .. +1,4
+      const a = Math.abs(x), s = Math.sign(x);
+      curvaTeto[i] = a <= 0.7 ? x : s * (0.7 + 0.28 * (1 - Math.exp(-(a - 0.7) / 0.28)));
+    }
+    teto.curve = curvaTeto; teto.oversample = '2x';
+    mestra.connect(comp); comp.connect(lim); lim.connect(teto); teto.connect(ctx.destination);
+    // TAP DE MEDIÇÃO (so diagnostico): le o que SAI do compressor, antes do falante.
+    const anaOut = ctx.createAnalyser(); anaOut.fftSize = 2048; teto.connect(anaOut);
+    window.__medeSaida = (ms) => new Promise(res => {
+      const buf = new Float32Array(2048);
+      let pico = 0, clip = 0, salto = 0, n = 0;
+      const t0 = performance.now();
+      const tick = () => {
+        anaOut.getFloatTimeDomainData(buf);
+        for (let i = 0; i < buf.length; i++) {
+          const a = Math.abs(buf[i]);
+          if (a > pico) pico = a;
+          if (a >= 0.999) clip++;
+          if (i > 0) { const d = Math.abs(buf[i] - buf[i-1]); if (d > salto) salto = d; }
+        }
+        n++;
+        if (performance.now() - t0 < ms) requestAnimationFrame(tick);
+        else res({ pico: +pico.toFixed(3), picoDb: +(20*Math.log10(pico||1e-9)).toFixed(1), clip, maxSalto: +salto.toFixed(4), quadros: n, pops: window.__pops });
+      };
+      requestAnimationFrame(tick);
+    });
+    // GRAVA a saida real (o que chega no falante) para eu poder ouvir/provar sem depender do dono.
+    window.__grava = (ms) => new Promise(async (res, rej) => {
+      try {
+        const dest2 = ctx.createMediaStreamDestination();
+        teto.connect(dest2);
+        const rec = new MediaRecorder(dest2.stream, { mimeType: 'audio/webm;codecs=opus' });
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = async () => {
+          const u8 = new Uint8Array(await new Blob(chunks, { type: 'audio/webm' }).arrayBuffer());
+          let bin = ''; for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+          res(btoa(bin));
+        };
+        rec.start(); setTimeout(() => rec.stop(), ms);
+      } catch (e) { rej(String(e)); }
+    });
+    // MEDE O ENVELOPE (o que separa "cortando" de "liquidificador"): RMS quadro a quadro.
+    // Liquidificador = volume constante; corte de verdade = volume pulsando no ritmo do corte.
+    window.__medeVai = (ms) => new Promise(res => {
+      const buf = new Float32Array(2048);
+      const env = [];
+      const t0 = performance.now();
+      const tick = () => {
+        anaOut.getFloatTimeDomainData(buf);
+        let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        env.push(Math.sqrt(s / buf.length));
+        if (performance.now() - t0 < ms) requestAnimationFrame(tick);
+        else {
+          const db = env.map(v => +(20 * Math.log10(v || 1e-9)).toFixed(1));
+          const ord = [...db].sort((a, b) => a - b);
+          const p10 = ord[Math.floor(ord.length * 0.10)], p90 = ord[Math.floor(ord.length * 0.90)];
+          res({ dbMin: ord[0], dbMax: ord[ord.length - 1], dbP10: p10, dbP90: p90,
+                modulacaoDb: +(p90 - p10).toFixed(1), quadros: db.length, pops: window.__pops,
+                envDb: db.filter((_, i) => i % 2 === 0).slice(0, 60) });
+        }
+      };
+      requestAnimationFrame(tick);
+    });
+    // cadeia do EQ: entrada -> 8 peaking -> mestra
+    eqIn = ctx.createGain();
+    // barramento do pipoco: entra ANTES do EQ e do filtro de aparelho (antes ia direto na
+    // mestra, escapando do corte de 110 Hz que o notebook precisa para nao distorcer).
+    busPop = ctx.createGain(); busPop.gain.value = 0.72; busPop.connect(eqIn);
+    let no = eqIn;
+    EQ.forEach((db, i) => {
+      const f = ctx.createBiquadFilter();
+      f.type = 'peaking'; f.frequency.value = BANDAS[i]; f.Q.value = 1.1; f.gain.value = db;
+      no.connect(f); no = f; filtros[i] = f;
+    });
+    // PERFIL DE APARELHO — causa do "estridente/estalado" em notebook: falante pequeno
+    // tentando mover 60-120 Hz (so distorce) e reproduzir transiente acima de 4,5 kHz (fere).
+    hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.Q.value = 0.7;
+    dip = ctx.createBiquadFilter(); dip.type = 'peaking'; dip.frequency.value = 3000; dip.Q.value = 0.9; dip.gain.value = -4;
+    lpf = ctx.createBiquadFilter(); lpf.type = 'lowpass'; lpf.Q.value = 0.7;
+    no.connect(hpf); hpf.connect(dip); dip.connect(lpf); lpf.connect(mestra);
+    perfilAparelho(PERFIL_APARELHO);
+    ana = ctx.createAnalyser(); ana.fftSize = 4096; mestra.connect(ana);
+    ruido = ruidoBranco(1); ruidoLongo = ruidoBranco(3);
+    ligado = true;
+    // MOTOR AO VIVO: sobe o engine_sim e manda o PCM dele para a cadeia do lab (EQ/perfil).
+    // Se o wasm falhar, cai para as amostras WAV (fallback) — assim o lab nunca fica mudo.
+    if (window.MotorLab) {
+      MotorLab.boot(nomeDoCarro()).then(() => {
+        if (MotorLab.pronto) MotorLab.ligaAudio(eqIn || mestra, ctx)
+          .then(ok => log(ok ? 'MOTOR AO VIVO no lab: engine_sim (wasm) gerando o som' : 'motor ao vivo: audio nao ligou', ok ? 'g' : 'e'));
+        else log('MOTOR NAO CARREGOU (' + MotorLab.falhou + ') — sem som: aqui nao se toca amostra', 'e');
+      });
+    } else log('MotorLab ausente — sem som', 'e');
+    document.querySelectorAll('#bSom').forEach(b => { b.textContent = 'som ligado'; b.classList.add('on'); });
+  }
+
+  function desliga() {
+    ligado = false;
+    if (mestra) mestra.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+  }
+
+  function tocaCamada(k) {
+    if (vozes[k] || !amostras[k]) return;
+    const s = ctx.createBufferSource(); s.buffer = amostras[k]; s.loop = true;
+    const g = ctx.createGain(); g.gain.value = 0;
+    s.connect(g); g.connect(eqIn || mestra); s.start();
+    vozes[k] = s; ganhos[k] = g;
+  }
+  // camada MECANICA (engine_sim com ignicao desligada): mesmo esquema de 2 vozes ativas
+  function tocaCamadaMec(k) {
+    if (vozesMec[k] || !amostrasMec[k]) return;
+    const s = ctx.createBufferSource(); s.buffer = amostrasMec[k]; s.loop = true;
+    const g = ctx.createGain(); g.gain.value = 0;
+    s.connect(g); g.connect(eqIn || mestra); s.start();
+    vozesMec[k] = s; ganhosMec[k] = g;
+  }
+  function paraCamadaMec(k, t) {
+    if (!vozesMec[k]) return;
+    const s = vozesMec[k], g = ganhosMec[k];
+    g.gain.setTargetAtTime(0, t, 0.05);
+    vozesMec[k] = null; ganhosMec[k] = null;
+    setTimeout(() => { try { s.stop(); } catch (e) {} }, 200);
+  }
+  function paraCamada(k, t) {
+    if (!vozes[k]) return;
+    const s = vozes[k], g = ganhos[k];
+    g.gain.setTargetAtTime(0, t, 0.05);
+    vozes[k] = null; ganhos[k] = null;
+    setTimeout(() => { try { s.stop(); } catch (e) {} }, 200);
+  }
+
+  // ===== MOTOR QUEBRANDO =====
+  // O evento fisico: o trem alternativo se desfaz (valvula/pistao/biela) a um giro alto.
+  // 1) IMPACTO metal-metal: ruido largo (300-2.500 Hz), ataque de 2 ms, queda de ~120 ms.
+  //    A amplitude escala com o giro no momento da quebra (energia cinetica ~ rpm^2).
+  // 2) RESSONANCIA DO BLOCO: modos de chapa/ferro fundido em 420 / 780 / 1.450 Hz,
+  //    com decaimento de 0,4-0,9 s — e' o "tlim" metalico que fica depois da batida.
+  // 3) O MOTOR CAla: combustao acaba, a amostra do motor cai em ~40 ms (nao ha mais explosao).
+  //    O que sobra e' arrasto mecanico (cano roncando contra peca solta) enquanto o carro anda.
+  // ==================== MOTOR QUEBRADO (som REAL do engine_sim) ====================
+  // Nao invento mais barulho no sintetizador. O motor quebrado usa DUAS bibliotecas
+  // renderizadas pelo proprio modelo fisico do LS7:
+  //   mec_<rpm>.wav   -> es_ignition(0): motor girando SEM combustao (o barulho mecanico real)
+  //   falha_<rpm>.wav -> es_set_misfire(0.80): motor acendendo irregular (as batidas reais)
+  // O que fica sintetizado e' so o ESTOURO inicial (biela saindo pelo bloco), que e' um evento
+  // unico de impacto — nao existe amostra para ele.
+  let quebrada = false, proximoCluster = 0, destQuebra = null;
+
+  async function carregaFalha() {
+    if (pedindoFalha || amostrasFalha.length) return;
+    pedindoFalha = true;
+    try {
+      for (const rpm of [900, 1600, 2500, 3500, 4600]) {
+        try {
+          const r = await fetch(camadaFalha(rpm) + '?v=1');
+          amostrasFalha.push(await ctx.decodeAudioData(await r.arrayBuffer()));
+        } catch (e) {}
+      }
+      log('som de falha: ' + amostrasFalha.length + ' amostras reais do engine_sim carregadas', 'g');
+    } catch (e) { log('falha ao carregar amostras de falha: ' + e.message, 'e'); }
+    pedindoFalha = false;
+  }
+
+  // BATIDA = pedaco de amostra REAL de misfire, tocado com envelope curto.
+  function bangReal(t, forca) {
+    if (!amostrasFalha.length) return;
+    const b = amostrasFalha[(Math.random() * amostrasFalha.length) | 0];
+    const s = ctx.createBufferSource(); s.buffer = b;
+    const g = ctx.createGain();
+    const dur = 0.09 + Math.random() * 0.16;
+    const off = Math.random() * Math.max(0.01, b.duration - dur - 0.05);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.9 * forca, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+    s.connect(g); g.connect(destQuebra || busPop || mestra);
+    s.start(t, off, dur + 0.02); s.stop(t + dur + 0.03);
+    window.__bielas = (window.__bielas || 0) + 1;
+  }
+
+  // ESTOURO inicial: impacto de banda larga + thump de massa + ring do bloco rachado.
+  function catastrofe(t, energia) {
+    const dest = destQuebra || busPop || mestra;
+    const s = ctx.createBufferSource(); s.buffer = ruido;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.75 * energia, t + 0.0015);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + 0.09);
+    s.connect(hp); hp.connect(g); g.connect(dest);
+    s.start(t, Math.random() * 0.5, 0.12); s.stop(t + 0.13);
+    const o = ctx.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(160, t);
+    o.frequency.exponentialRampToValueAtTime(38, t + 0.3);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.linearRampToValueAtTime(0.7 * energia, t + 0.005);
+    g2.gain.exponentialRampToValueAtTime(0.0004, t + 0.5);
+    o.connect(g2); g2.connect(dest); o.start(t); o.stop(t + 0.55);
+    [[318, 1.0], [602, 0.75], [913, 0.60], [1347, 0.45], [1975, 0.34], [2890, 0.22]]
+      .forEach(([f, a], i) => {
+        const oo = ctx.createOscillator(); oo.type = 'sine';
+        oo.frequency.value = f * (0.96 + Math.random() * 0.08);
+        const gg = ctx.createGain();
+        const dec = 0.42 + i * 0.22;
+        gg.gain.setValueAtTime(0.0001, t);
+        gg.gain.linearRampToValueAtTime(a * 0.14 * energia, t + 0.003);
+        gg.gain.exponentialRampToValueAtTime(0.0002, t + dec);
+        oo.connect(gg); gg.connect(dest); oo.start(t); oo.stop(t + dec + 0.1);
+      });
+  }
+
+  function quebra(rpmNoMomento) {
+    if (!ligado || !ctx) return;
+    const t = ctx.currentTime;
+    const energia = Math.min(1.3, Math.pow(Math.max(rpmNoMomento, 2000) / 7000, 1.6));
+    quebrado = true; quebrada = true;
+    destQuebra = ctx.createGain(); destQuebra.gain.value = 0.72;
+    destQuebra.connect(busPop || mestra);
+    // a combustao acaba: o sample com combustao morre em ~40 ms
+    for (let k = 0; k < ganhos.length; k++) if (ganhos[k]) ganhos[k].gain.setTargetAtTime(0, t + 0.02, 0.015);
+    // SEM NADA SINTETIZADO: o estouro inicial tambem vem do modelo. Assim que as amostras de
+    // falha chegam, o proprio engine_sim "estoura" (misfire com mistura acumulada no escape).
+    carregaFalha().then(() => {
+      const tq = ctx.currentTime;
+      const n = 3 + ((Math.random() * 3) | 0);
+      for (let i = 0; i < n; i++) bangReal(tq + 0.01 + i * (0.045 + Math.random() * 0.05), (0.95 - i * 0.12) * energia);
+    });
+    // a camada MECANICA (sem combustao) sobe e vira o motor — e' som real, nao sintese
+    carregaFalha();
+    // arrasto do carro andando com o motor quebrado
+    const s2 = ctx.createBufferSource(); s2.buffer = ruido; s2.loop = true;
+    const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 220; bp2.Q.value = 0.8;
+    ganhoArrasto = ctx.createGain(); ganhoArrasto.gain.value = 0;
+    s2.connect(bp2); bp2.connect(ganhoArrasto); ganhoArrasto.connect(destQuebra || busPop || mestra);
+    s2.start(t + 0.05);
+    arrastoQuebra = s2;
+    proximoCluster = t + 0.45;
+    log('SOM: motor quebrou a ' + Math.round(rpmNoMomento) + ' rpm — estouro + motor girando sem combustao (engine_sim) + batidas de falha reais', 'e');
+    window.__quebras = (window.__quebras || 0) + 1;
+  }
+
+  // Batidas em GRUPOS irregulares, tiradas das amostras reais de misfire.
+  function atualizaQuebra(rpmAtual, kmh) {
+    if (!quebrado || !ctx) return;
+    const t = ctx.currentTime;
+    if (ganhoArrasto) ganhoArrasto.gain.setTargetAtTime(Math.min(0.13, Math.max(0, kmh) / 800), t, 0.15);
+    if (!quebrada || rpmAtual < 30 || !amostrasFalha.length) return;
+    if (t < proximoCluster) return;
+    const n = 1 + ((Math.random() * 3) | 0);          // 1-3 batidas
+    const forca = Math.min(1.0, 0.35 + rpmAtual / 6000);
+    let tt = t + 0.01;
+    for (let i = 0; i < n; i++) {
+      bangReal(tt, forca * (0.45 + Math.random() * 0.55));
+      tt += 0.03 + Math.random() * 0.07;
+    }
+    proximoCluster = t + 0.12 + Math.random() * 0.35;
+  }
+
+  function reinicia() {
+    quebrado = false; quebrada = false; proximoCluster = 0; window.__bielas = 0;
+    const tt = ctx ? ctx.currentTime : 0;
+    if (ganhoArrasto) ganhoArrasto.gain.setTargetAtTime(0, tt, 0.05);
+    if (destQuebra) { try { destQuebra.disconnect(); } catch (e) {} destQuebra = null; }
+    if (arrastoQuebra) { try { arrastoQuebra.stop(); } catch (e) {} arrastoQuebra = null; }
+  }
+
+  function atualiza(r, p, corte, kmh) {
+    if (!ligado) return;
+    // MOTOR AO VIVO: quem faz o som e' o engine_sim. Nada de amostra/sintese aqui.
+    if (window.MotorLab && MotorLab.pronto && MotorLab.estado().ctx === 'running') {
+      MotorLab.tick({ rpm: r, pedal: p, corte: !!corte, quebrado: !!quebrado,
+                      limite: carro.corte, histerese: (window.HIS_CORTE || 320),
+                      emb: embAtual, marcha: marcha, kmh: vcar * 3.6 });
+      mestra.gain.setTargetAtTime(1, ctx.currentTime, 0.05);
+      return;
+    }
+    const id = nomeDoCarro();
+    if (carroDasAmostras !== id) carrega(id);
+    if (!prontoAmostras) return;
+    const t = ctx.currentTime;
+    let i = 0;
+    while (i < RPMS.length - 2 && r > RPMS[i + 1]) i++;
+    const r0 = RPMS[i], r1 = RPMS[i + 1];
+    const x = Math.max(0, Math.min(1, (r - r0) / (r1 - r0)));
+    // carga manda no volume: pe fora = motor de fundo; pe no fundo = motor cheio
+    // NO CORTE nao ha combustao: o motor abafa na hora (ataque rapido) e o que sobra e' o
+    // arrasto + os pipocos do combustivel que acende no escape.
+    // NO CORTE NAO HA COMBUSTAO: o som do motor tem de CAIR quase todo, senao ele segue
+    // roncando igual e o que se ouve e' um zumbido constante de liquidificador.
+    // 0,72 (antes) = motor continua cheio; 0,10 = motor cala e o que sobra e' o estouro.
+    const vol = quebrado ? 0 : (0.055 + p * 0.20) * (corte ? 0.28 : 1);
+    for (let k = 0; k < RPMS.length; k++) {
+      const ativa = (k === i || k === i + 1);
+      if (!ativa) { paraCamada(k, t); continue; }
+      tocaCamada(k);
+      const g = (k === i ? (1 - x) : x) * vol;
+      ganhos[k].gain.setTargetAtTime(g, t, corte ? 0.002 : 0.006);
+      if (g > 0) vozes[k].playbackRate.setTargetAtTime(Math.max(0.72, Math.min(1.38, r / RPMS[k])), t, 0.06);
+    }
+    // CAMADA MECANICA (engine_sim com ignicao desligada — som real):
+    //   no CORTE ela entra e e' o que se ouve entre os estouros (motor girando sem queimar);
+    //   com o motor QUEBRADO ela E' o motor.
+    const volMec = quebrado ? 0.16 : (corte ? 0.05 : 0);
+    if (prontoMec && amostrasMec.length) {
+      let j = 0;
+      while (j < RPMS_MEC.length - 2 && r > RPMS_MEC[j + 1]) j++;
+      const m0 = RPMS_MEC[j], m1 = RPMS_MEC[j + 1];
+      const xm = Math.max(0, Math.min(1, (r - m0) / (m1 - m0)));
+      for (let k = 0; k < RPMS_MEC.length; k++) {
+        const ativa = (k === j || k === j + 1);
+        if (!ativa || !amostrasMec[k]) { paraCamadaMec(k, t); continue; }
+        tocaCamadaMec(k);
+        const gm = (k === j ? (1 - xm) : xm) * volMec;
+        ganhosMec[k].gain.setTargetAtTime(gm, t, corte ? 0.004 : 0.05);
+        if (gm > 0) vozesMec[k].playbackRate.setTargetAtTime(Math.max(0.7, Math.min(1.45, r / RPMS_MEC[k])), t, 0.06);
+      }
+    }
+    // PIPOCOS: a cada entrada no corte, 2 a 4 estalos em sequencia curta (e' o que da o
+    // "cortando giro" esportivo). Volume proporcional a carga e ao giro.
+    if (corte && !corteAntes) {
+      const n = 1;   // UM estouro por ciclo de corte: o ritmo vem do proprio corte (~11 Hz)
+      const forca = Math.min(1, (0.35 + p * 0.75) * (0.6 + r / (carro.corte * 2)));
+      for (let k = 0; k < n; k++) pipoco(t + 0.004 + k * (0.012 + Math.random() * 0.03), forca * (0.75 + Math.random() * 0.5));
+    }
+    corteAntes = !!corte;
+    // motor quebrado: agenda as batidas de biela conforme o giro que sobrou
+    try { atualizaQuebra(r, kmh || 0); } catch (e) {}
+    mestra.gain.setTargetAtTime(1, t, 0.05);
+  }
+
+  // energia por banda (dB medio) — usado para provar ONDE esta o som, sem depender do ouvido
+  function bandas() {
+    if (!ana) return null;
+    const d = new Float32Array(ana.frequencyBinCount);
+    ana.getFloatFrequencyData(d);
+    const b = (f0, f1) => {
+      const i0 = Math.max(1, Math.round(f0 * ana.fftSize / ctx.sampleRate));
+      const i1 = Math.min(d.length - 1, Math.round(f1 * ana.fftSize / ctx.sampleRate));
+      let s = 0, n = 0;
+      for (let i = i0; i <= i1; i++) { s += Math.pow(10, d[i] / 10); n++; }
+      return n ? Math.round(10 * Math.log10(s / n)) : -120;
+    };
+    return { '60-120': b(60,120), '120-250': b(120,250), '250-500': b(250,500), '500-1k': b(500,1000),
+             '1k-2k': b(1000,2000), '2k-4k': b(2000,4000), '4k+': b(4000,12000) };
+  }
+
+  function analisa() {
+    if (!ana) return null;
+    const d = new Float32Array(ana.frequencyBinCount);
+    ana.getFloatFrequencyData(d);
+    let melhor = -Infinity, i0 = 0;
+    for (let i = 2; i < d.length; i++) if (d[i] > melhor) { melhor = d[i]; i0 = i; }
+    return { hz: Math.round(i0 * ctx.sampleRate / ana.fftSize), db: Math.round(melhor) };
+  }
+
+  function alterna() { if (!ctx) inicia(); else if (ligado) desliga(); else inicia(); return ligado; }
+  function eqBanda(i, db) {
+    EQ[i] = Math.max(-18, Math.min(18, db));
+    if (filtros[i] && ctx) filtros[i].gain.setTargetAtTime(EQ[i], ctx.currentTime, 0.02);
+    return EQ[i];
+  }
+  function eqAplica(vetor) { vetor.forEach((db, i) => eqBanda(i, db)); return EQ.slice(); }
+  function eqReset() { return eqAplica(new Array(BANDAS.length).fill(0)); }
+  return { inicia, atualiza, alterna, analisa, eqBanda, eqAplica, eqReset, EQ, BANDAS, perfilAparelho, bandas, quebra, reinicia,
+           get perfil() { return PERFIL_APARELHO; },
+           get pronto() { return ligado; } };
+})();
+
+function nomeDoCarro() { return /Ferrari/i.test(carro.nome) ? 'ferrari' : 'corvette'; }
+
+// ====== PAINEL DO EQUALIZADOR ======
+// PRESETS POR APARELHO: celular e notebook não reproduzem grave; o preset corta o que o aparelho
+// não toca e reforça a presença onde ele é fraco. Fone e caixa ficam quase planos.
+(function montaPainelEQ() {
+  const box = $('eqBands'); if (!box) return;
+  const PRESETS = {
+    'plano (0 dB)':       [0, 0, 0, 0, 0, 0, 0, 0],
+    'notebook':           [-12, -6, 2, 3, 1, 3, 4, 2],
+    'celular':            [-18, -12, -4, 2, 4, 6, 5, 1],
+    'fone de ouvido':     [1, 0, 1, 0, -1, -2, -1, 0],
+    'caixa de som':       [3, 2, 0, 0, 0, 0, -1, -1],
+    'monitor de estúdio': [0, 0, 0, 0, 0, 0, 0, 0]
+  };
+  let salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem('lab.eq') || 'null'); } catch (e) {}
+  if (Array.isArray(salvo) && salvo.length === Som.EQ.length) Som.eqAplica(salvo);
+  Som.BANDAS.forEach((hz, i) => {
+    const lab = document.createElement('label');
+    const nome = document.createElement('span');
+    nome.textContent = hz >= 1000 ? (hz / 1000) + 'k' : hz;
+    const inp = document.createElement('input');
+    inp.type = 'range'; inp.min = -18; inp.max = 18; inp.step = 1; inp.value = Som.EQ[i];
+    const num = document.createElement('b');
+    num.textContent = (Som.EQ[i] > 0 ? '+' : '') + Som.EQ[i];
+    inp.oninput = () => {
+      const v = Som.eqBanda(i, +inp.value);
+      num.textContent = (v > 0 ? '+' : '') + v;
+      try { localStorage.setItem('lab.eq', JSON.stringify(Som.EQ)); } catch (e) {}
+    };
+    lab.append(nome, inp, num);
+    box.appendChild(lab);
+  });
+  const aplicaNaTela = () => {
+    box.querySelectorAll('input').forEach((inp, i) => {
+      inp.value = Som.EQ[i];
+      const b = inp.parentElement.querySelector('b');
+      if (b) b.textContent = (Som.EQ[i] > 0 ? '+' : '') + Som.EQ[i];
+    });
+    try { localStorage.setItem('lab.eq', JSON.stringify(Som.EQ)); } catch (e) {}
+  };
+  const selAp = $('aparelho');
+  if (selAp) selAp.onchange = () => {
+    Som.perfilAparelho(selAp.value);
+    log('saída de áudio: ' + selAp.value + ' (corte ' + (Som.perfil === 'celular' ? 300 : Som.perfil === 'fone' ? 45 : 110) + ' Hz / ' + (Som.perfil === 'fone' ? 9000 : Som.perfil === 'celular' ? 4000 : 4500) + ' Hz)', 'g');
+  };
+  const sel = $('eqPreset');
+  if (sel) {
+    Object.keys(PRESETS).forEach(nome => {
+      const o = document.createElement('option'); o.value = nome; o.textContent = nome; sel.appendChild(o);
+    });
+    sel.value = 'plano (0 dB)';
+    sel.onchange = () => {
+      Som.eqAplica(PRESETS[sel.value] || PRESETS['plano (0 dB)']);
+      aplicaNaTela();
+      log('EQ: preset "' + sel.value + '" aplicado (' + Som.EQ.join(' / ') + ' dB)', 'g');
+    };
+  }
+  const reseta = () => {
+    Som.eqReset();
+    if (sel) sel.value = 'plano (0 dB)';
+    aplicaNaTela();
+    log('EQ do som resetado: plano, 0 dB nas 8 bandas (' + Som.BANDAS.join(' / ') + ' Hz)', 'g');
+  };
+  if ($('eqReset')) $('eqReset').onclick = reseta;
+})();
+
+// ============================================================================
+// MOTOR DE VERDADE DENTRO DO LAB: o engine_sim (wasm) roda aqui e produz o PCM.
+// Nada de amostra pre-gravada nem sintese: o audio sai do motor simulado em tempo real,
+// com corte de combustivel por cilindro (es_cut_cylinder) decidido pela ECU do lab.
+// ============================================================================
+// ====== MOTOR: engine_sim na THREAD PRINCIPAL (motor_main.js) ======
+// Dentro do Web Worker o modelo nao queimava (torque travado em 309,8 Nm / giro em ~1.040 rpm).
+// Na thread principal, com o mesmo boot e os mesmos comandos, ele queima e o giro segue a fisica.
+window.__onCorte = null;
+
+// ====== BOTAO "GERAR LOG": junta estado do motor, sonda, comandos e audio e manda pro servidor ======
+(function () {
+  const btn = document.getElementById('bLog');
+  const bb = document.getElementById('bBuild');
+  const BUILD = 'build ' + (document.lastModified || '').replace(' GMT', '');
+  if (bb) bb.textContent = '(' + BUILD + ')';
+  if (!btn) return;
+  btn.onclick = async () => {
+    btn.textContent = 'gerando...';
+    const L = ['# LAB LOG ' + new Date().toISOString(), '# ' + BUILD, '# url ' + location.href,
+               '# ua ' + navigator.userAgent];
+    try { L.push('# pagina ' + JSON.stringify(window.__estado ? window.__estado() : null)); } catch (e) {}
+    try { L.push('# motor ' + JSON.stringify(window.MotorLab ? MotorLab.estado() : null)); } catch (e) { L.push('# motor erro ' + e.message); }
+    try { if (window.MotorLab && MotorLab.sondaMotor) L.push('# sonda ' + JSON.stringify(await MotorLab.sondaMotor())); } catch (e) {}
+    try { if (window.MotorLab && MotorLab.logCmd) L.push('# comandos ' + JSON.stringify(await MotorLab.logCmd())); } catch (e) {}
+    try { if (window.__medeVai) L.push('# envelope ' + JSON.stringify(await window.__medeVai(400))); } catch (e) {}
+    try { L.push('# linhas ' + JSON.stringify(String(window.__log || '').split('\n').slice(-25))); } catch (e) {}
+    const txt = L.join('\n');
+    const id = 'diag-' + Date.now();
+    let dito = '';
+    try {
+      const r = await fetch('/_lab/beacon', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                                 body: JSON.stringify({ id: id, log: txt }) });
+      const j = await r.json();
+      dito = j.ok ? ('log enviado: ' + j.arquivo + ' (' + j.bytes + ' bytes)') : ('falhou: ' + j.erro);
+    } catch (e) { dito = 'falhou enviar: ' + e.message; }
+    try { await navigator.clipboard.writeText(txt); dito += ' · copiado'; } catch (e) {}
+    btn.textContent = 'gerar log';
+    const st = document.getElementById('somTxt');
+    if (st) st.textContent = dito;
+    log('LOG: ' + dito, 'g');
+    console.log(txt);
+  };
+})();
+
+// ====== GANCHO DE QA (mede estado e arrancada sem tocar na tela) ======
+// QA: dispara a MESMA condicao fisica do over-rev (arrebentar) sem depender do teclado.
+// QA: serie de giro quadro a quadro (mede o BALANCO do ponteiro no corte)
+window.__serieRpm = (ms) => new Promise(res => {
+  const arr = [], t0 = performance.now();
+  const tick = () => {
+    arr.push(Math.round(rpm));
+    if (performance.now() - t0 < ms) requestAnimationFrame(tick);
+    else res(arr);
+  };
+  requestAnimationFrame(tick);
+});
+window.__quebraTeste = (rpmForcado) => {
+  arrebentou = 'motor'; rpmQuebrou = Math.round(rpmForcado || rpm); danoMotor = 100;
+  try { Som.quebra(rpmQuebrou); } catch (e) {}
+  log('QA: quebra a ' + rpmQuebrou + ' rpm (mesma condicao do over-rev)', 'e');
+  return { rpmQuebrou, marcha, kmh: Math.round(vcar * 3.6) };
+};
+window.__lab = {
+  estado: () => ({ rpm: Math.round(rpm), rpmE: Math.round(rpmE), kmh: +(vcar * 3.6).toFixed(1),
+                   marcha: marcha, modo: caixa, emb: Math.round(emb * 100), embAtual: +embAtual.toFixed(3),
+                   estadoEmb: estadoEmb, trocaMs: troca ? Math.round(performance.now() - troca.t0) : null,
+                   ax: +(axCarro / 9.81).toFixed(3), slip: +(slipAtual * 100).toFixed(1), fx: Math.round(FxAtual) }),
+  reset: () => { marcha = 0; wRoda = 0; vcar = 0; axCarro = 0; rpm = carro.idle; wEng = rpm * TAU / 60;
+                 rpmE = 0; pedal = 0; pedalAlvo = 0; cortou = false; hist = []; carga = 0;
+                 emb = 1; embAtual = 1; idleI = 0; troca = null; shiftPisado = false; filaPedidos = [];
+                 slipAtual = 0; tcCorte = 1; },
+  pedal: (v) => { pedalAlvo = v; pedal = v; origemPedal = 'qa'; },
+  modo: (m) => { caixa = m; const el = $('caixa'); if (el) el.value = m; },
+  shift: (d) => pedirMarcha(d),
+  carro: (id) => escolhe(id),
+  emb: (v) => { emb = v; embAtual = v; },
+  carroAtual: () => carro.nome,
+};
+
+// ====== LOG + TRANSMISSOR ======
+const LOG = [];
+function log(txt, cls) {
+  const t = new Date().toISOString().slice(11,23);
+  const linha = t + ' ' + txt;
+  LOG.push(linha);
+  if (LOG.length > 400) LOG.shift();
+  const box = $('logLinhas');
+  const el = document.createElement('div');
+  if (cls) el.className = cls;
+  el.textContent = linha;
+  box.appendChild(el);
+  while (box.childElementCount > 200) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+  window.__log = LOG.join('\n');
+}
+$('copiarLog').onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(LOG.join('\n')); log('log copiado', 'g'); };
+
+const SID = 'sess-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6);
+window.__SID = SID;
+async function transmite() {
+  try {
+    await fetch('/_lab/beacon', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ id: SID, log: LOG.slice(-260).join('\n') }) });
+  } catch (e) {}
+}
+setInterval(transmite, 3000);
+setTimeout(transmite, 800);
+
+window.__som = Som;
+window.__estado = () => ({ rpm: Math.round(rpm), rpmE: Math.round(rpmE), emb, embAtual, pedal, carga, estadoEmb, cortou, kmh: Math.round(vcar*3.6), marcha, slip: +slipAtual.toFixed(3), ax: +axCarro.toFixed(2) });
+escolhe('corvette');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

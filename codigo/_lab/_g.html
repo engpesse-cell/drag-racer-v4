@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><pre id="o">...</pre>
+<script src="/three.min.js"></script><script src="/models/GLTFLoader.js"></script>
+<script>
+new THREE.GLTFLoader().load('/models/motor_v8_estudio.glb', g => {
+  const L = [];
+  g.scene.traverse(o => {
+    if (!o.name) return;
+    const p = o.getWorldPosition(new THREE.Vector3());
+    L.push(o.type + ' ' + o.name + ' pos[' + p.toArray().map(v=>v.toFixed(3)) + '] filhos:' + o.children.length);
+  });
+  document.getElementById('o').textContent = L.join('\n');
+});
+</script>
